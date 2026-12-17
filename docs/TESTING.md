@@ -26,22 +26,23 @@ The upstream APK baseline is approximately 4.16 MB from the preliminary reposito
 
 | Marker | Elapsed from activity creation |
 | --- | ---: |
-| Activity created | 3 ms |
-| Preferences initialized | 591 ms |
-| WebView layout inflated | 6,083 ms |
-| Native handlers initialized | 6,152 ms |
-| Native initialization complete | 6,186 ms |
-| WebView initialized | 6,329 ms |
-| Local HTML load started | 8,914 ms |
-| Local HTML loaded | 9,278 ms |
-| JavaScript initialized | 10,627 ms |
-| Twitch authentication flow started | 10,628 ms |
-| Authentication initialization completed | 11,811 ms |
-| Initial Twitch content requested | 12,117 ms |
-| Initial Twitch content loaded | 13,074 ms |
-| Primary interface interactive | 13,202 ms |
+| Activity created | 2 ms |
+| Preferences initialized | 329 ms |
+| WebView layout inflated | 6,165 ms |
+| Loading layout initialized | 6,238 ms |
+| Native handlers initialized | 6,290 ms |
+| Native initialization complete | 6,329 ms |
+| WebView initialized | 6,460 ms |
+| Local HTML load started | 9,033 ms |
+| Local HTML loaded | 9,457 ms |
+| JavaScript initialized | 10,704 ms |
+| Twitch authentication flow started | 10,706 ms |
+| Authentication initialization completed | 11,844 ms |
+| Initial Twitch content requested | 12,154 ms |
+| Initial Twitch content loaded | 13,051 ms |
+| Primary interface interactive | 13,186 ms |
 
-An earlier fresh launch on the same device measured 15,286 ms to the interactive marker; VPN state and network conditions were not recorded, so this is not a controlled comparison. The logs show layout inflation (about 5.5 seconds after preferences initialization) as the largest observed startup segment. The authentication marker records completion of the first-run authentication/token-check initialization; an interactive Twitch account login was not performed.
+The final clean-data run of the stable package reached the interactive marker in 13,186 ms. An earlier fresh launch on the same device measured 15,286 ms; VPN state and network conditions were not recorded, so this is not a controlled comparison. The logs show layout inflation (about 5.8 seconds after preferences initialization) as the largest observed startup segment. The authentication marker records completion of the first-run authentication/token-check initialization; an interactive Twitch account login was not performed.
 
 ## Not exercised on a device
 

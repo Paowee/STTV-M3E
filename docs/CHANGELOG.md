@@ -14,5 +14,5 @@
 ## Verification summary
 
 - Windows debug build passed; the generated artifact is `STTV-rifuni.apk` (9,569,755 bytes) and passed v1/v2 signature verification.
-- The final APK reached the primary interface on an Android 14/API 34 device with a 13.202-second first-launch measurement and zero `AndroidRuntime` errors.
+- The final APK reached the primary interface on an Android 14/API 34 device with a 13.186-second first-launch measurement and zero `AndroidRuntime` errors.
 - Full authenticated, playback, chat, backup/sync, and optional notification regression coverage remains incomplete; see `TESTING.md` and `KNOWN_ISSUES.md`.
