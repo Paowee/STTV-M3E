@@ -1,0 +1,18 @@
+# STTV implementation changelog
+
+## Initial local-first build
+
+- Replaced the remote GitHub Pages/Firebase Hosting WebView interface with a generated APK-local interface served by `WebViewAssetLoader`.
+- Added automated production JavaScript/CSS generation, local asset/font validation, minimal runtime asset packaging, GPL license inclusion, and local Android TV launcher artwork.
+- Restricted the JavaScript bridge to the trusted local asset origin, preserved the existing Twitch OAuth redirect by returning its query to the local page, and changed SSL errors to fail closed.
+- Replaced unconditional WebView cache/history clearing with normal caching and app-version-based cache invalidation.
+- Removed Firebase Analytics/Crashlytics, Google Analytics scripts, automatic upstream interface/APK updates, obsolete updater UI/settings, and upstream APK installation code.
+- Made ICMP ping monitoring opt-in and disabled by default; zero-sample latency is reported as unavailable. Removed the first-boot welcome dialog.
+- Set the stable application ID to `com.rifuni.tv` and display label to `SmartTwitchTV Lite`.
+- Added timestamped debug startup stages, a Windows PowerShell build script, a pinned modified Media3 checkout, and a manual-only private Actions APK artifact workflow.
+
+## Verification summary
+
+- Windows debug build passed; the generated artifact is `STTV-rifuni.apk` (9,569,755 bytes) and passed v1/v2 signature verification.
+- The final APK reached the primary interface on an Android 14/API 34 device with a 13.202-second first-launch measurement and zero `AndroidRuntime` errors.
+- Full authenticated, playback, chat, backup/sync, and optional notification regression coverage remains incomplete; see `TESTING.md` and `KNOWN_ISSUES.md`.

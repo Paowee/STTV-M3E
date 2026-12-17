@@ -1,0 +1,67 @@
+name: Build private STTV APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out private source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK components
+        run: |
+          printf 'y\n%.0s' {1..20} | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install \
+            'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+
+      - name: Check build tool versions
+        run: |
+          java -version
+          node --version
+          npm --version
+
+      - name: Install web build dependencies
+        run: npm ci
+
+      - name: Prepare pinned Media3 source
+        run: node apk/prepare-media.js
+
+      - name: Compile debug APK
+        run: ./apk/gradlew --no-daemon -p apk assembleDebug
+
+      - name: Verify and name APK
+        run: |
+          apk='apk/app/build/outputs/apk/debug/app-debug.apk'
+          named_apk='apk/app/build/outputs/apk/debug/STTV-rifuni.apk'
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          badging=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk")
+          grep -Fq "package: name='com.rifuni.tv'" <<< "$badging"
+          grep -Fq "application-label:'SmartTwitchTV Lite'" <<< "$badging"
+          unzip -l "$apk" | grep -Fq 'assets/index.html'
+          unzip -l "$apk" | grep -Fq 'assets/LICENSE'
+          unzip -l "$apk" | grep -Fq 'assets/githubio/js/main.js'
+          cp "$apk" "$named_apk"
+          stat -c 'APK size: %s bytes' "$named_apk"
+
+      - name: Upload private workflow artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: STTV-rifuni
+          path: apk/app/build/outputs/apk/debug/STTV-rifuni.apk
+          if-no-files-found: error
+          retention-days: 7
