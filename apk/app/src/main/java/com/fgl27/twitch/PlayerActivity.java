@@ -28,6 +28,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -39,6 +40,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.transition.ChangeBounds;
 import android.transition.Transition;
@@ -86,6 +88,7 @@ import androidx.media3.exoplayer.source.TrackGroupArray;
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
 import androidx.media3.exoplayer.trackselection.MappingTrackSelector;
 import androidx.media3.ui.PlayerView;
+import androidx.webkit.WebViewAssetLoader;
 import com.fgl27.twitch.channels.ChannelsUtils;
 import com.fgl27.twitch.notification.NotificationUtils;
 import com.google.gson.Gson;
@@ -147,6 +150,7 @@ public class PlayerActivity extends Activity {
     private String userAgent;
     private WebView mWebView;
     private WebView mWebViewKey;
+    private WebViewAssetLoader mWebViewAssetLoader;
     private boolean isAppUrlPageUrl = true;
 
     private boolean PicturePicture;
@@ -164,6 +168,11 @@ public class PlayerActivity extends Activity {
     private float PingValueAVG = 0f;
     private long PingCounter = 0L;
     private long PingErrorCounter = 0L;
+    private volatile boolean PingMonitoringEnabled;
+    private boolean pingWarningShowing;
+    private long StartupStartElapsedRealtime;
+    private boolean StartupLocalHtmlStarted;
+    private boolean StartupLocalHtmlLoaded;
     private boolean warningShowing = false;
     private boolean WebViewLoaded = false;
     private boolean mWebViewKeyIsShowing = false;
@@ -222,6 +231,7 @@ public class PlayerActivity extends Activity {
     private boolean closeThisCalled;
 
     private final Handler[] RuntimeHandler = new Handler[2];
+    private HandlerThread[] PingThreads;
     private Handler MainThreadHandler;
     private final Handler[] CurrentPositionHandler = new Handler[2];
     private Handler SaveBackupJsonHandler;
@@ -355,12 +365,15 @@ public class PlayerActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        StartupStartElapsedRealtime = SystemClock.elapsedRealtime();
         if (!onCreateReady) setTheme(R.style.AppTheme);
         super.onCreate(savedInstanceState);
+        logStartup("activity_created");
 
         //On create is called onResume so prevent it if already set
         if (!onCreateReady) {
             appPreferences = new AppPreferences(this);
+            logStartup("preferences_initialized");
 
             Intent intent = getIntent();
             boolean isChannelIntent = Objects.equals(intent.getAction(), Constants.CHANNEL_INTENT);
@@ -383,8 +396,10 @@ public class PlayerActivity extends Activity {
                     return;
                 } else throw e;
             }
+            logStartup("webview_layout_inflated");
 
             SetDefaultLoadingLayout();
+            logStartup("loading_layout_initialized");
 
             appPreferences.put(Constants.PREF_APP_RUNNING, true);
             IsStopped = false;
@@ -404,6 +419,7 @@ public class PlayerActivity extends Activity {
                 PlayerObj[i] = new PlayerObj(false, false, null, 0, 2, 0, 0, 1.0f, null, 0, null, null, null, null, 0);
                 PlayerObj[i].CheckHandler = new Handler(MainLooper);
             }
+            logStartup("native_handlers_initialized");
 
             //BackGroundThread Etc threads that may or may not use delay to start
             HandlerThread backGroundThread = new HandlerThread("BGT");
@@ -415,8 +431,6 @@ public class PlayerActivity extends Activity {
             SaveBackupJsonHandler = new Handler(BackGroundThreadLooper);
             ChannelHandler = new Handler(BackGroundThreadLooper);
             DeleteHandler = new Handler(BackGroundThreadLooper);
-
-            SetPing();
 
             deviceIsTV = Tools.deviceIsTV(this);
             canRunChannel = deviceIsTV && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O;
@@ -434,14 +448,16 @@ public class PlayerActivity extends Activity {
             VideoWebHolder = findViewById(R.id.videowebholder);
 
             setPlayerSurface(true);
+            logStartup("player_surface_initialized");
 
             DeviceRam = Tools.DeviceRam(this);
+            logStartup("device_configuration_loaded");
 
+            logStartup("native_initialized");
             initializeWebview();
 
             StopNotificationService();
 
-            DataThreadPool.execute(() -> Tools.GetUpdateFile(getApplicationContext()));
 
             registerScreenReceiver();
         }
@@ -1245,6 +1261,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void ShowNoNetworkWarning() {
+        pingWarningShowing = false;
         ShowWarningText(getString(R.string.no_network));
         NetworkCheck();
     }
@@ -1252,12 +1269,10 @@ public class PlayerActivity extends Activity {
     private void NetworkCheck() {
         MainThreadHandler.postDelayed(
             () -> {
-                if (Tools.isConnected(this)) {
-                    HideWarningText();
-                    initializeWebViewEnd();
-                } else NetworkCheck();
+                if (Tools.isConnected(this)) HideWarningText();
+                else NetworkCheck();
             },
-            250
+            3000
         );
     }
 
@@ -1268,6 +1283,12 @@ public class PlayerActivity extends Activity {
         warningShowing = true;
     }
 
+    private void logStartup(String stage) {
+        if (BuildConfig.DEBUG) {
+            Log.i(TAG, "startup " + stage + " +" + (SystemClock.elapsedRealtime() - StartupStartElapsedRealtime) + "ms");
+        }
+    }
+
     private void HideWarningText() {
         TextView warning = findViewById(R.id.warning);
         warning.setVisibility(View.GONE);
@@ -1275,28 +1296,72 @@ public class PlayerActivity extends Activity {
     }
 
     private void SetPing() {
-        //Ping handler this handler may block the Queue but is very light run it on separated treads
-        //So one can un block the other
-        PingSDKBool = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O;
-        HandlerThread[] runtimeThread = new HandlerThread[PingSDKBool ? 1 : 2];
+        if (RuntimeHandler[0] != null) return;
 
-        for (int i = 0; i < runtimeThread.length; i++) {
-            runtimeThread[i] = new HandlerThread("RT" + i);
-            runtimeThread[i].start();
-            RuntimeHandler[i] = new Handler(runtimeThread[i].getLooper());
+        PingSDKBool = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O;
+        PingThreads = new HandlerThread[PingSDKBool ? 1 : 2];
+
+        for (int i = 0; i < PingThreads.length; i++) {
+            PingThreads[i] = new HandlerThread("Ping" + i);
+            PingThreads[i].start();
+            RuntimeHandler[i] = new Handler(PingThreads[i].getLooper());
         }
 
         PingRuntime = Runtime.getRuntime();
     }
 
+    private void SetPingMonitoring(boolean enabled) {
+        PingMonitoringEnabled = enabled;
+
+        if (enabled) {
+            logStartup("optional_ping_monitoring_enabled");
+            SetPing();
+            if (!IsStopped) StartPing();
+        } else {
+            StopPing();
+            PingValue = 0f;
+            PingValueAVG = 0f;
+            PingCounter = 0L;
+            PingErrorCounter = 0L;
+
+            if (pingWarningShowing) {
+                pingWarningShowing = false;
+                runOnUiThread(this::HideWarningText);
+            }
+        }
+    }
+
     private void StartPing() {
+        if (!PingMonitoringEnabled || IsStopped) return;
+
+        SetPing();
         RuntimeHandler[0].removeCallbacksAndMessages(null);
         RuntimeHandler[0].postDelayed(this::CheckPing, 5000);
     }
 
+    private void StopPing() {
+        for (Handler handler : RuntimeHandler) {
+            if (handler != null) handler.removeCallbacksAndMessages(null);
+        }
+
+        DestroyGetPing();
+
+        for (int i = 0; PingThreads != null && i < PingThreads.length; i++) {
+            if (PingThreads[i] != null) PingThreads[i].quitSafely();
+            PingThreads[i] = null;
+            RuntimeHandler[i] = null;
+        }
+
+        PingThreads = null;
+        PingRuntime = null;
+    }
+
     private void CheckPing() {
+        if (!PingMonitoringEnabled || IsStopped) return;
+
         String TempPing = DoGetPing();
-        if (!PingSDKBool) RuntimeHandler[1].removeCallbacksAndMessages(null);
+        if (!PingMonitoringEnabled || IsStopped) return;
+        if (!PingSDKBool && RuntimeHandler[1] != null) RuntimeHandler[1].removeCallbacksAndMessages(null);
 
         if (TempPing != null) {
             PingValue = Float.parseFloat(TempPing);
@@ -1305,17 +1370,26 @@ public class PlayerActivity extends Activity {
             //Reset error check
             PingErrorCounter = 0L;
             //Prevent clear ShowNoNetworkWarning
-            if (warningShowing) runOnUiThread(this::HideWarningText);
+            if (pingWarningShowing) {
+                pingWarningShowing = false;
+                runOnUiThread(this::HideWarningText);
+            }
         } else if (!warningShowing && PingWarning && PlayerObj[0].player == null) { //Prevent showing if playing or disabled by user
             PingErrorCounter++;
             if (PingErrorCounter > 3) { //> 0 1 2 3 = 32s... 5 seconds of postDelayed plus 3 seconds of waitFor/postDelayed times 4 = 32s
                 PingErrorCounter = 0L;
+                pingWarningShowing = true;
                 runOnUiThread(() -> ShowWarningText(getString(R.string.no_internet)));
-                MainThreadHandler.postDelayed(this::HideWarningText, 30000);
+                MainThreadHandler.postDelayed(() -> {
+                    if (pingWarningShowing) {
+                        pingWarningShowing = false;
+                        HideWarningText();
+                    }
+                }, 30000);
             }
         }
 
-        if (!IsStopped) StartPing();
+        if (!IsStopped && PingMonitoringEnabled) StartPing();
     }
 
     private void DestroyGetPing() {
@@ -1502,6 +1576,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void ShowNoNetworkResumeWarning(boolean skipResumeJS) {
+        pingWarningShowing = false;
         ShowWarningText(getString(R.string.no_network));
         NetworkResumeCheck(skipResumeJS);
     }
@@ -1521,20 +1596,6 @@ public class PlayerActivity extends Activity {
         );
     }
 
-    private void ClearWebViewCache(boolean deleteBackground) {
-        if (mWebView != null) {
-            CookieManager.getInstance().removeAllCookies(null);
-            CookieManager.getInstance().flush();
-            mWebView.clearCache(true);
-            mWebView.clearHistory();
-
-            if (deleteBackground) {
-                DeleteHandler.post(() -> Tools.deleteCache(this));
-            } else {
-                Tools.deleteCache(this);
-            }
-        }
-    }
 
     private void registerScreenReceiver() {
         try {
@@ -1570,6 +1631,7 @@ public class PlayerActivity extends Activity {
 
     private void monStop() {
         IsStopped = true;
+        StopPing();
 
         appPreferences.put(Constants.PREF_APP_RUNNING, false);
 
@@ -1584,7 +1646,6 @@ public class PlayerActivity extends Activity {
         Clear_PreviewPlayer();
         CurrentPositionHandler[0].removeCallbacksAndMessages(null);
 
-        ClearWebViewCache(true);
 
         //Prevent java timeout and related on background
         if (mWebView != null && AlreadyStarted) {
@@ -1626,6 +1687,7 @@ public class PlayerActivity extends Activity {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        StopPing();
         if (!AlreadyStarted) return;
 
         StopNotifications();
@@ -1822,12 +1884,56 @@ public class PlayerActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
 
+    private boolean isAppAssetsUrl(Uri uri) {
+        return "https".equalsIgnoreCase(uri.getScheme()) &&
+        Constants.APP_ASSET_HOST.equalsIgnoreCase(uri.getHost()) &&
+        uri.getPath() != null &&
+        uri.getPath().startsWith("/assets/");
+    }
+
+    private boolean isTwitchOAuthCallback(Uri uri) {
+        return "https".equalsIgnoreCase(uri.getScheme()) &&
+        "fgl27.github.io".equalsIgnoreCase(uri.getHost()) &&
+        "/SmartTwitchTV/release/index.html".equals(uri.getPath()) &&
+        (uri.getQueryParameter("code") != null || uri.getQueryParameter("error") != null);
+    }
+
+    private boolean handleMainWebNavigation(WebView view, String url) {
+        Uri uri = Uri.parse(url);
+        if (isAppAssetsUrl(uri)) return false;
+
+        if (isTwitchOAuthCallback(uri)) {
+            Uri.Builder localUri = Uri.parse(Constants.PageUrl).buildUpon();
+            if (uri.getEncodedQuery() != null) localUri.encodedQuery(uri.getEncodedQuery());
+            if (uri.getEncodedFragment() != null) localUri.encodedFragment(uri.getEncodedFragment());
+
+            AppUrl = Constants.PageUrl;
+            isAppUrlPageUrl = true;
+            view.addJavascriptInterface(new WebAppInterface(this), "Android");
+            view.loadUrl(localUri.build().toString());
+            return true;
+        }
+
+        view.removeJavascriptInterface("Android");
+        return !"https".equalsIgnoreCase(uri.getScheme());
+    }
+
+    private void clearWebViewCacheIfAppVersionChanged() {
+        SharedPreferences preferences = getSharedPreferences("webview_cache", Context.MODE_PRIVATE);
+        int currentVersion = BuildConfig.VERSION_CODE;
+        if (preferences.getInt("app_version", -1) != currentVersion) {
+            mWebView.clearCache(true);
+            preferences.edit().putInt("app_version", currentVersion).apply();
+        }
+    }
+
     public void LoadUrlWebView(String LoadUrlString) {
         runOnUiThread(() -> mWebView.loadUrl(LoadUrlString));
     }
 
     // A web app that loads all thumbnails content and interact with the player
     private void initializeWebview() {
+        logStartup("webview_initialization_started");
         mWebView = findViewById(R.id.WebView);
         mWebView.setBackgroundColor(Color.TRANSPARENT);
 
@@ -1835,20 +1941,20 @@ public class PlayerActivity extends Activity {
             WebView.setWebContentsDebuggingEnabled(true);
         }
 
+        mWebViewAssetLoader = new WebViewAssetLoader.Builder()
+            .setDomain(Constants.APP_ASSET_HOST)
+            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+            .build();
+
         WebSettings websettings = mWebView.getSettings();
 
         websettings.setJavaScriptEnabled(true);
         websettings.setDomStorageEnabled(true);
-        websettings.setAllowFileAccess(true);
-        websettings.setAllowContentAccess(true);
-        //TODO check deprecation
-        websettings.setAllowFileAccessFromFileURLs(true);
-        websettings.setAllowUniversalAccessFromFileURLs(true);
+        websettings.setAllowFileAccess(false);
+        websettings.setAllowContentAccess(false);
         websettings.setUseWideViewPort(true);
-        websettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
-
-        mWebView.clearCache(true);
-        mWebView.clearHistory();
+        websettings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        clearWebViewCacheIfAppVersionChanged();
 
         mWebView.addJavascriptInterface(new WebAppInterface(this), "Android");
 
@@ -1859,54 +1965,59 @@ public class PlayerActivity extends Activity {
                 @SuppressWarnings({ "deprecation", "RedundantSuppression" })
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                    return false;
+                    return handleMainWebNavigation(view, url);
                 }
 
                 @TargetApi(Build.VERSION_CODES.N)
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                    return false;
+                    return handleMainWebNavigation(view, request.getUrl().toString());
                 }
 
                 @Override
-                public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                    CheckURL(failingUrl);
+                public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                    if (isAppAssetsUrl(Uri.parse(url))) {
+                        view.addJavascriptInterface(new WebAppInterface(PlayerActivity.this), "Android");
+                        if (!StartupLocalHtmlStarted) {
+                            StartupLocalHtmlStarted = true;
+                            logStartup("local_html_load_started");
+                        }
+                    } else {
+                        view.removeJavascriptInterface("Android");
+                    }
+                }
+
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    if (isAppAssetsUrl(Uri.parse(url)) && !StartupLocalHtmlLoaded) {
+                        StartupLocalHtmlLoaded = true;
+                        logStartup("local_html_loaded");
+                    }
+                }
+
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                    return mWebViewAssetLoader.shouldInterceptRequest(request.getUrl());
                 }
 
                 @TargetApi(Build.VERSION_CODES.M)
                 @Override
-                public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                    CheckURL(request.getUrl().toString());
-                }
-
-                //TODO onReceivedError may not always work but onReceivedHttpError does, find a older API workaround
-                @TargetApi(Build.VERSION_CODES.M)
-                @Override
-                public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
-                    CheckURL(request.getUrl().toString());
+                public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
+                    return mWebViewAssetLoader.shouldInterceptRequest(Uri.parse(url));
                 }
 
                 @SuppressLint("WebViewClientOnReceivedSslError")
                 @Override
                 public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                    if (Objects.equals(error.getUrl(), Constants.PageUrl)) {
-                        handler.proceed();
-                    }
-
                     handler.cancel();
-                }
-
-                void CheckURL(String url) {
-                    if (Objects.equals(url, Constants.PageUrl)) {
-                        AppUrl = Constants.PageUrlBackup;
-                        mWebView.loadUrl(AppUrl);
-                    }
                 }
             }
         );
 
-        if (Tools.isConnected(this)) initializeWebViewEnd();
-        else ShowNoNetworkWarning();
+        logStartup("webview_initialized");
+
+        if (!Tools.isConnected(this)) ShowNoNetworkWarning();
+        initializeWebViewEnd();
 
         mWebView.requestFocus();
     }
@@ -1927,6 +2038,7 @@ public class PlayerActivity extends Activity {
         //But that process is bugged the BroadcastReceiver gets called too many times some times 3 plus under a second after the
         //app gets installed... so do it here, as is a better option as the user will not get the default channel added unless the app is opened
         if (canRunChannel) {
+            logStartup("optional_launcher_sync_scheduled");
             ChannelHandler.postDelayed(
                 () -> {
                     if (ChannelsUtils.isJobServiceNotSchedule(this)) {
@@ -1958,16 +2070,10 @@ public class PlayerActivity extends Activity {
 
         websettings.setJavaScriptEnabled(true);
         websettings.setDomStorageEnabled(true);
-        websettings.setAllowFileAccess(true);
-        websettings.setAllowContentAccess(true);
-        //TODO check deprecation
-        websettings.setAllowFileAccessFromFileURLs(true);
-        websettings.setAllowUniversalAccessFromFileURLs(true);
+        websettings.setAllowFileAccess(false);
+        websettings.setAllowContentAccess(false);
         websettings.setUseWideViewPort(true);
-        websettings.setCacheMode(WebSettings.LOAD_NO_CACHE);
-
-        mWebViewKey.clearCache(true);
-        mWebViewKey.clearHistory();
+        websettings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         mWebViewKey.addJavascriptInterface(new WebAppInterface(this), "Android");
 
@@ -1980,13 +2086,13 @@ public class PlayerActivity extends Activity {
                 @SuppressWarnings({ "deprecation", "RedundantSuppression" })
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                    return false;
+                    return !isAppAssetsUrl(Uri.parse(url));
                 }
 
                 @TargetApi(Build.VERSION_CODES.N)
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                    return false;
+                    return !isAppAssetsUrl(request.getUrl());
                 }
 
                 @Override
@@ -2000,35 +2106,36 @@ public class PlayerActivity extends Activity {
 
                 @Override
                 public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                    CheckURL(failingUrl);
+                    Log.w(TAG, "Key WebView resource failed: " + errorCode);
                 }
 
                 @TargetApi(Build.VERSION_CODES.M)
                 @Override
                 public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                    CheckURL(request.getUrl().toString());
+                    Log.w(TAG, "Key WebView resource failed: " + error.getErrorCode());
                 }
 
                 @TargetApi(Build.VERSION_CODES.M)
                 @Override
                 public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
-                    CheckURL(request.getUrl().toString());
+                    Log.w(TAG, "Key WebView HTTP error: " + errorResponse.getStatusCode());
                 }
 
                 @SuppressLint("WebViewClientOnReceivedSslError")
                 @Override
                 public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                    if (Objects.equals(error.getUrl(), Constants.KeyPageUrl)) {
-                        handler.proceed();
-                    }
-
                     handler.cancel();
                 }
 
-                void CheckURL(String url) {
-                    if (Objects.equals(url, Constants.KeyPageUrl)) {
-                        mWebView.loadUrl(Constants.KeyPageUrlBackup);
-                    }
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                    return mWebViewAssetLoader.shouldInterceptRequest(request.getUrl());
+                }
+
+                @TargetApi(Build.VERSION_CODES.LOLLIPOP)
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
+                    return mWebViewAssetLoader.shouldInterceptRequest(Uri.parse(url));
                 }
             }
         );
@@ -2306,13 +2413,6 @@ public class PlayerActivity extends Activity {
             LoadUrlWebView(url);
         }
 
-        @JavascriptInterface
-        public void CleanAndLoadUrl(String url) {
-            runOnUiThread(() -> {
-                ClearWebViewCache(false);
-                mWebView.loadUrl(url);
-            });
-        }
 
         @JavascriptInterface
         public void mshowLoading(boolean show) {
@@ -2583,6 +2683,26 @@ public class PlayerActivity extends Activity {
         @JavascriptInterface
         public void Settings_SetPingWarning(boolean warning) {
             PingWarning = warning;
+        }
+
+        @JavascriptInterface
+        public void Settings_SetPingMonitoring(boolean enabled) {
+            PlayerActivity.this.SetPingMonitoring(enabled);
+        }
+
+        @JavascriptInterface
+        public void StartupMark(String stage) {
+            if (
+                "javascript_initialized".equals(stage) ||
+                "twitch_authentication_started".equals(stage) ||
+                "twitch_authentication_complete".equals(stage) ||
+                "initial_twitch_content_request".equals(stage) ||
+                "initial_twitch_content_loaded".equals(stage) ||
+                "primary_interface_interactive".equals(stage) ||
+                "optional_services_initialized".equals(stage)
+            ) {
+                logStartup(stage);
+            }
         }
 
         @JavascriptInterface
@@ -3614,40 +3734,6 @@ public class PlayerActivity extends Activity {
             Tools.LongLog(TAG, log);
         }
 
-        @JavascriptInterface
-        public boolean getInstallFromPLay() {
-            try {
-                return Tools.InstallFromPLay(getApplicationContext());
-            } catch (Exception ignore) {
-                return false;
-            }
-        }
-
-        @JavascriptInterface
-        public void UpdateAPK(String apkURL, String failAll, String failDownload) {
-            try {
-                final Context context = getApplicationContext();
-                final String appPackageName = context.getPackageName();
-
-                if (apkURL == null) {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + appPackageName)));
-                } else {
-                    DataThreadPool.execute(() -> {
-                        final String file = Tools.DownloadAPK(apkURL, context);
-
-                        if (file != null) {
-                            Tools.installPackage(context, file);
-                        } else {
-                            runOnUiThread(() -> Toast.makeText(mWebViewContext, failDownload, Toast.LENGTH_LONG).show());
-                        }
-                    });
-                }
-            } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(mWebViewContext, failAll, Toast.LENGTH_LONG).show());
-
-                Tools.recordException(TAG, "UpdateAPK Exception ", e);
-            }
-        }
     }
 
     // Basic EventListener for exoplayer

@@ -1,0 +1,116 @@
+const childProcess = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const repositoryRoot = path.resolve(__dirname, '..');
+const outputDirectory = path.join(__dirname, 'app', 'build', 'generated', 'sttvWebAssets');
+const resourceDirectory = path.join(__dirname, 'app', 'build', 'generated', 'sttvAndroidResources', 'res');
+
+function copyFile(source, destination) {
+    const sourcePath = path.join(repositoryRoot, source);
+    const destinationPath = path.join(outputDirectory, destination);
+
+    if (!fs.existsSync(sourcePath)) throw new Error('Required web asset is missing: ' + source);
+
+    fs.mkdirSync(path.dirname(destinationPath), {recursive: true});
+    fs.copyFileSync(sourcePath, destinationPath);
+}
+
+function copyGeneratedResource(source, destination) {
+    const sourcePath = path.join(repositoryRoot, source);
+    const destinationPath = path.join(resourceDirectory, 'drawable-nodpi', destination);
+
+    if (!fs.existsSync(sourcePath)) throw new Error('Required Android launcher image is missing: ' + source);
+
+    fs.mkdirSync(path.dirname(destinationPath), {recursive: true});
+    fs.copyFileSync(sourcePath, destinationPath);
+}
+
+function verifyHtmlAssets(relativePath) {
+    const htmlPath = path.join(outputDirectory, relativePath);
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const references = html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g);
+
+    for (const reference of references) {
+        const assetReference = reference[1].split(/[?#]/, 1)[0];
+        if (!assetReference || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(assetReference)) continue;
+
+        const resolvedPath = path.resolve(path.dirname(htmlPath), decodeURIComponent(assetReference));
+        if (!resolvedPath.startsWith(outputDirectory + path.sep) || !fs.existsSync(resolvedPath)) {
+            throw new Error('Broken local HTML asset reference in ' + relativePath + ': ' + assetReference);
+        }
+    }
+}
+
+function verifyCssFonts() {
+    const cssPath = path.join(outputDirectory, 'githubio', 'css', 'icons.min.css');
+    const css = fs.readFileSync(cssPath, 'utf8');
+    const references = css.matchAll(/url\(["']?([^"')]+)["']?\)/g);
+
+    for (const reference of references) {
+        const assetReference = reference[1].split(/[?#]/, 1)[0];
+        if (!assetReference || /^(?:[a-z][a-z0-9+.-]*:|\/\/|data:)/i.test(assetReference)) continue;
+
+        const resolvedPath = path.resolve(path.dirname(cssPath), decodeURIComponent(assetReference));
+        if (!resolvedPath.startsWith(outputDirectory + path.sep) || !fs.existsSync(resolvedPath)) {
+            throw new Error('Broken local CSS asset reference: ' + assetReference);
+        }
+    }
+}
+
+function getDirectorySize(directory) {
+    let size = 0;
+
+    for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
+        const entryPath = path.join(directory, entry.name);
+        size += entry.isDirectory() ? getDirectorySize(entryPath) : fs.statSync(entryPath).size;
+    }
+
+    return size;
+}
+
+fs.rmSync(outputDirectory, {recursive: true, force: true});
+fs.rmSync(resourceDirectory, {recursive: true, force: true});
+
+childProcess.execFileSync(
+    process.execPath,
+    [path.join(repositoryRoot, 'release', 'scripts', 'maker.js'), 'android-assets'],
+    {cwd: repositoryRoot, stdio: 'inherit'}
+);
+
+copyFile('release/index.html', 'index.html');
+copyFile('release/extrapageindex.html', 'extrapageindex.html');
+copyFile('LICENSE', 'LICENSE');
+copyFile('release/githubio/js/main.js', 'githubio/js/main.js');
+copyFile('release/githubio/js/Extrapage.js', 'githubio/js/Extrapage.js');
+copyFile('release/githubio/css/icons.min.css', 'githubio/css/icons.min.css');
+
+fs.cpSync(
+    path.join(repositoryRoot, 'release', 'githubio', 'css', 'fonts'),
+    path.join(outputDirectory, 'githubio', 'css', 'fonts'),
+    {recursive: true}
+);
+
+for (const image of ['404_game.png', '404_logo.png', '404_video.png', 'bitcoin.png', 'favicon.png', 'paypal.png']) {
+    copyFile('release/githubio/images/' + image, 'githubio/images/' + image);
+}
+
+copyFile('screenshot/chart.png', 'githubio/images/chart.png');
+copyFile('screenshot/donoqr.png', 'githubio/images/donoqr.png');
+copyFile('apk/app/src/main/res/mipmap-nodpi/ic_splash.png', 'githubio/images/ic_splash.png');
+copyGeneratedResource('release/githubio/images/refresh.png', 'sttv_launcher_refresh.png');
+copyGeneratedResource('release/githubio/images/add_user.png', 'sttv_launcher_add_user.png');
+
+verifyHtmlAssets('index.html');
+verifyHtmlAssets('extrapageindex.html');
+verifyCssFonts();
+
+const telemetryScriptPattern = /firebase-app\.js|firebase-analytics\.js|googletagmanager\.com\/gtag/i;
+for (const htmlFile of ['index.html', 'extrapageindex.html']) {
+    if (telemetryScriptPattern.test(fs.readFileSync(path.join(outputDirectory, htmlFile), 'utf8'))) {
+        throw new Error('Telemetry script found in generated ' + htmlFile);
+    }
+}
+
+console.log('Prepared local WebView assets: ' + getDirectorySize(outputDirectory) + ' bytes');
+console.log('Prepared Android TV launcher resources: ' + getDirectorySize(resourceDirectory) + ' bytes');

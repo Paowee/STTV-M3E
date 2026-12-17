@@ -1,6 +1,37 @@
 apply from: '../versions.gradle'
 apply plugin: 'com.android.application'
 
+def repositoryRoot = rootProject.projectDir.parentFile
+def generatedWebAssets = layout.buildDirectory.dir('generated/sttvWebAssets')
+def generatedAndroidResources = layout.buildDirectory.dir('generated/sttvAndroidResources/res')
+
+tasks.register('prepareSttvWebAssets', Exec) {
+    workingDir repositoryRoot
+    commandLine 'node', 'apk/prepare-web-assets.js'
+    inputs.file(new File(repositoryRoot, 'apk/prepare-web-assets.js'))
+    inputs.dir(new File(repositoryRoot, 'app'))
+    inputs.dir(new File(repositoryRoot, 'release/scripts'))
+    inputs.file(new File(repositoryRoot, 'release/api.js'))
+    inputs.file(new File(repositoryRoot, '.prettierrc'))
+    inputs.file(new File(repositoryRoot, 'LICENSE'))
+    inputs.file(new File(repositoryRoot, 'release/githubio/css/icons.css'))
+    inputs.files(
+        new File(repositoryRoot, 'release/githubio/images/404_game.png'),
+        new File(repositoryRoot, 'release/githubio/images/404_logo.png'),
+        new File(repositoryRoot, 'release/githubio/images/404_video.png'),
+        new File(repositoryRoot, 'release/githubio/images/bitcoin.png'),
+        new File(repositoryRoot, 'release/githubio/images/favicon.png'),
+        new File(repositoryRoot, 'release/githubio/images/paypal.png'),
+        new File(repositoryRoot, 'screenshot/chart.png'),
+        new File(repositoryRoot, 'screenshot/donoqr.png'),
+        new File(repositoryRoot, 'apk/app/src/main/res/mipmap-nodpi/ic_splash.png'),
+        new File(repositoryRoot, 'release/githubio/images/refresh.png'),
+        new File(repositoryRoot, 'release/githubio/images/add_user.png')
+    )
+    outputs.dir(generatedWebAssets)
+    outputs.dir(generatedAndroidResources)
+}
+
 android {
     namespace "com.fgl27.twitch"
     compileSdk 35
@@ -10,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.rifuni.tv.testing"
+        applicationId "com.rifuni.tv"
 
         minSdkVersion 21
         targetSdkVersion 35
@@ -60,6 +91,36 @@ android {
             }
         }
     }
+}
+
+android.sourceSets.main.assets.srcDir(generatedWebAssets)
+android.sourceSets.main.res.srcDir(generatedAndroidResources)
+
+def releaseSigningValues = [
+    System.getenv('STTV_RELEASE_KEYSTORE'),
+    System.getenv('STTV_RELEASE_STORE_PASSWORD'),
+    System.getenv('STTV_RELEASE_KEY_ALIAS'),
+    System.getenv('STTV_RELEASE_KEY_PASSWORD')
+]
+
+if (releaseSigningValues.any { it != null && !it.isEmpty() }) {
+    if (releaseSigningValues.any { it == null || it.isEmpty() }) {
+        throw new GradleException('Set all four STTV_RELEASE_* environment variables to sign release builds.')
+    }
+
+    android.signingConfigs {
+        release {
+            storeFile file(System.getenv('STTV_RELEASE_KEYSTORE'))
+            storePassword System.getenv('STTV_RELEASE_STORE_PASSWORD')
+            keyAlias System.getenv('STTV_RELEASE_KEY_ALIAS')
+            keyPassword System.getenv('STTV_RELEASE_KEY_PASSWORD')
+        }
+    }
+    android.buildTypes.release.signingConfig = android.signingConfigs.release
+}
+
+tasks.named('preBuild').configure {
+    dependsOn(tasks.named('prepareSttvWebAssets'))
 }
 
 repositories {

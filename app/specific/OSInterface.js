@@ -118,6 +118,14 @@ function OSInterface_Settings_SetPingWarning(warning) {
     if (Main_IsOn_OSInterface) Android.Settings_SetPingWarning(Boolean(warning));
 }
 
+function OSInterface_SetPingMonitoring(enabled) {
+    if (Main_IsOn_OSInterface) Android.Settings_SetPingMonitoring(Boolean(enabled));
+}
+
+function OSInterface_StartupMark(stage) {
+    if (Main_IsOn_OSInterface) Android.StartupMark(stage);
+}
+
 //public void SetQuality(int position)
 //position = the track position of the track group, the array of current available qualities of the player, -1 equals auto
 //Android specific: false
@@ -1053,38 +1061,6 @@ function OSInterface_ApplyAudio() {
     }
 }
 
-//public boolean getInstallFromPLay()
-//Android specific: true
-//Gets if the app was instaled from play store
-function OSInterface_getInstallFromPLay() {
-    if (Main_IsOn_OSInterface) {
-        return Android.getInstallFromPLay();
-    }
-
-    return true;
-}
-
-//public void UpdateAPK(String apkURL, String failAll, String failDownload)
-//String apkURL if install from play this is null else the apk link from release
-//String failAll a fail warning
-//String failDownload a fail apk download warning
-//Android specific: true
-//Allow to update the app
-function OSInterface_UpdateAPK(apkURL, failAll, failDownload) {
-    if (Main_IsOn_OSInterface) {
-        Android.UpdateAPK(apkURL, failAll, failDownload);
-    }
-}
-
-//public void CleanAndLoadUrl(String url)
-//String app web url
-//Android specific: true
-//Allow to update the app
-function OSInterface_CleanAndLoadUrl(url) {
-    if (Main_IsOn_OSInterface) {
-        Android.CleanAndLoadUrl(url);
-    }
-}
 
 //public void FixViewPosition(int position)
 //lang =  lang to set in the us_US format

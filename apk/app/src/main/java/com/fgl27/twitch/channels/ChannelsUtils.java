@@ -222,7 +222,7 @@ public final class ChannelsUtils {
         return new ChannelContentObj(
             context.getString(R.string.channel_empty),
             context.getString(R.string.channel_disable),
-            "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/refresh.png",
+            localDrawableUri(context, R.drawable.sttv_launcher_refresh),
             TvContractCompat.PreviewPrograms.ASPECT_RATIO_1_1,
             1,
             null,
@@ -238,10 +238,13 @@ public final class ChannelsUtils {
         int channel_type,
         String randomImg
     ) {
+        String posterArtUri = ContentObj.imgUrl;
+        if (posterArtUri.startsWith("https://")) posterArtUri += randomImg;
+
         PreviewProgram.Builder builder = new PreviewProgram.Builder()
             .setTitle(ContentObj.title)
             .setDescription(ContentObj.description)
-            .setPosterArtUri(Uri.parse(ContentObj.imgUrl + randomImg))
+            .setPosterArtUri(Uri.parse(posterArtUri))
             .setPosterArtAspectRatio(ContentObj.previewSize)
             .setIntent(createAppIntent(context, ContentObj.obj, channel_type))
             .setType(TvContractCompat.PreviewPrograms.TYPE_MOVIE)
@@ -260,6 +263,10 @@ public final class ChannelsUtils {
         //        if (programUri == null || programUri.equals(Uri.EMPTY)) {
         //            Tools.recordException(TAG, "PreviewProgramAdd failed " + ContentObj.title + " programUri " + programUri, null);
         //        }
+    }
+
+    private static String localDrawableUri(Context context, @DrawableRes int resourceId) {
+        return "android.resource://" + context.getPackageName() + "/" + resourceId;
     }
 
     private static Channel.Builder createChannelBuilder(String name, int channel_screen, Context context) {
@@ -418,7 +425,7 @@ public final class ChannelsUtils {
                 rightNow.get(Calendar.MINUTE)
             ),
             context.getString(R.string.channel_refresh),
-            "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/refresh.png",
+            localDrawableUri(context, R.drawable.sttv_launcher_refresh),
             TvContractCompat.PreviewPrograms.ASPECT_RATIO_1_1,
             1,
             null,
@@ -532,7 +539,7 @@ public final class ChannelsUtils {
         return new ChannelContentObj(
             "Add User",
             context.getString(R.string.channel_no_user),
-            "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/add_user.png",
+            localDrawableUri(context, R.drawable.sttv_launcher_add_user),
             TvContractCompat.PreviewPrograms.ASPECT_RATIO_1_1,
             1,
             new Gson().toJson(new PreviewObj(null, "USER", Constants.CHANNEL_TYPE_USER_LIVE)),

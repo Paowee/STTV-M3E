@@ -96,7 +96,6 @@ var Main_values = {
     UserSidePannel_LastPosition: 0,
     UserLiveFeed_LastPositionId: [],
     UserLiveFeed_LastPosition: [],
-    IsUpDating: false,
     WasLangChanged: false,
     banner_pos: 0,
     banner_16by9_pos: 0,
@@ -153,7 +152,6 @@ var Main_classThumb = 'stream_thumbnail_focused';
 var Main_DataAttribute = 'data-array';
 
 var Main_Periods_Helix = [0, 1, 7, 30, 0];
-var Main_update_show_toast = false;
 var Main_IsOn_OSInterfaceVersion = '';
 var Main_ClockOffset = 0;
 var Main_IsOn_OSInterface = 0;
@@ -162,6 +160,8 @@ var Main_randomImg = '?' + Math.random();
 var Main_Scene1Doc;
 var Main_Scene2Doc;
 var Main_started = false;
+var Main_StartupContentRequested = false;
+var Main_StartupContentLoaded = false;
 var Main_about_dialog_div;
 var Main_vodOffset = 0;
 var Main_body = document.body;
@@ -265,7 +265,10 @@ function Main_StartApp() {
         Main_SetWorker();
 
         //AddCode_redirect_uri is different from default update
-        if (!Main_A_includes_B(window.location.href.split('?code')[0], AddCode_redirect_uri)) {
+        if (
+            window.location.hostname !== 'appassets.androidplatform.net' &&
+            !Main_A_includes_B(window.location.href.split('?code')[0], AddCode_redirect_uri)
+        ) {
             AddCode_redirect_uri = window.location.href.split('?code')[0];
         }
 
@@ -297,15 +300,18 @@ function Main_initClick() {
 
 function Main_initWindows() {
     Main_started = true;
+    OSInterface_StartupMark('javascript_initialized');
     if (AddUser_UserHasToken()) {
         Main_initWindowsEnd();
     } else {
+        OSInterface_StartupMark('twitch_authentication_started');
         AddCode_AppTokenCheck();
     }
 }
 
 function Main_initWindowsEnd() {
     //Main_Log('Main_initWindows');
+    OSInterface_StartupMark('twitch_authentication_complete');
 
     Users_RemoveCursor = 0;
     Users_RemoveCursorSet();
@@ -329,7 +335,6 @@ function Main_initWindowsEnd() {
     Main_StartHistoryworkerId = Main_setInterval(Main_StartHistoryworker, 1000 * 60 * 3, Main_StartHistoryworkerId); //Check it 3 min
     Main_SetHistoryworker();
     Main_CheckResumeVodsId = Main_setTimeout(Main_StartHistoryworker, 20000, Main_CheckResumeVodsId);
-    Main_checkWebVersionId = Main_setInterval(Main_CheckUpdate, 1000 * 60 * 30, Main_checkWebVersionId); //Check it 60 min
 
     Main_setTimeout(Main_RunVODWorker, 50000);
     Main_setInterval(Main_RunVODWorker, 1000 * 60 * 360); //Check it 6 hours
@@ -343,6 +348,7 @@ function Main_initWindowsEnd() {
 
     Main_SetStringsSecondary();
     Main_checkVersion();
+    OSInterface_StartupMark('optional_services_initialized');
 }
 
 function Main_CheckDevice() {
@@ -632,8 +638,6 @@ function Main_SetStringsSecondary() {
     Main_textContent('chat_result', STR_CHAT_RESULT);
     ChatLiveControls_OptionsUpdate_defautls();
 
-    Main_textContent('update_dialog_changebutton', STR_FULL_CHANGELOG);
-    Main_textContent('update_dialog_exit', STR_CLOSE_THIS2);
 
     Main_innerHTML('feed_end_1', STR_FEATURED);
     Main_innerHTML('feed_end_3', STR_LIVE);
@@ -853,53 +857,6 @@ function Main_showSettings() {
     Settings_init();
 }
 
-function Main_showWelcomeDialog(removeEventListener, addEventListener) {
-    Main_removeEventListener('keydown', removeEventListener);
-    Main_addEventListener('keydown', addEventListener);
-
-    var phone_warning = '';
-    if (!Main_isTV) {
-        if (Main_IsOn_OSInterface) {
-            phone_warning = STR_DIV_TITLE + STR_WARNING_PHONE + '</div>' + STR_BR + STR_WARNING_PHONE_SUMMARY + STR_BR + STR_BR;
-        } else {
-            phone_warning = STR_DIV_TITLE + STR_WARNING_BROWSER + '</div>' + STR_BR + STR_WARNING_BROWSER_SUMMARY + STR_BR + STR_BR;
-        }
-    }
-
-    Main_innerHTML(
-        'welcome_dialog_text',
-        STR_DIV_TITLE +
-            STR_WELCOME +
-            STR_SPACE_HTML +
-            STR_TWITCH_TV +
-            '</div>' +
-            STR_BR +
-            STR_ABOUT_INFO_1 +
-            STR_BR +
-            STR_BR +
-            STR_ABOUT_INFO_2 +
-            STR_BR +
-            STR_BR +
-            STR_WELCOME_SUMMARY +
-            STR_BR +
-            STR_BR +
-            STR_CONTACT +
-            phone_warning +
-            STR_DIV_TITLE +
-            STR_CLOSE_THIS +
-            '</div>'
-    );
-
-    Main_ShowElement('welcome_dialog');
-}
-
-function Main_HideWelcomeDialog() {
-    Main_HideElement('welcome_dialog');
-}
-
-function Main_isWelcomeDialogVisible() {
-    return Main_isElementShowing('welcome_dialog');
-}
 
 function Main_showControlsDialog(removeEventListener, addEventListener) {
     Main_removeEventListener('keydown', removeEventListener);
@@ -1062,179 +1019,51 @@ function Main_cleanTopLabel() {
     Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
 }
 
-var checkUpdates = true;
+function Main_checkVersion() {
+    var Main_versionTag;
 
-function Main_checkVersion(skipCheck) {
-    if (checkUpdates) {
-        var Main_versionTag;
+    if (Main_IsOn_OSInterface) {
+        var device = OSInterface_getDevice();
+        var Webviewversion = OSInterface_getWebviewVersion();
+        var Manufacturer = OSInterface_getManufacturer();
+        var Main_AndroidSDK = OSInterface_getSDK();
 
-        if (Main_IsOn_OSInterface) {
-            var device = OSInterface_getDevice();
-            var Webviewversion = OSInterface_getWebviewVersion();
-            var Manufacturer = OSInterface_getManufacturer();
-            var Main_AndroidSDK = OSInterface_getSDK();
+        Main_Log('Webviewversion ' + Webviewversion);
 
-            Main_Log('Webviewversion ' + Webviewversion);
+        Main_versionTag =
+            'Apk: ' +
+            Main_IsOn_OSInterfaceVersion +
+            ' Web: ' +
+            version.WebVersion +
+            (Webviewversion ? ' Webview: ' + Webviewversion : '') +
+            ' Device: ' +
+            Manufacturer +
+            ' - ' +
+            device +
+            ' Sdk: ' +
+            Main_AndroidSDK;
 
-            Main_versionTag =
-                'Apk: ' +
-                Main_IsOn_OSInterfaceVersion +
-                ' Web: ' +
-                version.WebVersion +
-                (Webviewversion ? ' Webview: ' + Webviewversion : '') +
-                ' Device: ' +
-                Manufacturer +
-                ' - ' +
-                device +
-                ' Sdk: ' +
-                Main_AndroidSDK;
+        Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
+    } else {
+        Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
 
-            var needUpdate = Main_needUpdate(Main_IsOn_OSInterfaceVersion);
-
-            if (!Settings_value.update_background.defaultValue) {
-                if (needUpdate) {
-                    Main_HasUpdate = true;
-                    Main_WarnUpdate(false);
-                } else if (!skipCheck) {
-                    Main_CheckUpdate();
-                }
-            }
-
-            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
-        } else {
-            Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
-
-            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
-        }
-
-        Main_innerHTML(
-            'dialog_about_text',
-            STR_ABOUT_INFO_HEADER +
-                Main_versionTag +
-                STR_BR +
-                STR_DIV_LINK +
-                AddCode_redirect_uri +
-                '</div>' +
-                STR_BR +
-                '<span id="about_runningtime"></span>' +
-                STR_ABOUT_INFO_0
-        );
-
-        Main_RunningTime = new Date().getTime();
-    }
-}
-
-var Main_checkWebVersionId;
-var Main_checkWebVersionResumeId;
-var Main_HasUpdate;
-var Main_Ischecking;
-function Main_CheckUpdate(forceUpdate) {
-    if (checkUpdates) {
-        if (Main_HasUpdate && Main_isUpdateDialogVisible() && Settings_value.update_background.defaultValue && !forceUpdate) return;
-
-        if (Main_A_includes_B(window.location.href, 'https://fgl27.github.io')) {
-            BaseXmlHttpGet(
-                'https://fgl27.github.io/SmartTwitchTV/release/githubio/version/version.json',
-                Main_CheckUpdateResult,
-                Main_CheckUpdateFail
-            );
-        } else {
-            Main_setTimeout(function () {
-                Main_Ischecking = false;
-                Main_UpdateDialogTitle();
-                Main_UpdateDialogSetTitle();
-            }, 1000);
-        }
-    }
-}
-
-function Main_CheckUpdateFail() {
-    if (Main_isUpdateDialogVisible()) {
-        OSInterface_showToast(STR_UPDATE_CHECKING_FAIL);
-    }
-}
-
-var Main_IsWebupdate;
-function Main_CheckUpdateResult(responseText) {
-    Main_Ischecking = false;
-    Main_UpdateDialogLastCheck = Main_getclock();
-
-    var response = JSON.parse(responseText),
-        webupdate = response.WebTag > version.WebTag,
-        apkupdate = Main_IsOn_OSInterface && response.publishVersionCode > version.publishVersionCode;
-
-    version.changelog = JSON.parse(JSON.stringify(response.changelog));
-    version.ApkUrl = response.ApkUrl;
-
-    if (webupdate || apkupdate) {
-        Main_HasUpdate = true;
-
-        Main_IsWebupdate = !apkupdate && webupdate;
-
-        Main_WarnUpdate(Main_IsWebupdate);
-    } else if (Main_isUpdateDialogVisible()) {
-        Main_UpdateDialogTitle();
-        OSInterface_showToast(STR_NO_UPDATES);
+        Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
     }
 
-    Main_UpdateDialogSetTitle();
-}
-
-function Main_WarnUpdate(web, skipShowUpdateDialog) {
     Main_innerHTML(
-        'label_update',
-        '<div style="vertical-align: middle; display: inline-block;"><i class="icon-' +
-            (web ? 'globe' : 'play-1') +
-            '" style="color: #FF2828;"></i></div><div style="vertical-align: middle; display: inline-block; color: #FF2828">' +
-            STR_SPACE_HTML +
-            (web ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) +
-            STR_UPDATE_CHECK_SIDE +
-            '</div>'
+        'dialog_about_text',
+        STR_ABOUT_INFO_HEADER +
+            Main_versionTag +
+            STR_BR +
+            STR_DIV_LINK +
+            AddCode_redirect_uri +
+            '</div>' +
+            STR_BR +
+            '<span id="about_runningtime"></span>' +
+            STR_ABOUT_INFO_0
     );
 
-    if (Main_isUpdateDialogVisible()) {
-        Main_UpdateDialogTitle();
-    } else if (!Settings_value.update_show.defaultValue && !skipShowUpdateDialog) {
-        Main_showUpdateDialog();
-    } else if (!Main_update_show_toast && Settings_value.update_show.defaultValue === 1) {
-        var updateString = (web ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) + STR_UPDATE_CHECK_SIDE;
-
-        if (Main_IsOn_OSInterface) {
-            OSInterface_showToast(updateString);
-        } else {
-            Main_PlayMainShowWarning(updateString, 3000);
-        }
-
-        Main_update_show_toast = true;
-    }
-}
-
-function Main_needUpdate(check_version) {
-    var versionArray = check_version.split('.'),
-        MajorVersion = versionArray[0] + '.' + versionArray[1],
-        MinVersion = parseInt(versionArray[2]),
-        needUpdate = parseFloat(MajorVersion) < parseFloat(version.VersionBase) || MinVersion < version.publishVersionCode;
-
-    //Update so futures updates checks work
-    version.VersionBase = MajorVersion;
-    version.publishVersionCode = MinVersion;
-
-    return needUpdate;
-}
-
-function Main_UpdateDialogSet() {
-    if (!Main_Ischecking) {
-        Main_UpdateDialogSetTitle();
-    }
-
-    Main_RemoveClass('update_dialog_upbutton', 'button_dialog_focused');
-    Main_RemoveClass('update_dialog_changebutton', 'button_dialog_focused');
-    Main_AddClass(!Main_UpdateCursor ? 'update_dialog_upbutton' : 'update_dialog_changebutton', 'button_dialog_focused');
-}
-
-function Main_UpdateDialogSetTitle() {
-    Main_getElementById('update_dialog_upbutton').style.width = !Main_HasUpdate ? '30%' : '23%';
-    Main_innerHTML('update_dialog_upbutton', Main_HasUpdate ? STR_UPDATE : STR_UPDATE_CHECK);
+    Main_RunningTime = new Date().getTime();
 }
 
 var Main_ChangeDialogVisible;
@@ -1242,181 +1071,13 @@ function Main_isChangeDialogVisible() {
     return Main_ChangeDialogVisible;
 }
 
-function Main_showChangelogDialog() {
-    Main_AddClass('dialog_about_text', 'hideimp');
-    Main_RemoveClass('dialog_changelod_text', 'hideimp');
-
-    Main_ChangeDialogVisible = true;
-    Main_ShowElementWithEle(Main_about_dialog_div);
-    Main_EventScreen('Changelog');
-}
-
 function Main_HideChangeDialog() {
     Main_HideAboutDialog();
     Main_ChangeDialogVisible = false;
 }
 
-var Main_UpdateCursor = 0;
-function Main_UpdateDialogKeyFun(event) {
-    event.stopPropagation();
-
-    switch (event.keyCode) {
-        case KEY_KEYBOARD_BACKSPACE:
-        case KEY_RETURN:
-            if (Main_isAboutDialogVisible()) {
-                Main_HideChangeDialog();
-                Main_showUpdateDialog();
-            } else {
-                Main_HideUpdateDialog();
-            }
-
-            break;
-        case KEY_RIGHT:
-        case KEY_LEFT:
-            Main_UpdateCursor = Main_UpdateCursor ^ 1;
-            Main_UpdateDialogSet();
-            break;
-        case KEY_ENTER:
-            Main_UpdateDialogKeyEnter();
-            break;
-        default:
-            break;
-    }
-}
-
-function Main_UpdateDialogKeyEnter() {
-    if (Main_isAboutDialogVisible()) {
-        Main_HideChangeDialog();
-        Main_HideUpdateDialog();
-    } else if (Main_UpdateCursor) {
-        Main_HideUpdateDialog(true);
-        Main_showChangelogDialog();
-    } else {
-        if (Main_HasUpdate) {
-            Main_values.IsUpDating = true;
-            Main_SaveValues();
-
-            if (Main_IsWebupdate) {
-                Main_HideElement('update_dialog');
-                Main_showLoadDialog();
-                Main_SaveHistoryItem();
-                OSInterface_stopVideo();
-                Main_hideScene1Doc();
-                Main_hideScene2Doc();
-
-                Main_RefreshPage();
-            } else {
-                Main_showLoadDialog();
-                var fromPlay = OSInterface_getInstallFromPLay();
-
-                OSInterface_showToast(fromPlay ? STR_UPDATE_PLAY : STR_UPDATE_START);
-
-                OSInterface_UpdateAPK(fromPlay ? null : version.ApkUrl, STR_UPDATE_FAIL, STR_UPDATE_FAIL_DOWNLOAD);
-            }
-        } else {
-            if (Main_Ischecking) return;
-            Main_UpdateDialogStartCheck();
-        }
-    }
-}
-
-function Main_RefreshPage() {
-    //delay to make sure all was saved OK
-    Main_setTimeout(function () {
-        OSInterface_CleanAndLoadUrl(OSInterface_mPageUrl());
-    }, 250);
-}
-
-var Main_UpdateDialogLastCheck;
-function Main_UpdateDialogTitle() {
-    var innerHtml =
-            '<div class="about_text_title" ' +
-            (Main_HasUpdate ? ' style="color: #FF0000;"' : '') +
-            '>' +
-            (Main_HasUpdate ? (Main_IsWebupdate ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) : STR_UPDATE_CHANGELOG) +
-            STR_BR +
-            (!Main_HasUpdate && Main_UpdateDialogLastCheck ? STR_UPDATE_LAST_CHECK + Main_UpdateDialogLastCheck : STR_SPACE_HTML) +
-            '</div>' +
-            STR_BR +
-            STR_DIV_TITLE +
-            STR_UPDATE_LATEST +
-            STR_SPACE_HTML +
-            '</div>' +
-            STR_BR,
-        changelog = version.changelog;
-
-    innerHtml += STR_DIV_TITLE + changelog[0].title + '</div>' + STR_BR + STR_DIV_MIDLE_LEFT;
-
-    var len = changelog[0].changes.length,
-        i = 0;
-
-    for (i; i < len; i++) {
-        innerHtml += STR_DOT + changelog[0].changes[i] + STR_BR;
-    }
-    innerHtml += '</div>';
-
-    Main_innerHTML('update_dialog_text', innerHtml);
-}
-
-function Main_UpdateDialogShowCheck() {
-    Main_UpdateDialogStartCheck();
-    Main_showUpdateDialog();
-}
-
-function Main_UpdateDialogStartCheck() {
-    Main_Ischecking = true;
-    Main_getElementById('update_dialog_upbutton').style.width = '30%';
-    Main_innerHTML('update_dialog_upbutton', STR_UPDATE_CHECKING);
-    Main_CheckUpdate(true);
-}
-
-function Main_showUpdateDialog() {
-    Main_UpdateDialogTitle();
-    Main_PreventClick(true, Main_UpdateDialogKeyFun, true);
-    Main_UpdateDialogSet();
-
-    //Clear preveiw as it is on top of the view
-    if (Sidepannel_isShowingUserLive()) {
-        Sidepannel_RemoveFocusFeed();
-        Sidepannel_UpdateThumbDiv();
-    } else if (UserLiveFeed_isPreviewShowing() && Main_isScene2DocVisible()) {
-        UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
-    } else if (Screens_Isfocused()) {
-        Screens_RemoveFocus(Main_values.Main_Go);
-    }
-
-    Main_ShowElement('update_dialog');
-    Main_UpdateDialogVisible = true;
-
-    Main_EventScreen('UpdateDialog');
-}
-
-function Main_HideUpdateDialog(preventFocus) {
-    Main_UpdateCursor = 0;
-    Main_HideElement('update_dialog');
-    Main_UpdateDialogVisible = false;
-
-    if (preventFocus) return;
-
-    Main_PreventClick(false, Main_UpdateDialogKeyFun);
-
-    if (Sidepannel_isShowingUserLive()) {
-        Sidepannel_AddFocusLiveFeed(true);
-    } else if (UserLiveFeed_isPreviewShowing()) {
-        UserLiveFeed_FeedAddFocus(true, UserLiveFeed_FeedPosX);
-    } else if (Main_isScene1DocVisible() && !Sidepannel_isShowingMenus()) {
-        ScreenObj[Main_values.Main_Go].init_fun();
-    }
-}
-
-var Main_UpdateDialogVisible;
-function Main_isUpdateDialogVisible() {
-    return Main_UpdateDialogVisible;
-}
-
 function Main_Changelog() {
-    var STR_CHANGELOG_LINK = 'https://tinyurl.com/sttvchanges',
-        innerHtml = STR_DIV_TITLE + STR_CHANGELOG + '</div>' + STR_CHANGELOG_SUMMARY + STR_DIV_LINK + STR_CHANGELOG_LINK + '</div><br><br>',
+    var innerHtml = STR_DIV_TITLE + STR_CHANGELOG + '</div>' + STR_CHANGELOG_SUMMARY + '<br><br>',
         changelog = version.changelog;
 
     var i = 0;
@@ -1436,6 +1097,12 @@ function Main_Changelog() {
     }
 
     Main_innerHTML('dialog_changelod_text', innerHtml + STR_DIV_TITLE + STR_CLOSE_THIS3 + '</div></div>');
+}
+
+function Main_RefreshPage() {
+    Main_setTimeout(function () {
+        OSInterface_mloadUrl(OSInterface_mPageUrl());
+    }, 250);
 }
 
 function Main_empty(el) {
@@ -1837,7 +1504,7 @@ function Main_CheckdStyleSheet() {
     Main_ready(function () {
         if (window.getComputedStyle(span, null).getPropertyValue('font-family') !== 'icons') {
             Main_Log('Main_CheckdStyleSheet reloading');
-            Main_LoadStylesheet('https://fgl27.github.io/SmartTwitchTV/release/githubio/css/icons.min.css');
+            Main_LoadStylesheet('githubio/css/icons.min.css');
         } else Main_Log('Main_CheckdStyleSheet loaded OK');
 
         Main_body.removeChild(span);
@@ -3020,8 +2687,6 @@ function Main_CheckStop() {
     Main_clearInterval(Settings_burn_in_protectionId);
     Main_clearInterval(Main_updateClockId);
     Main_clearInterval(Main_StartHistoryworkerId);
-    Main_clearInterval(Main_checkWebVersionId);
-    Main_clearTimeout(Main_checkWebVersionResumeId);
     Main_clearTimeout(Screens_CheckRefreshAfterResumeId);
     Main_clearTimeout(Main_CheckResumeFeedId);
     Main_clearTimeout(Main_CheckResumeVodsId);
@@ -3067,7 +2732,6 @@ function Main_CheckDialogs() {
 
         Main_HideControlsDialog();
         Main_HideChangeDialog();
-        Main_HideUpdateDialog();
         Main_HideAboutDialog();
         Main_removeEventListener('keydown', ScreenObj[Main_values.Main_Go].key_controls);
 
@@ -3088,10 +2752,6 @@ function Main_CheckResume(skipPlay) {
     Main_PreventClick(false, Main_PreventClickfun);
     Main_isStopped = false;
 
-    if (Main_isUpdateDialogVisible()) {
-        Main_HideLoadDialog();
-        Main_values.IsUpDating = false;
-    }
 
     if (Main_isElementShowing('backup_dialog')) {
         Main_HideElement('backup_dialog');
@@ -3118,8 +2778,6 @@ function Main_CheckResume(skipPlay) {
 
     Main_CheckResumeVodsId = Main_setTimeout(Main_StartHistoryworker, 10000, Main_CheckResumeVodsId);
 
-    Main_checkWebVersionId = Main_setInterval(Main_CheckUpdate, 1000 * 60 * 30, Main_checkWebVersionId); //Check it 60 min
-    Main_checkWebVersionResumeId = Main_setTimeout(Main_CheckUpdate, 3000, Main_checkWebVersionResumeId);
 
     //Tecnicly this are only neede if the app fail to refresh when is on background
     UserLiveFeed_CheckRefreshAfterResume();
@@ -3192,7 +2850,7 @@ function Main_CheckAccessibilityKey(event) {
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:
         case KEY_ENTER:
-            if (!Main_isControlsDialogVisible() && !Main_isWelcomeDialogVisible() && Main_isScene1DocVisible()) {
+            if (!Main_isControlsDialogVisible() && Main_isScene1DocVisible()) {
                 Main_CheckAccessibilityHide(true);
             }
             break;
@@ -3433,6 +3091,9 @@ function Main_onNewIntentGetScreen(obj) {
 }
 
 function Main_Startfirebase() {}
+function Main_GetAppImageUrl(name, remoteUrl) {
+    return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : remoteUrl;
+}
 function Main_EventScreen() {}
 function Main_EventAgame() {}
 function Main_EventBanner() {}

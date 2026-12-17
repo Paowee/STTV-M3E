@@ -200,6 +200,7 @@ function js_jshint(source) {
 function run_all() {
     const args = process.argv.slice(2);
     const jshOnly = args[0] === 'jsh';
+    const androidAssets = args[0] === 'android-assets';
 
     if (!jshOnly) console.log('Started release maker...');
 
@@ -211,7 +212,7 @@ function run_all() {
 
     make_HTML();
     make_CSS();
-    version_up();
+    if (!androidAssets) version_up();
 
     console.log('\nFinishing release maker...');
 }

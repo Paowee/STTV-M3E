@@ -1,5 +1,7 @@
 include ':app'
-gradle.ext.mediaRoot = "$rootDir/../../media"
+def configuredMediaRoot = gradle.startParameter.projectProperties.get('mediaRoot') ?: System.getenv('STTV_MEDIA_ROOT')
+def defaultMediaRoot = new File(rootDir, ".build/media-${file('media.commit').text.trim()}")
+gradle.ext.mediaRoot = configuredMediaRoot ?: defaultMediaRoot.absolutePath
 gradle.ext.androidxMediaModulePrefix = 'media3-'
 apply from: new File(gradle.ext.mediaRoot, 'core_settings.gradle')
 

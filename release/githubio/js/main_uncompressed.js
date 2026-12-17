@@ -505,6 +505,8 @@
         STR_OPEN_HOST_SETTINGS,
         STR_PING_WARNING,
         STR_PING_WARNING_SUMMARY,
+        STR_PING_MONITORING,
+        STR_PING_MONITORING_SUMMARY,
         STR_SHOW_FEED_PLAYER_SUMMARY,
         STR_DISABLED_FEED_PLAYER_MULTI_SUMMARY,
         STR_CHECK_HOST,
@@ -626,29 +628,7 @@
         STR_TITLE_CHANGE_SHOW,
         STR_GAME_CHANGE_SHOW,
         STR_CHANGELOG,
-        STR_FULL_CHANGELOG,
         STR_CHANGELOG_SUMMARY,
-        STR_UPDATE,
-        STR_UPDATE_CHECK,
-        STR_UPDATE_CHANGELOG,
-        STR_UPDATE_LATEST,
-        STR_UPDATE_FAIL,
-        STR_UPDATE_FAIL_DOWNLOAD,
-        STR_UPDATE_CHECKING,
-        STR_UPDATE_CHECKING_FAIL,
-        STR_NO_UPDATES,
-        STR_UPDATE_AVAILABLE,
-        STR_WEB_UPDATE_AVAILABLE,
-        STR_UPDATE_LAST_CHECK,
-        STR_UPDATE_CHECK_SIDE,
-        STR_UPDATE_OPT,
-        STR_UPDATE_CHECK_FOR,
-        STR_UPDATE_SHOW,
-        STR_UPDATE_SHOW_ARRAY,
-        STR_UPDATE_START,
-        STR_UPDATE_PLAY,
-        STR_UPDATE_ERROR,
-        STR_UPDATE_WARNING_OK,
         STR_DISABLE,
         STR_ENABLE,
         STR_LOWLATENCY_ENABLE_ARRAY,
@@ -915,7 +895,6 @@
         STR_PLACEHOLDER_PRESS += STR_SPACE;
         STR_STREAM_ON += STR_SPACE;
         STR_DURATION += STR_SPACE;
-        STR_UPDATE_LAST_CHECK += STR_SPACE;
         STR_CURRENT_VERSION += STR_SPACE;
         STR_CONTROLS_MAIN_3 += STR_SPACE;
         STR_OAUTH_WRONG += STR_SPACE;
@@ -1029,12 +1008,16 @@
         STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
         STR_GOBACK = STR_GOBACK_START;
         STR_PAYPAL =
-            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png">' +
+            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+            Main_GetAppImageUrl('paypal.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png') +
+            '">' +
             STR_SPACE_HTML +
             STR_PAYPAL_SUMMARY +
             STR_BR +
             STR_SPACE_HTML +
-            '<img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png">' +
+            '<img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+            Main_GetAppImageUrl('donoqr.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png') +
+            '">' +
             '<div style="display: inline-block; color: ' +
             LINK_COLOR +
             ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
@@ -1045,7 +1028,9 @@
             '</div></div></div>';
 
         STR_BITCOIN =
-            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png">' +
+            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+            Main_GetAppImageUrl('bitcoin.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png') +
+            '">' +
             STR_SPACE_HTML +
             STR_BITCOIN_SUMMARY +
             STR_BR +
@@ -1055,7 +1040,9 @@
             ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
             STR_BITCOIN_WALLET +
             STR_SPACE_HTML +
-            '</div><img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png"></div></div>';
+            '</div><img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+            Main_GetAppImageUrl('chart.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png') +
+            '"></div></div>';
 
         STR_PIX =
             '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;">' +
@@ -1470,29 +1457,7 @@
         STR_EXIT_MESSAGE = 'Are you sure you want to exit the SmartTV Client for Twitch?';
         STR_EXIT = 'Exit';
         STR_CHANGELOG = 'Changelog';
-        STR_FULL_CHANGELOG = 'Full changelog';
-        STR_CHANGELOG_SUMMARY = 'These are the latest changes. For the full list, check out the link below:';
-        STR_UPDATE = 'Click to Update';
-        STR_UPDATE_CHECK = 'Check for Updates';
-        STR_UPDATE_CHECKING = 'Checking for Updates ...';
-        STR_UPDATE_CHECKING_FAIL = 'Update check failed';
-        STR_NO_UPDATES = 'The app is up to date';
-        STR_UPDATE_CHANGELOG = 'Updates & Changelog';
-        STR_UPDATE_LATEST = 'Latest change:';
-        STR_UPDATE_FAIL = 'Update process failed, please try manually!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'Failed to download update. Please try manually';
-        STR_UPDATE_AVAILABLE = 'APK Update available';
-        STR_WEB_UPDATE_AVAILABLE = 'Web Update available';
-        STR_UPDATE_CHECK_SIDE = ', check the side panel for updates';
-        STR_UPDATE_LAST_CHECK = 'Last checked:';
-        STR_UPDATE_OPT = 'Updates options';
-        STR_UPDATE_CHECK_FOR = 'Check for updates in background';
-        STR_UPDATE_SHOW = 'Show the updates dialog when updates are available';
-        STR_UPDATE_SHOW_ARRAY = ['Yes', 'Only a toast message', 'No'];
-        STR_UPDATE_START = 'Update process started. This may take a few seconds, please wait!';
-        STR_UPDATE_PLAY = "If Play Store doesn't show the update, try again after a few minutes!";
-        STR_UPDATE_ERROR = 'You need APK version 3.0.303 or newer to be able to use this, please update the old way!';
-        STR_UPDATE_WARNING_OK = 'App updated successfully';
+        STR_CHANGELOG_SUMMARY = 'Changes included in this local build:';
         STR_CLOSE = 'Close';
         STR_MINIMIZE = 'Minimize';
         STR_CANCEL = 'Cancel';
@@ -1528,7 +1493,7 @@
         STR_TWITCH_TV = 'SmartTV Client for Twitch';
         STR_CLOSE_THIS = 'Press return or enter to close this';
         STR_CLOSE_THIS2 = 'Press return to close this';
-        STR_CLOSE_THIS3 = 'Press return to show the update dialog or enter to close this';
+        STR_CLOSE_THIS3 = 'Press return or enter to close this';
         STR_PLAYER = 'Player related:';
         STR_CHAT = 'Chat related:';
         STR_CHAT_SHOW = 'Show chat';
@@ -2095,9 +2060,10 @@
             'Delete messages from specific users (e.g., after a timeout or ban). If enabled, messages are removed; otherwise, only the background changes to blue.';
         STR_OPEN_HOST_SETTINGS = 'Always open the hosted live at the end of the stream if available';
         STR_ALWAYS_STAY = 'Always stay with the player opened after a live ends';
-        STR_PING_WARNING = "Show 'Ping to Twitch fail' warning";
-        STR_PING_WARNING_SUMMARY =
-            'The app constantly checks the connection with Twitch via a ping. If it fails too many times, a warning will show. If you believe this warning is showing unintentionally, set this option to NO.';
+        STR_PING_WARNING = 'Show ping failure warnings';
+        STR_PING_WARNING_SUMMARY = 'If ping monitoring is enabled, display a warning after repeated ping failures. Monitoring is a separate setting.';
+        STR_PING_MONITORING = 'Enable ping monitoring';
+        STR_PING_MONITORING_SUMMARY = 'Periodically pings api.twitch.tv for latency and connectivity diagnostics.';
         STR_KEY_UP_TIMEOUT = 'Key hold timeout (in milliseconds)';
         STR_KEY_UP_TIMEOUT_SUMMARY =
             'How long you need to hold a key for until a hold action happens. Actions such as refresh the screen, show thumbnails options etc.';
@@ -2436,29 +2402,7 @@
         STR_EXIT_MESSAGE = '¿Quieres salir del Cliente SmartTV para Twitch?';
         STR_EXIT = 'Salir';
         STR_CHANGELOG = 'Cambios';
-        STR_FULL_CHANGELOG = 'Registro de cambios completo';
-        STR_CHANGELOG_SUMMARY = 'Estos son sólo los últimos cambios, para leer los cambios completos consulte el siguiente enlace:';
-        STR_UPDATE = 'Haga clic para actualizar';
-        STR_UPDATE_CHECK = 'Buscar actualizaciones';
-        STR_UPDATE_CHECKING = 'Buscando actualizaciones...';
-        STR_UPDATE_CHECKING_FAIL = 'Error de comprobación de actualización';
-        STR_NO_UPDATES = 'La aplicación está actualizada';
-        //STR_UPDATE_CHANGELOG = 'Actualización & Cambios';
-        STR_UPDATE_LATEST = 'Último cambio:';
-        STR_UPDATE_FAIL = 'El proceso de actualización ha fallado, por favor, inténtelo manualmente!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'El proceso de actualización no logra descargar el APK, por favor inténtelo manualmente!';
-        STR_UPDATE_AVAILABLE = 'Actualización de Apk disponible';
-        STR_WEB_UPDATE_AVAILABLE = 'Actualización Web disponible';
-        STR_UPDATE_CHECK_SIDE = ', comprobar en el panel lateral';
-        STR_UPDATE_LAST_CHECK = 'Última comprobación:';
-        STR_UPDATE_OPT = 'Opciones de actualización';
-        STR_UPDATE_CHECK_FOR = 'Buscar actualizaciones en segundo plano';
-        STR_UPDATE_SHOW = 'Mostrar el diálogo de actualizaciones cuando éstas están disponibles';
-        STR_UPDATE_SHOW_ARRAY = ['Si', 'Sólo un mensaje de brindis', 'No'];
-        STR_UPDATE_START = 'El proceso de actualización ha comenzado, esto puede tardar unos segundos, por favor espere!';
-        STR_UPDATE_PLAY = 'Si Play Store no muestra la actualización inténtalo de nuevo después de unos minutos!';
-        STR_UPDATE_ERROR = 'Necesitas la versión 3.0.303 o superior del APK para poder usar esto, por favor actualiza de la forma antigua';
-        STR_UPDATE_WARNING_OK = 'Aplicación actualizada OK';
+        STR_CHANGELOG_SUMMARY = 'Cambios incluidos en esta compilación local:';
         STR_CLOSE = 'Cerrar';
         STR_MINIMIZE = 'Minimizar';
         STR_CANCEL = 'Cancelar';
@@ -2493,7 +2437,7 @@
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
         STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
         STR_CLOSE_THIS2 = 'Presione regresar para cerrar esto.';
-        STR_CLOSE_THIS3 = 'Presione volver para mostrar el cuadro de diálogo de actualización o enter para cerrar este.';
+        STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
         STR_PLAYER = 'Relacionado al Reproductor:';
         STR_CHAT = 'Relacionado al Chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
@@ -2856,9 +2800,11 @@
             'Borrar los mensajes de chat de un usuario específico (típicamente después de haber recibido un tiempo de espera o un baneo), los mensajes borrados siempre tendrán un fondo azul, el mensaje será borrado si esto se establece en sí, si no sólo el color de fondo cambiará';
         STR_OPEN_HOST_SETTINGS = 'Siempre abra el host en un extremo de la transmisión si está disponible';
         STR_ALWAYS_STAY = 'Permanecer siempre con el reproductor abierto después de un final en directo';
-        STR_PING_WARNING = 'Mostrar "Aviso de fallo de ping a Twitch""';
+        STR_PING_WARNING = 'Mostrar advertencias de fallo de ping';
         STR_PING_WARNING_SUMMARY =
-            'La aplicación está constantemente comprobando la conexión con Twitch a través de un ping, si eso falla demasiado se mostrará una advertencia, si esa advertencia se muestra involuntariamente establece esto en NO';
+            'Si el monitoreo de ping está activado, muestra una advertencia tras varios fallos. El monitoreo se configura por separado.';
+        STR_PING_MONITORING = 'Activar el monitoreo de ping';
+        STR_PING_MONITORING_SUMMARY = 'Envía periódicamente un ping a api.twitch.tv para diagnosticar la latencia y la conexión.';
         STR_KEY_UP_TIMEOUT = 'Tiempo de espera de la tecla (en milisegundos)';
         STR_KEY_UP_TIMEOUT_SUMMARY =
             'Cuánto tiempo hay que mantener una tecla para que ocurra una acción de retención, las acciones son refrescar una pantalla, mostrar opciones de miniaturas, etc.';
@@ -3092,29 +3038,7 @@
         STR_EXIT_MESSAGE = 'Voulez-vous vraiment quitter SmartTV Client for Twitch ?';
         STR_EXIT = 'Quitter';
         STR_CHANGELOG = 'Journal des modifications';
-        STR_FULL_CHANGELOG = 'Journal complet des modifications';
-        STR_CHANGELOG_SUMMARY = 'Voici les dernières modifications. Pour la liste complète, consultez le lien ci-dessous :';
-        STR_UPDATE = 'Cliquer pour mettre à jour';
-        STR_UPDATE_CHECK = 'Rechercher des mises à jour';
-        STR_UPDATE_CHECKING = 'Recherche de mises à jour...';
-        STR_UPDATE_CHECKING_FAIL = 'Échec de la vérification des mises à jour';
-        STR_NO_UPDATES = "L'application est à jour";
-        STR_UPDATE_CHANGELOG = 'Mises à jour et journal des modifications';
-        STR_UPDATE_LATEST = 'Dernière modification :';
-        STR_UPDATE_FAIL = 'Échec du processus de mise à jour, veuillez essayer manuellement !';
-        STR_UPDATE_FAIL_DOWNLOAD = 'Échec du téléchargement de la mise à jour. Veuillez essayer manuellement';
-        STR_UPDATE_AVAILABLE = 'Mise à jour APK disponible';
-        STR_WEB_UPDATE_AVAILABLE = 'Mise à jour Web disponible';
-        STR_UPDATE_CHECK_SIDE = ', vérifiez le panneau latéral pour les mises à jour';
-        STR_UPDATE_LAST_CHECK = 'Dernière vérification :';
-        STR_UPDATE_OPT = 'Options de mise à jour';
-        STR_UPDATE_CHECK_FOR = 'Rechercher des mises à jour en arrière-plan';
-        STR_UPDATE_SHOW = "Afficher une boîte de dialogue lorsqu'une mise à jour est disponible";
-        STR_UPDATE_SHOW_ARRAY = ['Oui', 'Seulement un toast', 'Non'];
-        STR_UPDATE_START = 'Processus de mise à jour démarré. Cela peut prendre quelques secondes, veuillez patienter !';
-        STR_UPDATE_PLAY = "Si le Play Store n'affiche pas la mise à jour, réessayez après quelques minutes !";
-        STR_UPDATE_ERROR = "Vous avez besoin de l'APK version 3.0.303 ou plus récente pour utiliser ceci, mettez à jour de l'ancienne façon !";
-        STR_UPDATE_WARNING_OK = 'Application mise à jour avec succès';
+        STR_CHANGELOG_SUMMARY = 'Modifications incluses dans cette version locale :';
         STR_CLOSE = 'Fermer';
         STR_MINIMIZE = 'Réduire';
         STR_CANCEL = 'Annuler';
@@ -3147,7 +3071,7 @@
         STR_HR = 'h';
         STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
         STR_CLOSE_THIS2 = 'Appuyez sur Retour pour fermer ceci';
-        STR_CLOSE_THIS3 = 'Appuyez sur Retour pour afficher la boîte de mise à jour ou sur OK pour fermer ceci';
+        STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
         STR_PLAYER = 'Lecteur :';
         STR_CHAT = 'Chat :';
         STR_CHAT_SHOW = 'Afficher le chat';
@@ -3716,9 +3640,11 @@
             "Supprimer les messages d'utilisateurs spécifiques (par exemple après un timeout ou un ban). Si activé, les messages sont supprimés ; sinon seul le fond devient bleu.";
         STR_OPEN_HOST_SETTINGS = 'Toujours ouvrir le live hébergé à la fin du stream si disponible';
         STR_ALWAYS_STAY = "Toujours laisser le lecteur ouvert après la fin d'un live";
-        STR_PING_WARNING = "Afficher l'avertissement « Échec du ping vers Twitch »";
+        STR_PING_WARNING = 'Afficher les avertissements en cas d’échec du ping';
         STR_PING_WARNING_SUMMARY =
-            "L'app vérifie en permanence la connexion avec Twitch via un ping. Si cela échoue trop souvent, un avertissement s'affiche. Si vous pensez que l'avertissement est incorrect, mettez cette option sur NON.";
+            'Si la surveillance par ping est activée, afficher un avertissement après plusieurs échecs. Elle se configure séparément.';
+        STR_PING_MONITORING = 'Activer la surveillance par ping';
+        STR_PING_MONITORING_SUMMARY = 'Envoie périodiquement un ping à api.twitch.tv pour diagnostiquer la latence et la connexion.';
         STR_KEY_UP_TIMEOUT = "Délai d'appui long (en millisecondes)";
         STR_KEY_UP_TIMEOUT_SUMMARY =
             "Durée pendant laquelle il faut maintenir une touche avant qu'une action longue se déclenche. Exemples : actualiser l'écran, afficher les options de vignettes, etc.";
@@ -4073,29 +3999,7 @@
         STR_EXIT_MESSAGE = 'Deseja sair do Cliente SmartTV para Twitch?';
         STR_EXIT = 'Sair';
         STR_CHANGELOG = 'Changelog';
-        STR_FULL_CHANGELOG = 'Todas Alterações';
-        STR_CHANGELOG_SUMMARY = 'Estas são apenas as alterações mais recentes, para ver todas use o link abaixo:';
-        STR_UPDATE = 'Clique para atualizar';
-        STR_UPDATE_CHECK = 'Verificar se há atualizações';
-        STR_UPDATE_CHECKING = 'Verificando atualizações ...';
-        STR_UPDATE_CHECKING_FAIL = 'Falha na verificação da atualização';
-        STR_NO_UPDATES = 'O aplicativo está atualizado';
-        //STR_UPDATE_CHANGELOG = 'Atualizar & Changelog';
-        STR_UPDATE_LATEST = 'Última alteração:';
-        STR_UPDATE_FAIL = 'Falha no processo de atualização, tente manualmente!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'O processo de atualização falhou ao baixar o APK, tente manualmente!';
-        STR_UPDATE_AVAILABLE = 'Atualização Apk disponível';
-        STR_WEB_UPDATE_AVAILABLE = 'Atualização Web disponível';
-        STR_UPDATE_CHECK_SIDE = ', verifique no painel lateral';
-        STR_UPDATE_LAST_CHECK = 'Última verificação:';
-        STR_UPDATE_OPT = 'Opções de atualizações';
-        STR_UPDATE_CHECK_FOR = 'Verificar atualizações em segundo plano';
-        STR_UPDATE_SHOW = 'Mostrar diálogo de atualizações quando houver atualizações disponíveis';
-        STR_UPDATE_SHOW_ARRAY = ['Sim', 'Apenas uma mensagem brinde', 'Não'];
-        STR_UPDATE_START = 'Processo de atualização iniciado, pode demorar alguns segundos, aguarde!';
-        STR_UPDATE_PLAY = 'Se a Play Store não mostrar a atualização, tente novamente após alguns minutos!';
-        STR_UPDATE_ERROR = 'Você precisa do APK versão 3.0.303 ou UP para poder usá-lo, atualize do jeito antigo';
-        STR_UPDATE_WARNING_OK = 'Aplicativo atualizado OK';
+        STR_CHANGELOG_SUMMARY = 'Alterações incluídas nesta versão local:';
         STR_CLOSE = 'Fechar';
         STR_MINIMIZE = 'Minimizar';
         STR_CANCEL = 'Cancelar';
@@ -4129,7 +4033,7 @@
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
         STR_CLOSE_THIS = 'Pressione Retornar ou Enter para fechar isto.';
         STR_CLOSE_THIS2 = 'Pressione Retornar para fechar isso.';
-        STR_CLOSE_THIS3 = 'Pressione Retornar para mostrar a caixa de diálogo de atualização ou Enter para fechá-la.';
+        STR_CLOSE_THIS3 = 'Pressione Retornar ou Enter para fechar.';
         STR_PLAYER = 'Relacionado ao player:';
         STR_CHAT = 'Relacionado ao chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
@@ -4693,9 +4597,11 @@
             'Excluir mensagens de chat de um usuário específico (normalmente após receberem um intervalo ou banimento), as mensagens excluídas sempre terão um fundo azul, a mensagem será excluída se este estiver definido como SIM, se NÃO apenas a cor de fundo irá mudar';
         STR_OPEN_HOST_SETTINGS = 'Sempre abra o host no final da stream, se disponível';
         STR_ALWAYS_STAY = 'Sempre fique com o player aberto após o fim do Live';
-        STR_PING_WARNING = 'Mostrar "Aviso de falha de ping para Twitch"';
+        STR_PING_WARNING = 'Mostrar avisos de falha de ping';
         STR_PING_WARNING_SUMMARY =
-            'O aplicativo está constantemente verificando a conexão com o Twitch por meio de um ping, se isso falhar muitas vezes, um aviso será exibido, se esse aviso estiver encomodando, defina como NÃO';
+            'Com o monitoramento por ping ativado, mostra um aviso após falhas repetidas. O monitoramento é configurado separadamente.';
+        STR_PING_MONITORING = 'Ativar monitoramento por ping';
+        STR_PING_MONITORING_SUMMARY = 'Envia ping periódico para api.twitch.tv para diagnosticar latência e conexão.';
         STR_KEY_UP_TIMEOUT = 'Tempo limite de segurar a tecla (em milissegundos)';
         STR_KEY_UP_TIMEOUT_SUMMARY =
             'Quanto tempo você precisa para segurar uma tecla para que uma ação de segurar aconteça, as ações são atualizar a tela, mostra opções de miniaturas etc.';
@@ -5032,29 +4938,7 @@
         STR_EXIT_MESSAGE = 'Вы хотите выйти из SmartTV Client для Twitch?';
         STR_EXIT = 'Выход';
         STR_CHANGELOG = 'Изменения';
-        STR_FULL_CHANGELOG = 'Изменения';
-        STR_CHANGELOG_SUMMARY = 'Это только последние изменения, чтобы прочитать полные, проверьте ссылку ниже:';
-        STR_UPDATE = 'Обновить';
-        STR_UPDATE_CHECK = 'Проверить обновления';
-        STR_UPDATE_CHECKING = 'Проверка обновлений...';
-        STR_UPDATE_CHECKING_FAIL = 'Ошибка проверки';
-        STR_NO_UPDATES = 'У вас последняя версия';
-        STR_UPDATE_CHANGELOG = 'Обновления и изменения';
-        STR_UPDATE_LATEST = 'Последнее обновление:';
-        STR_UPDATE_FAIL = 'Ошибка обновления, попробуйте вручную!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'Не удалось загрузить APK-файл, попробуйте вручную!';
-        STR_UPDATE_AVAILABLE = 'Доступно обновление APK';
-        STR_WEB_UPDATE_AVAILABLE = 'Web обновление доступно';
-        STR_UPDATE_CHECK_SIDE = ', проверьте панель обновлений';
-        STR_UPDATE_LAST_CHECK = 'Посл. проверка:';
-        STR_UPDATE_OPT = 'Обновления';
-        STR_UPDATE_CHECK_FOR = 'Проверять обновления в фоне';
-        STR_UPDATE_SHOW = 'Показать диалог обновления, когда обновление доступно';
-        STR_UPDATE_SHOW_ARRAY = ['Да', 'Only a toast message', 'Нет'];
-        STR_UPDATE_START = 'Начался процесс обновления, это может занять несколько секунд, подождите!';
-        STR_UPDATE_PLAY = 'Если в Play Store не отображается обновление, попробуйте еще раз через несколько минут!';
-        STR_UPDATE_ERROR = 'Вам нужна версия APK 3.0.303 или выше, чтобы использовать это, обновите';
-        STR_UPDATE_WARNING_OK = 'Приложение обновлено успешно';
+        STR_CHANGELOG_SUMMARY = 'Изменения, включённые в эту локальную сборку:';
         STR_CLOSE = 'Закрыть';
         STR_MINIMIZE = 'Свернуть';
         STR_CANCEL = 'Отмена';
@@ -5091,7 +4975,7 @@
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
         STR_CLOSE_THIS = 'Нажмите ОК или назад, чтобы закрыть это.';
         STR_CLOSE_THIS2 = 'Нажмите назад, чтобы закрыть это.';
-        STR_CLOSE_THIS3 = 'Нажмите назад, чтобы открыть окно обновления, или ОК, чтобы закрыть это..';
+        STR_CLOSE_THIS3 = 'Нажмите Назад или Enter, чтобы закрыть это.';
         STR_PLAYER = 'Плеер:';
         STR_CHAT = 'Чат:';
         STR_CHAT_SHOW = 'Показать чат';
@@ -5660,9 +5544,11 @@
             'Удалять сообщения от определенного пользователя (обычно после того, как он получил тайм-аут или бан). Удаленные сообщения будут иметь синий фон (если не изменялся цвет фона). Сообщение будет удалено, если стоит значение «Да»';
         STR_OPEN_HOST_SETTINGS = 'Всегда открывать рейд в конце стрима, если он доступен';
         STR_ALWAYS_STAY = 'Всегда оставлять плеер открытым после окончания стрима';
-        STR_PING_WARNING = 'Показать "Предупреждение об ошибке Ping to Twitch"';
+        STR_PING_WARNING = 'Показывать предупреждения об ошибках ping';
         STR_PING_WARNING_SUMMARY =
-            'Приложение постоянно проверяет соединение с Twitch с помощью пинга. Если это не удается, будет отображаться предупреждение, если это предупреждение отображается непреднамеренно, установите для этого параметра значение НЕТ';
+            'При включённом мониторинге показывать предупреждение после повторных ошибок ping. Мониторинг настраивается отдельно.';
+        STR_PING_MONITORING = 'Включить мониторинг ping';
+        STR_PING_MONITORING_SUMMARY = 'Периодически отправляет ping на api.twitch.tv для диагностики задержки и подключения.';
         STR_KEY_UP_TIMEOUT = 'Тайм-аут удержания кнопки (в миллисекундах)';
         STR_KEY_UP_TIMEOUT_SUMMARY =
             'Как долго вам нужно удерживать кнопку для действия удержания, действия обновляют экран, показывают параметры эскизов и т.д.';
@@ -6021,29 +5907,7 @@
         STR_EXIT_MESSAGE = 'Twitch için SmartTV İstemcisinden çıkmak istediğinizden emin misiniz?';
         STR_EXIT = 'Çıkış';
         STR_CHANGELOG = 'Değişiklik Günlüğü';
-        STR_FULL_CHANGELOG = 'Tüm Değişiklik Günlüğü';
-        STR_CHANGELOG_SUMMARY = 'Bunlar en son değişikliklerdir. Tam liste için aşağıdaki bağlantıyı kontrol edin:';
-        STR_UPDATE = 'Güncellemek için Tıklayın';
-        STR_UPDATE_CHECK = 'Güncellemeleri Kontrol Et';
-        STR_UPDATE_CHECKING = 'Güncellemeler kontrol ediliyor...';
-        STR_UPDATE_CHECKING_FAIL = 'Güncelleme kontrolü başarısız oldu';
-        STR_NO_UPDATES = 'Uygulama güncel';
-        STR_UPDATE_CHANGELOG = 'Güncellemeler & Değişiklik Günlüğü';
-        STR_UPDATE_LATEST = 'Son değişiklik:';
-        STR_UPDATE_FAIL = 'Güncelleme işlemi başarısız oldu, lütfen manuel olarak deneyin!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'Güncelleme indirilemedi. Lütfen manuel olarak deneyin';
-        STR_UPDATE_AVAILABLE = 'APK Güncellemesi mevcut';
-        STR_WEB_UPDATE_AVAILABLE = 'Web Güncellemesi mevcut';
-        STR_UPDATE_CHECK_SIDE = ', güncellemeler için yan paneli kontrol edin';
-        STR_UPDATE_LAST_CHECK = 'Son kontrol:';
-        STR_UPDATE_OPT = 'Güncelleme seçenekleri';
-        STR_UPDATE_CHECK_FOR = 'Arka planda güncellemeleri kontrol et';
-        STR_UPDATE_SHOW = 'Güncellemeler mevcut olduğunda güncelleme penceresini göster';
-        STR_UPDATE_SHOW_ARRAY = ['Evet', 'Sadece bir bildirim mesajı', 'Hayır'];
-        STR_UPDATE_START = 'Güncelleme işlemi başladı. Bu birkaç saniye sürebilir, lütfen bekleyin!';
-        STR_UPDATE_PLAY = 'Play Store güncellemeyi göstermiyorsa, birkaç dakika sonra tekrar deneyin!';
-        STR_UPDATE_ERROR = 'Bunu kullanabilmek için APK sürüm 3.0.303 veya daha yenisine ihtiyacınız var, lütfen eski yöntemle güncelleyin!';
-        STR_UPDATE_WARNING_OK = 'Uygulama başarıyla güncellendi';
+        STR_CHANGELOG_SUMMARY = 'Bu yerel sürüme dahil edilen değişiklikler:';
         STR_CLOSE = 'Kapat';
         STR_MINIMIZE = 'Simge Durumuna Küçült';
         STR_CANCEL = 'İptal';
@@ -6079,7 +5943,7 @@
         STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
         STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
         STR_CLOSE_THIS2 = 'Kapatmak için geri tuşuna basın';
-        STR_CLOSE_THIS3 = 'Güncelleme penceresini göstermek için geri tuşuna veya kapatmak için enter tuşuna basın';
+        STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
         STR_PLAYER = 'Oynatıcı ile ilgili:';
         STR_CHAT = 'Sohbet ile ilgili:';
         STR_CHAT_SHOW = 'Sohbeti göster';
@@ -6650,9 +6514,10 @@
             'Belirli kullanıcılardan gelen mesajları silin (ör. bir zaman aşımı veya yasaklamadan sonra). Etkinleştirilirse mesajlar kaldırılır; aksi takdirde sadece arka plan maviye döner.';
         STR_OPEN_HOST_SETTINGS = 'Mümkünse, yayının sonunda her zaman hostlanan canlı yayını aç';
         STR_ALWAYS_STAY = 'Bir canlı yayın bittikten sonra her zaman oynatıcı açık kalsın';
-        STR_PING_WARNING = "'Twitch'e ping başarısız' uyarısını göster";
-        STR_PING_WARNING_SUMMARY =
-            'Uygulama, bir ping aracılığıyla Twitch ile bağlantıyı sürekli kontrol eder. Çok fazla kez başarısız olursa bir uyarı gösterilir. Bu uyarının istemeden gösterildiğine inanıyorsanız, bu seçeneği HAYIR olarak ayarlayın.';
+        STR_PING_WARNING = 'Ping hatası uyarılarını göster';
+        STR_PING_WARNING_SUMMARY = 'Ping izleme açıksa art arda başarısız pinglerden sonra uyarı gösterir. İzleme ayrı bir ayardır.';
+        STR_PING_MONITORING = 'Ping izlemeyi etkinleştir';
+        STR_PING_MONITORING_SUMMARY = 'Gecikme ve bağlantı tanılaması için api.twitch.tv adresine düzenli ping gönderir.';
         STR_KEY_UP_TIMEOUT = 'Tuş basılı tutma zaman aşımı (milisaniye cinsinden)';
         STR_KEY_UP_TIMEOUT_SUMMARY =
             'Bir basılı tutma eyleminin gerçekleşmesi için bir tuşu ne kadar süreyle basılı tutmanız gerektiğini belirler. Ekranı yenileme, küçük resim seçeneklerini gösterme vb. eylemler.';
@@ -7010,29 +6875,7 @@
         STR_EXIT_MESSAGE = 'Ви впевнені, що хочете вийти';
         STR_EXIT = 'Вихід';
         STR_CHANGELOG = 'Журнал змін';
-        STR_FULL_CHANGELOG = 'Повний журнал змін';
-        STR_CHANGELOG_SUMMARY = 'Завжди актуальні зміни. Детальніше за посиланням нижче:';
-        STR_UPDATE = 'Натисніть ОК, щоб оновити';
-        STR_UPDATE_CHECK = 'Перевірити оновлення';
-        STR_UPDATE_CHECKING = 'Перевіряємо';
-        STR_UPDATE_CHECKING_FAIL = 'Не вдалося перевірити';
-        STR_NO_UPDATES = 'Додаток оновлено до останньої версії';
-        STR_UPDATE_CHANGELOG = 'Оновлення та зміни';
-        STR_UPDATE_LATEST = 'Останні зміни';
-        STR_UPDATE_FAIL = 'Не вдалося оновити, спробуйте вручну!';
-        STR_UPDATE_FAIL_DOWNLOAD = 'Не вдалося завантажити оновлення. Спробуйте вручну';
-        STR_UPDATE_AVAILABLE = 'Доступне оновлення';
-        STR_WEB_UPDATE_AVAILABLE = 'Доступне оновлення';
-        STR_UPDATE_CHECK_SIDE = ', перевірте бічну панель для оновлень';
-        STR_UPDATE_LAST_CHECK = 'Остання перевірка: ';
-        STR_UPDATE_OPT = 'Параметри оновлень';
-        STR_UPDATE_CHECK_FOR = 'Перевіряти оновлення у фоні';
-        STR_UPDATE_SHOW = 'Показувати вікно, коли є нові оновлення';
-        STR_UPDATE_SHOW_ARRAY = ['Так', 'Тільки сповіщення', 'Ні'];
-        STR_UPDATE_START = 'Триває оновлення. Це може зайняти кілька секунд, зачекайте!';
-        STR_UPDATE_PLAY = 'Якщо Google Play Store не показує оновлення, спробуйте пізніше!';
-        STR_UPDATE_ERROR = 'Потрібна версія APK 3.0.303 або новіша. Оновіть зручним способом!';
-        STR_UPDATE_WARNING_OK = 'Успішно оновлено';
+        STR_CHANGELOG_SUMMARY = 'Зміни, включені до цієї локальної збірки:';
         STR_CLOSE = 'Закрити';
         STR_MINIMIZE = 'Згорнути';
         STR_CANCEL = 'Назад';
@@ -7068,7 +6911,7 @@
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
         STR_CLOSE_THIS = 'Натисніть ОК або назад, щоб закрити';
         STR_CLOSE_THIS2 = 'Натисніть назад, щоб закрити';
-        STR_CLOSE_THIS3 = 'Натисніть назад, щоб показати вікно оновлення або ОК, щоб закрити';
+        STR_CLOSE_THIS3 = 'Натисніть Назад або Enter, щоб закрити.';
         STR_PLAYER = 'Що стосується плнєру:';
         STR_CHAT = 'Що стосується чату:';
         STR_CHAT_SHOW = 'Показати чат';
@@ -7620,9 +7463,11 @@
             'Видаляє повідомлення користувача після тайм-ауту або бану. Якщо вимкнено — фон змінюється на синій, але повідомлення залишаються.';
         STR_OPEN_HOST_SETTINGS = 'Завжди відкривати хостинг після завершення стріму, якщо доступно';
         STR_ALWAYS_STAY = 'Завжди залишатися з відкритим плеєром після завершення стріму';
-        STR_PING_WARNING = "Показувати попередження 'Пінг до Twitch не вдався'";
+        STR_PING_WARNING = 'Показувати попередження про помилки ping';
         STR_PING_WARNING_SUMMARY =
-            'Додаток постійно перевіряє зʼєднання з Twitch за допомогою пінгу. Якщо перевірка не проходить багато разів, з’явиться попередження. Якщо вважаєте, що це помилка — вимкніть цю опцію.';
+            'Якщо моніторинг ping увімкнено, показувати попередження після повторних помилок. Моніторинг налаштовується окремо.';
+        STR_PING_MONITORING = 'Увімкнути моніторинг ping';
+        STR_PING_MONITORING_SUMMARY = 'Періодично надсилає ping до api.twitch.tv для діагностики затримки та з’єднання.';
         STR_KEY_UP_TIMEOUT = 'Час утримання клавіші (мс)';
         STR_KEY_UP_TIMEOUT_SUMMARY = 'Скільки часу потрібно утримувати клавішу, щоб спрацювала дія — оновлення, перегляд опцій мініатюри тощо.';
         STR_CURRENT_THUMB_STYLE = 'Поточний стиль фокусування';
@@ -8144,7 +7989,6 @@
     var KEY_J = 74;
     var KEY_K = 75;
     var KEY_T = 84;
-    var KEY_U = 85;
     /*
      * Copyright (c) 2017-∞ Felipe de Leon <fglfgl27@gmail.com>
      *
@@ -8168,10 +8012,8 @@
     //Spacing for release maker not trow errors from jshint
     var version = {
         VersionBase: '3.0',
-        publishVersionCode: 379, //Always update (+1 to current value) Main_version_java after update publishVersionCode or a major update of the apk is released
-        ApkUrl: 'https://github.com/fgl27/SmartTwitchTV/releases/download/379/SmartTV_twitch_3_0_379.apk',
+        publishVersionCode: 379,
         WebVersion: 'March 17 2026',
-        WebTag: 727, //Always update (+1 to current value) Main_version_web after update Main_minversion or a major update of the web part of the app
         changelog: [
             {
                 title: 'March 17 2026',
@@ -11323,26 +11165,6 @@
         Main_getElementById('backup_dialog').onclick = function (event) {
             if (Main_A_includes_B(event.target.id, 'backup_dialog') && !GDrivePreventClose) {
                 Main_HideElement('backup_dialog');
-            }
-        };
-
-        Main_getElementById('welcome_dialog').onclick = function () {
-            Screens_handleKeyControlsEnter(Main_values.Main_Go);
-        };
-
-        Main_getElementById('update_dialog').onclick = function (event) {
-            var id = event.target.id;
-
-            if (Main_A_includes_B(id, 'update_dialog_upbutton')) {
-                Main_UpdateCursor = 0;
-                Main_UpdateDialogSet();
-                Main_UpdateDialogKeyEnter();
-            } else if (Main_A_includes_B(id, 'update_dialog_changebutton')) {
-                Main_UpdateCursor = 1;
-                Main_UpdateDialogSet();
-                Main_UpdateDialogKeyEnter();
-            } else {
-                Main_HideUpdateDialog();
             }
         };
     }
@@ -16871,7 +16693,6 @@
         UserSidePannel_LastPosition: 0,
         UserLiveFeed_LastPositionId: [],
         UserLiveFeed_LastPosition: [],
-        IsUpDating: false,
         WasLangChanged: false,
         banner_pos: 0,
         banner_16by9_pos: 0,
@@ -16928,7 +16749,6 @@
     var Main_DataAttribute = 'data-array';
 
     var Main_Periods_Helix = [0, 1, 7, 30, 0];
-    var Main_update_show_toast = false;
     var Main_IsOn_OSInterfaceVersion = '';
     var Main_ClockOffset = 0;
     var Main_IsOn_OSInterface = 0;
@@ -16937,6 +16757,8 @@
     var Main_Scene1Doc;
     var Main_Scene2Doc;
     var Main_started = false;
+    var Main_StartupContentRequested = false;
+    var Main_StartupContentLoaded = false;
     var Main_about_dialog_div;
     var Main_vodOffset = 0;
     var Main_body = document.body;
@@ -17039,7 +16861,10 @@
             Main_SetWorker();
 
             //AddCode_redirect_uri is different from default update
-            if (!Main_A_includes_B(window.location.href.split('?code')[0], AddCode_redirect_uri)) {
+            if (
+                window.location.hostname !== 'appassets.androidplatform.net' &&
+                !Main_A_includes_B(window.location.href.split('?code')[0], AddCode_redirect_uri)
+            ) {
                 AddCode_redirect_uri = window.location.href.split('?code')[0];
             }
 
@@ -17071,15 +16896,18 @@
 
     function Main_initWindows() {
         Main_started = true;
+        OSInterface_StartupMark('javascript_initialized');
         if (AddUser_UserHasToken()) {
             Main_initWindowsEnd();
         } else {
+            OSInterface_StartupMark('twitch_authentication_started');
             AddCode_AppTokenCheck();
         }
     }
 
     function Main_initWindowsEnd() {
         //Main_Log('Main_initWindows');
+        OSInterface_StartupMark('twitch_authentication_complete');
 
         Users_RemoveCursor = 0;
         Users_RemoveCursorSet();
@@ -17103,7 +16931,6 @@
         Main_StartHistoryworkerId = Main_setInterval(Main_StartHistoryworker, 1000 * 60 * 3, Main_StartHistoryworkerId); //Check it 3 min
         Main_SetHistoryworker();
         Main_CheckResumeVodsId = Main_setTimeout(Main_StartHistoryworker, 20000, Main_CheckResumeVodsId);
-        Main_checkWebVersionId = Main_setInterval(Main_CheckUpdate, 1000 * 60 * 30, Main_checkWebVersionId); //Check it 60 min
 
         Main_setTimeout(Main_RunVODWorker, 50000);
         Main_setInterval(Main_RunVODWorker, 1000 * 60 * 360); //Check it 6 hours
@@ -17117,6 +16944,7 @@
 
         Main_SetStringsSecondary();
         Main_checkVersion();
+        OSInterface_StartupMark('optional_services_initialized');
     }
 
     function Main_CheckDevice() {
@@ -17409,9 +17237,6 @@
         Main_textContent('chat_result', STR_CHAT_RESULT);
         ChatLiveControls_OptionsUpdate_defautls();
 
-        Main_textContent('update_dialog_changebutton', STR_FULL_CHANGELOG);
-        Main_textContent('update_dialog_exit', STR_CLOSE_THIS2);
-
         Main_innerHTML('feed_end_1', STR_FEATURED);
         Main_innerHTML('feed_end_3', STR_LIVE);
         Main_innerHTML('feed_end_4', STR_USER + STR_SPACE_HTML + STR_LIVE);
@@ -17630,54 +17455,6 @@
         Settings_init();
     }
 
-    function Main_showWelcomeDialog(removeEventListener, addEventListener) {
-        Main_removeEventListener('keydown', removeEventListener);
-        Main_addEventListener('keydown', addEventListener);
-
-        var phone_warning = '';
-        if (!Main_isTV) {
-            if (Main_IsOn_OSInterface) {
-                phone_warning = STR_DIV_TITLE + STR_WARNING_PHONE + '</div>' + STR_BR + STR_WARNING_PHONE_SUMMARY + STR_BR + STR_BR;
-            } else {
-                phone_warning = STR_DIV_TITLE + STR_WARNING_BROWSER + '</div>' + STR_BR + STR_WARNING_BROWSER_SUMMARY + STR_BR + STR_BR;
-            }
-        }
-
-        Main_innerHTML(
-            'welcome_dialog_text',
-            STR_DIV_TITLE +
-                STR_WELCOME +
-                STR_SPACE_HTML +
-                STR_TWITCH_TV +
-                '</div>' +
-                STR_BR +
-                STR_ABOUT_INFO_1 +
-                STR_BR +
-                STR_BR +
-                STR_ABOUT_INFO_2 +
-                STR_BR +
-                STR_BR +
-                STR_WELCOME_SUMMARY +
-                STR_BR +
-                STR_BR +
-                STR_CONTACT +
-                phone_warning +
-                STR_DIV_TITLE +
-                STR_CLOSE_THIS +
-                '</div>'
-        );
-
-        Main_ShowElement('welcome_dialog');
-    }
-
-    function Main_HideWelcomeDialog() {
-        Main_HideElement('welcome_dialog');
-    }
-
-    function Main_isWelcomeDialogVisible() {
-        return Main_isElementShowing('welcome_dialog');
-    }
-
     function Main_showControlsDialog(removeEventListener, addEventListener) {
         Main_removeEventListener('keydown', removeEventListener);
         Main_addEventListener('keydown', addEventListener);
@@ -17839,179 +17616,51 @@
         Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
     }
 
-    var checkUpdates = true;
+    function Main_checkVersion() {
+        var Main_versionTag;
 
-    function Main_checkVersion(skipCheck) {
-        if (checkUpdates) {
-            var Main_versionTag;
+        if (Main_IsOn_OSInterface) {
+            var device = OSInterface_getDevice();
+            var Webviewversion = OSInterface_getWebviewVersion();
+            var Manufacturer = OSInterface_getManufacturer();
+            var Main_AndroidSDK = OSInterface_getSDK();
 
-            if (Main_IsOn_OSInterface) {
-                var device = OSInterface_getDevice();
-                var Webviewversion = OSInterface_getWebviewVersion();
-                var Manufacturer = OSInterface_getManufacturer();
-                var Main_AndroidSDK = OSInterface_getSDK();
+            Main_Log('Webviewversion ' + Webviewversion);
 
-                Main_Log('Webviewversion ' + Webviewversion);
+            Main_versionTag =
+                'Apk: ' +
+                Main_IsOn_OSInterfaceVersion +
+                ' Web: ' +
+                version.WebVersion +
+                (Webviewversion ? ' Webview: ' + Webviewversion : '') +
+                ' Device: ' +
+                Manufacturer +
+                ' - ' +
+                device +
+                ' Sdk: ' +
+                Main_AndroidSDK;
 
-                Main_versionTag =
-                    'Apk: ' +
-                    Main_IsOn_OSInterfaceVersion +
-                    ' Web: ' +
-                    version.WebVersion +
-                    (Webviewversion ? ' Webview: ' + Webviewversion : '') +
-                    ' Device: ' +
-                    Manufacturer +
-                    ' - ' +
-                    device +
-                    ' Sdk: ' +
-                    Main_AndroidSDK;
+            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
+        } else {
+            Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
 
-                var needUpdate = Main_needUpdate(Main_IsOn_OSInterfaceVersion);
-
-                if (!Settings_value.update_background.defaultValue) {
-                    if (needUpdate) {
-                        Main_HasUpdate = true;
-                        Main_WarnUpdate(false);
-                    } else if (!skipCheck) {
-                        Main_CheckUpdate();
-                    }
-                }
-
-                Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
-            } else {
-                Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
-
-                Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
-            }
-
-            Main_innerHTML(
-                'dialog_about_text',
-                STR_ABOUT_INFO_HEADER +
-                    Main_versionTag +
-                    STR_BR +
-                    STR_DIV_LINK +
-                    AddCode_redirect_uri +
-                    '</div>' +
-                    STR_BR +
-                    '<span id="about_runningtime"></span>' +
-                    STR_ABOUT_INFO_0
-            );
-
-            Main_RunningTime = new Date().getTime();
-        }
-    }
-
-    var Main_checkWebVersionId;
-    var Main_checkWebVersionResumeId;
-    var Main_HasUpdate;
-    var Main_Ischecking;
-    function Main_CheckUpdate(forceUpdate) {
-        if (checkUpdates) {
-            if (Main_HasUpdate && Main_isUpdateDialogVisible() && Settings_value.update_background.defaultValue && !forceUpdate) return;
-
-            if (Main_A_includes_B(window.location.href, 'https://fgl27.github.io')) {
-                BaseXmlHttpGet(
-                    'https://fgl27.github.io/SmartTwitchTV/release/githubio/version/version.json',
-                    Main_CheckUpdateResult,
-                    Main_CheckUpdateFail
-                );
-            } else {
-                Main_setTimeout(function () {
-                    Main_Ischecking = false;
-                    Main_UpdateDialogTitle();
-                    Main_UpdateDialogSetTitle();
-                }, 1000);
-            }
-        }
-    }
-
-    function Main_CheckUpdateFail() {
-        if (Main_isUpdateDialogVisible()) {
-            OSInterface_showToast(STR_UPDATE_CHECKING_FAIL);
-        }
-    }
-
-    var Main_IsWebupdate;
-    function Main_CheckUpdateResult(responseText) {
-        Main_Ischecking = false;
-        Main_UpdateDialogLastCheck = Main_getclock();
-
-        var response = JSON.parse(responseText),
-            webupdate = response.WebTag > version.WebTag,
-            apkupdate = Main_IsOn_OSInterface && response.publishVersionCode > version.publishVersionCode;
-
-        version.changelog = JSON.parse(JSON.stringify(response.changelog));
-        version.ApkUrl = response.ApkUrl;
-
-        if (webupdate || apkupdate) {
-            Main_HasUpdate = true;
-
-            Main_IsWebupdate = !apkupdate && webupdate;
-
-            Main_WarnUpdate(Main_IsWebupdate);
-        } else if (Main_isUpdateDialogVisible()) {
-            Main_UpdateDialogTitle();
-            OSInterface_showToast(STR_NO_UPDATES);
+            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
         }
 
-        Main_UpdateDialogSetTitle();
-    }
-
-    function Main_WarnUpdate(web, skipShowUpdateDialog) {
         Main_innerHTML(
-            'label_update',
-            '<div style="vertical-align: middle; display: inline-block;"><i class="icon-' +
-                (web ? 'globe' : 'play-1') +
-                '" style="color: #FF2828;"></i></div><div style="vertical-align: middle; display: inline-block; color: #FF2828">' +
-                STR_SPACE_HTML +
-                (web ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) +
-                STR_UPDATE_CHECK_SIDE +
-                '</div>'
+            'dialog_about_text',
+            STR_ABOUT_INFO_HEADER +
+                Main_versionTag +
+                STR_BR +
+                STR_DIV_LINK +
+                AddCode_redirect_uri +
+                '</div>' +
+                STR_BR +
+                '<span id="about_runningtime"></span>' +
+                STR_ABOUT_INFO_0
         );
 
-        if (Main_isUpdateDialogVisible()) {
-            Main_UpdateDialogTitle();
-        } else if (!Settings_value.update_show.defaultValue && !skipShowUpdateDialog) {
-            Main_showUpdateDialog();
-        } else if (!Main_update_show_toast && Settings_value.update_show.defaultValue === 1) {
-            var updateString = (web ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) + STR_UPDATE_CHECK_SIDE;
-
-            if (Main_IsOn_OSInterface) {
-                OSInterface_showToast(updateString);
-            } else {
-                Main_PlayMainShowWarning(updateString, 3000);
-            }
-
-            Main_update_show_toast = true;
-        }
-    }
-
-    function Main_needUpdate(check_version) {
-        var versionArray = check_version.split('.'),
-            MajorVersion = versionArray[0] + '.' + versionArray[1],
-            MinVersion = parseInt(versionArray[2]),
-            needUpdate = parseFloat(MajorVersion) < parseFloat(version.VersionBase) || MinVersion < version.publishVersionCode;
-
-        //Update so futures updates checks work
-        version.VersionBase = MajorVersion;
-        version.publishVersionCode = MinVersion;
-
-        return needUpdate;
-    }
-
-    function Main_UpdateDialogSet() {
-        if (!Main_Ischecking) {
-            Main_UpdateDialogSetTitle();
-        }
-
-        Main_RemoveClass('update_dialog_upbutton', 'button_dialog_focused');
-        Main_RemoveClass('update_dialog_changebutton', 'button_dialog_focused');
-        Main_AddClass(!Main_UpdateCursor ? 'update_dialog_upbutton' : 'update_dialog_changebutton', 'button_dialog_focused');
-    }
-
-    function Main_UpdateDialogSetTitle() {
-        Main_getElementById('update_dialog_upbutton').style.width = !Main_HasUpdate ? '30%' : '23%';
-        Main_innerHTML('update_dialog_upbutton', Main_HasUpdate ? STR_UPDATE : STR_UPDATE_CHECK);
+        Main_RunningTime = new Date().getTime();
     }
 
     var Main_ChangeDialogVisible;
@@ -18019,181 +17668,13 @@
         return Main_ChangeDialogVisible;
     }
 
-    function Main_showChangelogDialog() {
-        Main_AddClass('dialog_about_text', 'hideimp');
-        Main_RemoveClass('dialog_changelod_text', 'hideimp');
-
-        Main_ChangeDialogVisible = true;
-        Main_ShowElementWithEle(Main_about_dialog_div);
-        Main_EventScreen('Changelog');
-    }
-
     function Main_HideChangeDialog() {
         Main_HideAboutDialog();
         Main_ChangeDialogVisible = false;
     }
 
-    var Main_UpdateCursor = 0;
-    function Main_UpdateDialogKeyFun(event) {
-        event.stopPropagation();
-
-        switch (event.keyCode) {
-            case KEY_KEYBOARD_BACKSPACE:
-            case KEY_RETURN:
-                if (Main_isAboutDialogVisible()) {
-                    Main_HideChangeDialog();
-                    Main_showUpdateDialog();
-                } else {
-                    Main_HideUpdateDialog();
-                }
-
-                break;
-            case KEY_RIGHT:
-            case KEY_LEFT:
-                Main_UpdateCursor = Main_UpdateCursor ^ 1;
-                Main_UpdateDialogSet();
-                break;
-            case KEY_ENTER:
-                Main_UpdateDialogKeyEnter();
-                break;
-            default:
-                break;
-        }
-    }
-
-    function Main_UpdateDialogKeyEnter() {
-        if (Main_isAboutDialogVisible()) {
-            Main_HideChangeDialog();
-            Main_HideUpdateDialog();
-        } else if (Main_UpdateCursor) {
-            Main_HideUpdateDialog(true);
-            Main_showChangelogDialog();
-        } else {
-            if (Main_HasUpdate) {
-                Main_values.IsUpDating = true;
-                Main_SaveValues();
-
-                if (Main_IsWebupdate) {
-                    Main_HideElement('update_dialog');
-                    Main_showLoadDialog();
-                    Main_SaveHistoryItem();
-                    OSInterface_stopVideo();
-                    Main_hideScene1Doc();
-                    Main_hideScene2Doc();
-
-                    Main_RefreshPage();
-                } else {
-                    Main_showLoadDialog();
-                    var fromPlay = OSInterface_getInstallFromPLay();
-
-                    OSInterface_showToast(fromPlay ? STR_UPDATE_PLAY : STR_UPDATE_START);
-
-                    OSInterface_UpdateAPK(fromPlay ? null : version.ApkUrl, STR_UPDATE_FAIL, STR_UPDATE_FAIL_DOWNLOAD);
-                }
-            } else {
-                if (Main_Ischecking) return;
-                Main_UpdateDialogStartCheck();
-            }
-        }
-    }
-
-    function Main_RefreshPage() {
-        //delay to make sure all was saved OK
-        Main_setTimeout(function () {
-            OSInterface_CleanAndLoadUrl(OSInterface_mPageUrl());
-        }, 250);
-    }
-
-    var Main_UpdateDialogLastCheck;
-    function Main_UpdateDialogTitle() {
-        var innerHtml =
-                '<div class="about_text_title" ' +
-                (Main_HasUpdate ? ' style="color: #FF0000;"' : '') +
-                '>' +
-                (Main_HasUpdate ? (Main_IsWebupdate ? STR_WEB_UPDATE_AVAILABLE : STR_UPDATE_AVAILABLE) : STR_UPDATE_CHANGELOG) +
-                STR_BR +
-                (!Main_HasUpdate && Main_UpdateDialogLastCheck ? STR_UPDATE_LAST_CHECK + Main_UpdateDialogLastCheck : STR_SPACE_HTML) +
-                '</div>' +
-                STR_BR +
-                STR_DIV_TITLE +
-                STR_UPDATE_LATEST +
-                STR_SPACE_HTML +
-                '</div>' +
-                STR_BR,
-            changelog = version.changelog;
-
-        innerHtml += STR_DIV_TITLE + changelog[0].title + '</div>' + STR_BR + STR_DIV_MIDLE_LEFT;
-
-        var len = changelog[0].changes.length,
-            i = 0;
-
-        for (i; i < len; i++) {
-            innerHtml += STR_DOT + changelog[0].changes[i] + STR_BR;
-        }
-        innerHtml += '</div>';
-
-        Main_innerHTML('update_dialog_text', innerHtml);
-    }
-
-    function Main_UpdateDialogShowCheck() {
-        Main_UpdateDialogStartCheck();
-        Main_showUpdateDialog();
-    }
-
-    function Main_UpdateDialogStartCheck() {
-        Main_Ischecking = true;
-        Main_getElementById('update_dialog_upbutton').style.width = '30%';
-        Main_innerHTML('update_dialog_upbutton', STR_UPDATE_CHECKING);
-        Main_CheckUpdate(true);
-    }
-
-    function Main_showUpdateDialog() {
-        Main_UpdateDialogTitle();
-        Main_PreventClick(true, Main_UpdateDialogKeyFun, true);
-        Main_UpdateDialogSet();
-
-        //Clear preveiw as it is on top of the view
-        if (Sidepannel_isShowingUserLive()) {
-            Sidepannel_RemoveFocusFeed();
-            Sidepannel_UpdateThumbDiv();
-        } else if (UserLiveFeed_isPreviewShowing() && Main_isScene2DocVisible()) {
-            UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
-        } else if (Screens_Isfocused()) {
-            Screens_RemoveFocus(Main_values.Main_Go);
-        }
-
-        Main_ShowElement('update_dialog');
-        Main_UpdateDialogVisible = true;
-
-        Main_EventScreen('UpdateDialog');
-    }
-
-    function Main_HideUpdateDialog(preventFocus) {
-        Main_UpdateCursor = 0;
-        Main_HideElement('update_dialog');
-        Main_UpdateDialogVisible = false;
-
-        if (preventFocus) return;
-
-        Main_PreventClick(false, Main_UpdateDialogKeyFun);
-
-        if (Sidepannel_isShowingUserLive()) {
-            Sidepannel_AddFocusLiveFeed(true);
-        } else if (UserLiveFeed_isPreviewShowing()) {
-            UserLiveFeed_FeedAddFocus(true, UserLiveFeed_FeedPosX);
-        } else if (Main_isScene1DocVisible() && !Sidepannel_isShowingMenus()) {
-            ScreenObj[Main_values.Main_Go].init_fun();
-        }
-    }
-
-    var Main_UpdateDialogVisible;
-    function Main_isUpdateDialogVisible() {
-        return Main_UpdateDialogVisible;
-    }
-
     function Main_Changelog() {
-        var STR_CHANGELOG_LINK = 'https://tinyurl.com/sttvchanges',
-            innerHtml = STR_DIV_TITLE + STR_CHANGELOG + '</div>' + STR_CHANGELOG_SUMMARY + STR_DIV_LINK + STR_CHANGELOG_LINK + '</div><br><br>',
+        var innerHtml = STR_DIV_TITLE + STR_CHANGELOG + '</div>' + STR_CHANGELOG_SUMMARY + '<br><br>',
             changelog = version.changelog;
 
         var i = 0;
@@ -18213,6 +17694,12 @@
         }
 
         Main_innerHTML('dialog_changelod_text', innerHtml + STR_DIV_TITLE + STR_CLOSE_THIS3 + '</div></div>');
+    }
+
+    function Main_RefreshPage() {
+        Main_setTimeout(function () {
+            OSInterface_mloadUrl(OSInterface_mPageUrl());
+        }, 250);
     }
 
     function Main_empty(el) {
@@ -18614,7 +18101,7 @@
         Main_ready(function () {
             if (window.getComputedStyle(span, null).getPropertyValue('font-family') !== 'icons') {
                 Main_Log('Main_CheckdStyleSheet reloading');
-                Main_LoadStylesheet('https://fgl27.github.io/SmartTwitchTV/release/githubio/css/icons.min.css');
+                Main_LoadStylesheet('githubio/css/icons.min.css');
             } else Main_Log('Main_CheckdStyleSheet loaded OK');
 
             Main_body.removeChild(span);
@@ -19806,8 +19293,6 @@
         Main_clearInterval(Settings_burn_in_protectionId);
         Main_clearInterval(Main_updateClockId);
         Main_clearInterval(Main_StartHistoryworkerId);
-        Main_clearInterval(Main_checkWebVersionId);
-        Main_clearTimeout(Main_checkWebVersionResumeId);
         Main_clearTimeout(Screens_CheckRefreshAfterResumeId);
         Main_clearTimeout(Main_CheckResumeFeedId);
         Main_clearTimeout(Main_CheckResumeVodsId);
@@ -19855,7 +19340,6 @@
 
             Main_HideControlsDialog();
             Main_HideChangeDialog();
-            Main_HideUpdateDialog();
             Main_HideAboutDialog();
             Main_removeEventListener('keydown', ScreenObj[Main_values.Main_Go].key_controls);
 
@@ -19875,11 +19359,6 @@
         // Called only by JAVA
         Main_PreventClick(false, Main_PreventClickfun);
         Main_isStopped = false;
-
-        if (Main_isUpdateDialogVisible()) {
-            Main_HideLoadDialog();
-            Main_values.IsUpDating = false;
-        }
 
         if (Main_isElementShowing('backup_dialog')) {
             Main_HideElement('backup_dialog');
@@ -19905,9 +19384,6 @@
         Main_StartHistoryworkerId = Main_setInterval(Main_StartHistoryworker, 1000 * 60 * 3, Main_StartHistoryworkerId); //Check it 3 min
 
         Main_CheckResumeVodsId = Main_setTimeout(Main_StartHistoryworker, 10000, Main_CheckResumeVodsId);
-
-        Main_checkWebVersionId = Main_setInterval(Main_CheckUpdate, 1000 * 60 * 30, Main_checkWebVersionId); //Check it 60 min
-        Main_checkWebVersionResumeId = Main_setTimeout(Main_CheckUpdate, 3000, Main_checkWebVersionResumeId);
 
         //Tecnicly this are only neede if the app fail to refresh when is on background
         UserLiveFeed_CheckRefreshAfterResume();
@@ -19980,7 +19456,7 @@
             case KEY_KEYBOARD_BACKSPACE:
             case KEY_RETURN:
             case KEY_ENTER:
-                if (!Main_isControlsDialogVisible() && !Main_isWelcomeDialogVisible() && Main_isScene1DocVisible()) {
+                if (!Main_isControlsDialogVisible() && Main_isScene1DocVisible()) {
                     Main_CheckAccessibilityHide(true);
                 }
                 break;
@@ -20221,6 +19697,9 @@
     }
 
     function Main_Startfirebase() {}
+    function Main_GetAppImageUrl(name, remoteUrl) {
+        return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : remoteUrl;
+    }
     function Main_EventScreen() {}
     function Main_EventAgame() {}
     function Main_EventBanner() {}
@@ -20404,6 +19883,14 @@
     //Allows to enable disable ping ail warning
     function OSInterface_Settings_SetPingWarning(warning) {
         if (Main_IsOn_OSInterface) Android.Settings_SetPingWarning(Boolean(warning));
+    }
+
+    function OSInterface_SetPingMonitoring(enabled) {
+        if (Main_IsOn_OSInterface) Android.Settings_SetPingMonitoring(Boolean(enabled));
+    }
+
+    function OSInterface_StartupMark(stage) {
+        if (Main_IsOn_OSInterface) Android.StartupMark(stage);
     }
 
     //public void SetQuality(int position)
@@ -21338,39 +20825,6 @@
     function OSInterface_ApplyAudio() {
         if (Main_IsOn_OSInterface) {
             Android.ApplyAudio();
-        }
-    }
-
-    //public boolean getInstallFromPLay()
-    //Android specific: true
-    //Gets if the app was instaled from play store
-    function OSInterface_getInstallFromPLay() {
-        if (Main_IsOn_OSInterface) {
-            return Android.getInstallFromPLay();
-        }
-
-        return true;
-    }
-
-    //public void UpdateAPK(String apkURL, String failAll, String failDownload)
-    //String apkURL if install from play this is null else the apk link from release
-    //String failAll a fail warning
-    //String failDownload a fail apk download warning
-    //Android specific: true
-    //Allow to update the app
-    function OSInterface_UpdateAPK(apkURL, failAll, failDownload) {
-        if (Main_IsOn_OSInterface) {
-            Android.UpdateAPK(apkURL, failAll, failDownload);
-        }
-    }
-
-    //public void CleanAndLoadUrl(String url)
-    //String app web url
-    //Android specific: true
-    //Allow to update the app
-    function OSInterface_CleanAndLoadUrl(url) {
-        if (Main_IsOn_OSInterface) {
-            Android.CleanAndLoadUrl(url);
         }
     }
 
@@ -27020,11 +26474,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 break;
             case KEY_4:
                 Play_controls[Play_controlsChatSend].enterKey();
-                break;
-            case KEY_NUMPAD_0:
-            case KEY_0:
-            case KEY_U:
-                Main_UpdateDialogShowCheck();
                 break;
             case KEY_C:
             case KEY_NUMPAD_5:
@@ -33621,9 +33070,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             ScreenObj[Main_Users].init_fun();
         } else if (restore_playback && Main_values.Play_WasPlaying) {
             Main_values.Main_Go = Main_GoBefore;
-            if (Main_values.IsUpDating) {
-                Play_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
-            } else if (!live_channel_call) {
+            if (!live_channel_call) {
                 Play_showWarningDialog(STR_RESTORE_PLAYBACK_WARN, 5000);
             }
 
@@ -33651,8 +33098,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (Main_newUsercode) Main_HideLoadDialog();
 
             ScreenObj[Main_GoBefore].init_fun();
-
-            if (Main_values.IsUpDating) Main_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
         } else {
             //Values that need to be reset to prevent app odd behavior
             Main_values.Search_isSearching = false;
@@ -33660,16 +33105,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_values.Main_BeforeAgameisSet = false;
 
             ScreenObj[Main_Live].init_fun();
-
-            if (Main_values.IsUpDating) {
-                Main_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
-            }
         }
 
         Main_ShowElement('topbar');
         Main_ShowElement('clock_holder');
         Main_ShowElement('side_panel_new_holder');
-        Main_values.IsUpDating = false;
     }
 
     function Screens_init(key, preventRefresh) {
@@ -33790,6 +33230,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_loadDataRequestStart(key) {
+        if (Main_FirstRun && !Main_StartupContentRequested) {
+            Main_StartupContentRequested = true;
+            OSInterface_StartupMark('initial_twitch_content_request');
+        }
+
         ScreenObj[key].loadingData = true;
 
         if ((ScreenObj[key].screenType === 1 || ScreenObj[key].screenType === 2) && !ScreenObj[key].enable_mature) {
@@ -34360,6 +33805,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_loadDataSuccessFinish(key) {
+        if (Main_FirstRun && !Main_StartupContentLoaded) {
+            Main_StartupContentLoaded = true;
+            OSInterface_StartupMark('initial_twitch_content_loaded');
+        }
+
         //Main_Log('Screens_loadDataSuccessFinish ' + ScreenObj[key].screen);
         ScreenObj[key].FirstRunEnd = true;
         if (!ScreenObj[key].status) {
@@ -34423,11 +33873,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (Main_FirstRun) {
                 //Main_Log('Main_FirstRun ' + Main_FirstRun);
 
-                if (Main_values.Never_run_new) {
-                    Main_showWelcomeDialog(ScreenObj[key].key_fun, ScreenObj[key].key_controls);
-                }
-
-                if (!Main_values.Never_run_new) Screens_addFocus(true, key);
+                Screens_addFocus(true, key);
 
                 Main_values.Never_run_new = false;
                 Main_values.Never_run_phone = false;
@@ -34528,7 +33974,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             CheckAccessibilityWasVisible = false;
         }
 
-        Main_HideWelcomeDialog();
         Main_HideControlsDialog();
         Main_HideAboutDialog();
         Main_removeEventListener('keydown', ScreenObj[key].key_controls);
@@ -34556,6 +34001,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_loadDataSuccessFinishEnd(SkipHidedialog) {
+        if (Main_FirstRun) OSInterface_StartupMark('primary_interface_interactive');
         Main_FirstRun = false;
         if (!SkipHidedialog) Main_HideLoadDialog();
 
@@ -35729,10 +35175,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 break;
             case KEY_NUMPAD_0:
             case KEY_0:
-            case KEY_U:
-                Screens_RemoveFocus(key);
-                Main_UpdateDialogShowCheck();
-                break;
             case KEY_NUMPAD_3:
             case KEY_3:
                 var UserIsSet = AddUser_UserIsSet();
@@ -37484,7 +36926,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             !Sidepannel_isShowingUserLive() &&
             !Sidepannel_isShowingMenus() &&
             !Settings_isVisible() &&
-            !Main_isUpdateDialogVisible() &&
             !Main_isChangeDialogVisible()
         );
     }
@@ -38129,7 +37570,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 var bannerString = this.enable_mature ? refreshProblemString : STR_MATURE_DISABLED;
                 ScreensObj_addBanner(
                     {
-                        image: 'https://fgl27.github.io/SmartTwitchTV/apk/app/src/main/res/mipmap-nodpi/ic_splash.png',
+                        image: Main_GetAppImageUrl(
+                            'ic_splash.png',
+                            'https://fgl27.github.io/SmartTwitchTV/apk/app/src/main/res/mipmap-nodpi/ic_splash.png'
+                        ),
                         text: this.emptyContent_STR ? this.emptyContent_STR() : bannerString,
                         empty: true
                     },
@@ -41651,6 +41095,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             values: ['no', 'yes'],
             defaultValue: 1
         },
+        ping_monitoring: {
+            //Migrated to dialog
+            values: ['no', 'yes'],
+            defaultValue: 1
+        },
         live_warn: {
             //Migrated to dialog
             values: ['no', 'yes'],
@@ -41934,11 +41383,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             set_values: [''],
             defaultValue: 1
         },
-        update_settings: {
-            values: ['None'],
-            set_values: [''],
-            defaultValue: 1
-        },
         proxy_settings: {
             values: ['None'],
             set_values: [''],
@@ -42211,16 +41655,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             values: ['no', 'yes'],
             defaultValue: 2
         },
-        update_background: {
-            values: ['yes', 'no'],
-            set_values: [''],
-            defaultValue: 1
-        },
-        update_show: {
-            values: ['yes', 'toast', 'no'],
-            set_values: [''],
-            defaultValue: 1
-        },
         chat_show_badges: {
             values: ['no', 'yes'],
             defaultValue: 2
@@ -42394,7 +41828,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
         div += Settings_Content('custom_opt', [STR_ENTER_TO_OPEN], STR_GENERAL_CUSTOM, null);
         div += Settings_Content('livenotification_opt', [STR_ENTER_TO_OPEN], STR_NOTIFICATION_OPT, null);
-        div += Settings_Content('update_settings', [STR_ENTER_TO_OPEN], STR_UPDATE_OPT, null);
         div += Settings_Content('warnings_opt', [STR_ENTER_TO_OPEN], STR_WARNINGS, null);
 
         if (!Main_isTV || !Main_IsOn_OSInterface) {
@@ -42605,6 +42038,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         OSInterface_SetPreviewSize(Settings_Obj_default('preview_sizes'));
         OSInterface_SetCheckSource(Settings_Obj_default('check_source') === 1);
         Settings_SetPingWarning();
+        Settings_SetPingMonitoring();
         SettingsColor_SetAnimationStyleRestore();
         //Settings_proxy_set_start();
         Settings_set_proxy_timeout();
@@ -42841,6 +42275,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else if (position === 'repeat_notification') Settings_notification_repeat();
         else if (position === 'since_notification') Settings_notification_sicetime();
         else if (position === 'ping_warn') Settings_SetPingWarning();
+        else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
         else if (position === 'app_animations') Settings_SetAnimations();
         else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
         else if (position === 'av1_codec' || position === 'hevc_codec') Settings_ExtraCodecs(true);
@@ -43116,7 +42551,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_SetPingWarning() {
-        OSInterface_Settings_SetPingWarning(Settings_value.ping_warn.defaultValue === 1);
+        OSInterface_Settings_SetPingWarning(Settings_value.ping_warn.defaultValue === 2);
+    }
+
+    function Settings_SetPingMonitoring() {
+        OSInterface_SetPingMonitoring(Settings_value.ping_monitoring.defaultValue === 2);
     }
 
     function Settings_PP_Workaround() {
@@ -43533,7 +42972,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'ui_opt')) Settings_DialogShowUIOpt(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'custom_opt')) Settings_DialogShowCustomOpt(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'warnings_opt')) Settings_DialogShowWarnings(click);
-        else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'update_settings')) Settings_UpdateSettings(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'chat_opt')) Settings_DialogShowChat(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'backup_sync')) Settings_DialogBackupSync(click);
     }
@@ -44542,6 +43980,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Settings_DialogShowWarnings(click) {
         Settings_value.accessibility_warn.values = [STR_NO, STR_YES];
         Settings_value.ping_warn.values = [STR_NO, STR_YES];
+        Settings_value.ping_monitoring.values = [STR_NO, STR_YES];
         Settings_value.live_warn.values = [STR_NO, STR_YES];
 
         var obj = {
@@ -44557,6 +43996,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 title: STR_PING_WARNING,
                 summary: STR_PING_WARNING_SUMMARY
             },
+            ping_monitoring: {
+                defaultValue: Settings_value.ping_monitoring.defaultValue,
+                values: Settings_value.ping_monitoring.values,
+                title: STR_PING_MONITORING,
+                summary: STR_PING_MONITORING_SUMMARY
+            },
             live_warn: {
                 defaultValue: Settings_value.live_warn.defaultValue,
                 values: Settings_value.live_warn.values,
@@ -44566,28 +44011,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         };
 
         Settings_DialogShow(obj, STR_WARNINGS, click);
-    }
-
-    function Settings_UpdateSettings(click) {
-        Settings_value.update_background.values = [STR_YES, STR_NO];
-        Settings_value.update_show.values = STR_UPDATE_SHOW_ARRAY;
-
-        var obj = {
-            update_background: {
-                defaultValue: Settings_value.update_background.defaultValue,
-                values: Settings_value.update_background.values,
-                title: STR_UPDATE_CHECK_FOR,
-                summary: null
-            },
-            update_show: {
-                defaultValue: Settings_value.update_show.defaultValue,
-                values: Settings_value.update_show.values,
-                title: STR_UPDATE_SHOW,
-                summary: null
-            }
-        };
-
-        Settings_DialogShow(obj, STR_UPDATE_OPT, click);
     }
 
     function Settings_PlayerEnd(click) {
@@ -46349,14 +45772,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Sidepannel_CheckIfIsLiveResult(StreamData, x, y) {
         //Called by Java
 
-        if (
-            !Main_isStopped &&
-            Sidepannel_isShowingUserLive() &&
-            x === 0 &&
-            y === Sidepannel_PosFeed % 100 &&
-            !Main_isUpdateDialogVisible() &&
-            !Main_isChangeDialogVisible()
-        ) {
+        if (!Main_isStopped && Sidepannel_isShowingUserLive() && x === 0 && y === Sidepannel_PosFeed % 100 && !Main_isChangeDialogVisible()) {
             if (StreamData && Sidepannel_ObjNotNull()) {
                 StreamData = JSON.parse(StreamData);
 
@@ -46530,8 +45946,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_showControlsDialog(Sidepannel_Callback, ScreenObj[Main_values.Main_Go].key_controls);
         } else if (Sidepannel_Sidepannel_Pos === 13) {
             Main_showExitDialog();
-        } else if (Sidepannel_Sidepannel_Pos === 14) {
-            Main_UpdateDialogShowCheck();
         }
     }
 
@@ -46803,7 +46217,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_innerHTML('side_panel_movel_new_11', STR_SPACE_HTML + STR_ABOUT);
         Main_innerHTML('side_panel_movel_new_12', STR_SPACE_HTML + STR_CONTROLS);
         Main_innerHTML('side_panel_movel_new_13', STR_SPACE_HTML + STR_EXIT);
-        Main_innerHTML('side_panel_movel_new_14', STR_SPACE_HTML + STR_UPDATE_CHANGELOG);
 
         Sidepannel_SetIcons('side_panel_new_1', 'search');
         Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
@@ -46952,10 +46365,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Main_showExitDialog();
                 Sidepannel_Hide();
                 break;
-            case KEY_0:
-            case KEY_U:
-                Main_UpdateDialogShowCheck();
-                break;
             default:
                 break;
         }
@@ -47009,7 +46418,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 break;
             case KEY_PG_DOWN:
             case KEY_DOWN:
-                if (Sidepannel_Sidepannel_Pos < 14) {
+                if (Sidepannel_Sidepannel_Pos < 13) {
                     Sidepannel_RemoveFocusMain();
                     Sidepannel_Sidepannel_Pos++;
                     if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 8) {
@@ -47848,14 +47257,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function UserLiveFeed_CheckIfIsLive(obj) {
         Play_CheckIfIsLiveCleanEnd();
 
-        if (
-            !Main_IsOn_OSInterface ||
-            Main_isStopped ||
-            !UserLiveFeed_isPreviewShowing() ||
-            Main_isUpdateDialogVisible() ||
-            Main_isChangeDialogVisible()
-        )
-            return;
+        if (!Main_IsOn_OSInterface || Main_isStopped || !UserLiveFeed_isPreviewShowing() || Main_isChangeDialogVisible()) return;
 
         var id, isLive;
 
@@ -47890,7 +47292,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             (!Play_isEndDialogVisible() || !Play_EndFocus) &&
             UserLiveFeed_FeedPosX === x &&
             UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] % 100 === y &&
-            !Main_isUpdateDialogVisible() &&
             !Main_isChangeDialogVisible()
         ) {
             if (StreamData && UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX)) {

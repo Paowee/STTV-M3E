@@ -22,18 +22,10 @@ package com.fgl27.twitch;
 
 public final class Constants {
 
-    //Load the page from assets for testing
-    private static final boolean LoadFromAssets = false;
-
-    static final String PageUrl = LoadFromAssets
-        ? "file:///android_asset/app/index.html"
-        : "https://fgl27.github.io/SmartTwitchTV/release/index.html";
-    static final String KeyPageUrl = LoadFromAssets
-        ? "file:///android_asset/app/Extrapage/index.html"
-        : "https://fgl27.github.io/SmartTwitchTV/release/extrapageindex.html";
-
-    static final String PageUrlBackup = "https://smarttv-client-for-twitch.web.app/index.html";
-    static final String KeyPageUrlBackup = "https://smarttv-client-for-twitch.web.app/extrapageindex.html";
+    static final String APP_ASSET_HOST = "appassets.androidplatform.net";
+    static final String APP_ASSET_BASE_URL = "https://" + APP_ASSET_HOST + "/assets/";
+    static final String PageUrl = APP_ASSET_BASE_URL + "index.html";
+    static final String KeyPageUrl = APP_ASSET_BASE_URL + "extrapageindex.html";
 
     //Keep all public constant on same place
     public static final String PREF_APP_RUNNING = "app_running";
@@ -94,7 +86,7 @@ public final class Constants {
     public static final int DEFAULT_HTTP_TIMEOUT = 60000;
     public static final int DEFAULT_HTTP_EXTRA_TIMEOUT = 10000;
 
-    public static final String VIDEO_404 = "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/404_video.png";
-    public static final String LOGO_404 = "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/404_logo.png";
-    public static final String GAME_404 = "https://fgl27.github.io/SmartTwitchTV/release/githubio/images/404_game.png";
+    public static final String VIDEO_404 = APP_ASSET_BASE_URL + "githubio/images/404_video.png";
+    public static final String LOGO_404 = APP_ASSET_BASE_URL + "githubio/images/404_logo.png";
+    public static final String GAME_404 = APP_ASSET_BASE_URL + "githubio/images/404_game.png";
 }

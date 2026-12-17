@@ -237,9 +237,7 @@ function Screens_first_init() {
         ScreenObj[Main_Users].init_fun();
     } else if (restore_playback && Main_values.Play_WasPlaying) {
         Main_values.Main_Go = Main_GoBefore;
-        if (Main_values.IsUpDating) {
-            Play_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
-        } else if (!live_channel_call) {
+        if (!live_channel_call) {
             Play_showWarningDialog(STR_RESTORE_PLAYBACK_WARN, 5000);
         }
 
@@ -263,7 +261,6 @@ function Screens_first_init() {
 
         ScreenObj[Main_GoBefore].init_fun();
 
-        if (Main_values.IsUpDating) Main_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
     } else {
         //Values that need to be reset to prevent app odd behavior
         Main_values.Search_isSearching = false;
@@ -272,15 +269,11 @@ function Screens_first_init() {
 
         ScreenObj[Main_Live].init_fun();
 
-        if (Main_values.IsUpDating) {
-            Main_showWarningDialog(STR_UPDATE_WARNING_OK, 5000);
-        }
     }
 
     Main_ShowElement('topbar');
     Main_ShowElement('clock_holder');
     Main_ShowElement('side_panel_new_holder');
-    Main_values.IsUpDating = false;
 }
 
 function Screens_init(key, preventRefresh) {
@@ -401,6 +394,11 @@ function Screens_StartLoad(key) {
 }
 
 function Screens_loadDataRequestStart(key) {
+    if (Main_FirstRun && !Main_StartupContentRequested) {
+        Main_StartupContentRequested = true;
+        OSInterface_StartupMark('initial_twitch_content_request');
+    }
+
     ScreenObj[key].loadingData = true;
 
     if ((ScreenObj[key].screenType === 1 || ScreenObj[key].screenType === 2) && !ScreenObj[key].enable_mature) {
@@ -962,6 +960,11 @@ function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra
 }
 
 function Screens_loadDataSuccessFinish(key) {
+    if (Main_FirstRun && !Main_StartupContentLoaded) {
+        Main_StartupContentLoaded = true;
+        OSInterface_StartupMark('initial_twitch_content_loaded');
+    }
+
     //Main_Log('Screens_loadDataSuccessFinish ' + ScreenObj[key].screen);
     ScreenObj[key].FirstRunEnd = true;
     if (!ScreenObj[key].status) {
@@ -1025,11 +1028,7 @@ function Screens_loadDataSuccessFinish(key) {
         if (Main_FirstRun) {
             //Main_Log('Main_FirstRun ' + Main_FirstRun);
 
-            if (Main_values.Never_run_new) {
-                Main_showWelcomeDialog(ScreenObj[key].key_fun, ScreenObj[key].key_controls);
-            }
-
-            if (!Main_values.Never_run_new) Screens_addFocus(true, key);
+            Screens_addFocus(true, key);
 
             Main_values.Never_run_new = false;
             Main_values.Never_run_phone = false;
@@ -1130,7 +1129,6 @@ function Screens_handleKeyControlsEnter(key) {
         CheckAccessibilityWasVisible = false;
     }
 
-    Main_HideWelcomeDialog();
     Main_HideControlsDialog();
     Main_HideAboutDialog();
     Main_removeEventListener('keydown', ScreenObj[key].key_controls);
@@ -1158,6 +1156,7 @@ function Screens_handleKeyControls(key, event) {
 }
 
 function Screens_loadDataSuccessFinishEnd(SkipHidedialog) {
+    if (Main_FirstRun) OSInterface_StartupMark('primary_interface_interactive');
     Main_FirstRun = false;
     if (!SkipHidedialog) Main_HideLoadDialog();
 
@@ -2328,10 +2327,6 @@ function Screens_handleKeyDown(key, event) {
             break;
         case KEY_NUMPAD_0:
         case KEY_0:
-        case KEY_U:
-            Screens_RemoveFocus(key);
-            Main_UpdateDialogShowCheck();
-            break;
         case KEY_NUMPAD_3:
         case KEY_3:
             var UserIsSet = AddUser_UserIsSet();
@@ -4068,7 +4063,6 @@ function Screens_IsInUse(key) {
         !Sidepannel_isShowingUserLive() &&
         !Sidepannel_isShowingMenus() &&
         !Settings_isVisible() &&
-        !Main_isUpdateDialogVisible() &&
         !Main_isChangeDialogVisible()
     );
 }

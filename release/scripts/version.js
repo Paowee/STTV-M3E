@@ -7,7 +7,7 @@ function mWriteFile(path, text, LogMsg) {
     });
 }
 
-//UPdate version.json file use so the app can check for updates
+//Generate release version metadata and the current changelog
 mWriteFile('./release/githubio/version/version.json', JSON.stringify(version), 'Save version.json OK');
 
 //Update the temp Changelog_Up.md, content used to update the main Changelog.md

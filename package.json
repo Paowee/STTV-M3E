@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "prepare:android-assets": "node apk/prepare-web-assets.js",
+    "prepare:media": "node apk/prepare-media.js"
+  },
   "dependencies": {
     "crass": "^0.12.3",
     "html-minifier": "^4.0.0",

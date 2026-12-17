@@ -201,6 +201,11 @@ var Settings_value = {
         values: ['no', 'yes'],
         defaultValue: 1
     },
+    ping_monitoring: {
+        //Migrated to dialog
+        values: ['no', 'yes'],
+        defaultValue: 1
+    },
     live_warn: {
         //Migrated to dialog
         values: ['no', 'yes'],
@@ -484,11 +489,6 @@ var Settings_value = {
         set_values: [''],
         defaultValue: 1
     },
-    update_settings: {
-        values: ['None'],
-        set_values: [''],
-        defaultValue: 1
-    },
     proxy_settings: {
         values: ['None'],
         set_values: [''],
@@ -761,16 +761,6 @@ var Settings_value = {
         values: ['no', 'yes'],
         defaultValue: 2
     },
-    update_background: {
-        values: ['yes', 'no'],
-        set_values: [''],
-        defaultValue: 1
-    },
-    update_show: {
-        values: ['yes', 'toast', 'no'],
-        set_values: [''],
-        defaultValue: 1
-    },
     chat_show_badges: {
         values: ['no', 'yes'],
         defaultValue: 2
@@ -944,7 +934,6 @@ function Settings_SetSettings() {
     div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
     div += Settings_Content('custom_opt', [STR_ENTER_TO_OPEN], STR_GENERAL_CUSTOM, null);
     div += Settings_Content('livenotification_opt', [STR_ENTER_TO_OPEN], STR_NOTIFICATION_OPT, null);
-    div += Settings_Content('update_settings', [STR_ENTER_TO_OPEN], STR_UPDATE_OPT, null);
     div += Settings_Content('warnings_opt', [STR_ENTER_TO_OPEN], STR_WARNINGS, null);
 
     if (!Main_isTV || !Main_IsOn_OSInterface) {
@@ -1150,6 +1139,7 @@ function Settings_SetDefaults() {
     OSInterface_SetPreviewSize(Settings_Obj_default('preview_sizes'));
     OSInterface_SetCheckSource(Settings_Obj_default('check_source') === 1);
     Settings_SetPingWarning();
+    Settings_SetPingMonitoring();
     SettingsColor_SetAnimationStyleRestore();
     //Settings_proxy_set_start();
     Settings_set_proxy_timeout();
@@ -1386,6 +1376,7 @@ function Settings_SetDefault(position) {
     else if (position === 'repeat_notification') Settings_notification_repeat();
     else if (position === 'since_notification') Settings_notification_sicetime();
     else if (position === 'ping_warn') Settings_SetPingWarning();
+    else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
     else if (position === 'app_animations') Settings_SetAnimations();
     else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
     else if (position === 'av1_codec' || position === 'hevc_codec') Settings_ExtraCodecs(true);
@@ -1661,7 +1652,11 @@ function Settings_notification_sicetime() {
 }
 
 function Settings_SetPingWarning() {
-    OSInterface_Settings_SetPingWarning(Settings_value.ping_warn.defaultValue === 1);
+    OSInterface_Settings_SetPingWarning(Settings_value.ping_warn.defaultValue === 2);
+}
+
+function Settings_SetPingMonitoring() {
+    OSInterface_SetPingMonitoring(Settings_value.ping_monitoring.defaultValue === 2);
 }
 
 function Settings_PP_Workaround() {
@@ -2070,7 +2065,6 @@ function Settings_KeyEnter(click) {
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'ui_opt')) Settings_DialogShowUIOpt(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'custom_opt')) Settings_DialogShowCustomOpt(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'warnings_opt')) Settings_DialogShowWarnings(click);
-    else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'update_settings')) Settings_UpdateSettings(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'chat_opt')) Settings_DialogShowChat(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'backup_sync')) Settings_DialogBackupSync(click);
 }
@@ -3078,6 +3072,7 @@ function Settings_DialogShowCustomOpt(click) {
 function Settings_DialogShowWarnings(click) {
     Settings_value.accessibility_warn.values = [STR_NO, STR_YES];
     Settings_value.ping_warn.values = [STR_NO, STR_YES];
+    Settings_value.ping_monitoring.values = [STR_NO, STR_YES];
     Settings_value.live_warn.values = [STR_NO, STR_YES];
 
     var obj = {
@@ -3093,6 +3088,12 @@ function Settings_DialogShowWarnings(click) {
             title: STR_PING_WARNING,
             summary: STR_PING_WARNING_SUMMARY
         },
+        ping_monitoring: {
+            defaultValue: Settings_value.ping_monitoring.defaultValue,
+            values: Settings_value.ping_monitoring.values,
+            title: STR_PING_MONITORING,
+            summary: STR_PING_MONITORING_SUMMARY
+        },
         live_warn: {
             defaultValue: Settings_value.live_warn.defaultValue,
             values: Settings_value.live_warn.values,
@@ -3104,27 +3105,6 @@ function Settings_DialogShowWarnings(click) {
     Settings_DialogShow(obj, STR_WARNINGS, click);
 }
 
-function Settings_UpdateSettings(click) {
-    Settings_value.update_background.values = [STR_YES, STR_NO];
-    Settings_value.update_show.values = STR_UPDATE_SHOW_ARRAY;
-
-    var obj = {
-        update_background: {
-            defaultValue: Settings_value.update_background.defaultValue,
-            values: Settings_value.update_background.values,
-            title: STR_UPDATE_CHECK_FOR,
-            summary: null
-        },
-        update_show: {
-            defaultValue: Settings_value.update_show.defaultValue,
-            values: Settings_value.update_show.values,
-            title: STR_UPDATE_SHOW,
-            summary: null
-        }
-    };
-
-    Settings_DialogShow(obj, STR_UPDATE_OPT, click);
-}
 
 function Settings_PlayerEnd(click) {
     var yes_no = [STR_NO, STR_YES];

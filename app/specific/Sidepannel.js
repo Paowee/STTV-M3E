@@ -295,7 +295,6 @@ function Sidepannel_CheckIfIsLiveResult(StreamData, x, y) {
         Sidepannel_isShowingUserLive() &&
         x === 0 &&
         y === Sidepannel_PosFeed % 100 &&
-        !Main_isUpdateDialogVisible() &&
         !Main_isChangeDialogVisible()
     ) {
         if (StreamData && Sidepannel_ObjNotNull()) {
@@ -469,8 +468,6 @@ function Sidepannel_KeyEnterBase() {
         Main_showControlsDialog(Sidepannel_Callback, ScreenObj[Main_values.Main_Go].key_controls);
     } else if (Sidepannel_Sidepannel_Pos === 13) {
         Main_showExitDialog();
-    } else if (Sidepannel_Sidepannel_Pos === 14) {
-        Main_UpdateDialogShowCheck();
     }
 }
 
@@ -742,7 +739,6 @@ function Sidepannel_SetDefaultLabels() {
     Main_innerHTML('side_panel_movel_new_11', STR_SPACE_HTML + STR_ABOUT);
     Main_innerHTML('side_panel_movel_new_12', STR_SPACE_HTML + STR_CONTROLS);
     Main_innerHTML('side_panel_movel_new_13', STR_SPACE_HTML + STR_EXIT);
-    Main_innerHTML('side_panel_movel_new_14', STR_SPACE_HTML + STR_UPDATE_CHANGELOG);
 
     Sidepannel_SetIcons('side_panel_new_1', 'search');
     Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
@@ -891,10 +887,6 @@ function Sidepannel_handleKeyDown(event) {
             Main_showExitDialog();
             Sidepannel_Hide();
             break;
-        case KEY_0:
-        case KEY_U:
-            Main_UpdateDialogShowCheck();
-            break;
         default:
             break;
     }
@@ -948,7 +940,7 @@ function Sidepannel_handleKeyDownMain(event) {
             break;
         case KEY_PG_DOWN:
         case KEY_DOWN:
-            if (Sidepannel_Sidepannel_Pos < 14) {
+            if (Sidepannel_Sidepannel_Pos < 13) {
                 Sidepannel_RemoveFocusMain();
                 Sidepannel_Sidepannel_Pos++;
                 if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 8) {

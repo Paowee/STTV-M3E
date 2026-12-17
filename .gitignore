@@ -42,6 +42,12 @@ release/scripts/testing.sh
 .firebase/*
 firebase-debug.log
 node_modules/*
-package-lock.json
 todo.txt
 apk/.idea/deviceManager.xml
+apk/.gradle/
+apk/app/build/
+apk/.build/
+apk/local.properties
+apk/keystore.properties
+*.jks
+*.keystore

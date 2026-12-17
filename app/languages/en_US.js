@@ -92,29 +92,7 @@ function en_USLang() {
     STR_EXIT_MESSAGE = 'Are you sure you want to exit the SmartTV Client for Twitch?';
     STR_EXIT = 'Exit';
     STR_CHANGELOG = 'Changelog';
-    STR_FULL_CHANGELOG = 'Full changelog';
-    STR_CHANGELOG_SUMMARY = 'These are the latest changes. For the full list, check out the link below:';
-    STR_UPDATE = 'Click to Update';
-    STR_UPDATE_CHECK = 'Check for Updates';
-    STR_UPDATE_CHECKING = 'Checking for Updates ...';
-    STR_UPDATE_CHECKING_FAIL = 'Update check failed';
-    STR_NO_UPDATES = 'The app is up to date';
-    STR_UPDATE_CHANGELOG = 'Updates & Changelog';
-    STR_UPDATE_LATEST = 'Latest change:';
-    STR_UPDATE_FAIL = 'Update process failed, please try manually!';
-    STR_UPDATE_FAIL_DOWNLOAD = 'Failed to download update. Please try manually';
-    STR_UPDATE_AVAILABLE = 'APK Update available';
-    STR_WEB_UPDATE_AVAILABLE = 'Web Update available';
-    STR_UPDATE_CHECK_SIDE = ', check the side panel for updates';
-    STR_UPDATE_LAST_CHECK = 'Last checked:';
-    STR_UPDATE_OPT = 'Updates options';
-    STR_UPDATE_CHECK_FOR = 'Check for updates in background';
-    STR_UPDATE_SHOW = 'Show the updates dialog when updates are available';
-    STR_UPDATE_SHOW_ARRAY = ['Yes', 'Only a toast message', 'No'];
-    STR_UPDATE_START = 'Update process started. This may take a few seconds, please wait!';
-    STR_UPDATE_PLAY = "If Play Store doesn't show the update, try again after a few minutes!";
-    STR_UPDATE_ERROR = 'You need APK version 3.0.303 or newer to be able to use this, please update the old way!';
-    STR_UPDATE_WARNING_OK = 'App updated successfully';
+    STR_CHANGELOG_SUMMARY = 'Changes included in this local build:';
     STR_CLOSE = 'Close';
     STR_MINIMIZE = 'Minimize';
     STR_CANCEL = 'Cancel';
@@ -150,7 +128,7 @@ function en_USLang() {
     STR_TWITCH_TV = 'SmartTV Client for Twitch';
     STR_CLOSE_THIS = 'Press return or enter to close this';
     STR_CLOSE_THIS2 = 'Press return to close this';
-    STR_CLOSE_THIS3 = 'Press return to show the update dialog or enter to close this';
+    STR_CLOSE_THIS3 = 'Press return or enter to close this';
     STR_PLAYER = 'Player related:';
     STR_CHAT = 'Chat related:';
     STR_CHAT_SHOW = 'Show chat';
@@ -715,9 +693,11 @@ function en_USLang() {
         'Delete messages from specific users (e.g., after a timeout or ban). If enabled, messages are removed; otherwise, only the background changes to blue.';
     STR_OPEN_HOST_SETTINGS = 'Always open the hosted live at the end of the stream if available';
     STR_ALWAYS_STAY = 'Always stay with the player opened after a live ends';
-    STR_PING_WARNING = "Show 'Ping to Twitch fail' warning";
+    STR_PING_WARNING = 'Show ping failure warnings';
     STR_PING_WARNING_SUMMARY =
-        'The app constantly checks the connection with Twitch via a ping. If it fails too many times, a warning will show. If you believe this warning is showing unintentionally, set this option to NO.';
+        'If ping monitoring is enabled, display a warning after repeated ping failures. Monitoring is a separate setting.';
+    STR_PING_MONITORING = 'Enable ping monitoring';
+    STR_PING_MONITORING_SUMMARY = 'Periodically pings api.twitch.tv for latency and connectivity diagnostics.';
     STR_KEY_UP_TIMEOUT = 'Key hold timeout (in milliseconds)';
     STR_KEY_UP_TIMEOUT_SUMMARY =
         'How long you need to hold a key for until a hold action happens. Actions such as refresh the screen, show thumbnails options etc.';

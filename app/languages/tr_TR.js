@@ -91,29 +91,7 @@ function tr_TRLang() {
     STR_EXIT_MESSAGE = 'Twitch için SmartTV İstemcisinden çıkmak istediğinizden emin misiniz?';
     STR_EXIT = 'Çıkış';
     STR_CHANGELOG = 'Değişiklik Günlüğü';
-    STR_FULL_CHANGELOG = 'Tüm Değişiklik Günlüğü';
-    STR_CHANGELOG_SUMMARY = 'Bunlar en son değişikliklerdir. Tam liste için aşağıdaki bağlantıyı kontrol edin:';
-    STR_UPDATE = 'Güncellemek için Tıklayın';
-    STR_UPDATE_CHECK = 'Güncellemeleri Kontrol Et';
-    STR_UPDATE_CHECKING = 'Güncellemeler kontrol ediliyor...';
-    STR_UPDATE_CHECKING_FAIL = 'Güncelleme kontrolü başarısız oldu';
-    STR_NO_UPDATES = 'Uygulama güncel';
-    STR_UPDATE_CHANGELOG = 'Güncellemeler & Değişiklik Günlüğü';
-    STR_UPDATE_LATEST = 'Son değişiklik:';
-    STR_UPDATE_FAIL = 'Güncelleme işlemi başarısız oldu, lütfen manuel olarak deneyin!';
-    STR_UPDATE_FAIL_DOWNLOAD = 'Güncelleme indirilemedi. Lütfen manuel olarak deneyin';
-    STR_UPDATE_AVAILABLE = 'APK Güncellemesi mevcut';
-    STR_WEB_UPDATE_AVAILABLE = 'Web Güncellemesi mevcut';
-    STR_UPDATE_CHECK_SIDE = ', güncellemeler için yan paneli kontrol edin';
-    STR_UPDATE_LAST_CHECK = 'Son kontrol:';
-    STR_UPDATE_OPT = 'Güncelleme seçenekleri';
-    STR_UPDATE_CHECK_FOR = 'Arka planda güncellemeleri kontrol et';
-    STR_UPDATE_SHOW = 'Güncellemeler mevcut olduğunda güncelleme penceresini göster';
-    STR_UPDATE_SHOW_ARRAY = ['Evet', 'Sadece bir bildirim mesajı', 'Hayır'];
-    STR_UPDATE_START = 'Güncelleme işlemi başladı. Bu birkaç saniye sürebilir, lütfen bekleyin!';
-    STR_UPDATE_PLAY = 'Play Store güncellemeyi göstermiyorsa, birkaç dakika sonra tekrar deneyin!';
-    STR_UPDATE_ERROR = 'Bunu kullanabilmek için APK sürüm 3.0.303 veya daha yenisine ihtiyacınız var, lütfen eski yöntemle güncelleyin!';
-    STR_UPDATE_WARNING_OK = 'Uygulama başarıyla güncellendi';
+    STR_CHANGELOG_SUMMARY = 'Bu yerel sürüme dahil edilen değişiklikler:';
     STR_CLOSE = 'Kapat';
     STR_MINIMIZE = 'Simge Durumuna Küçült';
     STR_CANCEL = 'İptal';
@@ -149,7 +127,7 @@ function tr_TRLang() {
     STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
     STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
     STR_CLOSE_THIS2 = 'Kapatmak için geri tuşuna basın';
-    STR_CLOSE_THIS3 = 'Güncelleme penceresini göstermek için geri tuşuna veya kapatmak için enter tuşuna basın';
+    STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
     STR_PLAYER = 'Oynatıcı ile ilgili:';
     STR_CHAT = 'Sohbet ile ilgili:';
     STR_CHAT_SHOW = 'Sohbeti göster';
@@ -719,9 +697,11 @@ function tr_TRLang() {
         'Belirli kullanıcılardan gelen mesajları silin (ör. bir zaman aşımı veya yasaklamadan sonra). Etkinleştirilirse mesajlar kaldırılır; aksi takdirde sadece arka plan maviye döner.';
     STR_OPEN_HOST_SETTINGS = 'Mümkünse, yayının sonunda her zaman hostlanan canlı yayını aç';
     STR_ALWAYS_STAY = 'Bir canlı yayın bittikten sonra her zaman oynatıcı açık kalsın';
-    STR_PING_WARNING = "'Twitch'e ping başarısız' uyarısını göster";
+    STR_PING_WARNING = 'Ping hatası uyarılarını göster';
     STR_PING_WARNING_SUMMARY =
-        'Uygulama, bir ping aracılığıyla Twitch ile bağlantıyı sürekli kontrol eder. Çok fazla kez başarısız olursa bir uyarı gösterilir. Bu uyarının istemeden gösterildiğine inanıyorsanız, bu seçeneği HAYIR olarak ayarlayın.';
+        'Ping izleme açıksa art arda başarısız pinglerden sonra uyarı gösterir. İzleme ayrı bir ayardır.';
+    STR_PING_MONITORING = 'Ping izlemeyi etkinleştir';
+    STR_PING_MONITORING_SUMMARY = 'Gecikme ve bağlantı tanılaması için api.twitch.tv adresine düzenli ping gönderir.';
     STR_KEY_UP_TIMEOUT = 'Tuş basılı tutma zaman aşımı (milisaniye cinsinden)';
     STR_KEY_UP_TIMEOUT_SUMMARY =
         'Bir basılı tutma eyleminin gerçekleşmesi için bir tuşu ne kadar süreyle basılı tutmanız gerektiğini belirler. Ekranı yenileme, küçük resim seçeneklerini gösterme vb. eylemler.';

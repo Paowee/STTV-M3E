@@ -73,7 +73,6 @@ function DefaultLang() {
     STR_PLACEHOLDER_PRESS += STR_SPACE;
     STR_STREAM_ON += STR_SPACE;
     STR_DURATION += STR_SPACE;
-    STR_UPDATE_LAST_CHECK += STR_SPACE;
     STR_CURRENT_VERSION += STR_SPACE;
     STR_CONTROLS_MAIN_3 += STR_SPACE;
     STR_OAUTH_WRONG += STR_SPACE;
@@ -187,12 +186,16 @@ function DefaultLang() {
     STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
     STR_GOBACK = STR_GOBACK_START;
     STR_PAYPAL =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png">' +
+        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+        Main_GetAppImageUrl('paypal.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png') +
+        '">' +
         STR_SPACE_HTML +
         STR_PAYPAL_SUMMARY +
         STR_BR +
         STR_SPACE_HTML +
-        '<img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png">' +
+        '<img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+        Main_GetAppImageUrl('donoqr.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png') +
+        '">' +
         '<div style="display: inline-block; color: ' +
         LINK_COLOR +
         ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
@@ -203,7 +206,9 @@ function DefaultLang() {
         '</div></div></div>';
 
     STR_BITCOIN =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png">' +
+        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+        Main_GetAppImageUrl('bitcoin.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png') +
+        '">' +
         STR_SPACE_HTML +
         STR_BITCOIN_SUMMARY +
         STR_BR +
@@ -213,7 +218,9 @@ function DefaultLang() {
         ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
         STR_BITCOIN_WALLET +
         STR_SPACE_HTML +
-        '</div><img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png"></div></div>';
+        '</div><img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+        Main_GetAppImageUrl('chart.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png') +
+        '"></div></div>';
 
     STR_PIX =
         '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;">' +

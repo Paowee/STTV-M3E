@@ -919,25 +919,7 @@ function BrowserTestFun() {
         }
     };
 
-    Main_getElementById('welcome_dialog').onclick = function () {
-        Screens_handleKeyControlsEnter(Main_values.Main_Go);
-    };
 
-    Main_getElementById('update_dialog').onclick = function (event) {
-        var id = event.target.id;
-
-        if (Main_A_includes_B(id, 'update_dialog_upbutton')) {
-            Main_UpdateCursor = 0;
-            Main_UpdateDialogSet();
-            Main_UpdateDialogKeyEnter();
-        } else if (Main_A_includes_B(id, 'update_dialog_changebutton')) {
-            Main_UpdateCursor = 1;
-            Main_UpdateDialogSet();
-            Main_UpdateDialogKeyEnter();
-        } else {
-            Main_HideUpdateDialog();
-        }
-    };
 }
 
 function BrowserTestStartPlayerShutDown() {

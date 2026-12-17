@@ -91,29 +91,7 @@ function fr_FRLang() {
     STR_EXIT_MESSAGE = 'Voulez-vous vraiment quitter SmartTV Client for Twitch ?';
     STR_EXIT = 'Quitter';
     STR_CHANGELOG = 'Journal des modifications';
-    STR_FULL_CHANGELOG = 'Journal complet des modifications';
-    STR_CHANGELOG_SUMMARY = 'Voici les dernières modifications. Pour la liste complète, consultez le lien ci-dessous :';
-    STR_UPDATE = 'Cliquer pour mettre à jour';
-    STR_UPDATE_CHECK = 'Rechercher des mises à jour';
-    STR_UPDATE_CHECKING = 'Recherche de mises à jour...';
-    STR_UPDATE_CHECKING_FAIL = 'Échec de la vérification des mises à jour';
-    STR_NO_UPDATES = "L'application est à jour";
-    STR_UPDATE_CHANGELOG = 'Mises à jour et journal des modifications';
-    STR_UPDATE_LATEST = 'Dernière modification :';
-    STR_UPDATE_FAIL = 'Échec du processus de mise à jour, veuillez essayer manuellement !';
-    STR_UPDATE_FAIL_DOWNLOAD = 'Échec du téléchargement de la mise à jour. Veuillez essayer manuellement';
-    STR_UPDATE_AVAILABLE = 'Mise à jour APK disponible';
-    STR_WEB_UPDATE_AVAILABLE = 'Mise à jour Web disponible';
-    STR_UPDATE_CHECK_SIDE = ', vérifiez le panneau latéral pour les mises à jour';
-    STR_UPDATE_LAST_CHECK = 'Dernière vérification :';
-    STR_UPDATE_OPT = 'Options de mise à jour';
-    STR_UPDATE_CHECK_FOR = 'Rechercher des mises à jour en arrière-plan';
-    STR_UPDATE_SHOW = "Afficher une boîte de dialogue lorsqu'une mise à jour est disponible";
-    STR_UPDATE_SHOW_ARRAY = ['Oui', 'Seulement un toast', 'Non'];
-    STR_UPDATE_START = 'Processus de mise à jour démarré. Cela peut prendre quelques secondes, veuillez patienter !';
-    STR_UPDATE_PLAY = "Si le Play Store n'affiche pas la mise à jour, réessayez après quelques minutes !";
-    STR_UPDATE_ERROR = "Vous avez besoin de l'APK version 3.0.303 ou plus récente pour utiliser ceci, mettez à jour de l'ancienne façon !";
-    STR_UPDATE_WARNING_OK = 'Application mise à jour avec succès';
+    STR_CHANGELOG_SUMMARY = 'Modifications incluses dans cette version locale :';
     STR_CLOSE = 'Fermer';
     STR_MINIMIZE = 'Réduire';
     STR_CANCEL = 'Annuler';
@@ -146,7 +124,7 @@ function fr_FRLang() {
     STR_HR = 'h';
     STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
     STR_CLOSE_THIS2 = 'Appuyez sur Retour pour fermer ceci';
-    STR_CLOSE_THIS3 = 'Appuyez sur Retour pour afficher la boîte de mise à jour ou sur OK pour fermer ceci';
+    STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
     STR_PLAYER = 'Lecteur :';
     STR_CHAT = 'Chat :';
     STR_CHAT_SHOW = 'Afficher le chat';
@@ -713,9 +691,11 @@ function fr_FRLang() {
         "Supprimer les messages d'utilisateurs spécifiques (par exemple après un timeout ou un ban). Si activé, les messages sont supprimés ; sinon seul le fond devient bleu.";
     STR_OPEN_HOST_SETTINGS = 'Toujours ouvrir le live hébergé à la fin du stream si disponible';
     STR_ALWAYS_STAY = "Toujours laisser le lecteur ouvert après la fin d'un live";
-    STR_PING_WARNING = "Afficher l'avertissement « Échec du ping vers Twitch »";
+    STR_PING_WARNING = 'Afficher les avertissements en cas d’échec du ping';
     STR_PING_WARNING_SUMMARY =
-        "L'app vérifie en permanence la connexion avec Twitch via un ping. Si cela échoue trop souvent, un avertissement s'affiche. Si vous pensez que l'avertissement est incorrect, mettez cette option sur NON.";
+        'Si la surveillance par ping est activée, afficher un avertissement après plusieurs échecs. Elle se configure séparément.';
+    STR_PING_MONITORING = 'Activer la surveillance par ping';
+    STR_PING_MONITORING_SUMMARY = 'Envoie périodiquement un ping à api.twitch.tv pour diagnostiquer la latence et la connexion.';
     STR_KEY_UP_TIMEOUT = "Délai d'appui long (en millisecondes)";
     STR_KEY_UP_TIMEOUT_SUMMARY =
         "Durée pendant laquelle il faut maintenir une touche avant qu'une action longue se déclenche. Exemples : actualiser l'écran, afficher les options de vignettes, etc.";

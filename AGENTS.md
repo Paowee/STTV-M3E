@@ -4,7 +4,7 @@
 
 - Project name: STTV
 - Application display name: SmartTwitchTV Lite
-- Android application ID: `com.rifuni.tv.testing`
+- Android application ID: `com.rifuni.tv`
 - Private repository: https://github.com/Paowee/STTV
 - Upstream repository: https://github.com/fgl27/SmartTwitchTV
 - Upstream Media3 dependency: https://github.com/fgl27/media
@@ -510,7 +510,7 @@ The application should remain usable on ordinary internet connections without un
 The Android application ID must be:
 
 ```gradle
-applicationId "com.rifuni.tv.testing"
+applicationId "com.rifuni.tv"
 ```
 
 The application display name must be:
@@ -909,7 +909,7 @@ Never publish them publicly.
 
 The completed application must:
 
-- Use `com.rifuni.tv.testing`.
+- Use `com.rifuni.tv`.
 - Display the name SmartTwitchTV Lite.
 - Install alongside the original application.
 - Load its primary interface from local bundled assets.

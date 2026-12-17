@@ -787,7 +787,7 @@ function UserLiveFeed_CheckIfIsLiveStart(pos) {
 function UserLiveFeed_CheckIfIsLive(obj) {
     Play_CheckIfIsLiveCleanEnd();
 
-    if (!Main_IsOn_OSInterface || Main_isStopped || !UserLiveFeed_isPreviewShowing() || Main_isUpdateDialogVisible() || Main_isChangeDialogVisible())
+    if (!Main_IsOn_OSInterface || Main_isStopped || !UserLiveFeed_isPreviewShowing() || Main_isChangeDialogVisible())
         return;
 
     var id, isLive;
@@ -817,7 +817,6 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
         (!Play_isEndDialogVisible() || !Play_EndFocus) &&
         UserLiveFeed_FeedPosX === x &&
         UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] % 100 === y &&
-        !Main_isUpdateDialogVisible() &&
         !Main_isChangeDialogVisible()
     ) {
         if (StreamData && UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX)) {

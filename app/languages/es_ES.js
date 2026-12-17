@@ -82,29 +82,7 @@ function es_ESLang() {
     STR_EXIT_MESSAGE = '¿Quieres salir del Cliente SmartTV para Twitch?';
     STR_EXIT = 'Salir';
     STR_CHANGELOG = 'Cambios';
-    STR_FULL_CHANGELOG = 'Registro de cambios completo';
-    STR_CHANGELOG_SUMMARY = 'Estos son sólo los últimos cambios, para leer los cambios completos consulte el siguiente enlace:';
-    STR_UPDATE = 'Haga clic para actualizar';
-    STR_UPDATE_CHECK = 'Buscar actualizaciones';
-    STR_UPDATE_CHECKING = 'Buscando actualizaciones...';
-    STR_UPDATE_CHECKING_FAIL = 'Error de comprobación de actualización';
-    STR_NO_UPDATES = 'La aplicación está actualizada';
-    //STR_UPDATE_CHANGELOG = 'Actualización & Cambios';
-    STR_UPDATE_LATEST = 'Último cambio:';
-    STR_UPDATE_FAIL = 'El proceso de actualización ha fallado, por favor, inténtelo manualmente!';
-    STR_UPDATE_FAIL_DOWNLOAD = 'El proceso de actualización no logra descargar el APK, por favor inténtelo manualmente!';
-    STR_UPDATE_AVAILABLE = 'Actualización de Apk disponible';
-    STR_WEB_UPDATE_AVAILABLE = 'Actualización Web disponible';
-    STR_UPDATE_CHECK_SIDE = ', comprobar en el panel lateral';
-    STR_UPDATE_LAST_CHECK = 'Última comprobación:';
-    STR_UPDATE_OPT = 'Opciones de actualización';
-    STR_UPDATE_CHECK_FOR = 'Buscar actualizaciones en segundo plano';
-    STR_UPDATE_SHOW = 'Mostrar el diálogo de actualizaciones cuando éstas están disponibles';
-    STR_UPDATE_SHOW_ARRAY = ['Si', 'Sólo un mensaje de brindis', 'No'];
-    STR_UPDATE_START = 'El proceso de actualización ha comenzado, esto puede tardar unos segundos, por favor espere!';
-    STR_UPDATE_PLAY = 'Si Play Store no muestra la actualización inténtalo de nuevo después de unos minutos!';
-    STR_UPDATE_ERROR = 'Necesitas la versión 3.0.303 o superior del APK para poder usar esto, por favor actualiza de la forma antigua';
-    STR_UPDATE_WARNING_OK = 'Aplicación actualizada OK';
+    STR_CHANGELOG_SUMMARY = 'Cambios incluidos en esta compilación local:';
     STR_CLOSE = 'Cerrar';
     STR_MINIMIZE = 'Minimizar';
     STR_CANCEL = 'Cancelar';
@@ -138,7 +116,7 @@ function es_ESLang() {
     STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
     STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
     STR_CLOSE_THIS2 = 'Presione regresar para cerrar esto.';
-    STR_CLOSE_THIS3 = 'Presione volver para mostrar el cuadro de diálogo de actualización o enter para cerrar este.';
+    STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
     STR_PLAYER = 'Relacionado al Reproductor:';
     STR_CHAT = 'Relacionado al Chat:';
     STR_CHAT_SHOW = 'Mostrar chat';
@@ -500,9 +478,11 @@ function es_ESLang() {
         'Borrar los mensajes de chat de un usuario específico (típicamente después de haber recibido un tiempo de espera o un baneo), los mensajes borrados siempre tendrán un fondo azul, el mensaje será borrado si esto se establece en sí, si no sólo el color de fondo cambiará';
     STR_OPEN_HOST_SETTINGS = 'Siempre abra el host en un extremo de la transmisión si está disponible';
     STR_ALWAYS_STAY = 'Permanecer siempre con el reproductor abierto después de un final en directo';
-    STR_PING_WARNING = 'Mostrar "Aviso de fallo de ping a Twitch""';
+    STR_PING_WARNING = 'Mostrar advertencias de fallo de ping';
     STR_PING_WARNING_SUMMARY =
-        'La aplicación está constantemente comprobando la conexión con Twitch a través de un ping, si eso falla demasiado se mostrará una advertencia, si esa advertencia se muestra involuntariamente establece esto en NO';
+        'Si el monitoreo de ping está activado, muestra una advertencia tras varios fallos. El monitoreo se configura por separado.';
+    STR_PING_MONITORING = 'Activar el monitoreo de ping';
+    STR_PING_MONITORING_SUMMARY = 'Envía periódicamente un ping a api.twitch.tv para diagnosticar la latencia y la conexión.';
     STR_KEY_UP_TIMEOUT = 'Tiempo de espera de la tecla (en milisegundos)';
     STR_KEY_UP_TIMEOUT_SUMMARY =
         'Cuánto tiempo hay que mantener una tecla para que ocurra una acción de retención, las acciones son refrescar una pantalla, mostrar opciones de miniaturas, etc.';
