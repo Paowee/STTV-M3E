@@ -84,6 +84,7 @@ copyFile('LICENSE', 'LICENSE');
 copyFile('release/githubio/js/main.js', 'githubio/js/main.js');
 copyFile('release/githubio/js/Extrapage.js', 'githubio/js/Extrapage.js');
 copyFile('release/githubio/css/icons.min.css', 'githubio/css/icons.min.css');
+copyFile('app/styles/sttv-m3e.css', 'githubio/css/sttv-m3e.css');
 
 fs.cpSync(
     path.join(repositoryRoot, 'release', 'githubio', 'css', 'fonts'),

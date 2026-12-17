@@ -36,12 +36,11 @@ try {
     node 'apk/prepare-media.js'
     if ($LASTEXITCODE -ne 0) { throw 'Preparing the pinned Media3 source failed.' }
 
-    & '.\apk\gradlew.bat' '-p' '.\apk' 'assembleDebug' '--no-daemon'
-    if ($LASTEXITCODE -ne 0) { throw 'Gradle assembleDebug failed.' }
+    & '.\apk\gradlew.bat' '-p' '.\apk' ':app:copySttvExpressiveApk' '--no-daemon'
+    if ($LASTEXITCODE -ne 0) { throw 'Gradle debug APK build failed.' }
 
-    $apkDirectory = Join-Path $repositoryRoot 'apk\app\build\outputs\apk\debug'
-    $apkSource = Join-Path $apkDirectory 'app-debug.apk'
-    $apkDestination = Join-Path $apkDirectory 'STTV-rifuni.apk'
+    $apkDirectory = Join-Path $repositoryRoot 'apk\app\build\outputs\sttv-m3e'
+    $apkSource = Join-Path $apkDirectory 'STTV-M3E.apk'
     $apksigner = Join-Path $sdkRoot 'build-tools\35.0.0\apksigner.bat'
     $aapt = Join-Path $sdkRoot 'build-tools\35.0.0\aapt.exe'
 
@@ -52,16 +51,15 @@ try {
 
     $badging = & $aapt 'dump' 'badging' $apkSource
     if ($LASTEXITCODE -ne 0) { throw 'Could not inspect APK metadata.' }
-    if (-not ($badging | Where-Object { $_ -match "^package: name='com\.rifuni\.tv'" })) {
-        throw 'APK package ID does not match com.rifuni.tv.'
+    if (-not ($badging | Where-Object { $_ -match "^package: name='com\.rifuni\.tv\.experimental'" })) {
+        throw 'APK package ID does not match com.rifuni.tv.experimental.'
     }
-    if (-not ($badging | Where-Object { $_ -like "application-label:'SmartTwitchTV Lite'*" })) {
-        throw 'APK display name does not match SmartTwitchTV Lite.'
+    if (-not ($badging | Where-Object { $_ -like "application-label:'STTV Expressive'*" })) {
+        throw 'APK display name does not match STTV Expressive.'
     }
 
-    Copy-Item $apkSource $apkDestination -Force
-    $apkSize = (Get-Item $apkDestination).Length
-    Write-Output "Verified APK: $apkDestination ($apkSize bytes)"
+    $apkSize = (Get-Item $apkSource).Length
+    Write-Output "Verified APK: $apkSource ($apkSize bytes)"
 } finally {
     Pop-Location
 }

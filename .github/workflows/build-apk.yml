@@ -41,27 +41,25 @@ jobs:
         run: node apk/prepare-media.js
 
       - name: Compile debug APK
-        run: ./apk/gradlew --no-daemon -p apk assembleDebug
+        run: ./apk/gradlew --no-daemon -p apk :app:copySttvExpressiveApk
 
       - name: Verify and name APK
         run: |
-          apk='apk/app/build/outputs/apk/debug/app-debug.apk'
-          named_apk='apk/app/build/outputs/apk/debug/STTV-rifuni.apk'
+          apk='apk/app/build/outputs/sttv-m3e/STTV-M3E.apk'
           test -s "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
           badging=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk")
-          grep -Fq "package: name='com.rifuni.tv'" <<< "$badging"
-          grep -Fq "application-label:'SmartTwitchTV Lite'" <<< "$badging"
+          grep -Fq "package: name='com.rifuni.tv.experimental'" <<< "$badging"
+          grep -Fq "application-label:'STTV Expressive'" <<< "$badging"
           unzip -l "$apk" | grep -Fq 'assets/index.html'
           unzip -l "$apk" | grep -Fq 'assets/LICENSE'
           unzip -l "$apk" | grep -Fq 'assets/githubio/js/main.js'
-          cp "$apk" "$named_apk"
-          stat -c 'APK size: %s bytes' "$named_apk"
+          stat -c 'APK size: %s bytes' "$apk"
 
       - name: Upload private workflow artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: STTV-rifuni
-          path: apk/app/build/outputs/apk/debug/STTV-rifuni.apk
+          name: STTV-M3E
+          path: apk/app/build/outputs/sttv-m3e/STTV-M3E.apk
           if-no-files-found: error
           retention-days: 7

@@ -30,7 +30,7 @@ The script runs `npm ci`, prepares the pinned Media3 checkout, and invokes the G
 Output:
 
 ```text
-apk/app/build/outputs/apk/debug/STTV-rifuni.apk
+apk/app/build/outputs/sttv-m3e/STTV-M3E.apk
 ```
 
 The debug APK is installable and uses Android's debug signing identity. Build caches, generated web assets, the Media3 checkout, and APKs are ignored by Git. The root `package-lock.json` is tracked so `npm ci` resolves the same web build dependencies on a clean checkout.
@@ -40,7 +40,7 @@ Equivalent manual commands:
 ```powershell
 npm.cmd 'ci'
 node 'apk/prepare-media.js'
-& '.\apk\gradlew.bat' '-p' '.\apk' 'assembleDebug' '--no-daemon'
+& '.\apk\gradlew.bat' '-p' '.\apk' ':app:copySttvExpressiveApk' '--no-daemon'
 ```
 
 The asset task can also be run explicitly with `npm.cmd run 'prepare:android-assets'` after `npm ci`.

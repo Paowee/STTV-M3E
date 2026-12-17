@@ -108,8 +108,20 @@ function calculateFontSize() {
     Main_innerHTML('vh_class', cssClass);
 }
 
-//Do the calculation and changes on proper events call
-window.addEventListener('resize', calculateFontSizeTizen, false);
+var resizeFrameScheduled = false;
+
+function calculateFontSizeOnResize() {
+    if (resizeFrameScheduled) return;
+
+    resizeFrameScheduled = true;
+    window.requestAnimationFrame(function () {
+        resizeFrameScheduled = false;
+        calculateFontSizeTizen();
+    });
+}
+
+//Coalesce resize bursts into one layout calculation per display frame
+window.addEventListener('resize', calculateFontSizeOnResize, false);
 
 function calculateFontSizeTizen() {
     if (!Main_IsOn_OSInterface) calculateFontSize();

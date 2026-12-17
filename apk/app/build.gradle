@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.rifuni.tv"
+        applicationId "com.rifuni.tv.experimental"
 
         minSdkVersion 21
         targetSdkVersion 35
@@ -121,6 +121,13 @@ if (releaseSigningValues.any { it != null && !it.isEmpty() }) {
 
 tasks.named('preBuild').configure {
     dependsOn(tasks.named('prepareSttvWebAssets'))
+}
+
+tasks.register('copySttvExpressiveApk', Copy) {
+    dependsOn(tasks.named('assembleDebug'))
+    from(layout.buildDirectory.file('outputs/apk/debug/app-debug.apk'))
+    into(layout.buildDirectory.dir('outputs/sttv-m3e'))
+    rename { 'STTV-M3E.apk' }
 }
 
 repositories {
