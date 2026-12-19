@@ -1,5 +1,9 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.382
+
+- Removed the dark backgrounds from both picture-in-picture stream information rows. Text now uses the same shadow as playback statistics.
+
 ## STTV Expressive 3.0.381
 
 - Removed the PayPal and Bitcoin panels and QR codes from About. Kept the license, source and dependency links.

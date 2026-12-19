@@ -497,8 +497,8 @@ button, input, textarea, select { font-family: inherit; }
 #stream_info_game, #stream_live_time, #stream_watching_time, .next_info { color: var(--muted); }
 #stream_live_viewers, #stream_quality { color: var(--accent); }
 /* Keep both pinned and temporary stats legible directly over video. */
-#playsideinfo {
-    right: 1.5vh;
+#playsideinfo { right: 1.5vh; }
+#playsideinfo, #stream_info_pp .div_panel_pp {
     background: transparent;
     text-shadow: 0 0 .12em #000, 0 .08em .16em #000;
 }
@@ -512,13 +512,13 @@ button, input, textarea, select { font-family: inherit; }
 .dialog_multi, .dialog_multi_help { padding: 1.6vh; box-sizing: border-box; }
 .dialog_multi_title { box-sizing: border-box; line-height: 1.16; }
 .stream_info_multi_diag_div { padding: .8%; }
-.multi_dialog_div, .div_panel_pp, .stream_info_multi_div .side_panel_div {
+.multi_dialog_div, .stream_info_multi_div .side_panel_div {
     background: var(--scrim);
     border-color: transparent;
     border-radius: var(--corner);
     transition: background-color var(--snap), border-radius var(--spring);
 }
-.multi_dialog_div.side_panel_div_focused, .div_panel_pp.side_panel_div_focused,
+.multi_dialog_div.side_panel_div_focused,
 .stream_info_multi_div .side_panel_div_focused {
     background: var(--selected);
     border-radius: var(--large);
@@ -526,7 +526,7 @@ button, input, textarea, select { font-family: inherit; }
 }
 .multi_dialog_div .side_panel_new_title, .div_panel_pp .side_panel_new_title,
 .stream_info_multi_div .side_panel_new_title { color: var(--ink); }
-.side_panel_iner_div2_multi_dialog, .side_panel_iner_div2_multi, .side_panel_iner_div2_pp { text-shadow: none; }
+.side_panel_iner_div2_multi_dialog, .side_panel_iner_div2_multi { text-shadow: none; }
 .dialog_multi_help .about_text_title { color: var(--accent); }
 
 /* Chat composition, emote grid and message preview. */
