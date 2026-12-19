@@ -139,12 +139,8 @@ function pt_BRLang() {
     STR_ABOUT_INFO_2 =
         'Este aplicativo não tem afiliação com o Twitch, é um aplicativo feito por um usuário, mas só é possível porque o Twitch fornece todas as API que permite que o aplicativo mostre o conteúdo do Twitch.';
     STR_ABOUT_INFO_2_SOURCE = 'Esta versão do aplicativo é para teste apenas no navegador!';
-    STR_ABOUT_INFO_3 = 'Informações de contato:';
     STR_ABOUT_INFO_4 = 'Este é um aplicativo de código aberto licenciado sob a GNU General Public License v3.0, verifique no GitHub';
     STR_ABOUT_INFO_6 = 'Este aplicativo usa as seguintes dependências:';
-    STR_ABOUT_INFO_18 = 'Suporte para telefones e tablets:';
-    STR_ABOUT_INFO_19 =
-        'Sim, é possível usar este aplicativo em telefones e tablets, mas este aplicativo foi projetado para ser usado principalmente em TVs, o suporte para outros dispositivos é limitado e por isso não é liberado na play store, use o link abaixo para fazer o download APK mais recente e instale manualmente em um telefone ou tablets';
 
     STR_CONTROLS_PLAY_0 = 'ou nos controles da parte inferior do player';
     STR_CONTROLS_PLAY_1 =
@@ -425,12 +421,6 @@ function pt_BRLang() {
     STR_USER_TOP_LABEL = 'Clique em um usuário para ver as opções';
     STR_USER_EXTRAS = 'Usuário: Mudar, adicionar, chave';
     STR_LOW_LATENCY = 'Latência Baixa';
-    STR_LOW_LATENCY_SUMMARY =
-        'Se começar a obter problemas de buffers, desative' +
-        STR_LOW_LATENCY +
-        '<br> Use' +
-        STR_SETTINGS_BUFFER_LIVE +
-        'igual ou menor que 1 para que tenha efeito';
     STR_GAME_SORT = 'Classificação da prévia dos jogos';
     STR_LIVE_FEED_SORT = 'Ordenar o painel lateral ou preview do player';
     STR_LIVE_FEED_SORT_SUMMARY =

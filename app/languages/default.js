@@ -19,11 +19,10 @@
  */
 
 // Bellow here are the all untranslatable string,they are a combination of strings and html code use by pats of the code
-var LINK_COLOR = '#328df5';
+var LINK_COLOR = 'var(--accent)';
 var STR_BR = '<br>';
 var STR_SPACE_HTML = '&nbsp;';
 var STR_SPACE = ' ';
-var STR_ABOUT_EMAIL = 'fglfgl27@gmail.com';
 var STR_DOT = '<i  class="icon-circle class_bold" style="font-size: 50%; vertical-align: middle;"></i>' + '  ';
 var STR_DIV_TITLE = '<div class="about_text_title">';
 var STR_DIV_MIDLE_LEFT = '<div style="text-align: left;">';
@@ -41,14 +40,11 @@ var STR_ABOUT_INFO_HEADER = '';
 var STR_ABOUT_INFO_0 = '';
 var STR_ACCESSIBILITY_WARN_TEXT = '';
 var STR_CONTROLS_PLAY_0 = '';
-var STR_CONTACT;
 var STR_PAYPAL;
-var STR_PIX;
 var STR_BITCOIN;
 var STR_BITCOIN_WALLET = '1DuhCT6L3VfBtFcS8FNfVXgBzE2rwCPx3x';
 var STR_APP_LAG = 'https://tinyurl.com/applag';
 var STR_ABOUT_INFO_5 = 'https://github.com/fgl27/SmartTwitchTV';
-var STR_ABOUT_INFO_20 = 'https://github.com/fgl27/SmartTwitchTV/releases';
 
 // This function is called after the main language is loaded, the above are initialized empty so it doesn't cause loading exceptions
 function DefaultLang() {
@@ -186,19 +182,19 @@ function DefaultLang() {
     STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
     STR_GOBACK = STR_GOBACK_START;
     STR_PAYPAL =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
         Main_GetAppImageUrl('paypal.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png') +
         '">' +
         STR_SPACE_HTML +
         STR_PAYPAL_SUMMARY +
         STR_BR +
         STR_SPACE_HTML +
-        '<img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+        '<img class="about_qr" alt="" src="' +
         Main_GetAppImageUrl('donoqr.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png') +
         '">' +
         '<div style="display: inline-block; color: ' +
         LINK_COLOR +
-        ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
+        ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
         STR_SPACE_HTML +
         STR_SPACE_HTML +
         DefaultMakeLink('http://tiny.cc/donatetofgl27') +
@@ -206,7 +202,7 @@ function DefaultLang() {
         '</div></div></div>';
 
     STR_BITCOIN =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
+        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
         Main_GetAppImageUrl('bitcoin.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png') +
         '">' +
         STR_SPACE_HTML +
@@ -215,118 +211,28 @@ function DefaultLang() {
         STR_SPACE_HTML +
         '<div style="display: inline-block; color: ' +
         LINK_COLOR +
-        ';font-size: 2.7vh;text-align: center; font-family: Roboto;">' +
+        ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
         STR_BITCOIN_WALLET +
         STR_SPACE_HTML +
-        '</div><img style="vertical-align: middle; display: inline-block; width: 10.5%;" alt="" src="' +
+        '</div><img class="about_qr" alt="" src="' +
         Main_GetAppImageUrl('chart.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png') +
         '"></div></div>';
 
-    STR_PIX =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block; font-size: 120%;">' +
-        'Pix donations key (For Brazilians only)' +
-        STR_BR +
-        '<div style="display: inline-block; color: ' +
-        LINK_COLOR +
-        ';font-size: 2vh;text-align: center; font-family: Roboto;">' +
-        DefaultMakeLink(STR_ABOUT_EMAIL, 'mailto:') +
-        '</div></div></div>';
-
     STR_CONTROLS_PLAY_0 =
-        STR_DIV_MIDLE_LEFT +
-        STR_DOT +
-        STR_CONTROLS_PLAY_4 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_1 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_2 +
-        STR_BR +
-        '</div>' +
-        STR_DIV_MIDLE_LEFT +
-        STR_DOT +
-        STR_CONTROLS_PLAY_3 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MEDIA_FF +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_5 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_6 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_13 +
-        STR_BR +
-        STR_DIV_TITLE +
-        STR_CHAT +
-        '</div>' +
-        STR_DIV_MIDLE_LEFT +
-        STR_DOT +
-        STR_CONTROLS_PLAY_7 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_14 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_8 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_9 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_10 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_PLAY_11 +
-        STR_BR +
-        STR_DIV_TITLE +
-        STR_PICTURE_PICTURE +
-        '</div>' +
-        STR_DIV_MIDLE_LEFT +
-        STR_DOT +
-        STR_PICTURE_CONTROLS13 +
-        STR_BR +
-        STR_DOT +
-        STR_MAIN_MULTI_BIG +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS1 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS12 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS2 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS4 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS5 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS6 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS11 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS7 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS3 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS8 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS9 +
-        STR_BR +
-        STR_DOT +
-        STR_PICTURE_CONTROLS10;
+        DefaultControlGroup(STR_PLAYER, [
+            STR_CONTROLS_PLAY_4, STR_CONTROLS_PLAY_1, STR_CONTROLS_PLAY_2, STR_CONTROLS_PLAY_3,
+            STR_CONTROLS_MEDIA_FF, STR_CONTROLS_PLAY_5, STR_CONTROLS_PLAY_6, STR_CONTROLS_PLAY_13
+        ]) +
+        DefaultControlGroup(STR_CHAT, [
+            STR_CONTROLS_PLAY_7, STR_CONTROLS_PLAY_14, STR_CONTROLS_PLAY_8, STR_CONTROLS_PLAY_9,
+            STR_CONTROLS_PLAY_10, STR_CONTROLS_PLAY_11
+        ]) +
+        DefaultControlGroup(STR_PICTURE_PICTURE, [
+            STR_PICTURE_CONTROLS13, STR_MAIN_MULTI_BIG, STR_PICTURE_CONTROLS1, STR_PICTURE_CONTROLS12,
+            STR_PICTURE_CONTROLS2, STR_PICTURE_CONTROLS4, STR_PICTURE_CONTROLS5, STR_PICTURE_CONTROLS6,
+            STR_PICTURE_CONTROLS11, STR_PICTURE_CONTROLS7, STR_PICTURE_CONTROLS3, STR_PICTURE_CONTROLS8,
+            STR_PICTURE_CONTROLS9, STR_PICTURE_CONTROLS10
+        ]);
 
     STR_CONTROLS_MULTI =
         STR_DIV_TITLE +
@@ -356,47 +262,12 @@ function DefaultLang() {
         STR_CONTROLS_MULTI_6 +
         '</div>';
 
-    STR_CONTROLS_MAIN_0 =
-        STR_DIV_TITLE +
-        STR_CONTROLS +
-        '</div>' +
-        STR_DIV_MIDLE_LEFT +
-        STR_DOT +
-        STR_SIDE_PANEL +
-        STR_BR +
-        STR_DOT +
-        STR_USER_LIVE +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_2 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_3 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_4 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_5 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_6 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_10 +
-        STR_BR +
-        STR_DOT +
-        STR_CONTROLS_MAIN_14 +
-        STR_BR +
-        '</div>' +
-        STR_DIV_TITLE +
-        STR_PLAYER +
-        '</div>' +
-        STR_CONTROLS_PLAY_0 +
-        STR_BR +
-        STR_DIV_TITLE +
-        STR_CLOSE_THIS +
-        '</div>';
+    STR_CONTROLS_MAIN_0 = DefaultControls(
+        DefaultControlGroup(STR_CONTROLS, [
+            STR_SIDE_PANEL, STR_USER_LIVE, STR_CONTROLS_MAIN_2, STR_CONTROLS_MAIN_3, STR_CONTROLS_MAIN_4,
+            STR_CONTROLS_MAIN_5, STR_CONTROLS_MAIN_6, STR_CONTROLS_MAIN_10, STR_CONTROLS_MAIN_14
+        ]) + STR_CONTROLS_PLAY_0
+    );
 
     STR_BACKUP_ACCOUNT_MAIN_0 =
         '<div id="backup_container">' + //mouse click outside to close this
@@ -414,7 +285,7 @@ function DefaultLang() {
         STR_CLOSE_THIS +
         '</div></div>';
 
-    STR_CONTROLS_PLAYER_0 = STR_DIV_TITLE + STR_CONTROLS + '</div>' + STR_CONTROLS_PLAY_0 + STR_BR + STR_DIV_TITLE + STR_CLOSE_THIS + '</div>';
+    STR_CONTROLS_PLAYER_0 = DefaultControls(STR_CONTROLS_PLAY_0);
 
     STR_ACCESSIBILITY_WARN_TEXT =
         STR_DIV_TITLE +
@@ -438,23 +309,7 @@ function DefaultLang() {
         STR_CLOSE_THIS +
         '</div>';
 
-    STR_CONTACT =
-        STR_DIV_TITLE +
-        STR_ABOUT_INFO_3 +
-        '</div>' +
-        STR_DIV_LINK +
-        DefaultMakeLink(STR_ABOUT_EMAIL, 'mailto:') +
-        '</div>' +
-        STR_BR +
-        STR_BR +
-        STR_DIV_LINK +
-        DefaultMakeLink(STR_ABOUT_INFO_5 + '/issues') +
-        '</div>' +
-        OPEN_NEW_ISSUE +
-        STR_BR +
-        STR_BR;
-
-    STR_ABOUT_INFO_HEADER = STR_DIV_TITLE + STR_TWITCH_TV + '</div></div>';
+    STR_ABOUT_INFO_HEADER = STR_DIV_TITLE + STR_TWITCH_TV + '</div>';
     STR_ABOUT_INFO_0 =
         STR_BR +
         STR_BR +
@@ -462,20 +317,10 @@ function DefaultLang() {
         STR_BR +
         STR_ABOUT_INFO_2 +
         (Main_IsOn_OSInterface ? '' : STR_BR + STR_RED_DIV + STR_ABOUT_INFO_2_SOURCE + '</div>') +
-        STR_CONTACT +
+        '<div class="about_support">' +
         STR_PAYPAL +
         STR_BITCOIN +
-        STR_BR +
-        STR_DIV_TITLE +
-        STR_ABOUT_INFO_18 +
-        '</div>' +
-        STR_ABOUT_INFO_19 +
-        STR_BR +
-        STR_DIV_LINK +
-        DefaultMakeLink(STR_ABOUT_INFO_20) +
-        '</div>' +
-        STR_BR +
-        STR_BR +
+        '</div><div class="about_credits">' +
         STR_ABOUT_INFO_4 +
         STR_BR +
         STR_DIV_LINK +
@@ -488,12 +333,10 @@ function DefaultLang() {
         '</div>' +
         STR_DIV_LINK +
         DefaultMakeLink('https://tinyurl.com/sttvdependency') +
-        '</div>' +
-        STR_BR +
-        STR_BR +
+        '</div></div>' +
         STR_DIV_TITLE +
         STR_CLOSE_THIS +
-        '</div></div>';
+        '</div>';
 
     STR_NOKUSER_WARNING = STR_NOKUSER_WARN + STR_NOKEY_GENERAL_WARN;
 
@@ -516,6 +359,14 @@ function DefaultLang() {
     SEEK_PREVIEW_ARRAY = [STR_DISABLED, SEEK_PREVIEW_SINGLE, SEEK_PREVIEW_CAROUSEL];
 
     STR_PLAYER_EXTRA_CODEC_SUMMARY_EXTRA3 = STR_PLAYER_EXTRA_CODEC_SUMMARY_EXTRA3 + STR_BLOCKED_CODEC;
+}
+
+function DefaultControlGroup(title, items) {
+    return STR_DIV_TITLE + title + '</div><ul><li>' + items.join('</li><li>') + '</li></ul>';
+}
+
+function DefaultControls(groups) {
+    return '<div class="controls_list">' + groups + '</div><div class="controls_footer">↑ ↓ &nbsp; ' + STR_CLOSE_THIS + '</div>';
 }
 
 function DefaultReplaceLink(link, string, center) {

@@ -42,8 +42,8 @@ function verifyHtmlAssets(relativePath) {
     }
 }
 
-function verifyCssFonts() {
-    const cssPath = path.join(outputDirectory, 'githubio', 'css', 'icons.min.css');
+function verifyCssFonts(file) {
+    const cssPath = path.join(outputDirectory, 'githubio', 'css', file);
     const css = fs.readFileSync(cssPath, 'utf8');
     const references = css.matchAll(/url\(["']?([^"')]+)["']?\)/g);
 
@@ -86,6 +86,10 @@ copyFile('release/githubio/js/Extrapage.js', 'githubio/js/Extrapage.js');
 copyFile('release/githubio/css/icons.min.css', 'githubio/css/icons.min.css');
 copyFile('app/styles/sttv-m3e.css', 'githubio/css/sttv-m3e.css');
 
+for (const asset of ['GoogleSansFlex-Text.ttf', 'GoogleSansFlex-Rounded.woff2', 'GoogleSansFlex-OFL.txt']) {
+    copyFile('app/styles/fonts/' + asset, 'githubio/css/fonts/' + asset);
+}
+
 // Package the local WOFF2 faces and their WOFF fallbacks, without unused export formats.
 for (const font of ['Roboto-Regular', 'Roboto-Bold', 'icons']) {
     for (const extension of ['woff2', 'woff']) {
@@ -106,7 +110,8 @@ copyGeneratedResource('release/githubio/images/add_user.png', 'sttv_launcher_add
 
 verifyHtmlAssets('index.html');
 verifyHtmlAssets('extrapageindex.html');
-verifyCssFonts();
+verifyCssFonts('icons.min.css');
+verifyCssFonts('sttv-m3e.css');
 
 const telemetryScriptPattern = /firebase-app\.js|firebase-analytics\.js|googletagmanager\.com\/gtag/i;
 for (const htmlFile of ['index.html', 'extrapageindex.html']) {

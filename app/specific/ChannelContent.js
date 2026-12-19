@@ -737,7 +737,7 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
 function ChannelContent_LoadPreviewWarn(ErrorText, time) {
     Play_CheckIfIsLiveCleanEnd();
     Main_RemoveClass(Main_ChannelContent + ChannelContent_Ids[0], 'opacity_zero');
-    Main_showWarningDialog(ErrorText, time);
+    Main_showWarningDialog(ErrorText, time, false, 'error');
 }
 
 function ChannelContent_RestoreThumb(play_data) {

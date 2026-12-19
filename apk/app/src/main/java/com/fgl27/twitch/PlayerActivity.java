@@ -170,6 +170,8 @@ public class PlayerActivity extends Activity {
     private volatile boolean PingMonitoringEnabled;
     private boolean pingWarningShowing;
     private long StartupStartElapsedRealtime;
+    // Keep the bridge alive for the whole local page, including stop/resume during launch.
+    private final WebAppInterface mainBridge = new WebAppInterface(this);
     private boolean StartupLocalHtmlStarted;
     private boolean StartupLocalHtmlLoaded;
     private boolean warningShowing = false;
@@ -1277,6 +1279,7 @@ public class PlayerActivity extends Activity {
 
     private void ShowWarningText(String text) {
         TextView warning = findViewById(R.id.warning);
+        warning.setTypeface(Tools.notificationFont(this));
         warning.setText(text);
         warning.setVisibility(View.VISIBLE);
         warningShowing = true;
@@ -1515,7 +1518,7 @@ public class PlayerActivity extends Activity {
             mWebView.loadUrl("javascript:smartTwitchTV.Main_onNewIntent(Android.GetIntentObj())");
         } else {
             RefreshChannel(intent.getIntExtra(Constants.CHANNEL_TYPE, 0), false, this);
-            mWebView.loadUrl("javascript:smartTwitchTV.Main_CheckResume()");
+            mWebView.loadUrl("javascript:window.smartTwitchTV && smartTwitchTV.Main_CheckResume()");
         }
     }
 
@@ -1569,7 +1572,7 @@ public class PlayerActivity extends Activity {
             StartPing();
 
             if (!skipResumeJS) {
-                mWebView.loadUrl("javascript:smartTwitchTV.Main_CheckResume()");
+                mWebView.loadUrl("javascript:window.smartTwitchTV && smartTwitchTV.Main_CheckResume()");
             }
         }
     }
@@ -1648,7 +1651,7 @@ public class PlayerActivity extends Activity {
 
         //Prevent java timeout and related on background
         if (mWebView != null && AlreadyStarted) {
-            mWebView.loadUrl("javascript:smartTwitchTV.Main_CheckStop()");
+            mWebView.loadUrl("javascript:window.smartTwitchTV && smartTwitchTV.Main_CheckStop()");
         }
 
         //Clear activity notification check and start background service if enable
@@ -1908,7 +1911,7 @@ public class PlayerActivity extends Activity {
 
             AppUrl = Constants.PageUrl;
             isAppUrlPageUrl = true;
-            view.addJavascriptInterface(new WebAppInterface(this), "Android");
+            view.addJavascriptInterface(mainBridge, "Android");
             view.loadUrl(localUri.build().toString());
             return true;
         }
@@ -1955,7 +1958,7 @@ public class PlayerActivity extends Activity {
         websettings.setCacheMode(WebSettings.LOAD_DEFAULT);
         clearWebViewCacheIfAppVersionChanged();
 
-        mWebView.addJavascriptInterface(new WebAppInterface(this), "Android");
+        mWebView.addJavascriptInterface(mainBridge, "Android");
 
         //When we request a full url change on authentication key request
         //prevent open it on a external browser
@@ -1976,7 +1979,6 @@ public class PlayerActivity extends Activity {
                 @Override
                 public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                     if (isAppAssetsUrl(Uri.parse(url))) {
-                        view.addJavascriptInterface(new WebAppInterface(PlayerActivity.this), "Android");
                         if (!StartupLocalHtmlStarted) {
                             StartupLocalHtmlStarted = true;
                             logStartup("local_html_load_started");

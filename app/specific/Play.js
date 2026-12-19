@@ -872,7 +872,7 @@ function Play_loadDataErrorFinish(error_410, Isforbiden) {
         Main_removeEventListener('keydown', Play_handleKeyDown);
         Main_addEventListener('keydown', Play_EndUpclearCalback);
 
-        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000);
+        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'error');
 
         Play_RestorePlayDataValues();
         Main_values.Play_WasPlaying = 0;
@@ -896,7 +896,7 @@ function Play_OlddataSet() {
 
 function Play_ForbiddenLive() {
     Play_HideBufferDialog();
-    Play_showWarningMiddleDialog(STR_FORBIDDEN, 3000);
+    Play_showWarningMiddleDialog(STR_FORBIDDEN, 3000, false, 'error');
 
     Main_setTimeout(function () {
         if (Play_isOn) Play_EndErrorStart();
@@ -1244,14 +1244,14 @@ function Play_PlayerCheck(mwhocall, errorCode) {
         OSInterface_SetQuality(-1);
         OSInterface_RestartPlayer(1, 0, 0);
         Play_qualityDisplay(Play_getQualitiesCount, 0, Play_SetHtmlQuality, Play_controls[Play_controlsQuality]);
-        Play_showWarningMiddleDialog(STR_PLAYER_LAG + Play_GetErrorCode(errorCode), 2000);
+        Play_showWarningMiddleDialog(STR_PLAYER_LAG + Play_GetErrorCode(errorCode), 2000, false, 'error');
     } else if (mwhocall === 2) {
         PlayVod_quality = 'Auto';
         PlayVod_qualityPlaying = PlayVod_quality;
         OSInterface_SetQuality(-1);
         OSInterface_RestartPlayer(2, OSInterface_gettime(), 0);
         Play_qualityDisplay(PlayVod_getQualitiesCount, 0, PlayVod_SetHtmlQuality, Play_controls[Play_controlsQuality]);
-        Play_showWarningMiddleDialog(STR_PLAYER_LAG + Play_GetErrorCode(errorCode), 2000);
+        Play_showWarningMiddleDialog(STR_PLAYER_LAG + Play_GetErrorCode(errorCode), 2000, false, 'error');
     } else if (mwhocall === 3) {
         if (!navigator.onLine) Play_EndStart(false, mwhocall);
         else if (PlayClip_qualityIndex < PlayClip_getQualitiesCount() - 1) {
@@ -1259,7 +1259,7 @@ function Play_PlayerCheck(mwhocall, errorCode) {
             Play_qualityDisplay(PlayClip_getQualitiesCount, PlayClip_qualityIndex, PlayClip_SetHtmlQuality, Play_controls[Play_controlsQuality]);
             PlayClip_qualityChanged();
 
-            Play_showWarningMiddleDialog(STR_PLAYER_SOURCE + Play_GetErrorCode(errorCode), 2000);
+            Play_showWarningMiddleDialog(STR_PLAYER_SOURCE + Play_GetErrorCode(errorCode), 2000, false, 'error');
         } else Play_EndStart(false, 3);
     }
 }
@@ -1443,8 +1443,8 @@ function Play_HideBufferDialog() {
 }
 
 var Play_showWarningDialogId;
-function Play_showWarningDialog(text, timeout) {
-    Main_innerHTMLWithEle(Play_dialog_warning_play_text, text);
+function Play_showWarningDialog(text, timeout, tone) {
+    Main_SetNotice(Play_dialog_warning_play_text, text, tone);
     Main_ShowElementWithEle(Play_dialog_warning_play);
 
     if (timeout) {
@@ -1468,8 +1468,8 @@ function Play_WarningDialogVisible() {
 }
 
 var Play_showWarningMiddleDialogId;
-function Play_showWarningMiddleDialog(text, timeout, IsLiveWarning) {
-    Main_innerHTMLWithEle(Play_dialog_warning_play_middle_text, text);
+function Play_showWarningMiddleDialog(text, timeout, IsLiveWarning, tone) {
+    Main_SetNotice(Play_dialog_warning_play_middle_text, text, tone);
     Play_dialog_warning_play_middle.style.width = '';
 
     if (UserLiveFeed_isPreviewShowing()) {
@@ -1978,7 +1978,7 @@ function Play_PannelEndStart(PlayVodClip, fail_type, errorCode) {
     //Stop all players to make sure no more end call happen
     if (Main_IsOn_OSInterface && fail_type) {
         OSInterface_stopVideo();
-        Play_showWarningDialog((fail_type === 1 ? STR_PLAYER_ERROR : STR_PLAYER_LAG_ERRO) + Play_GetErrorCode(errorCode), 2000);
+        Play_showWarningDialog((fail_type === 1 ? STR_PLAYER_ERROR : STR_PLAYER_LAG_ERRO) + Play_GetErrorCode(errorCode), 2000, 'error');
     }
 
     Main_setTimeout(
@@ -2010,7 +2010,7 @@ function Play_PlayEndStart(PlayVodClip) {
 function Play_EndErrorStart(error_410) {
     if (error_410) {
         Play_IsWarning = true;
-        Play_showWarningDialog(STR_410_ERROR);
+        Play_showWarningDialog(STR_410_ERROR, 0, 'error');
     }
 
     Play_SetControlsVisibility('ShowInStay');
@@ -2048,7 +2048,7 @@ function Play_UpdateDurationDiv(duration) {
 function Play_CloseBigAndSwich(error_410) {
     Play_HideBufferDialog();
 
-    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2500);
+    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2500, false, 'error');
 
     if (PlayExtra_data.data.length > 0) {
         if (Main_IsOn_OSInterface) OSInterface_mSwitchPlayer();
@@ -2110,7 +2110,7 @@ function Play_OpenFeed(keyfun) {
 
     if (UserLiveFeed_FeedPosX >= UserLiveFeedobj_UserVodPos) {
         if (Play_MultiEnable || PlayExtra_PicturePicture) {
-            Play_showWarningMiddleDialog(STR_PP_VOD_ERROR, 2500);
+            Play_showWarningMiddleDialog(STR_PP_VOD_ERROR, 2500, false, 'error');
             return;
         }
 

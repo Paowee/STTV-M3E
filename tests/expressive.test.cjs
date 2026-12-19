@@ -70,3 +70,88 @@ test('drawer focus follows the D-pad independently of the current screen', () =>
     context.Sidepannel_UnSetTopOpacity();
     assert.equal(classes.size, 0);
 });
+
+test('rounding follows the existing image preference', () => {
+    let enabled = 1;
+    const seen = [];
+    const update = load('Settings.js', 'Settings_UpdateRoundImages', {
+        Settings_Obj_default: key => key === 'round_images' && enabled,
+        document: {documentElement: {classList: {toggle: (name, on) => seen.push([name, on])}}}
+    });
+    update();
+    enabled = 0;
+    update();
+    assert.deepEqual(seen, [['rounded-avatars', true], ['rounded-avatars', false]]);
+});
+
+test('a reused status overlay resets its tone on each message', () => {
+    const element = {setAttribute(name, value) { this[name] = value; }};
+    const show = load('Main.js', 'Main_SetNotice', {Main_innerHTMLWithEle: (el, text) => { el.text = text; }});
+    for (const tone of ['error', 'success', 'warning', undefined]) {
+        show(element, 'status', tone);
+        assert.equal(element['data-tone'], tone || 'info');
+        assert.equal(element.text, 'status');
+    }
+});
+
+test('custom color preview uses the actual focus outline and watched color', () => {
+    let css;
+    const preview = load('SettingsColor.js', 'SettingsColor_SetAnimationStyleTest', {
+        Main_innerHTML: (id, style) => { css = style; }
+    });
+    preview(['#222', '#fff', '#cba', '#fea']);
+    assert.match(css, /--card-ring:#cba;/);
+    assert.match(css, /vod_watched_test\{background:#fea/);
+});
+
+test('About keeps license and dependency links in every shipped language', () => {
+    const dir = path.join(__dirname, '../app/languages');
+    const read = name => fs.readFileSync(path.join(dir, name + '.js'), 'utf8');
+    for (const file of fs.readdirSync(dir).filter(name => /^[a-z]{2}_[A-Z]{2}\.js$/.test(name))) {
+        const language = file.slice(0, -3);
+        const context = vm.createContext({Main_IsOn_OSInterface: true, Main_GetAppImageUrl: name => name});
+        for (const name of new Set(['0_Strings', 'default', 'en_US', language])) {
+            vm.runInContext(read(name), context, {filename: name});
+        }
+        context.en_USLang();
+        if (language !== 'en_US') context[language + 'Lang']();
+        context.DefaultLang();
+        assert.match(context.STR_ABOUT_INFO_0, /github.com\/fgl27\/SmartTwitchTV/);
+        assert.match(context.STR_ABOUT_INFO_0, /sttvdependency/);
+        assert.doesNotMatch(context.STR_ABOUT_INFO_0, /mailto:|\/issues|\/releases|undefined/);
+    }
+});
+
+test('Controls help scrolls in both directions with short and page steps', () => {
+    const list = {clientHeight: 400, scrollTop: 0};
+    const move = load('Main.js', 'Main_ScrollControls', {
+        KEY_UP: 38, KEY_DOWN: 40, KEY_PG_UP: 33, KEY_PG_DOWN: 34,
+        Main_getElementById: () => ({querySelector: () => list})
+    });
+    move('dialog_controls', 40);
+    const shortStep = list.scrollTop;
+    assert.ok(shortStep > 0);
+    move('dialog_controls', 38);
+    assert.equal(list.scrollTop, 0);
+    move('dialog_controls_player', 34);
+    assert.ok(list.scrollTop > shortStep && list.scrollTop < list.clientHeight);
+    move('dialog_controls_player', 33);
+    assert.equal(list.scrollTop, 0);
+});
+
+test('empty player responses complete the matching request once without a retry', () => {
+    const calls = [];
+    const context = {
+        PlayHLS_ParseResponse: load('PlayHLS.js', 'PlayHLS_ParseResponse'),
+        PlayHLS_RequestFailed: load('PlayHLS.js', 'PlayHLS_RequestFailed'),
+        done: (result, x, y) => calls.push([JSON.parse(result).status, JSON.parse(result).checkResult, x, y])
+    };
+    for (const name of ['PlayHLS_GetTokenResult', 'PlayHLS_PlayListUrlResult']) {
+        const receive = load('PlayHLS.js', name, context);
+        for (const data of [null, 'null', '', 'bad json']) {
+            calls.length = 0;
+            receive(data, 17, '1', '0', 'sample', '0', '2', 'done');
+            assert.deepEqual(calls, [[0, 17, 2, 17]]);
+        }
+    }
+});

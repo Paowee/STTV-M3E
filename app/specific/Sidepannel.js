@@ -370,14 +370,10 @@ function Sidepannel_partnerIcon(name, partner, isrerun) {
         (partner
             ? '<img id="feed_thumb_partnerimg" class="partnericon_img" alt="" src="' + IMG_PARTNER + '">' + STR_SPACE_HTML + STR_SPACE_HTML
             : '') +
-        '<div id="feed_thumb_partnertext" class="partnericon_text" style="background: #' +
-        (isrerun ? 'FFFFFF; color: #000000;' : 'E21212;') +
+        '<div id="feed_thumb_partnertext" class="partnericon_text ' +
+        (isrerun ? 'badge_idle' : 'badge_live') +
         '">' +
-        STR_SPACE_HTML +
-        STR_SPACE_HTML +
         (isrerun ? STR_RERUN : STR_LIVE) +
-        STR_SPACE_HTML +
-        STR_SPACE_HTML +
         '</div>'
     );
 }

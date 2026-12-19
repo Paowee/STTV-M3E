@@ -181,7 +181,7 @@ function Password_KeyEnter() {
 }
 
 function Password_showWarning(warning, time) {
-    Main_showWarningDialog(warning);
+    Main_showWarningDialog(warning, 0, false, warning === STR_PASS_MATURE_ENABLED ? 'success' : 'warning');
 
     Main_setTimeout(function () {
         Main_HideWarningDialog();

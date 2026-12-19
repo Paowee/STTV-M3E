@@ -462,25 +462,14 @@ function Play_partnerIcon(name, partner, live_vod_clip, lang, rerun) {
         if (rerun) text = STR_RERUN;
         else if (isStay) text = STR_CH_IS_OFFLINE;
 
-        div +=
-            STR_SPACE_HTML +
-            STR_SPACE_HTML +
-            '<div class="partnericon_text" style="background: #' +
-            (rerun || isStay ? 'FFFFFF; color: #000000;' : 'E21212;') +
-            '">' +
-            STR_SPACE_HTML +
-            STR_SPACE_HTML +
-            text +
-            STR_SPACE_HTML +
-            STR_SPACE_HTML +
-            '</div>';
+        div += '<div class="partnericon_text ' + (rerun || isStay ? 'badge_idle' : 'badge_live') + '">' + text + '</div>';
     } else if (live_vod_clip === 1) {
-        div += STR_SPACE_HTML + STR_SPACE_HTML + '<div class="partnericon_text" style="background: #00a94b">&nbsp;&nbsp;VOD&nbsp;&nbsp;</div>';
+        div += '<div class="partnericon_text badge_vod">VOD</div>';
     } else {
-        div += STR_SPACE_HTML + STR_SPACE_HTML + '<div class="partnericon_text" style="background: #F05700">&nbsp;&nbsp;CLIP&nbsp;&nbsp;</div>';
+        div += '<div class="partnericon_text badge_clip">CLIP</div>';
     }
 
-    return div + '<div class="lang_text">' + STR_SPACE_HTML + STR_SPACE_HTML + lang + '</div>';
+    return div + (lang ? '<div class="lang_text">' + lang + '</div>' : '');
 }
 
 function Play_IconsResetFocus() {
@@ -710,7 +699,7 @@ function Play_EndDialogPressed(PlayVodClip) {
         if (PlayVodClip === 2) {
             if (!PlayVod_qualities.length) {
                 canHide = false;
-                Play_showWarningDialog(STR_CLIP_FAIL, 2000);
+                Play_showWarningDialog(STR_CLIP_FAIL, 2000, 'error');
             } else {
                 PlayVod_replay = true;
                 PlayVod_Start();
@@ -721,7 +710,7 @@ function Play_EndDialogPressed(PlayVodClip) {
         } else if (PlayVodClip === 3) {
             if (!PlayClip_qualities.length) {
                 canHide = false;
-                Play_showWarningDialog(STR_CLIP_FAIL, 2000);
+                Play_showWarningDialog(STR_CLIP_FAIL, 2000, 'error');
             } else {
                 PlayClip_replayOrNext = true;
                 PlayClip_replay = true;
@@ -1114,7 +1103,7 @@ function Play_OpenGame(PlayVodClip) {
     if (Play_data.data[3] === '') {
         Play_clearHidePanel();
         Play_IsWarning = true;
-        Play_showWarningDialog(STR_NO_GAME, 2000);
+        Play_showWarningDialog(STR_NO_GAME, 2000, 'warning');
         return;
     }
 
@@ -1222,7 +1211,7 @@ function Play_FollowUnfollow() {
         if (AddCode_IsFollowing) AddCode_UnFollow();
         else AddCode_Follow();
     } else {
-        Play_showWarningMiddleDialog(STR_NOKEY_WARN, 2000);
+        Play_showWarningMiddleDialog(STR_NOKEY_WARN, 2000, false, 'warning');
         Play_IsWarning = true;
     }
 }
@@ -2326,7 +2315,7 @@ function Play_MakeControls() {
             if (Main_IsOn_OSInterface) {
                 OSInterface_OpenExternal(Play_ExternalUrls[Play_controls[this.position].defaultValue]);
             } else {
-                Play_showWarningMiddleDialog(STR_NOT_SUPPORT_BROWSER, 2000);
+                Play_showWarningMiddleDialog(STR_NOT_SUPPORT_BROWSER, 2000, false, 'warning');
                 return;
             }
 
@@ -2372,7 +2361,7 @@ function Play_MakeControls() {
             if (rewindId) {
                 Main_values.ChannelVod_vodId = rewindId;
             } else {
-                Play_showWarningMiddleDialog(STR_OPEN_REWIND_FAIL, 3000);
+                Play_showWarningMiddleDialog(STR_OPEN_REWIND_FAIL, 3000, false, 'error');
                 return;
             }
 
@@ -2656,8 +2645,6 @@ function Play_MakeControls() {
                 }
             }
 
-            if (Play_LowLatency) Play_showWarningMiddleDialog(STR_LOW_LATENCY_SUMMARY, 3000);
-
             Main_setItem('Play_LowLatency', Play_LowLatency);
             Play_ResetLowlatency();
             Play_ResetPanel(PlayVodClip);
@@ -2736,7 +2723,7 @@ function Play_MakeControls() {
             if (!Main_IsOn_OSInterface || Play_StayDialogVisible()) return;
 
             if (Play_MaxInstances < 4) {
-                Play_showWarningMiddleDialog(STR_4_WAY_MULTI_INSTANCES.replace('%x', Play_MaxInstances) + STR_4_WAY_MULTI, 3000);
+                Play_showWarningMiddleDialog(STR_4_WAY_MULTI_INSTANCES.replace('%x', Play_MaxInstances) + STR_4_WAY_MULTI, 3000, false, 'warning');
                 return;
             }
 
@@ -2959,7 +2946,7 @@ function Play_MakeControls() {
                 Play_showWarningMiddleDialog(STR_CHAT_DISABLE, 1500);
                 return;
             } else if (!AddUser_UserIsSet() || !AddUser_UsernameArray[0].access_token) {
-                Play_showWarningMiddleDialog(STR_NOKEY_CHAT_WARN, 1500);
+                Play_showWarningMiddleDialog(STR_NOKEY_CHAT_WARN, 1500, false, 'warning');
                 return;
             }
 
@@ -4600,7 +4587,7 @@ function Play_SetUserHeader() {
 
 function Play_preventVodOnPP() {
     if (UserLiveFeed_FeedPosX >= UserLiveFeedobj_UserVodPos) {
-        Play_showWarningMiddleDialog(STR_PP_VOD_ERROR, 1500);
+        Play_showWarningMiddleDialog(STR_PP_VOD_ERROR, 1500, false, 'error');
 
         return false;
     }
@@ -4638,6 +4625,7 @@ function Play_showControlsDialog(removeEventListener) {
     Main_removeEventListener('keydown', removeEventListener);
     Main_addEventListener('keydown', Play_handleKeyControls);
     Main_ShowElement('dialog_controls_player');
+    Main_getElementById('dialog_controls_player').querySelector('.controls_list').scrollTop = 0;
     Main_EventScreen('Controls_Player');
 }
 
@@ -4655,6 +4643,12 @@ function Play_handleKeyControls(event) {
     //Main_Log('Screens_handleKeyControls ' + event.keyCode);
 
     switch (event.keyCode) {
+        case KEY_UP:
+        case KEY_DOWN:
+        case KEY_PG_UP:
+        case KEY_PG_DOWN:
+            Main_ScrollControls('dialog_controls_player', event.keyCode);
+            break;
         case KEY_ENTER:
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:

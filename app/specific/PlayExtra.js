@@ -29,7 +29,7 @@ function PlayExtra_KeyEnter() {
     PlayExtra_clear = true;
 
     if (Play_MaxInstances < 2) {
-        Play_showWarningMiddleDialog(STR_4_WAY_MULTI_INSTANCES.replace('%x', Play_MaxInstances) + STR_PP_MODO, 3000);
+        Play_showWarningMiddleDialog(STR_4_WAY_MULTI_INSTANCES.replace('%x', Play_MaxInstances) + STR_PP_MODO, 3000, false, 'warning');
 
         return;
     }
@@ -178,7 +178,7 @@ function PlayExtra_SavePlayData() {
 }
 
 function PlayExtra_RestorePlayData() {
-    Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000);
+    Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'warning');
 
     PlayExtra_data = JSON.parse(JSON.stringify(PlayExtra_Save_data));
     PlayExtra_Save_data = JSON.parse(JSON.stringify(Play_data_base));
@@ -236,7 +236,7 @@ function PlayExtra_End(doSwitch, fail_type) {
     // Called only by JAVA
 
     if (!fail_type && Settings_value.open_host.defaultValue) {
-        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE + STR_CHECK_HOST, 2000);
+        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE + STR_CHECK_HOST, 2000, false, 'warning');
 
         PlayExtra_End_success(doSwitch ? 1 : 0);
     } else PlayExtra_End_success(doSwitch, fail_type);
@@ -255,7 +255,7 @@ function PlayExtra_End_success(doSwitch, fail_type, errorCode) {
         PlayExtra_SwitchPlayer();
     }
 
-    Play_showWarningMiddleDialog(reason + Play_GetErrorCode(errorCode), 2500 + (fail_type ? 2500 : 0));
+    Play_showWarningMiddleDialog(reason + Play_GetErrorCode(errorCode), 2500 + (fail_type ? 2500 : 0), false, 'error');
 
     Play_CloseSmall();
 }

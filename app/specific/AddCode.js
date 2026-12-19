@@ -170,7 +170,7 @@ function AddCode_validateTokenSuccess(resultObj, position) {
         Main_SaveValues();
 
         Main_setTimeout(function () {
-            Main_showWarningDialog(STR_USER_TOKEN_ERROR, 5000);
+            Main_showWarningDialog(STR_USER_TOKEN_ERROR, 5000, false, 'error');
         }, 3500);
     }
 }

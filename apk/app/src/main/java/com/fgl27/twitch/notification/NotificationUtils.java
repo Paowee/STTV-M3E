@@ -32,6 +32,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Point;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -700,6 +701,12 @@ public final class NotificationUtils {
         if (!result.isGame) {
             name.setCompoundDrawablesWithIntrinsicBounds(result.live ? R.drawable.circle : R.drawable.ic_refresh, 0, 0, 0);
         }
+
+        Typeface font = Tools.notificationFont(context);
+        not_title.setTypeface(font, Typeface.BOLD);
+        name.setTypeface(font, Typeface.BOLD);
+        title.setTypeface(font);
+        game.setTypeface(font);
 
         not_title.setText(result.notificationTitle);
         name.setText(result.name);

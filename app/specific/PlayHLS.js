@@ -98,6 +98,20 @@ function PlayHLS_GetToken(isLive, Channel_or_VOD_Id, CheckId_y, CheckId_x, callB
     );
 }
 
+// The Android HTTP bridge can return null on timeout. Preserve the request
+// identifiers so the existing handlers can reject stale results and stop loading.
+function PlayHLS_ParseResponse(result) {
+    try {
+        return JSON.parse(result);
+    } catch (error) {
+        return null;
+    }
+}
+
+function PlayHLS_RequestFailed(callback, x, y) {
+    callback(JSON.stringify({status: 0, responseText: '', checkResult: Number(y)}), parseInt(x), parseInt(y));
+}
+
 function PlayHLS_GetTokenResult(result, checkResult, check_1, check_2, check_3, check_4, check_5, callBackSuccess) {
     //console.log('result', result);
     // console.log('checkResult', checkResult);
@@ -113,12 +127,12 @@ function PlayHLS_GetTokenResult(result, checkResult, check_1, check_2, check_3, 
         Channel_or_VOD_Id = check_3,
         CheckId_x = check_5;
 
-    var response = JSON.parse(result);
+    var response = PlayHLS_ParseResponse(result);
 
-    if (response.status === 200) {
-        var obj = JSON.parse(response.responseText);
+    if (response && response.status === 200) {
+        var obj = PlayHLS_ParseResponse(response.responseText);
 
-        if (obj.data && obj.data[isLive ? Play_live_token_prop : Play_vod_token_prop]) {
+        if (obj && obj.data && obj.data[isLive ? Play_live_token_prop : Play_vod_token_prop]) {
             var tokenObj = obj.data[isLive ? Play_live_token_prop : Play_vod_token_prop];
             var Token = tokenObj.value;
             var Sig = tokenObj.signature;
@@ -128,10 +142,7 @@ function PlayHLS_GetTokenResult(result, checkResult, check_1, check_2, check_3, 
         }
     }
 
-    // prettier-ignore
-    eval(callBackSuccess)(// jshint ignore:line
-        null
-    );
+    PlayHLS_RequestFailed(eval(callBackSuccess), CheckId_x, checkResult); // jshint ignore:line
 }
 
 function PlayHLS_CheckToken(tokenString) {
@@ -229,7 +240,12 @@ function PlayHLS_PlayListUrlResult(result, checkResult, check_1, check_2, check_
         Channel_or_VOD_Id = check_3,
         Checked_Token = check_4,
         CheckId_x = check_5,
-        response = JSON.parse(result);
+        response = PlayHLS_ParseResponse(result);
+
+    if (!response) {
+        PlayHLS_RequestFailed(eval(callBackSuccess), CheckId_x, CheckId_y); // jshint ignore:line
+        return;
+    }
 
     if (response.status !== 200) {
         //in case we fail using proxy restart the process without using proxy

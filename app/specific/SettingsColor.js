@@ -453,7 +453,9 @@ function SettingsColor_SetAnimationStyleTest(arrayColors) {
         arrayColors[1] +
         ' !important;border-color:' +
         arrayColors[2] +
-        ' !important;}';
+        ' !important;--card-ring:' +
+        arrayColors[2] +
+        ';}';
 
     cssClass +=
         '.vod_watched_test{background:' +

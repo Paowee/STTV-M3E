@@ -146,13 +146,9 @@ function tr_TRLang() {
     STR_ABOUT_INFO_2 =
         "Bu uygulamanın Twitch ile bir bağlantısı yoktur; bu kullanıcı tarafından yapılmış bir uygulamadır. Ancak bu, yalnızca Twitch'in, uygulamanın içeriğini göstermesine olanak tanıyan API'leri sağlaması sayesinde mümkün olmuştur.";
     STR_ABOUT_INFO_2_SOURCE = 'Uygulamanın bu sürümü yalnızca tarayıcıda test amaçlıdır!';
-    STR_ABOUT_INFO_3 = 'İletişim bilgileri:';
     STR_ABOUT_INFO_4 = "Bu, GNU Genel Kamu Lisansı v3.0 altında lisanslanmış açık kaynaklı bir uygulamadır, GitHub'da göz atın:";
 
     STR_ABOUT_INFO_6 = 'Uygulama bağımlılıklarını görmek için bağlantıyı kullanın:';
-    STR_ABOUT_INFO_18 = 'Telefon ve tablet desteği:';
-    STR_ABOUT_INFO_19 =
-        "Bu uygulamayı telefonlarda ve tabletlerde kullanmak mümkündür, ancak uygulama esas olarak TV'lerde kullanılmak üzere tasarlanmıştır. Diğer cihazlar için destek sınırlıdır ve bu nedenle Play Store'da yayınlanmamıştır. En son APK'yı indirmek ve uygulamayı bir telefona veya tablete manuel olarak yüklemek için aşağıdaki bağlantıyı kullanın:";
 
     STR_CONTROLS_PLAY_0 = 'veya oynatıcının altındaki kontrollerde';
     STR_CONTROLS_PLAY_1 = 'Bilgi panelini göster: Sohbet ve canlı kanal akışı görünmüyorsa enter veya D-pad tuşlarına basın';
@@ -438,12 +434,6 @@ function tr_TRLang() {
     STR_USER_TOP_LABEL = 'Seçenekleri görmek için bir kullanıcıya tıklayın';
     STR_USER_EXTRAS = 'Kullanıcı: Değiştir, ekle, anahtar';
     STR_LOW_LATENCY = 'Düşük gecikme';
-    STR_LOW_LATENCY_SUMMARY =
-        'Eğer arabellek sorunu yaşamaya başlarsanız, ' +
-        STR_LOW_LATENCY +
-        ' özelliğini devre dışı bırakın.<br>Bunun etkili olması için ' +
-        STR_SETTINGS_BUFFER_LIVE +
-        ' ayarını 1 veya daha düşük bir değere ayarlayın';
     STR_GAME_SORT = 'Oyun Önizleme sıralaması';
     STR_LIVE_FEED_SORT = 'Yan panel veya oynatıcı önizleme sıralaması';
     STR_LIVE_FEED_SORT_SUMMARY =
@@ -830,7 +820,6 @@ function tr_TRLang() {
     SEEK_PREVIEW_SINGLE = 'Tek resim';
     SEEK_PREVIEW_CAROUSEL = 'Resim döngüsü';
 
-    OPEN_NEW_ISSUE = "(Yeni sorun'a tıklayın)";
 
     STR_CONFIRM = 'Onayla';
 

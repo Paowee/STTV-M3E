@@ -120,7 +120,7 @@ function AddUser_getCodeSuccess(resultObj) {
 
 function AddUser_getCodeError() {
     Main_HideLoadDialog();
-    Main_showWarningDialog(STR_ADD_ERROR, 7500, true);
+    Main_showWarningDialog(STR_ADD_ERROR, 7500, true, 'error');
     Main_setTimeout(function () {
         AddUser_handleKeyBack();
     }, 3000);
@@ -285,7 +285,7 @@ function AddUser_UpdateSidePanel() {
 }
 
 function AddUser_UpdateSidePanelDefault() {
-    AddUser_UpdateSidePanelSize(IMG_404_LOGO, STR_USER_ADD);
+    AddUser_UpdateSidePanelSize(null, STR_USER_ADD);
 }
 
 function AddUser_UpdateSidePanelAfterShow() {
@@ -298,14 +298,24 @@ function AddUser_UpdateSidePanelSize(logo, username) {
     Sidepannel_MovelDiv.style.transition = 'none';
     var MoveldefaultWidth = Sidepannel_MoveldefaultMargin + Sidepannel_FixdefaultMargin - 1;
 
-    Main_innerHTML(
-        'icon_side_panel_imgholder_0',
-        '<img id="icon_side_panel_img_0" class="side_panel_new_img" alt="" src="' +
-            logo +
-            '" onerror="this.onerror=null;this.src=\'' +
-            IMG_404_LOGO +
-            '\';">'
-    );
+    var personAdd =
+        '<svg class="drawer_person_add" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' +
+        '<circle cx="9" cy="7.5" r="4.25"/><path d="M1 19c0-3.5 5-5.5 8-5.5s8 2 8 5.5q0 1.5-1.5 1.5h-13Q1 20.5 1 19Z"/>' +
+        '<path d="M19 7v6m-3-3h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    var holder = Main_getElementById('icon_side_panel_imgholder_0');
+    if (logo) {
+        var avatar = document.createElement('img');
+        avatar.id = 'icon_side_panel_img_0';
+        avatar.className = 'side_panel_new_img';
+        avatar.alt = '';
+        avatar.onerror = function () {
+            this.onerror = null;
+            this.src = IMG_404_LOGO;
+        };
+        avatar.src = logo;
+        holder.textContent = '';
+        holder.appendChild(avatar);
+    } else Main_innerHTMLWithEle(holder, personAdd);
     Sidepannel_SetUserLabel(username);
 
     var size = username.length;

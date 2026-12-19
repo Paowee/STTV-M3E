@@ -144,13 +144,9 @@ function fr_FRLang() {
     STR_ABOUT_INFO_2 =
         "Cette application n'est pas affiliée à Twitch, c'est une application créée par un utilisateur, rendue possible uniquement parce que Twitch fournit toutes les API permettant d'afficher le contenu Twitch.";
     STR_ABOUT_INFO_2_SOURCE = "Cette version de l'application est uniquement destinée aux tests dans le navigateur !";
-    STR_ABOUT_INFO_3 = 'Coordonnées :';
     STR_ABOUT_INFO_4 = 'Cette application open source est distribuée sous licence GNU GPL v3.0, consultez-la sur GitHub :';
 
     STR_ABOUT_INFO_6 = "Pour voir les dépendances de l'application, utilisez le lien :";
-    STR_ABOUT_INFO_18 = 'Support téléphone et tablette :';
-    STR_ABOUT_INFO_19 =
-        "Il est possible d'utiliser cette application sur téléphone et tablette, mais elle est principalement conçue pour les téléviseurs. Le support des autres appareils est limité et, pour cette raison, l'application n'est pas publiée sur le Play Store. Utilisez le lien ci-dessous pour télécharger la dernière APK et installer manuellement l'application sur un téléphone ou une tablette :";
 
     STR_CONTROLS_PLAY_0 = 'ou dans les commandes en bas du lecteur';
     STR_CONTROLS_PLAY_1 =
@@ -433,12 +429,6 @@ function fr_FRLang() {
     STR_USER_TOP_LABEL = 'Cliquez sur un utilisateur pour voir les options';
     STR_USER_EXTRAS = 'Utilisateur : bascule, ajout, clé';
     STR_LOW_LATENCY = 'Faible latence';
-    STR_LOW_LATENCY_SUMMARY =
-        'Si vous commencez à avoir des problèmes de buffer, désactivez ' +
-        STR_LOW_LATENCY +
-        '<br>Utilisez ' +
-        STR_SETTINGS_BUFFER_LIVE +
-        ' inférieur ou égal à 1 pour que cela ait un effet';
     STR_GAME_SORT = 'Tri des aperçus de jeux';
     STR_LIVE_FEED_SORT = 'Tri du flux live du panneau latéral ou du lecteur';
     STR_LIVE_FEED_SORT_SUMMARY =
@@ -823,7 +813,6 @@ function fr_FRLang() {
     SEEK_PREVIEW_SINGLE = 'Image unique';
     SEEK_PREVIEW_CAROUSEL = "Carrousel d'images";
 
-    OPEN_NEW_ISSUE = '(Cliquez sur New issue)';
 
     STR_CONFIRM = 'Confirmer';
 

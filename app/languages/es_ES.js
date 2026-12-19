@@ -133,7 +133,6 @@ function es_ESLang() {
     STR_CONTROLS_MAIN_14 = 'Acerca de esta aplicación: en el panel lateral haga clic en Acerca de';
     STR_ABOUT_INFO_1 = 'Se trata de un cliente de Twitch para Android TV, liberado de forma gratuita para todo aquel que quiera utilizarlo';
     STR_ABOUT_INFO_2_SOURCE = 'Esta versión de la aplicación es sólo de prueba en el navegador!';
-    STR_ABOUT_INFO_3 = 'Información de contacto:';
     STR_ABOUT_INFO_4 = 'Esta es una aplicación de código abierto licenciada bajo la Licencia Pública General GNU v3.0, consúltela en GitHub';
     STR_ABOUT_INFO_6 = 'Esta aplicación utiliza las siguientes dependencias:';
 

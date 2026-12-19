@@ -200,7 +200,7 @@ function Play_MultiEnd(position, fail_type, errorCode) {
     if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
     if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
 
-    Play_showWarningMiddleDialog(reason + Play_GetErrorCode(errorCode), 5000);
+    Play_showWarningMiddleDialog(reason + Play_GetErrorCode(errorCode), 5000, false, 'error');
 
     Play_MultiArray[position] = JSON.parse(JSON.stringify(Play_data_base));
     Play_MultiInfoReset(position);
@@ -334,7 +334,7 @@ function Play_MultiResult(response, pos) {
 }
 
 function Play_MultiStartFail(pos, display_name, string_fail_reason) {
-    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000);
+    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'warning');
     Play_HideBufferDialog();
 
     if (Play_OlddataSet()) {

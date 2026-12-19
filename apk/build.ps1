@@ -51,8 +51,8 @@ try {
 
     $badging = & $aapt 'dump' 'badging' $apkSource
     if ($LASTEXITCODE -ne 0) { throw 'Could not inspect APK metadata.' }
-    if (-not ($badging | Where-Object { $_ -match "^package: name='com\.rifuni\.tv\.experimental'" })) {
-        throw 'APK package ID does not match com.rifuni.tv.experimental.'
+    if (-not ($badging | Where-Object { $_ -match "^package: name='bms\.rifuni\.twitch\.expressive'" })) {
+        throw 'APK package ID does not match bms.rifuni.twitch.expressive.'
     }
     if (-not ($badging | Where-Object { $_ -like "application-label:'STTV Expressive'*" })) {
         throw 'APK display name does not match STTV Expressive.'

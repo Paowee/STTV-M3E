@@ -799,22 +799,28 @@ function Main_CounterDialog(x, y, Columns, total) {
     else Main_CounterDialogRst();
 }
 
-function Main_PlayMainShowWarning(string, time, changePos) {
+function Main_PlayMainShowWarning(string, time, changePos, tone) {
     if (Main_isScene1DocVisible()) {
-        Main_showWarningDialog(string, time, changePos);
+        Main_showWarningDialog(string, time, changePos, tone);
     } else {
-        Play_showWarningDialog(string, time);
+        Play_showWarningDialog(string, time, tone || 'warning');
     }
 }
 
 var Main_showWarningDialogId;
-function Main_showWarningDialog(text, timeout, changePos) {
+// Set the tone on every use so reused overlays never inherit an earlier error.
+function Main_SetNotice(element, text, tone) {
+    element.setAttribute('data-tone', tone || 'info');
+    Main_innerHTMLWithEle(element, text);
+}
+
+function Main_showWarningDialog(text, timeout, changePos, tone) {
     var doc = Main_getElementById('dialog_warning');
 
     if (changePos) doc.style.marginTop = '86vh';
     else doc.style.marginTop = '50vh';
 
-    Main_innerHTML('dialog_warning_text', text);
+    Main_SetNotice(Main_getElementById('dialog_warning_text'), text, tone || 'warning');
     Main_ShowElementWithEle(doc);
 
     if (timeout) Main_showWarningDialogId = Main_setTimeout(Main_HideWarningDialog, timeout, Main_showWarningDialogId);
@@ -858,11 +864,19 @@ function Main_showSettings() {
 }
 
 
+function Main_ScrollControls(id, key) {
+    var list = Main_getElementById(id).querySelector('.controls_list');
+    if (!list) return;
+    var step = key === KEY_PG_DOWN || key === KEY_PG_UP ? 0.85 : 0.23;
+    list.scrollTop += Math.round(list.clientHeight * step) * (key === KEY_UP || key === KEY_PG_UP ? -1 : 1);
+}
+
 function Main_showControlsDialog(removeEventListener, addEventListener) {
     Main_removeEventListener('keydown', removeEventListener);
     Main_addEventListener('keydown', addEventListener);
     Main_HideAboutDialog();
     Main_ShowElement('dialog_controls');
+    Main_getElementById('dialog_controls').querySelector('.controls_list').scrollTop = 0;
     Main_EventScreen('Controls');
 }
 

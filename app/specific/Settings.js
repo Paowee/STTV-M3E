@@ -204,7 +204,7 @@ var Settings_value = {
     ping_monitoring: {
         //Migrated to dialog
         values: ['no', 'yes'],
-        defaultValue: 1
+        defaultValue: 2
     },
     live_warn: {
         //Migrated to dialog
@@ -1905,20 +1905,7 @@ function Settings_ShowCounter() {
 }
 
 function Settings_UpdateRoundImages() {
-    Main_innerHTML(
-        'round_images_css',
-        Settings_Obj_default('round_images')
-            ? 'img.side_panel_channel_img {border-radius: 50%;}' +
-                  'img.stream_img_channels {border-radius: 50%;}' +
-                  'img.stream_info_icon {border-radius: 50%;}' +
-                  'img.thumb_info_icon {border-radius: 50%;}' +
-                  'img.panel_pp_img {border-radius: 50%;}' +
-                  'img.multi_info_img {border-radius: 50%;}' +
-                  'img.multi_info_img_big {border-radius: 50%;}' +
-                  //'img.stream_img_channel_logo {border-radius: 50%;}' +//Let this square so we an have a reference of what is square or not by default
-                  'img.side_panel_new_img {border-radius: 50%;}'
-            : ''
-    );
+    document.documentElement.classList.toggle('rounded-avatars', !!Settings_Obj_default('round_images'));
 }
 
 function Settings_HideElem(elem, hide) {
@@ -3171,7 +3158,7 @@ function Settings_DialogBackupSync(click) {
         STR_BACKUP_SYNC +
             STR_BR +
             (GDriveConfig.userEmail
-                ? '<div style="min-height: 15vh;margin:0.6em;" > <img style="width: 7%; border-radius: 50%;" src="' +
+                ? '<div style="min-height: 15vh;margin:0.6em;" > <img class="account_avatar" style="width: 7%;" src="' +
                   GDriveConfig.userImgURL +
                   '" onerror="this.onerror=null;this.src=\'' +
                   IMG_404_LOGO +

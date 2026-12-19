@@ -101,7 +101,7 @@ function GDriveDeviceRefreshSuccess(obj) {
 }
 
 function GDriveGetBackupAPI_Fail() {
-    Main_PlayMainShowWarning(STR_BACKUP_ACCOUNT_REFRESH_ERROR, 7500, true);
+    Main_PlayMainShowWarning(STR_BACKUP_ACCOUNT_REFRESH_ERROR, 7500, true, 'error');
     GDriveCheckMainStarted();
 }
 

@@ -1,5 +1,14 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.380
+
+- Added locally bundled Google Sans Flex for the TV interface and live notifications.
+- Refined player controls, chat, multi-stream selection, avatars, help, status messages and D-pad focus.
+- Made the playback statistics background transparent and enabled ping monitoring by default while respecting saved preferences.
+- Removed contact and mobile support sections from About and the low-latency warning popup.
+- Kept the WebView bridge available across startup and resume and handled empty playback responses.
+- Switched the GitHub release APK to a dedicated release signing key. The new application ID `bms.rifuni.twitch.expressive` allows installation alongside the old build. Restore settings separately.
+
 ## Initial local-first build
 
 - Replaced the remote GitHub Pages/Firebase Hosting WebView interface with a generated APK-local interface served by `WebViewAssetLoader`.

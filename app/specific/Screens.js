@@ -238,7 +238,7 @@ function Screens_first_init() {
     } else if (restore_playback && Main_values.Play_WasPlaying) {
         Main_values.Main_Go = Main_GoBefore;
         if (!live_channel_call) {
-            Play_showWarningDialog(STR_RESTORE_PLAYBACK_WARN, 5000);
+            Play_showWarningDialog(STR_RESTORE_PLAYBACK_WARN, 5000, 'warning');
         }
 
         if (Main_values.Play_WasPlaying === 1) {
@@ -631,7 +631,7 @@ function Screens_loadDataSuccess(key) {
             ScreenObj[key].itemsCount = 1;
             ScreenObj[key].emptyContent = false;
 
-            Main_showWarningDialog(STR_REFRESH_PROBLEM, 0, true);
+            Main_showWarningDialog(STR_REFRESH_PROBLEM, 0, true, 'error');
         }
     }
 
@@ -903,7 +903,7 @@ function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra
         (valuesArray[8] ? '#FFFFFF' : ishosting ? '#FED000' : 'red') +
         ';"></i> ' +
         (Extra_vodimg || force_VOD
-            ? '<div class="vodicon_text ' + (force_VOD ? '' : 'hideimp') + '" style="background: #00a94b;">&nbsp;&nbsp;VOD&nbsp;&nbsp;</div>&nbsp;'
+            ? '<div class="vodicon_text ' + (force_VOD ? '' : 'hideimp') + '">VOD</div>&nbsp;'
             : '<div style="display: none;"></div>') + //empty div to prevent error when childNodes[2].classList.remove
         valuesArray[1] +
         '</div><div class="stream_info_live" style="width:' +
@@ -972,7 +972,12 @@ function Screens_loadDataSuccessFinish(key) {
 
         if (ScreenObj[key].emptyContent) {
             if (Screens_IsInUse(key)) {
-                Main_showWarningDialog(ScreenObj[key].emptyContent_STR ? ScreenObj[key].emptyContent_STR() : STR_REFRESH_PROBLEM);
+                Main_showWarningDialog(
+                    ScreenObj[key].emptyContent_STR ? ScreenObj[key].emptyContent_STR() : STR_REFRESH_PROBLEM,
+                    0,
+                    false,
+                    ScreenObj[key].emptyContent_STR ? 'info' : 'error'
+                );
             }
         } else {
             ScreenObj[key].status = true;
@@ -1145,6 +1150,12 @@ function Screens_handleKeyControls(key, event) {
     //Main_Log('Screens_handleKeyControls ' + event.keyCode);
 
     switch (event.keyCode) {
+        case KEY_UP:
+        case KEY_DOWN:
+        case KEY_PG_UP:
+        case KEY_PG_DOWN:
+            Main_ScrollControls('dialog_controls', event.keyCode);
+            break;
         case KEY_ENTER:
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:
@@ -1548,7 +1559,7 @@ function Screens_LoadPreviewResultError(UserIsSet, StreamInfo, StreamDataObj, x)
 function Screens_LoadPreviewWarn(ErrorText, x, time) {
     Play_CheckIfIsLiveCleanEnd();
     Main_RemoveClass(ScreenObj[x].ids[1] + ScreenObj[x].posY + '_' + ScreenObj[x].posX, 'opacity_zero');
-    Main_showWarningDialog(ErrorText, time);
+    Main_showWarningDialog(ErrorText, time, false, 'error');
 }
 
 function Screens_addrowAnimated(y, y_plus, y_plus_offset, for_in, for_out, for_offset, eleRemovePos, down, key) {

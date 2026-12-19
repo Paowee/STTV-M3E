@@ -142,7 +142,7 @@ function GDriveBackupAndSyncRunRestore() {
         OSInterface_showToast(STR_BACKUP_SYNC_RESTORE_SUCCESS);
         GDriveRefresh();
     } else {
-        Main_showWarningDialog(STR_BACKUP_SYNC_RESTORE_SUCCESS, 3000);
+        Main_showWarningDialog(STR_BACKUP_SYNC_RESTORE_SUCCESS, 3000, false, 'success');
     }
 }
 

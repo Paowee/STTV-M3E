@@ -33,6 +33,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Point;
+import android.graphics.Typeface;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 import android.net.ConnectivityManager;
@@ -102,6 +103,16 @@ import net.grandcentrix.tray.AppPreferences;
 @SuppressLint("UnsafeOptInUsageError")
 //Media3 issue TODO review and remove this when the problem is resolved
 public final class Tools {
+
+    private static Typeface notificationFont;
+
+    // Load on first use, off the startup path. No duplicate font in res/font.
+    public static Typeface notificationFont(Context context) {
+        if (notificationFont == null) {
+            notificationFont = Typeface.createFromAsset(context.getAssets(), "githubio/css/fonts/GoogleSansFlex-Text.ttf");
+        }
+        return notificationFont;
+    }
 
     private static final String TAG = "STTV_Tools";
 

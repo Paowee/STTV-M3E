@@ -304,7 +304,7 @@ function PlayClip_loadDataResult(responseObj, key, id) {
 function PlayClip_loadDataError() {
     Play_HideBufferDialog();
 
-    Play_showWarningDialog(STR_410_ERROR, 2000);
+    Play_showWarningDialog(STR_410_ERROR, 2000, 'error');
 
     Main_setTimeout(function () {
         Play_PlayEndStart(3);

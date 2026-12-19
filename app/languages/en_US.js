@@ -68,7 +68,7 @@ function en_USLang() {
     STR_CHECK_HOST = ', checking host';
     STR_IS_SUB_ONLY = 'This video is only available to subscribers';
     STR_IS_SUB_ONLY_ERROR = 'is sub-only content.';
-    STR_NOKEY_GENERAL_WARN = ', navigate to the side panel (Top option) Add User or User: Switch, add, key, press enter on the user';
+    STR_NOKEY_GENERAL_WARN = '';
     STR_REFRESH_PROBLEM = 'Connection failed or no content available. Try refreshing';
     STR_REFRESH_PROBLEM_ENTER = 'Failed to connect or no content available. Try refreshing.';
     STR_REFRESH_PROBLEM_ENTER_LANG =
@@ -146,13 +146,9 @@ function en_USLang() {
     STR_ABOUT_INFO_2 =
         'This app has no affiliation with Twitch, this is a user-made app, but is only possible because Twitch provides all the API that allows the app to show the Twitch content.';
     STR_ABOUT_INFO_2_SOURCE = 'This version of the app is only for testing in the browser!';
-    STR_ABOUT_INFO_3 = 'Contact information:';
     STR_ABOUT_INFO_4 = 'This is an open source application licensed under the GNU General Public License v3.0, check it out on GitHub:';
 
     STR_ABOUT_INFO_6 = 'To see the application dependencies use the link:';
-    STR_ABOUT_INFO_18 = 'Phone and tablet support:';
-    STR_ABOUT_INFO_19 =
-        'It is possible to use this app on phones and tablets, but this app is designed to be used mainly on TVs. Support for other devices is limited, and because of that, it is not released on the Play Store. Use the link below to download the latest APK and manually install the app on a phone or tablet:';
 
     STR_CONTROLS_PLAY_0 = 'or in the controls at the bottom of the player';
     STR_CONTROLS_PLAY_1 = "Show the information panel: Press enter or D-pad keys if the chat and the live channel feed aren't showing";
@@ -188,10 +184,10 @@ function en_USLang() {
     STR_OAUTH_FAIL = 'Failed authorization check with the provided key, please check and try again';
     STR_OAUTH_FAIL_USER = "The added key doesn't belong to the user";
     STR_NOKEY = 'No user';
-    STR_NOKEY_WARN = 'You must set a user to follow or unfollow channels.';
+    STR_NOKEY_WARN = 'Add a user first to follow or unfollow channels.';
     STR_FOLLOW_ISSUE =
         'Third-party apps can no longer follow or unfollow channels. The button will only appear if you are already following a channel.';
-    STR_NOKUSER_WARN = 'You need to set a user to view followed content.';
+    STR_NOKUSER_WARN = 'Select Add User at the top of the sidebar to see the channels you follow.';
     STR_RESET = 'Restart the';
     STR_CLIP = 'Clip';
     STR_CHANNEL_CONT = 'Channel content';
@@ -436,14 +432,8 @@ function en_USLang() {
     STR_USER_OPTION = 'Choose an option for user';
     STR_MAIN_USER = 'Main user';
     STR_USER_TOP_LABEL = 'Click on a user to see options';
-    STR_USER_EXTRAS = 'User: Switch, add, key';
+    STR_USER_EXTRAS = 'Manage accounts';
     STR_LOW_LATENCY = 'Low latency';
-    STR_LOW_LATENCY_SUMMARY =
-        'If you start getting buffer issue, disable ' +
-        STR_LOW_LATENCY +
-        '<br>Use ' +
-        STR_SETTINGS_BUFFER_LIVE +
-        ' equal or below 1 for this to have effect';
     STR_GAME_SORT = 'Games Preview sorting';
     STR_LIVE_FEED_SORT = 'Side panel or player preview sorting';
     STR_LIVE_FEED_SORT_SUMMARY =
@@ -820,7 +810,6 @@ function en_USLang() {
     SEEK_PREVIEW_SINGLE = 'Single image';
     SEEK_PREVIEW_CAROUSEL = 'Carousel of images';
 
-    OPEN_NEW_ISSUE = '(Click New issue)';
 
     STR_CONFIRM = 'Confirm';
 

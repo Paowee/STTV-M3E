@@ -24,7 +24,7 @@ Twitch requests are not developer-side analytics and were not removed. Authentic
 | `https://7tv.io/` | 7TV emote metadata | Chat/emote feature. |
 | `https://recent-messages.robotty.de/` | Recent Twitch chat messages | Existing chat initialization behavior. |
 | Google OAuth and Drive v3 endpoints in `BackupSync.js` | User-enabled backup/synchronization | Only when Google Drive backup is configured/enabled; not developer analytics. |
-| ICMP ping to `api.twitch.tv` | Optional latency/connectivity diagnostics | Disabled by default; starts only when the new ping-monitoring setting is enabled. |
+| ICMP ping to `api.twitch.tv` | Optional latency/connectivity diagnostics | Enabled by default in 3.0.380. Turn off ping monitoring in Settings to stop polling. |
 | Android TV `TvProvider` | Launcher channel/preview integration | Local Android provider. Content refresh remains delayed and uses Twitch content only when enabled/available. Launcher placeholder artwork is now bundled as app resources. |
 
 Existing third-party playback proxy options in `PlayHLS.js` remain user-configurable; they are not required for local interface startup.

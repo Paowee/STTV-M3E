@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.rifuni.tv.experimental"
+        applicationId "bms.rifuni.twitch.expressive"
 
         minSdkVersion 21
         targetSdkVersion 35
