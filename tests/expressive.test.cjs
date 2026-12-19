@@ -39,3 +39,34 @@ test('settings keep variable-height rows visible on repeated up and down moves',
         assert.equal(list.scrollTop, position);
     }
 });
+
+test('drawer focus follows the D-pad independently of the current screen', () => {
+    const classes = new Map();
+    const context = {
+        Sidepannel_Sidepannel_Pos: 0,
+        Sidepannel_Pos_Screens: [1, 3],
+        Main_AddClass: (id, name) => classes.set(id, name),
+        Main_RemoveClass: (id, name) => {
+            if (classes.get(id) === name) classes.delete(id);
+        }
+    };
+    for (const name of ['UnSetTopOpacity', 'SetTopOpacity', 'AddFocusMain', 'RemoveFocusMain']) {
+        context['Sidepannel_' + name] = load('Sidepannel.js', 'Sidepannel_' + name, context);
+    }
+    context.Sidepannel_SetTopOpacity(1);
+    context.Sidepannel_Sidepannel_Pos = 4;
+    context.Sidepannel_AddFocusMain();
+    assert.equal(classes.get('side_panel_new_3'), 'side_panel_new_icons_start');
+    assert.equal(classes.get('side_panel_movel_new_3'), 'side_panel_new_icons_start');
+    assert.equal(classes.get('side_panel_new_4'), 'drawer_icon_focus');
+    assert.equal(classes.get('side_panel_movel_new_4'), 'side_panel_new_icons_text');
+    context.Sidepannel_RemoveFocusMain();
+    assert.equal(classes.size, 2);
+    context.Sidepannel_Sidepannel_Pos = 10;
+    context.Sidepannel_AddFocusMain();
+    assert.equal(classes.has('side_panel_new_10'), false);
+    assert.equal(classes.get('side_panel_movel_new_10'), 'side_panel_new_icons_text_botton');
+    context.Sidepannel_RemoveFocusMain();
+    context.Sidepannel_UnSetTopOpacity();
+    assert.equal(classes.size, 0);
+});

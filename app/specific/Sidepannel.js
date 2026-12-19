@@ -52,6 +52,7 @@ var Sidepannel_Positions = {};
 var Sidepannel_AnimationTimeout = 200; //Same value as side_panel_holder_ani
 
 function Sidepannel_AddFocusMain() {
+    if (Sidepannel_Sidepannel_Pos < 10) Main_AddClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
     Main_AddClass(
         'side_panel_movel_new_' + Sidepannel_Sidepannel_Pos,
         Sidepannel_Sidepannel_Pos < 8 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
@@ -59,6 +60,7 @@ function Sidepannel_AddFocusMain() {
 }
 
 function Sidepannel_RemoveFocusMain() {
+    if (Sidepannel_Sidepannel_Pos < 10) Main_RemoveClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
     Main_RemoveClass(
         'side_panel_movel_new_' + Sidepannel_Sidepannel_Pos,
         Sidepannel_Sidepannel_Pos < 8 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
@@ -590,6 +592,7 @@ function Sidepannel_SetLastRefreshUpDiv(date) {
 function Sidepannel_StartMain() {
     Sidepannel_Hidecenefeed();
     Sidepannel_IsMain = true;
+    Main_AddClassWithEle(Main_body, 'drawer_open');
     Sidepannel_MovelDiv.style.transform = 'translateX(' + Sidepannel_FixdefaultMargin + '%)';
     Sidepannel_FixDiv.style.marginLeft = '';
     Main_addEventListener('keydown', Sidepannel_handleKeyDownMain);
@@ -602,6 +605,7 @@ function Sidepannel_isShowingMenus() {
 }
 
 function Sidepannel_HideMain(hideAll) {
+    Main_RemoveClassWithEle(Main_body, 'drawer_open');
     var size = AddUser_UsernameArray[0] ? AddUser_UsernameArray[0].display_name.length : STR_USER_ADD;
     size = size > 11 ? size - 11 : 0;
 
@@ -646,6 +650,7 @@ function Sidepannel_SetTopOpacity(Main_Go) {
 
     if (Sidepannel_Sidepannel_Pos && Sidepannel_Sidepannel_Pos < 10) {
         Main_AddClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'side_panel_new_icons_start');
+        Main_AddClass('side_panel_movel_new_' + Sidepannel_Sidepannel_Pos, 'side_panel_new_icons_start');
     }
 }
 
@@ -680,7 +685,10 @@ var Sidepannel_Pos_Screens = [
 ];
 
 function Sidepannel_UnSetTopOpacity() {
-    for (var i = 1; i < 10; i++) Main_RemoveClass('side_panel_new_' + i, 'side_panel_new_icons_start');
+    for (var i = 1; i < 10; i++) {
+        Main_RemoveClass('side_panel_new_' + i, 'side_panel_new_icons_start');
+        Main_RemoveClass('side_panel_movel_new_' + i, 'side_panel_new_icons_start');
+    }
 }
 
 function Sidepannel_SetUserLabels() {

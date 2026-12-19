@@ -58,15 +58,27 @@ html, body, #scene2 { background-color: transparent; color: var(--ink); }
     transition: background-color var(--snap), border-radius var(--spring);
 }
 .side_panel_movel_top_text, .side_panel_movel_user_text { color: var(--muted); text-decoration: none; }
-.side_panel_movel_bottom_holder { padding-left: 8vh; font-size: 86%; padding-top: 6vh; height: 44%; }
-.side_panel_new_text_options { padding: 0 .6em; }
+/* In the open drawer the moving layer paints the entire row behind the fixed icons. */
+.drawer_open #controls_div { visibility: hidden; }
+.drawer_open .side_panel_fix { background: transparent !important; }
 .side_panel_new_icons_start { background: var(--selected); color: var(--primary); }
+.drawer_open .side_panel_fix .side_panel_new_icons { background: transparent; }
+.drawer_open .side_panel_fix .drawer_icon_focus { color: var(--on-primary); }
+.side_panel_new_icons_text_holder {
+    margin-left: .85vh;
+    margin-right: .85vh;
+    padding-left: 7.15vh;
+    border-radius: var(--pill);
+}
+.side_panel_movel_bottom_holder { padding: 6vh .85vh 0; font-size: 86%; height: 44%; }
+.side_panel_new_text_options { padding-left: 7.15vh; }
 .side_panel_new_icons_text, .side_panel_new_icons_text_botton {
     background: var(--primary);
     color: var(--on-primary) !important;
-    border-radius: .7vh var(--pill) var(--pill) .7vh;
+    border-radius: var(--pill);
     text-shadow: none;
 }
+#side_panel_movel_new_0 { border-radius: var(--corner); }
 .side_panel_div, .side_panel_feed_thumb { border-radius: var(--corner); }
 .side_panel_feed_thumb, .side_panel_feed_top { background: var(--surface); }
 .side_panel_new_game, .side_panel_feed_thumb_text { color: var(--muted); }
@@ -74,6 +86,82 @@ html, body, #scene2 { background-color: transparent; color: var(--ink); }
     background-color: var(--selected);
     box-shadow: var(--ring);
 }
+
+/* The feed starts 1.9% of the screen off the left edge. Keep the collapsed
+   heart in its original slot and inset the header and list together. */
+#side_panel_feed_holder { --feed-inset: calc(1.9vw + 1.1vh); }
+#side_panel_cell0_1, #side_panel_new_row_1 {
+    margin-left: var(--feed-inset);
+    margin-right: 1.1vh;
+}
+#side_panel_new_row_1 { position: absolute; left: 0; right: 0; overflow: hidden; }
+#side_panel_cell0_0 { left: 6%; }
+.side_panel_inner:not(.side_panel_inner_hide) #side_panel_cell0_0 { visibility: hidden; }
+#side_panel_thumbdiv0_0 {
+    padding: .7vh 0;
+    height: 9.2vh;
+    box-sizing: border-box;
+    border: 0;
+    background: transparent;
+}
+#side_panel_thumbdiv0_0 .side_panel_feed_top {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    width: 100%;
+    height: 3.65vh;
+    padding: 0 .9vh;
+    box-sizing: border-box;
+    background: var(--raised);
+    color: var(--ink);
+    border-radius: var(--corner) var(--corner) .5vh .5vh;
+}
+#side_panel_thumbdiv0_0 #side_panel_feed_2 {
+    margin-top: .5vh;
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: .5vh .5vh var(--corner) var(--corner);
+}
+.side_panel_feed_top .side_panel_icons { color: var(--primary); margin: 0 .6vh; }
+.side_panel_feed_top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Twelve visible rows with the two hints, thirteen when hints are hidden. */
+#side_panel_holder .side_panel_feed {
+    height: 7.55vh;
+    box-sizing: border-box;
+    padding: .23vh 0;
+}
+#side_panel_holder .side_panel_div {
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background-color: var(--surface);
+    border-radius: .7vh;
+}
+#side_panel_holder .side_panel_div_focused {
+    color: var(--ink);
+    background-color: var(--selected);
+    border-radius: var(--corner);
+    box-shadow: var(--ring);
+}
+#side_panel_holder .side_panel_div > div {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    padding: 0 .86vh;
+    box-sizing: border-box;
+}
+#side_panel_holder .side_panel_iner_div1 { width: 5.35vh; padding: 0; flex: none; }
+#side_panel_holder .side_panel_channel_img { display: block; height: 5.35vh; object-fit: cover; }
+#side_panel_holder .side_panel_iner_div2, #side_panel_holder .side_panel_iner_div3 {
+    position: static;
+    transform: none;
+    width: auto;
+}
+#side_panel_holder .side_panel_iner_div2 { flex: 1; min-width: 0; padding: 0 .75vh; }
+#side_panel_holder .side_panel_iner_div3 { flex: none; min-width: 5.7vh; }
+#side_panel_holder .icon-circle { color: #ff7189 !important; }
+#side_panel_holder .side_panel_new_title { color: var(--ink); }
+#side_panel_holder .side_panel_div_focused .side_panel_new_game { color: var(--ink); }
 
 /* Media families. The image and captions share one focus boundary. */
 .stream_thumbnail_live, .stream_thumbnail_game, .stream_thumbnail_game_feed,
