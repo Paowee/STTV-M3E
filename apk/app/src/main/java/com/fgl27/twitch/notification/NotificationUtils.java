@@ -46,6 +46,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.core.app.NotificationCompat;
+import androidx.core.graphics.drawable.RoundedBitmapDrawable;
+import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 import com.fgl27.twitch.Constants;
 import com.fgl27.twitch.PlayerActivity;
 import com.fgl27.twitch.R;
@@ -718,7 +720,13 @@ public final class NotificationUtils {
                 bmp = Bitmap.createScaledBitmap(bmp, ImageSize, result.isGame ? ImageSizeHeight : ImageSize, true);
             }
 
-            image.setImageBitmap(bmp);
+            if (result.isGame) {
+                image.setImageBitmap(bmp);
+            } else {
+                RoundedBitmapDrawable avatar = RoundedBitmapDrawableFactory.create(image.getResources(), bmp);
+                avatar.setCornerRadius(Math.min(avatar.getIntrinsicWidth(), avatar.getIntrinsicHeight()) * 0.28f);
+                image.setImageDrawable(avatar);
+            }
         } else image.setImageResource(android.R.color.transparent);
 
         Toast toast = new Toast(context);
