@@ -142,6 +142,10 @@ Debug builds use a different signing key from GitHub releases. Use a separate te
 
 [Build and signing guide](docs/BUILD.md) · [Testing](docs/TESTING.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Changelog](docs/CHANGELOG.md)
 
+## AI disclosure
+
+Two AI coding agents contributed code to this fork. JetBrains Junie (`junie-agent`) implemented the initial Material 3 Expressive redesign. OpenAI Codex refined the interface and made changes to startup, playback error handling, and the build process.
+
 ## Credits and license
 
 STTV Expressive builds on [fgl27’s SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV) and [modified AndroidX Media3](https://github.com/fgl27/media). The project traces its roots to [CazuzaCzz’s Tizen fork](https://github.com/CazuzaCzz/SmartTwitchTV/tree/tizen) and [nikitakatchik’s SmartTwitchTV](https://github.com/nikitakatchik/SmartTwitchTV).
