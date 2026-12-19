@@ -148,7 +148,7 @@ Two AI coding agents contributed code to this fork. JetBrains Junie (`junie-agen
 
 ## Credits and license
 
-STTV Expressive builds on [fgl27’s SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV) and [modified AndroidX Media3](https://github.com/fgl27/media). The project traces its roots to [CazuzaCzz’s Tizen fork](https://github.com/CazuzaCzz/SmartTwitchTV/tree/tizen) and [nikitakatchik’s SmartTwitchTV](https://github.com/nikitakatchik/SmartTwitchTV).
+STTV Expressive builds on [fgl27’s SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV) and [modified AndroidX Media3](https://github.com/fgl27/media). The project traces its roots to [CazuzaCzz’s Tizen fork](https://github.com/CazuzaCzz/smarttv-twitch/tree/tizen) of [Nikita Katchik’s smarttv-twitch](https://github.com/nkatchik/smarttv-twitch).
 
 The application is licensed under the [GNU General Public License v3.0](LICENSE). Google Sans Flex is bundled under the [SIL Open Font License](app/styles/fonts/GoogleSansFlex-OFL.txt). See the [dependency inventory](docs/DEPENDENCIES.md) for additional components.
 
