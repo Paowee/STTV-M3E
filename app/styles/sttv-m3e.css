@@ -418,18 +418,7 @@ button, input, textarea, select { font-family: inherit; }
     padding: .32em 0;
 }
 #about_runningtime { color: var(--muted); font-variant-numeric: tabular-nums; }
-.about_support { display: flex; margin: 1.5vh 0; }
-.about_support > div {
-    flex: 1;
-    min-width: 0;
-    padding: 1vh;
-    background: var(--raised);
-    border-radius: var(--corner);
-}
-.about_support > div + div { margin-left: 1.1vh; }
-.about_support img { border-radius: .6vh; }
-.about_qr { vertical-align: middle; width: 18%; }
-.about_credits { color: var(--muted); }
+.about_credits { margin-top: 1.5vh; color: var(--muted); }
 #dialog_controls_text, #dialog_controls_player_text { font-size: 2.25vh; }
 .controls_list { max-height: 81vh; overflow-y: auto; padding-right: 1vh; }
 .controls_list::-webkit-scrollbar { width: .65vh; }

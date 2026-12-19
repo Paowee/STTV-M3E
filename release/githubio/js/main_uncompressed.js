@@ -264,7 +264,6 @@
         STR_VERY_HIGH,
         STR_THUMB_RESOLUTION,
         STR_THUMB_RESOLUTION_SUMMARY,
-        STR_PAYPAL_SUMMARY,
         STR_CHAT_DELAY,
         STR_SECOND,
         STR_GUIDE_EXTRA,
@@ -400,7 +399,6 @@
         STR_FEED_END_DIALOG,
         STR_MULTI_TITLE,
         STR_BACK_USER_GAMES,
-        STR_BITCOIN_SUMMARY,
         STR_SHOW_FEED_PLAYER,
         STR_DISABLED_FEED_PLAYER_MULTI,
         STR_SIDE_PANEL_PLAYER_DELAY,
@@ -857,9 +855,6 @@
     var STR_ABOUT_INFO_0 = '';
     var STR_ACCESSIBILITY_WARN_TEXT = '';
     var STR_CONTROLS_PLAY_0 = '';
-    var STR_PAYPAL;
-    var STR_BITCOIN;
-    var STR_BITCOIN_WALLET = '1DuhCT6L3VfBtFcS8FNfVXgBzE2rwCPx3x';
     var STR_APP_LAG = 'https://tinyurl.com/applag';
     var STR_ABOUT_INFO_5 = 'https://github.com/fgl27/SmartTwitchTV';
 
@@ -998,43 +993,6 @@
         STR_SWITCH_USER = STR_SWITCH_USER + STR_KEY_UP_DOWN;
         STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
         STR_GOBACK = STR_GOBACK_START;
-        STR_PAYPAL =
-            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
-            Main_GetAppImageUrl('paypal.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png') +
-            '">' +
-            STR_SPACE_HTML +
-            STR_PAYPAL_SUMMARY +
-            STR_BR +
-            STR_SPACE_HTML +
-            '<img class="about_qr" alt="" src="' +
-            Main_GetAppImageUrl('donoqr.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png') +
-            '">' +
-            '<div style="display: inline-block; color: ' +
-            LINK_COLOR +
-            ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
-            STR_SPACE_HTML +
-            STR_SPACE_HTML +
-            DefaultMakeLink('http://tiny.cc/donatetofgl27') +
-            STR_SPACE_HTML +
-            '</div></div></div>';
-
-        STR_BITCOIN =
-            '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
-            Main_GetAppImageUrl('bitcoin.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png') +
-            '">' +
-            STR_SPACE_HTML +
-            STR_BITCOIN_SUMMARY +
-            STR_BR +
-            STR_SPACE_HTML +
-            '<div style="display: inline-block; color: ' +
-            LINK_COLOR +
-            ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
-            STR_BITCOIN_WALLET +
-            STR_SPACE_HTML +
-            '</div><img class="about_qr" alt="" src="' +
-            Main_GetAppImageUrl('chart.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png') +
-            '"></div></div>';
-
         STR_CONTROLS_PLAY_0 =
             DefaultControlGroup(STR_PLAYER, [
                 STR_CONTROLS_PLAY_4,
@@ -1161,10 +1119,7 @@
             STR_BR +
             STR_ABOUT_INFO_2 +
             (Main_IsOn_OSInterface ? '' : STR_BR + STR_RED_DIV + STR_ABOUT_INFO_2_SOURCE + '</div>') +
-            '<div class="about_support">' +
-            STR_PAYPAL +
-            STR_BITCOIN +
-            '</div><div class="about_credits">' +
+            '<div class="about_credits">' +
             STR_ABOUT_INFO_4 +
             STR_BR +
             STR_DIV_LINK +
@@ -1572,8 +1527,6 @@
         STR_THUMB_RESOLUTION = 'Thumbnail quality';
         STR_THUMB_RESOLUTION_SUMMARY =
             "Default thumbnail resolution for lives, videos and games (can't be applied for clips). A lower value will help the app load faster, but the thumbnail may look blurry.";
-        STR_PAYPAL_SUMMARY = 'Paypal donations, use the link or QR code:';
-        STR_BITCOIN_SUMMARY = 'Bitcoin donations, use the wallet address or read the QR Code:';
         STR_PLAYER_PROBLEM_2 = 'Connection failed, unable to load stream info';
         STR_PLAYER_RESYNC = 'Player restart';
         STR_PLAYER_MULTI_ALL = 'All';
@@ -3137,8 +3090,6 @@
         STR_THUMB_RESOLUTION = 'Qualité des vignettes';
         STR_THUMB_RESOLUTION_SUMMARY =
             "Résolution par défaut des vignettes pour les lives, vidéos et jeux (non applicable aux clips). Une valeur plus faible aide l'application à charger plus vite, mais la vignette peut paraître floue.";
-        STR_PAYPAL_SUMMARY = 'Dons PayPal, utilisez le lien ou le QR code :';
-        STR_BITCOIN_SUMMARY = "Dons Bitcoin, utilisez l'adresse du portefeuille ou scannez le QR code :";
         STR_PLAYER_PROBLEM_2 = 'Échec de la connexion, impossible de charger les informations du stream';
         STR_PLAYER_RESYNC = 'Redémarrage du lecteur';
         STR_PLAYER_MULTI_ALL = 'Tous';
@@ -4086,8 +4037,6 @@
         STR_THUMB_RESOLUTION = 'Qualidade das miniaturas';
         STR_THUMB_RESOLUTION_SUMMARY =
             'Resolução padrão de miniaturas para vídeos, ao vivo e jogos (não pode ser aplicado para clipes) um valor menor ajudará o aplicativo a carregar mais rápido, mas a miniatura pode parecer desfocada';
-        STR_PAYPAL_SUMMARY = 'Doações Paypal use o link abaixo:';
-        STR_BITCOIN_SUMMARY = 'Doações de Bitcoin use o endereço de carteira ou leia o qrcode:';
         STR_PLAYER_PROBLEM_2 = 'A conexão falhou, não foi possível carregar as informações do Vídeo';
         STR_PLAYER_RESYNC = 'Reiniciar player';
         STR_PLAYER_MULTI_ALL = 'Tudo';
@@ -5017,8 +4966,6 @@
         STR_THUMB_RESOLUTION = 'Качество превью';
         STR_THUMB_RESOLUTION_SUMMARY =
             'Разрешение превью по умолчанию для прямых трансляций, видео и игр (не применимо для клипов). Низкое значение поможет приложению загружаться быстрее, но превью может выглядеть размытым.';
-        STR_PAYPAL_SUMMARY = 'Для пожертвований Paypal используйте ссылку ниже:';
-        STR_BITCOIN_SUMMARY = 'Для пожертвований в биткойнах, используйте адрес кошелька или QR-код:';
         STR_PLAYER_PROBLEM_2 = 'Ошибка подключения, невозможно загрузить информацию о потоке';
         STR_PLAYER_RESYNC = 'Рестарт плеера';
         STR_PLAYER_MULTI_ALL = 'Все';
@@ -5976,8 +5923,6 @@
         STR_THUMB_RESOLUTION = 'Küçük resim kalitesi';
         STR_THUMB_RESOLUTION_SUMMARY =
             'Canlı yayınlar, videolar ve oyunlar için varsayılan küçük resim çözünürlüğü (klipler için uygulanamaz). Düşük bir değer uygulamanın daha hızlı yüklenmesine yardımcı olur, ancak küçük resim bulanık görünebilir.';
-        STR_PAYPAL_SUMMARY = 'Paypal bağışları için bağlantıyı veya QR kodunu kullanın:';
-        STR_BITCOIN_SUMMARY = 'Bitcoin bağışları için cüzdan adresini kullanın veya QR Kodunu okutun:';
         STR_PLAYER_PROBLEM_2 = 'Bağlantı başarısız, yayın bilgisi yüklenemiyor';
         STR_PLAYER_RESYNC = 'Oynatıcıyı yeniden başlat';
         STR_PLAYER_MULTI_ALL = 'Tümü';
@@ -6924,8 +6869,6 @@
         STR_THUMB_RESOLUTION = 'Якість мініатюр';
         STR_THUMB_RESOLUTION_SUMMARY =
             'Типова якість мініатюр для ефірів, відео та ігор (не діє для кліпів). Нижча якість швидше завантажується, але може бути розмитою.';
-        STR_PAYPAL_SUMMARY = 'Пожертви через Paypal, скористайтеся посиланням або QR-кодом:';
-        STR_BITCOIN_SUMMARY = 'Пожертви через Bitcoin, скористайтеся адресою гаманця або відскануйте QR-код:';
         STR_PLAYER_PROBLEM_2 = 'Помилка з’єднання, не вдалося завантажити інформацію про стрім';
         STR_PLAYER_RESYNC = 'Перезапуск плеєра';
         STR_PLAYER_MULTI_ALL = 'Усі';

@@ -324,8 +324,6 @@ function pt_BRLang() {
     STR_THUMB_RESOLUTION = 'Qualidade das miniaturas';
     STR_THUMB_RESOLUTION_SUMMARY =
         'Resolução padrão de miniaturas para vídeos, ao vivo e jogos (não pode ser aplicado para clipes) um valor menor ajudará o aplicativo a carregar mais rápido, mas a miniatura pode parecer desfocada';
-    STR_PAYPAL_SUMMARY = 'Doações Paypal use o link abaixo:';
-    STR_BITCOIN_SUMMARY = 'Doações de Bitcoin use o endereço de carteira ou leia o qrcode:';
     STR_PLAYER_PROBLEM_2 = 'A conexão falhou, não foi possível carregar as informações do Vídeo';
     STR_PLAYER_RESYNC = 'Reiniciar player';
     STR_PLAYER_MULTI_ALL = 'Tudo';

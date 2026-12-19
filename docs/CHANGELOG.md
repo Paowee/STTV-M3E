@@ -1,5 +1,9 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.381
+
+- Removed the PayPal and Bitcoin panels and QR codes from About. Kept the license, source and dependency links.
+
 ## STTV Expressive 3.0.380
 
 - Added locally bundled Google Sans Flex for the TV interface and live notifications.

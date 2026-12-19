@@ -334,8 +334,6 @@ function tr_TRLang() {
     STR_THUMB_RESOLUTION = 'Küçük resim kalitesi';
     STR_THUMB_RESOLUTION_SUMMARY =
         'Canlı yayınlar, videolar ve oyunlar için varsayılan küçük resim çözünürlüğü (klipler için uygulanamaz). Düşük bir değer uygulamanın daha hızlı yüklenmesine yardımcı olur, ancak küçük resim bulanık görünebilir.';
-    STR_PAYPAL_SUMMARY = 'Paypal bağışları için bağlantıyı veya QR kodunu kullanın:';
-    STR_BITCOIN_SUMMARY = 'Bitcoin bağışları için cüzdan adresini kullanın veya QR Kodunu okutun:';
     STR_PLAYER_PROBLEM_2 = 'Bağlantı başarısız, yayın bilgisi yüklenemiyor';
     STR_PLAYER_RESYNC = 'Oynatıcıyı yeniden başlat';
     STR_PLAYER_MULTI_ALL = 'Tümü';

@@ -334,8 +334,6 @@ function en_USLang() {
     STR_THUMB_RESOLUTION = 'Thumbnail quality';
     STR_THUMB_RESOLUTION_SUMMARY =
         "Default thumbnail resolution for lives, videos and games (can't be applied for clips). A lower value will help the app load faster, but the thumbnail may look blurry.";
-    STR_PAYPAL_SUMMARY = 'Paypal donations, use the link or QR code:';
-    STR_BITCOIN_SUMMARY = 'Bitcoin donations, use the wallet address or read the QR Code:';
     STR_PLAYER_PROBLEM_2 = 'Connection failed, unable to load stream info';
     STR_PLAYER_RESYNC = 'Player restart';
     STR_PLAYER_MULTI_ALL = 'All';

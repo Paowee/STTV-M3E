@@ -118,7 +118,7 @@ test('About keeps license and dependency links in every shipped language', () =>
         context.DefaultLang();
         assert.match(context.STR_ABOUT_INFO_0, /github.com\/fgl27\/SmartTwitchTV/);
         assert.match(context.STR_ABOUT_INFO_0, /sttvdependency/);
-        assert.doesNotMatch(context.STR_ABOUT_INFO_0, /mailto:|\/issues|\/releases|undefined/);
+        assert.doesNotMatch(context.STR_ABOUT_INFO_0, /about_support|about_qr|paypal|bitcoin|donatetofgl27|<img|mailto:|\/issues|\/releases|undefined/);
     }
 });
 

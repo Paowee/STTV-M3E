@@ -40,9 +40,6 @@ var STR_ABOUT_INFO_HEADER = '';
 var STR_ABOUT_INFO_0 = '';
 var STR_ACCESSIBILITY_WARN_TEXT = '';
 var STR_CONTROLS_PLAY_0 = '';
-var STR_PAYPAL;
-var STR_BITCOIN;
-var STR_BITCOIN_WALLET = '1DuhCT6L3VfBtFcS8FNfVXgBzE2rwCPx3x';
 var STR_APP_LAG = 'https://tinyurl.com/applag';
 var STR_ABOUT_INFO_5 = 'https://github.com/fgl27/SmartTwitchTV';
 
@@ -181,43 +178,6 @@ function DefaultLang() {
     STR_SWITCH_USER = STR_SWITCH_USER + STR_KEY_UP_DOWN;
     STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
     STR_GOBACK = STR_GOBACK_START;
-    STR_PAYPAL =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
-        Main_GetAppImageUrl('paypal.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/paypal.png') +
-        '">' +
-        STR_SPACE_HTML +
-        STR_PAYPAL_SUMMARY +
-        STR_BR +
-        STR_SPACE_HTML +
-        '<img class="about_qr" alt="" src="' +
-        Main_GetAppImageUrl('donoqr.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/donoqr.png') +
-        '">' +
-        '<div style="display: inline-block; color: ' +
-        LINK_COLOR +
-        ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
-        STR_SPACE_HTML +
-        STR_SPACE_HTML +
-        DefaultMakeLink('http://tiny.cc/donatetofgl27') +
-        STR_SPACE_HTML +
-        '</div></div></div>';
-
-    STR_BITCOIN =
-        '<div style="vertical-align: middle;"><div class="class_bold" style="vertical-align: middle; display: inline-block;"><img style="vertical-align: middle; display: inline-block; width: 4%;" alt="" src="' +
-        Main_GetAppImageUrl('bitcoin.png', 'https://fgl27.github.io/SmartTwitchTV/release/githubio/images/bitcoin.png') +
-        '">' +
-        STR_SPACE_HTML +
-        STR_BITCOIN_SUMMARY +
-        STR_BR +
-        STR_SPACE_HTML +
-        '<div style="display: inline-block; color: ' +
-        LINK_COLOR +
-        ';font-size: 1.95vh;text-align: center; font-weight: normal;">' +
-        STR_BITCOIN_WALLET +
-        STR_SPACE_HTML +
-        '</div><img class="about_qr" alt="" src="' +
-        Main_GetAppImageUrl('chart.png', 'https://fgl27.github.io/SmartTwitchTV/screenshot/chart.png') +
-        '"></div></div>';
-
     STR_CONTROLS_PLAY_0 =
         DefaultControlGroup(STR_PLAYER, [
             STR_CONTROLS_PLAY_4, STR_CONTROLS_PLAY_1, STR_CONTROLS_PLAY_2, STR_CONTROLS_PLAY_3,
@@ -317,10 +277,7 @@ function DefaultLang() {
         STR_BR +
         STR_ABOUT_INFO_2 +
         (Main_IsOn_OSInterface ? '' : STR_BR + STR_RED_DIV + STR_ABOUT_INFO_2_SOURCE + '</div>') +
-        '<div class="about_support">' +
-        STR_PAYPAL +
-        STR_BITCOIN +
-        '</div><div class="about_credits">' +
+        '<div class="about_credits">' +
         STR_ABOUT_INFO_4 +
         STR_BR +
         STR_DIV_LINK +

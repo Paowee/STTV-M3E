@@ -98,12 +98,10 @@ for (const font of ['Roboto-Regular', 'Roboto-Bold', 'icons']) {
     }
 }
 
-for (const image of ['404_game.png', '404_logo.png', '404_video.png', 'bitcoin.png', 'favicon.png', 'paypal.png']) {
+for (const image of ['404_game.png', '404_logo.png', '404_video.png', 'favicon.png']) {
     copyFile('release/githubio/images/' + image, 'githubio/images/' + image);
 }
 
-copyFile('screenshot/chart.png', 'githubio/images/chart.png');
-copyFile('screenshot/donoqr.png', 'githubio/images/donoqr.png');
 copyFile('apk/app/src/main/res/mipmap-nodpi/ic_splash.png', 'githubio/images/ic_splash.png');
 copyGeneratedResource('release/githubio/images/refresh.png', 'sttv_launcher_refresh.png');
 copyGeneratedResource('release/githubio/images/add_user.png', 'sttv_launcher_add_user.png');

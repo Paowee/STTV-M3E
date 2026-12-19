@@ -79,8 +79,6 @@
 	 STR_UP = "Press up";
 	 STR_LIVE_FEED = "Live Feed";
 	 STR_CHAT_PP_SIDE_FULL = "Big plus small screen";
-	  STR_PAYPAL_SUMMARY = "Paypal donations use bellow link:";
-    STR_BITCOIN_SUMMARY = "Bitcoin donations use wallet address:";
     STR_PLAYER_PROBLEM_2 = "Connection failed, unable to load stream info";
     STR_PLAYER_RESYNC = "Player Restart";
     STR_PLAYER_MULTI_ALL = "All";
@@ -244,7 +242,6 @@
     STR_VIEW = "View";
     STR_FOLLOWER = "Follower";
 
-    STR_BITCOIN_SUMMARY = "Bitcoin donations, use the wallet address or read the QR Code:";
 
     STR_CHAT_BOTS = "Block bots and bot commands (!command) from show in chat";
     STR_HISTORY_EMPTY_CONTENT = "The app history shows what you have watched in the app only if history recording is enabled";

@@ -330,8 +330,6 @@ function fr_FRLang() {
     STR_THUMB_RESOLUTION = 'Qualité des vignettes';
     STR_THUMB_RESOLUTION_SUMMARY =
         "Résolution par défaut des vignettes pour les lives, vidéos et jeux (non applicable aux clips). Une valeur plus faible aide l'application à charger plus vite, mais la vignette peut paraître floue.";
-    STR_PAYPAL_SUMMARY = 'Dons PayPal, utilisez le lien ou le QR code :';
-    STR_BITCOIN_SUMMARY = "Dons Bitcoin, utilisez l'adresse du portefeuille ou scannez le QR code :";
     STR_PLAYER_PROBLEM_2 = 'Échec de la connexion, impossible de charger les informations du stream';
     STR_PLAYER_RESYNC = 'Redémarrage du lecteur';
     STR_PLAYER_MULTI_ALL = 'Tous';
