@@ -1656,7 +1656,8 @@ function Settings_SetPingWarning() {
 }
 
 function Settings_SetPingMonitoring() {
-    OSInterface_SetPingMonitoring(Settings_value.ping_monitoring.defaultValue === 2);
+    // Settings_SetDefaults converts the stored Yes (2) to its zero-based index (1).
+    OSInterface_SetPingMonitoring(Settings_Obj_default('ping_monitoring') === 1);
 }
 
 function Settings_PP_Workaround() {
@@ -1915,8 +1916,8 @@ function Settings_HideElem(elem, hide) {
 
 // Rows wrap differently by language and font scale. Keep a small amount of
 // surrounding context without queuing animation timers during D-pad repeat.
-function Settings_RevealRow(row) {
-    var list = Main_getElementById('settings_scroll'),
+function Settings_RevealRow(row, container) {
+    var list = container || Main_getElementById('settings_scroll'),
         viewport = list.getBoundingClientRect(),
         bounds = row.getBoundingClientRect(),
         inset = Math.min(viewport.height * 0.08, Math.max(0, (viewport.height - bounds.height) / 2));
@@ -3426,12 +3427,7 @@ function Settings_DialogShowChat(click) {
         }
     };
 
-    //Use off set if there is too many options
-    //Ajust the value as per setting option by trying diff Global app font size offset
-    var fontOffset = Settings_Obj_default('global_font_offset') + 4,
-        offset = Object.keys(obj).length - fontOffset;
-
-    Settings_DialogShow(obj, STR_CHAT_OPTIONS, click, offset);
+    Settings_DialogShow(obj, STR_CHAT_OPTIONS, click);
 }
 
 function Settings_block_qualities(click) {
@@ -3512,42 +3508,39 @@ function Settings_Dialog_isVisible() {
 
 var Settings_DialogValue = [];
 var Settings_DialogPos = 0;
-var Settings_DialogScrollCenter = 0;
 
-function Settings_DialogShow(obj, title, click, scroll) {
+function Settings_DialogShow(obj, title, click) {
     Main_removeEventListener('keydown', Settings_handleKeyDown);
 
-    var dialogContent = title + STR_BR,
-        dialogScroollHolder =
-            '<div id="settings_scroll_container" class="' +
-            (scroll ? 'settings_scroll_container' : '') +
-            '"><div id="settings_scroll_container_scroll" class="side_panel_holder_ani">';
+    var parts = title.split(STR_BR + STR_BR),
+        dialogContent = '<div class="settings_dialog_header"><div class="about_text_title">' + parts.shift() +
+            '</div>' + parts.join(STR_BR) + '</div>',
+        dialogRows = '<div id="settings_scroll_container">';
 
     Settings_DialogValue = [];
 
     for (var property in obj) {
         Settings_DialogValue.push(property);
         if (obj[property].keyenter) {
-            dialogScroollHolder += Settings_Content(property, [STR_ENTER_TO_OPEN], obj[property].title, obj[property].summary);
+            dialogRows += Settings_Content(property, [STR_ENTER_TO_OPEN], obj[property].title, obj[property].summary);
         } else {
-            dialogScroollHolder += obj[property].summary
+            dialogRows += obj[property].summary
                 ? Settings_DivOptionWithSummary(property, obj[property].title, obj[property].summary, 73)
                 : Settings_DivOptionNoSummary(property, obj[property].title);
         }
     }
 
-    dialogScroollHolder += '</div></div>';
+    dialogRows += '</div>';
 
     Main_innerHTML(
         'dialog_settings_text',
         dialogContent +
-            dialogScroollHolder +
+            dialogRows +
             '<div id="dialog_setting_close_text" class="about_text_title">' +
             (click ? STR_CLOSE_THIS_BROWSER : STR_CLOSE_THIS) +
             '</div>'
     );
 
-    Settings_DialogScrollCenter = scroll ? scroll : 0;
     Settings_DialogPos = 0;
     Main_AddClass(Settings_DialogValue[0], 'settings_value_focus');
     Main_AddClass(Settings_DialogValue[0] + '_div', 'settings_div_focus');
@@ -3631,37 +3624,16 @@ function Settings_DialoghandleKeyDown(event) {
         case KEY_UP:
             if (Settings_DialogPos > 0) {
                 Settings_DialogUpDown(-1);
-
-                Settings_ScrollConatiner('settings_scroll_container_scroll', Settings_DialogPos);
             }
             break;
         case KEY_DOWN:
             if (Settings_DialogPos < Settings_DialogValue.length - 1) {
                 Settings_DialogUpDown(1);
-
-                Settings_ScrollConatiner('settings_scroll_container_scroll', Settings_DialogPos);
             }
             break;
         default:
             break;
     }
-}
-
-function Settings_ScrollConatiner(div, pos) {
-    if (!Settings_DialogScrollCenter) {
-        return;
-    }
-
-    var center = Settings_DialogScrollCenter,
-        doc = Main_getElementById(div),
-        value = 0,
-        offset = 0;
-
-    if (pos > center) {
-        value = Main_getElementById(Settings_DialogValue[pos - center - offset] + '_div').offsetTop;
-    }
-
-    doc.style.transform = 'translateY(-' + value / BodyfontSize + 'em)';
 }
 
 function Settings_DialogUpDown(offset) {
@@ -3675,6 +3647,7 @@ function Settings_DialogUpDownAfter() {
     Main_AddClass(key, 'settings_value_focus');
     Main_AddClass(key + '_div', 'settings_div_focus');
     Settings_SetarrowsKey(key);
+    Settings_RevealRow(Main_getElementById(key + '_div'), Main_getElementById('settings_scroll_container'));
 }
 
 function Settings_DialogRightLeft(offset) {

@@ -41,6 +41,7 @@ var STR_ABOUT_INFO_0 = '';
 var STR_ACCESSIBILITY_WARN_TEXT = '';
 var STR_CONTROLS_PLAY_0 = '';
 var STR_APP_LAG = 'https://tinyurl.com/applag';
+var STR_ABOUT_REPO = 'https://github.com/Paowee/STTV-M3E';
 var STR_ABOUT_INFO_5 = 'https://github.com/fgl27/SmartTwitchTV';
 
 // This function is called after the main language is loaded, the above are initialized empty so it doesn't cause loading exceptions
@@ -281,6 +282,7 @@ function DefaultLang() {
         STR_ABOUT_INFO_4 +
         STR_BR +
         STR_DIV_LINK +
+        'SmartTwitchTV · fgl27 · ' +
         DefaultMakeLink(STR_ABOUT_INFO_5) +
         '</div>' +
         STR_BR +

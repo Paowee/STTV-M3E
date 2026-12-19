@@ -123,17 +123,17 @@ function ChatLiveControls_SetRoomState() {
 
         if (tags.hasOwnProperty('emote-only') && tags['emote-only']) text += 'Emote-only, ';
 
-        if (tags.hasOwnProperty('rk9') && tags.rk9) text += 'R9K messages with more than 9 characters must be unique, ';
+        if (tags.hasOwnProperty('rk9') && tags.rk9) text += 'R9K (messages longer than 9 characters must be unique), ';
 
         if (tags.hasOwnProperty('slow') && tags.slow) {
-            text += 'Slow' + (tags.slow ? ' wait ' + tags.slow + ' second(s)  between sending messages' : '') + ', ';
+            text += 'Slow mode (wait ' + tags.slow + (Number(tags.slow) === 1 ? STR_SECOND : STR_SECONDS) + ' between messages), ';
         }
 
         if (tags.hasOwnProperty('subs-only') && tags['subs-only']) text += 'Subscribers-only, ';
 
         //TODO convert this to strings
         if (tags.hasOwnProperty('followers-only') && tags['followers-only'] !== -1) {
-            text += 'Followers-only' + (tags['followers-only'] ? ' minimum ' + tags['followers-only'] + ' minute(s) fallowing' : '') + ', ';
+            text += 'Followers-only' + (Number(tags['followers-only']) > 0 ? ' (' + tags['followers-only'] + ' min)' : '') + ', ';
         }
 
         text = text.slice(0, -2);
@@ -834,12 +834,13 @@ function ChatLiveControls_CanSend() {
                 var time = ChatLive_GetMinutes(user_fallow.created_at);
 
                 ChatLiveControls_CanSendText =
-                    'Followers-only' +
-                    (tags['followers-only'] ? ' minimum ' + tags['followers-only'] + ' minute(s) fallowing' : '') +
-                    ' ' +
+                    'To chat, follow this channel for at least ' +
+                    tags['followers-only'] +
+                    (Number(tags['followers-only']) === 1 ? STR_MINUTE : STR_MINUTES) +
+                    '. ' +
                     STR_CHAT_FOLLOWER_ONLY_USER_TIME +
                     time +
-                    (time > 1 ? STR_MINUTES : STR_MINUTE);
+                    (time === 1 ? STR_MINUTE : STR_MINUTES) + '.';
 
                 ChatLiveControls_CanSendBool = false;
                 ChatLiveControls_PreventInput();

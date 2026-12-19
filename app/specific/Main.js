@@ -1070,7 +1070,7 @@ function Main_checkVersion() {
             Main_versionTag +
             STR_BR +
             STR_DIV_LINK +
-            AddCode_redirect_uri +
+            DefaultMakeLink(STR_ABOUT_REPO) +
             '</div>' +
             STR_BR +
             '<span id="about_runningtime"></span>' +
@@ -1560,7 +1560,8 @@ function Main_SetUpdateclock() {
 
 function Main_updateClock() {
     var clock = Main_getclock();
-    Main_textContent('stream_clock', clock);
+    Main_textContent('stream_clock_time', Main_clock_H_M);
+    Main_textContent('stream_clock_date', Main_clock_date);
     Main_textContent('label_clock', clock);
 
     Main_randomImg = '?' + parseInt(Math.random() * 100000);
@@ -1571,6 +1572,7 @@ function Main_updateClock() {
 }
 
 var Main_clock_H_M = '';
+var Main_clock_date = '';
 var Main_date_Ms = 0;
 function Main_getclock() {
     Main_date_Ms = new Date().getTime();
@@ -1585,6 +1587,7 @@ function Main_getclock() {
         dayMonth = STR_DAYS[date.getDay()] + ', ' + STR_MONTHS[date.getMonth()] + ' ' + date.getDate();
     }
 
+    Main_clock_date = dayMonth;
     Main_clock_H_M = Main_getHours(date);
 
     return dayMonth + ', ' + Main_clock_H_M;

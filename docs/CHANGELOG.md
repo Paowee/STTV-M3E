@@ -1,5 +1,14 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.383
+
+- Center settings dialogs, keep focused rows visible in long menus, and clarify chat and playback instructions.
+- Move the player clock and date to the top right beside playback statistics.
+- Compact the multistream guide and clarify English prompts across the TV interface, player, chat and Android notifications.
+- Keep end-of-stream actions clear of the live channel feed.
+- Enable ping monitoring by default and honor the saved setting.
+- Link to Paowee/STTV-M3E in About and credit fgl27 beside the license.
+
 ## STTV Expressive 3.0.382
 
 - Removed the dark backgrounds from both picture-in-picture stream information rows. Text now uses the same shadow as playback statistics.

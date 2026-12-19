@@ -116,6 +116,8 @@ test('About keeps license and dependency links in every shipped language', () =>
         context.en_USLang();
         if (language !== 'en_US') context[language + 'Lang']();
         context.DefaultLang();
+        assert.equal(context.STR_ABOUT_REPO, 'https://github.com/Paowee/STTV-M3E');
+        assert.match(context.STR_ABOUT_INFO_0, /SmartTwitchTV · fgl27/);
         assert.match(context.STR_ABOUT_INFO_0, /github.com\/fgl27\/SmartTwitchTV/);
         assert.match(context.STR_ABOUT_INFO_0, /sttvdependency/);
         assert.doesNotMatch(context.STR_ABOUT_INFO_0, /about_support|about_qr|paypal|bitcoin|donatetofgl27|<img|mailto:|\/issues|\/releases|undefined/);
@@ -153,5 +155,26 @@ test('empty player responses complete the matching request once without a retry'
             receive(data, 17, '1', '0', 'sample', '0', '2', 'done');
             assert.deepEqual(calls, [[0, 17, 2, 17]]);
         }
+    }
+});
+
+test('ping monitoring defaults to on and respects the loaded Yes and No settings', () => {
+    const source = fs.readFileSync(path.join(__dirname, '../app/specific/Settings.js'), 'utf8');
+    const setting = source.match(/ping_monitoring: (\{[^}]+\})/)[1];
+    const start = source.indexOf('function Settings_SetDefaults()');
+    const initialize = source.slice(start, source.indexOf('    Settings_ExtraCodecs(false);', start));
+    for (const [saved, expected] of [[undefined, true], [2, true], [1, false]]) {
+        const calls = [];
+        const context = {
+            Settings_value: {ping_monitoring: vm.runInNewContext('(' + setting + ')')},
+            Play_BottomIconsSet() {},
+            Main_getItemInt: (key, fallback) => saved === undefined ? fallback : saved,
+            OSInterface_SetPingMonitoring: enabled => calls.push(enabled)
+        };
+        for (const name of ['Settings_Obj_length', 'Settings_Obj_default', 'Settings_SetPingMonitoring']) {
+            context[name] = load('Settings.js', name, context);
+        }
+        vm.runInNewContext(initialize + 'Settings_SetPingMonitoring(); } Settings_SetDefaults();', context);
+        assert.deepEqual(calls, [expected]);
     }
 });

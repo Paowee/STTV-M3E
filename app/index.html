@@ -1804,11 +1804,6 @@
                 overflow: hidden;
             }
 
-            .settings_scroll_container {
-                height: 87vh;
-                overflow: hidden;
-            }
-
             .controls_holder {
                 z-index: -100;
                 position: absolute;
@@ -2718,7 +2713,7 @@
                     <div id="dialog_warning_text" class="strokedeline dialog_text" style="font-size: 150%"></div>
                 </div>
                 <div id="dialog_controls" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div class="about_dialogs" style="width: 95%; margin-left: 2.5%">
+                    <div class="about_dialogs guide_modal">
                         <div id="dialog_controls_text" class="controls_text"></div>
                     </div>
                 </div>
@@ -2728,17 +2723,17 @@
                     </div>
                 </div>
                 <div id="backup_dialog" class="screens hide" style="z-index: 100; background: rgba(0, 0, 0, 0.75)">
-                    <div class="about_dialogs" style="width: 90%; margin-left: 5%">
+                    <div class="about_dialogs guide_modal">
                         <div id="backup_dialog_text" class="about_text" style="font-size: 78%"></div>
                     </div>
                 </div>
                 <div id="dialog_codecs" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div class="about_dialogs" style="width: 96%; margin-left: 2%">
+                    <div class="about_dialogs guide_modal">
                         <div id="dialog_codecs_text" class="about_text" style="font-size: 98%"></div>
                     </div>
                 </div>
                 <div id="dialog_settings" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div class="about_dialogs" style="width: 98%; margin-left: 1%">
+                    <div class="about_dialogs settings_modal">
                         <div id="dialog_settings_text" class="about_text" style="font-size: 88%"></div>
                     </div>
                 </div>
@@ -3326,7 +3321,10 @@
                 </div>
                 <div id="scene_channel_panel" class="screen_size scene_channel_panel" style="opacity: 0; will-change: opacity; pointer-events: none">
                     <div id="playerinfo" class="playerinfo">
-                        <div id="stream_clock" class="playclock"></div>
+                        <div id="stream_clock" class="playclock">
+                            <div id="stream_clock_time"></div>
+                            <div id="stream_clock_date"></div>
+                        </div>
                         <div id="exit_player" class="exit_player hide"></div>
                         <div id="stream_info" class="shadow_text">
                             <img
@@ -3753,7 +3751,7 @@
                     </div>
                 </div>
                 <div id="chat_options" class="screens hide" style="z-index: 99">
-                    <div class="about_dialogs" style="width: 96%; margin-left: 2%">
+                    <div class="about_dialogs guide_modal">
                         <div id="chat_options_text" class="about_text" style="font-size: 98%"></div>
                     </div>
                 </div>
@@ -3776,7 +3774,7 @@
                     </div>
                 </div>
                 <div id="dialog_controls_player" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div class="about_dialogs" style="width: 95%; margin-left: 2.5%">
+                    <div class="about_dialogs guide_modal">
                         <div id="dialog_controls_player_text" class="controls_text"></div>
                     </div>
                 </div>
@@ -4117,7 +4115,7 @@
             <div id="minimize_warning" class="strokedelinebig dialog_text dialogs hide" style="top: 40vh; font-size: 6vh; height: auto"></div>
             <div id="burn_in_protection" class="burn_in_protection hide"></div>
             <div id="dialog_about" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                <div class="about_dialogs" style="width: 96%; margin-left: 2%">
+                <div class="about_dialogs info_modal">
                     <div id="dialog_about_text" class="about_text hideimp"></div>
                     <div id="dialog_changelod_text" class="about_text hideimp" style="font-size: 2.2vh"></div>
                 </div>

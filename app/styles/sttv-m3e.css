@@ -333,6 +333,38 @@ button, input, textarea, select { font-family: inherit; }
     border-radius: var(--large);
     color: var(--ink);
 }
+.about_dialogs.settings_modal, .about_dialogs.guide_modal, .about_dialogs.info_modal {
+    left: 0;
+    right: 0;
+    margin: auto;
+    box-sizing: border-box;
+}
+.settings_modal { width: 66%; padding: 2vh 1.3vw; }
+.guide_modal { width: 78%; }
+.info_modal { width: 68%; }
+#dialog_settings_text {
+    display: flex;
+    flex-direction: column;
+    max-height: 84vh;
+    line-height: 1.22;
+}
+.settings_dialog_header, #dialog_setting_close_text { flex: none; }
+.settings_dialog_header { font-weight: normal; color: var(--muted); margin-bottom: 1vh; }
+.settings_dialog_header .about_text_title { font-size: 1.25em; margin-bottom: .35em; }
+#settings_scroll_container { min-height: 0; overflow: hidden; padding: .65vh; }
+#settings_scroll_container .settings_div {
+    display: flex;
+    align-items: center;
+    padding: .55vh .4vw;
+    line-height: 1.12;
+    border-width: .15vh 0;
+}
+#settings_scroll_container .settings_div_focus { position: relative; z-index: 1; }
+#settings_scroll_container .settings_name { flex: 1; min-width: 0; margin: 0 1.5%; }
+#settings_scroll_container .settings_summary { font-size: 80% !important; margin: .2em 0 0; line-height: 1.2; }
+#settings_scroll_container .settings_value { width: 24%; font-size: 64%; padding: .28em 0; overflow-wrap: break-word; }
+#settings_scroll_container .settings_arraw_div { width: 1.6vw; }
+#dialog_setting_close_text:not(:empty) { margin-top: 1vh; }
 .dialog_text:not(:empty) {
     background: var(--scrim);
     color: var(--ink);
@@ -492,12 +524,24 @@ button, input, textarea, select { font-family: inherit; }
     color: var(--ink);
     text-shadow: 0 .05em .12em rgba(0,0,0,.75);
 }
-.playclock { color: var(--primary); font-size: 108%; }
+/* Separate columns keep the clock clear of quality and network readings. */
+.playclock {
+    top: 1.35vh;
+    right: 1.5vw;
+    width: 12vw;
+    text-align: right;
+    line-height: 1.12;
+    color: #fff;
+    pointer-events: none;
+}
+#stream_clock_time { font-size: 3.65vh; font-weight: bold; white-space: nowrap; }
+#stream_clock_date { font-size: 2.15vh; margin-top: .5vh; }
+#stream_info .playmaininfo { width: 50%; }
 #stream_info, #playsideinfo { filter: none; }
 #stream_info_game, #stream_live_time, #stream_watching_time, .next_info { color: var(--muted); }
 #stream_live_viewers, #stream_quality { color: var(--accent); }
 /* Keep both pinned and temporary stats legible directly over video. */
-#playsideinfo { right: 1.5vh; }
+#playsideinfo { right: 14vw; width: 23.5vw; box-sizing: border-box; }
 #playsideinfo, #stream_info_pp .div_panel_pp {
     background: transparent;
     text-shadow: 0 0 .12em #000, 0 .08em .16em #000;
@@ -527,7 +571,14 @@ button, input, textarea, select { font-family: inherit; }
 .multi_dialog_div .side_panel_new_title, .div_panel_pp .side_panel_new_title,
 .stream_info_multi_div .side_panel_new_title { color: var(--ink); }
 .side_panel_iner_div2_multi_dialog, .side_panel_iner_div2_multi { text-shadow: none; }
-.dialog_multi_help .about_text_title { color: var(--accent); }
+#dialog_multi_help_text {
+    left: 5%;
+    width: 90% !important;
+    padding: 1.4vh 1.6vh;
+    font-size: 1.9vh;
+    line-height: 1.25;
+}
+.dialog_multi_help .about_text_title { color: var(--accent); font-size: 1.1em; }
 
 /* Chat composition, emote grid and message preview. */
 .chat_send { background: var(--scrim); height: auto; padding-bottom: .8vh; }
@@ -606,7 +657,23 @@ button, input, textarea, select { font-family: inherit; }
     padding-bottom: 3vh;
     text-shadow: none;
 }
-.dialog_end_stream_text { margin-top: 31vh; }
+/* Keep the full-screen scrim, but center actions above the live feed. */
+:root { --player-feed-height: 43.75vh; }
+.user_feed { height: var(--player-feed-height); }
+#dialog_end_stream:not(.hide) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-bottom: var(--player-feed-height);
+}
+#dialog_end_stream_text {
+    flex-basis: 100%;
+    box-sizing: border-box;
+    padding-inline: 9%;
+}
+#dialog_end_stream .dialog_end_icons, #end_live_title_text_1 { max-height: none; }
 #dialog_vod_start .dialog_end_icons_start { width: 25%; height: auto; max-height: none; padding: 2.5vh 1vh; }
 .dialog_end_icons, .dialog_end_icons_start {
     background: var(--raised);
