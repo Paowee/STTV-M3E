@@ -61,7 +61,7 @@ Press **OK** while watching to bring up the timeline and controls. The highlight
 
 ## Install or update
 
-1. Download **STTV-M3E.apk** from the [latest stable release](https://github.com/Paowee/STTV-M3E/releases/latest). You need a GitHub account with access to this repository.
+1. Download **STTV-M3E.apk** from the [latest stable release](https://github.com/Paowee/STTV-M3E/releases/latest).
 2. Transfer the APK to your TV and open it with a file manager. If Android asks, allow that file manager to install unknown apps. You can turn this permission off after installation.
 3. Choose **Install** or **Update**, then open **STTV Expressive** from your apps.
 
