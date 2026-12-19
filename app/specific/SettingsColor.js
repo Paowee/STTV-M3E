@@ -23,10 +23,10 @@ var SettingsColor_DefaultColorsPos = 0;
 var SettingsColor_DefaultColors = [
     [
         //Default
-        'rgba(0,0,0,1)', //background
+        'rgba(81,57,117,1)', //background
         'rgba(255,255,255,1)', //TextColor
-        'rgba(235,235,235,1)', //border
-        'rgba(195,0,0,1)' //progressColor
+        'rgba(226,205,255,1)', //border
+        'rgba(137,232,208,1)' //progressColor
     ],
     [], //Custom
     [
@@ -428,12 +428,11 @@ function SettingsColor_SetAnimationStyle(pos) {
             TextColor +
             ' !important;border-color:' +
             border +
-            ' !important;}' +
-            //feed_thumbnail_focused same animation time as user_feed_scroll
-            '.feed_thumbnail_focused {transition:background-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s,color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s,border-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s;}' +
-            //stream_thumbnail_focused same animation time as animate_height_transition
-            '.stream_thumbnail_focused {transition:background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s,color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s,border-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s;}';
+            ' !important;--card-ring:' +
+            border +
+            ';}';
 
+    document.documentElement.classList.toggle('no-motion', !animate);
     cssClass +=
         '.vod_watched{background:' +
         progressColor +

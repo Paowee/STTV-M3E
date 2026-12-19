@@ -2872,7 +2872,7 @@ function ScreensObj_addBanner(obj, key, forceAdd) {
 
     var div = document.createElement('div');
     div.setAttribute('id', ScreenObj[key].ids[3] + id);
-    div.className = 'banner_holder';
+    div.className = obj.empty ? 'banner_holder empty-result' : 'banner_holder';
 
     div.innerHTML =
         '<div class="inner_banner_holder" id="' +
@@ -2880,17 +2880,12 @@ function ScreensObj_addBanner(obj, key, forceAdd) {
         id +
         '"' +
         (ScreenObj[key].screenType === 3 || ScreenObj[key].screenType === 4 ? ' style="width: 95.75%;"' : '') +
-        '><div class="banner_img_holder" id="' +
-        idArray[0] +
-        id +
-        '" ><img id="' +
-        idArray[1] +
-        id +
-        '" class="banner_img" alt="" src="' +
-        obj.image +
-        '" onerror="this.onerror=null;this.src=\'' +
-        ScreenObj[key].img_404 +
-        '\';" ></div><div class="banner_text_holder"><div style="text-align: center;" class="stream_text_holder">' +
+        '><div class="banner_img_holder">' +
+        (obj.empty
+            ? '<i id="' + idArray[1] + id + '" class="icon icon-videocamera"></i>'
+            : '<img id="' + idArray[1] + id + '" class="banner_img" alt="" src="' + obj.image +
+              '" onerror="this.onerror=null;this.src=\'' + ScreenObj[key].img_404 + '\';" >') +
+        '</div><div class="banner_text_holder"><div style="text-align: center;" class="stream_text_holder">' +
         obj.text +
         '</div></div></div>';
 

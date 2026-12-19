@@ -27,3 +27,18 @@ The theme uses the existing locally bundled Roboto and icon fonts, reusable CSS 
 ### Compatibility and safety notes
 
 The recent `vaft` fork is actively changing and documents its own automated tests, but no independently confirmed Android TV/WebView/Media3 success was found within the 30-day window. Its browser hooks and extension/userscript setup do not line up with the app’s native playback path. No code was copied, so the candidate’s MIT notice was not added to the app. No security audit of the candidate’s full code or legal review of Twitch terms was performed; because it was not integrated, no credentials or playback requests were redirected. The platform’s ordinary commercial-break behavior remains an acceptable fallback.
+
+## TV redesign review · 2026-12-19
+
+The first pass (a50208ba6) added a stylesheet, but the inline layout, generated focus rules and WebView still produced competing states. The grid defaulted to black with a thin gray line, drawer selection and focus were nearly indistinguishable, and the loading animation ran four overlapping elements. The error banner also gave a fallback bitmap more space than its recovery instructions.
+
+### Design decisions
+
+- [Google's Expressive research](https://design.google/library/expressive-material-design-google-research) informed the hierarchy of one prominent action, high-emphasis names and quieter secondary information.
+- [Material button groups](https://m3.material.io/components/button-groups/overview) informed the connected search options, changing their silhouettes on focus and press. [Android TV focus](https://developer.android.com/design/ui/tv/guides/styles/focus-system) informed the separate selected rail, bright drawer focus and card perimeter. Existing directional handlers still own movement and restoration.
+- The theme uses the local typefaces, viewport-scaled corners, high-contrast focus and a mint progress accent. The grid retains percentage-based aspect ratios and the existing row offsets. The card palette stays configurable. Turn off app animations to suppress the additional motion. The WebView stays transparent over Media3.
+- Removed overlapping loading elements, multiple text effects, inactive compositor hints and duplicate focus styles. The Android packager copies only the six font files referenced by the icon stylesheet, preserving WOFF fallback. No runtime dependency or network request was added.
+
+### Ad research follow-up · 2026-12-19
+
+Checked the [commit history](https://api.github.com/repos/Helli24/TwitchAdSolutions/commits?per_page=4) against the Nov 19–Dec 19 window. [v68.23.0](https://github.com/Helli24/TwitchAdSolutions/commit/02e440d4cc9e24a3f43535a0c111ebfc7fd34d4a) and [v68.23.1](https://github.com/Helli24/TwitchAdSolutions/commit/e8a10c455e2172965d4acbbc34d4aa2edfa9da58), both dated Dec 17, concern replay handling and quality selection. [Project documentation](https://github.com/Helli24/TwitchAdSolutions) targets a browser userscript or content blocker. [Community reports](https://github.com/Helli24/TwitchAdSolutions/issues/36) do not establish safe, independent success in this native Media3 path. [Twitch terms](https://www.twitch.tv/p/terms-of-service) restrict interference with service limitations. Rejected for lack of verified compatibility, playback risk and platform concerns. No code imported, authentication forwarded or request handling changed.

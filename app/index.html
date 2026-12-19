@@ -70,7 +70,6 @@
                 margin-right: 1vh;
                 padding-left: 0.3em;
                 padding-right: 0.3em;
-                will-change: border-color, background-color;
                 border-radius: 0.2em;
                 border: 0.09em solid rgba(0, 0, 0, 0);
                 background-color: rgba(0, 0, 0, 0);
@@ -317,11 +316,6 @@
                 background-repeat: no-repeat;
                 background: #000000;
                 color: #ffffff;
-            }
-
-            .stream_switch_focused {
-                background-color: rgba(255, 255, 255, 0.15);
-                border-color: #ebebeb !important;
             }
 
             .stream_thumbnail_channel_vod {
@@ -710,29 +704,6 @@
                 transform: translateY(1ch);
             }
 
-            .stream_channel_follow_game,
-            .pause_button3d {
-                text-shadow:
-                    -0.1em 0 0 #000000,
-                    0.05em -0.05em 0 #000000,
-                    0.05em 0.05em 0 #000000,
-                    0 0.05em 0 #000000,
-                    -0.05em 0 0 #000000,
-                    -0.05em 0.05em 0 #000000,
-                    0 -0.05em 0 #000000,
-                    0 0.0375em 0 #777777,
-                    0 0.075em 0 #666666,
-                    0 0.1125em 0 #555555,
-                    0 0.2em 0 #000000,
-                    0 0.2em 0 #000000,
-                    0.1em 0.1em 0 #000000,
-                    0.1em 0.1em 0 #000000,
-                    -0.1em 0.1em 0 #000000,
-                    -0.1em 0.1em 0 #000000,
-                    -0.05em 0.15em 0 #000000,
-                    0.05em 0.15em 0 #000000;
-            }
-
             .sidepanel_heart {
                 text-shadow:
                     0.05em -0.05em 0 #ffffff,
@@ -1042,13 +1013,6 @@
                 height: 0;
             }
 
-            .button_chat_focused {
-                color: #000000;
-                background-color: #ebebeb;
-                border-color: #000000;
-                box-shadow: inset 0 0 0 0.1em #ff0000;
-            }
-
             .input_text_box {
                 width: 70%;
                 margin-top: 13%;
@@ -1092,28 +1056,9 @@
                 display: inline-block;
                 border-top: 0.055em solid;
                 border-bottom: 0.06em solid;
-                border-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) 1;
                 text-align: center;
                 overflow: hidden;
                 text-overflow: ellipsis;
-            }
-
-            .button_search:hover,
-            .button_dialog:hover,
-            .button_dialog_focused,
-            .button_search_focused {
-                background-color: #3e3e3e;
-                text-shadow:
-                    -0.03em -0.03em 0 #000,
-                    0.03em -0.03em 0 #000,
-                    -0.03em 0.03em 0 #000,
-                    0.03em 0.03em 0 #000;
-                border-image: linear-gradient(to right, #000000 6%, #d0d3d4, #000000 94%) 1;
-                margin-bottom: 0 !important;
-            }
-
-            .button_dialog_focused {
-                border-image: linear-gradient(to right, #101010 9%, #d0d3d4, #101010 91%) 1;
             }
 
             .about_text_title {
@@ -1133,10 +1078,6 @@
                 text-align: center;
                 word-wrap: break-word;
                 font-size: 75%;
-                text-shadow:
-                    #000000 0 0 0.2em,
-                    #000000 0 0 0.2em,
-                    #000000 0 0 0.15em;
             }
 
             .exit_text {
@@ -1416,11 +1357,6 @@
                 padding-left: 0.5vw;
                 color: #ffffff;
                 font-size: 75%;
-                text-shadow:
-                    -0.03em -0.03em 0 #000,
-                    0.03em -0.03em 0 #000,
-                    -0.03em 0.03em 0 #000,
-                    0.03em 0.03em 0 #000;
             }
 
             .side_panel_movel_bottom_text {
@@ -1437,11 +1373,6 @@
                 color: #ffffff;
                 font-size: 100%;
                 text-align: center;
-                text-shadow:
-                    -0.02em -0.02em 0 #000,
-                    0.02em -0.02em 0 #000,
-                    -0.02em 0.02em 0 #000,
-                    0.02em 0.02em 0 #000;
             }
 
             .side_panel_new_text_options,
@@ -1449,7 +1380,6 @@
             .side_panel_new_icons {
                 border-top: 0.05em solid;
                 border-bottom: 0.05em solid;
-                border-image: linear-gradient(#000000, #000000) 1;
                 box-sizing: border-box;
             }
 
@@ -1464,23 +1394,8 @@
                 font-size: 1.1em;
             }
 
-            .side_panel_new_icons_text {
-                background: linear-gradient(to right, #000000 18%, rgba(255, 255, 255, 0.3), #000000 80%);
-                border-image: linear-gradient(to right, #000000 18%, #d0d3d4, #000000 80%) 1 !important;
-            }
-
-            .side_panel_new_icons_text_botton {
-                background: linear-gradient(to right, #000000 0%, rgba(255, 255, 255, 0.3), #000000 70%);
-                border-image: linear-gradient(to right, #000000 0%, #d0d3d4, #000000 70%) 1 !important;
-            }
-
             .side_panel_new_icons_pad {
                 vertical-align: sub;
-            }
-
-            .side_panel_new_icons_start {
-                background: linear-gradient(to right, #000000 8%, rgba(255, 255, 255, 0.3), #000000 92%);
-                border-image: linear-gradient(to right, #000000 8%, #d0d3d4, #000000 92%) 1 !important;
             }
 
             .side_panel_movel_user_text,
@@ -1600,7 +1515,6 @@
                 width: fit-content;
                 text-align: center;
                 display: inline-block;
-                filter: drop-shadow(0 0.05em 0.15em #000000) drop-shadow(0 0.05em 0.15em #000000);
                 white-space: normal;
             }
 
@@ -1653,7 +1567,6 @@
                 background-color: #101010;
                 border-top: 0.1em solid;
                 border-bottom: 0.1em solid;
-                border-image: linear-gradient(to right, #101010 20%, #d0d3d4, #101010 80%) 1;
             }
 
             .dialog_period {
@@ -1787,11 +1700,6 @@
                 height: 23%;
             }
 
-            .dialog_end_icons_focus {
-                border-color: #ffffff !important;
-                background-color: rgba(150, 150, 150, 0.55);
-            }
-
             .right,
             .left {
                 border-top: 0.26em solid transparent;
@@ -1832,16 +1740,10 @@
                 box-sizing: border-box;
                 border-top: 0.05em solid;
                 border-bottom: 0.05em solid;
-                border-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) 1;
             }
 
             .hist_div {
                 width: 92%;
-            }
-
-            .settings_div_focus {
-                background-color: rgba(255, 255, 255, 0.15);
-                border-image: linear-gradient(to right, #000000 20%, #d0d3d4, #000000 80%) 1 !important;
             }
 
             .hist_value,
@@ -1856,16 +1758,10 @@
                 vertical-align: middle;
                 border-top: 0.1em solid;
                 border-bottom: 0.1em solid;
-                border-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) 1;
             }
 
             .hist_value {
                 width: 27%;
-            }
-
-            .settings_value_focus {
-                background-color: rgba(255, 255, 255, 0.15);
-                border-image: linear-gradient(to right, #000000 20%, #d0d3d4, #000000 80%) 1 !important;
             }
 
             .settings_section {
@@ -2019,7 +1915,6 @@
                 text-align: center;
                 border-radius: 0.2em;
                 background-color: rgba(0, 0, 0, 0);
-                will-change: border-color, background-color;
             }
 
             .next_button {
@@ -2044,7 +1939,6 @@
                 height: 1.25em;
                 text-align: center;
                 background-color: rgba(0, 0, 0, 0);
-                will-change: border-color, background-color;
                 position: relative;
                 border-radius: 0.2em;
             }
@@ -2132,14 +2026,8 @@
                 height: 4.25em;
                 border-radius: 0.2em;
                 background-color: rgba(0, 0, 0, 0);
-                will-change: border-color, background-color;
                 text-align: center;
                 transform: translateY(35%);
-            }
-
-            .progress_bar_div_focus {
-                background-color: rgba(0, 0, 0, 0.7);
-                border-color: #ffffff !important;
             }
 
             .progress_bar_jump,
@@ -2392,28 +2280,13 @@
                 padding-bottom: 15.4%;
                 background-repeat: no-repeat;
                 color: #ffffff;
-                text-shadow:
-                    -0.04em -0.04em 0 #000,
-                    0.04em -0.04em 0 #000,
-                    -0.04em 0.04em 0 #000,
-                    0.04em 0.04em 0 #000;
                 border-top: 0.075em solid;
                 border-bottom: 0.075em solid;
-                border-image: linear-gradient(#000000, #000000) 1;
             }
 
             .div_panel_pp {
                 border: 0;
                 padding-bottom: 9%;
-            }
-
-            .multi_dialog_div {
-                border-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)) 1;
-            }
-
-            .side_panel_div_focused {
-                background: linear-gradient(to right, #000000 20%, rgba(255, 255, 255, 0.25), #000000 80%);
-                border-image: linear-gradient(to right, #000000 20%, #d0d3d4, #000000 80%) 1 !important;
             }
 
             .side_panel_iner_div1_pp,
@@ -2568,53 +2441,6 @@
                     0 0 0 0.2em #ffffff;
             }
 
-            /*adapted from https://loading.io/css/*/
-
-            .loading {
-                display: inline-block;
-                position: relative;
-                width: 3em;
-                height: 3em;
-                color: #ffffff;
-                background-color: rgba(0, 0, 0, 0.15);
-                border-radius: 2em;
-            }
-
-            .loading div {
-                box-sizing: border-box;
-                display: block;
-                position: absolute;
-                width: 2.390625em;
-                height: 2.390625em;
-                margin: 0.28125em;
-                border: 0.28125em solid #ffffff;
-                border-radius: 50%;
-                animation: loading 600ms cubic-bezier(0.5, 0, 0.5, 1) infinite;
-                border-color: #ffffff transparent transparent transparent;
-            }
-
-            .loading div:nth-child(1) {
-                animation-delay: -0.225s;
-            }
-
-            .loading div:nth-child(2) {
-                animation-delay: -0.15s;
-            }
-
-            .loading div:nth-child(3) {
-                animation-delay: -0.075s;
-            }
-
-            @keyframes loading {
-                0% {
-                    transform: rotate(0deg);
-                }
-
-                100% {
-                    transform: rotate(360deg);
-                }
-            }
-
             .exit_player {
                 color: #ffffff;
                 position: absolute;
@@ -2667,12 +2493,7 @@
         <div id="body_container" class="screen_size" style="position: relative">
             <div id="scene1" class="screen_size" style="background-color: rgba(0, 0, 0, 1); opacity: 1; will-change: opacity; z-index: 2">
                 <div id="dialog_loading" class="screens dialogs hide" style="z-index: 98; margin-top: 50vh; overflow: visible">
-                    <div class="loading">
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
+                    <div class="loading" role="progressbar"></div>
                 </div>
                 <div id="restore_dialog" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
                     <div id="restore_dialog_text_container" class="dialog_exit" style="width: 75%; margin-left: 12.5%">
@@ -3333,12 +3154,7 @@
                         <div id="side_panel_inner" class="side_panel_inner">
                             <div id="side_panel_feed_holder" style="width: 94%; margin-left: 6%">
                                 <div id="dialog_loading_side_feed" class="side_panel_dialog hide">
-                                    <div class="loading">
-                                        <div></div>
-                                        <div></div>
-                                        <div></div>
-                                        <div></div>
-                                    </div>
+                                    <div class="loading" role="progressbar"></div>
                                 </div>
                                 <div id="side_panel_row_0">
                                     <div
@@ -4214,12 +4030,7 @@
                     </div>
                 </div>
                 <div id="dialog_loading_play" class="screen_size dialogs hide" style="z-index: 98; margin-top: 50vh; overflow: visible">
-                    <div class="loading">
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
+                    <div class="loading" role="progressbar"></div>
                 </div>
                 <div id="play_dialog_exit" class="dialogs hide" style="z-index: 6; top: 16vh">
                     <div id="play_dialog_exit_text" class="strokedelinebig dialog_text" style="font-size: 150%"></div>
@@ -4238,12 +4049,7 @@
                 </div>
                 <div id="user_feed" class="user_feed user_feed_hide">
                     <div id="dialog_loading_feed" class="dialogs_feed hide" style="transform: translateY(180%); overflow: visible">
-                        <div class="loading">
-                            <div></div>
-                            <div></div>
-                            <div></div>
-                            <div></div>
-                        </div>
+                        <div class="loading" role="progressbar"></div>
                     </div>
                     <div id="agame_feed_scroll" class="user_feed_scroll hide"></div>
                     <div id="games_scroll" class="user_feed_scroll_game hide"></div>

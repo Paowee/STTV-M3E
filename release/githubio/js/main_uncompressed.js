@@ -7924,6 +7924,21 @@
     function calculateFontSizeTizen() {
         if (!Main_IsOn_OSInterface) calculateFontSize();
     }
+
+    // Observe remote confirmation without intercepting navigation or key repeat.
+    function remotePressEnd() {
+        document.documentElement.classList.remove('remote-down');
+    }
+
+    window.addEventListener(
+        'keydown',
+        function (event) {
+            if (event.keyCode === 13 && !event.repeat) document.documentElement.classList.add('remote-down');
+        },
+        true
+    );
+    window.addEventListener('keyup', remotePressEnd, true);
+    window.addEventListener('blur', remotePressEnd);
     /*
      * Copyright (c) 2017–present Felipe de Leon <fglfgl27@gmail.com>
      *
@@ -14354,13 +14369,14 @@
                 for (i; i < len; i++) {
                     emote = tags.emotes[i].split(':');
 
-                    if (!emotes[emote[0]]) emotes[emote[0]] = [];
-
+                    // Ignore empty or incomplete IRC entries without dropping valid neighbors.
+                    if (!emote[0] || !emote[1] || emote[0] === '__proto__') continue;
                     replacements = emote[1].split(',');
 
                     for (j = 0, len_j = replacements.length; j < len_j; j++) {
+                        if (!/^\d+-\d+$/.test(replacements[j])) continue;
                         replacement = replacements[j].split('-');
-
+                        if (!Object.prototype.hasOwnProperty.call(emotes, emote[0])) emotes[emote[0]] = [];
                         emotes[emote[0]].push([parseInt(replacement[0]), parseInt(replacement[1])]);
                     }
                 }
@@ -40046,7 +40062,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         var div = document.createElement('div');
         div.setAttribute('id', ScreenObj[key].ids[3] + id);
-        div.className = 'banner_holder';
+        div.className = obj.empty ? 'banner_holder empty-result' : 'banner_holder';
 
         div.innerHTML =
             '<div class="inner_banner_holder" id="' +
@@ -40054,17 +40070,18 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             id +
             '"' +
             (ScreenObj[key].screenType === 3 || ScreenObj[key].screenType === 4 ? ' style="width: 95.75%;"' : '') +
-            '><div class="banner_img_holder" id="' +
-            idArray[0] +
-            id +
-            '" ><img id="' +
-            idArray[1] +
-            id +
-            '" class="banner_img" alt="" src="' +
-            obj.image +
-            '" onerror="this.onerror=null;this.src=\'' +
-            ScreenObj[key].img_404 +
-            '\';" ></div><div class="banner_text_holder"><div style="text-align: center;" class="stream_text_holder">' +
+            '><div class="banner_img_holder">' +
+            (obj.empty
+                ? '<i id="' + idArray[1] + id + '" class="icon icon-videocamera"></i>'
+                : '<img id="' +
+                  idArray[1] +
+                  id +
+                  '" class="banner_img" alt="" src="' +
+                  obj.image +
+                  '" onerror="this.onerror=null;this.src=\'' +
+                  ScreenObj[key].img_404 +
+                  '\';" >') +
+            '</div><div class="banner_text_holder"><div style="text-align: center;" class="stream_text_holder">' +
             obj.text +
             '</div></div></div>';
 
@@ -40708,6 +40725,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     //Variable initialization end
 
     function Search_init() {
+        ScreensObj_SetTopLable(STR_SEARCH);
+        Sidepannel_SetTopOpacity(Main_Search);
         Main_HideWarningDialog();
         Main_HideElement('label_refresh');
         Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
@@ -42229,7 +42248,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_AddClass(key, 'settings_value_focus');
         Main_AddClass(key + '_div', 'settings_div_focus');
         Settings_Setarrows(position);
-        Settings_ScrollTable();
+        Settings_RevealRow(Main_getElementById(key + '_div'));
     }
 
     function Settings_RemoveInputFocus() {
@@ -42845,77 +42864,24 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else Main_RemoveClass(elem, 'opacity_zero');
     }
 
-    var Settings_CurY = 0;
+    // Rows wrap differently by language and font scale. Keep a small amount of
+    // surrounding context without queuing animation timers during D-pad repeat.
+    function Settings_RevealRow(row) {
+        var list = Main_getElementById('settings_scroll'),
+            viewport = list.getBoundingClientRect(),
+            bounds = row.getBoundingClientRect(),
+            inset = Math.min(viewport.height * 0.08, Math.max(0, (viewport.height - bounds.height) / 2));
 
-    function Settings_ScrollDown() {
-        Settings_Do_ScrollDown('settings_scroll');
-    }
-
-    function Settings_ScrollUp() {
-        Settings_Do_ScrollUp('settings_scroll');
-    }
-
-    function Settings_Do_ScrollDown(docId) {
-        var doc = Main_getElementById(docId);
-        doc.scrollTop = doc.scrollHeight;
-        if (Settings_Obj_default('app_animations')) {
-            var position = doc.scrollTop;
-            doc.scrollTop = 0;
-            scrollTo(doc, position, 200);
+        if (bounds.top < viewport.top + inset) {
+            list.scrollTop -= Math.ceil(viewport.top + inset - bounds.top);
+        } else if (bounds.bottom > viewport.bottom - inset) {
+            list.scrollTop += Math.ceil(bounds.bottom - viewport.bottom + inset);
         }
-    }
-
-    function Settings_Do_ScrollUp(docId) {
-        var doc = Main_getElementById(docId);
-        if (Settings_Obj_default('app_animations')) scrollTo(doc, 0, 200);
-        else doc.scrollTop = 0;
-    }
-
-    function Settings_ScrollTable() {
-        var scrolPos = 14,
-            offset = 1; //!Main_isTV || !Main_IsOn_OSInterface ? 1 : 0;
-
-        if (Settings_CurY < Settings_cursorY && Settings_cursorY === scrolPos + offset) {
-            Settings_ScrollDown();
-        } else if (Settings_CurY > Settings_cursorY && Settings_cursorY === scrolPos - 1 + offset) {
-            Settings_ScrollUp();
-        }
-
-        Settings_CurY = Settings_cursorY;
     }
 
     function Settings_ScrollTableReset() {
         Main_getElementById('settings_scroll').scrollTop = 0;
-        Settings_CurY = 0;
     }
-
-    function scrollTo(element, to, duration) {
-        var start = element.scrollTop,
-            change = to - start,
-            currentTime = 0,
-            increment = 3;
-
-        var animateScroll = function () {
-            currentTime += increment;
-            var val = Math.easeInOutQuad(currentTime, start, change, duration);
-            element.scrollTop = val;
-            if (currentTime < duration) {
-                setTimeout(animateScroll, increment);
-            }
-        };
-        animateScroll();
-    }
-
-    //t = current time
-    //b = start value
-    //c = change in value
-    //d = duration
-    Math.easeInOutQuad = function (t, b, c, d) {
-        t /= d / 2;
-        if (t < 1) return (c / 2) * t * t + b;
-        t--;
-        return (-c / 2) * (t * (t - 2) - 1) + b;
-    };
 
     function Settings_handleKeyLeft(key) {
         if (Settings_Obj_default(key) > 0) {
@@ -44748,10 +44714,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var SettingsColor_DefaultColors = [
         [
             //Default
-            'rgba(0,0,0,1)', //background
+            'rgba(81,57,117,1)', //background
             'rgba(255,255,255,1)', //TextColor
-            'rgba(235,235,235,1)', //border
-            'rgba(195,0,0,1)' //progressColor
+            'rgba(226,205,255,1)', //border
+            'rgba(137,232,208,1)' //progressColor
         ],
         [], //Custom
         [
@@ -45153,12 +45119,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 TextColor +
                 ' !important;border-color:' +
                 border +
-                ' !important;}' +
-                //feed_thumbnail_focused same animation time as user_feed_scroll
-                '.feed_thumbnail_focused {transition:background-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s,color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s,border-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s;}' +
-                //stream_thumbnail_focused same animation time as animate_height_transition
-                '.stream_thumbnail_focused {transition:background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s,color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s,border-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0s;}';
+                ' !important;--card-ring:' +
+                border +
+                ';}';
 
+        document.documentElement.classList.toggle('no-motion', !animate);
         cssClass +=
             '.vod_watched{background:' +
             progressColor +

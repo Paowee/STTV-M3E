@@ -1318,7 +1318,7 @@ function Settings_inputFocus(position) {
     Main_AddClass(key, 'settings_value_focus');
     Main_AddClass(key + '_div', 'settings_div_focus');
     Settings_Setarrows(position);
-    Settings_ScrollTable();
+    Settings_RevealRow(Main_getElementById(key + '_div'));
 }
 
 function Settings_RemoveInputFocus() {
@@ -1926,77 +1926,24 @@ function Settings_HideElem(elem, hide) {
     else Main_RemoveClass(elem, 'opacity_zero');
 }
 
-var Settings_CurY = 0;
+// Rows wrap differently by language and font scale. Keep a small amount of
+// surrounding context without queuing animation timers during D-pad repeat.
+function Settings_RevealRow(row) {
+    var list = Main_getElementById('settings_scroll'),
+        viewport = list.getBoundingClientRect(),
+        bounds = row.getBoundingClientRect(),
+        inset = Math.min(viewport.height * 0.08, Math.max(0, (viewport.height - bounds.height) / 2));
 
-function Settings_ScrollDown() {
-    Settings_Do_ScrollDown('settings_scroll');
-}
-
-function Settings_ScrollUp() {
-    Settings_Do_ScrollUp('settings_scroll');
-}
-
-function Settings_Do_ScrollDown(docId) {
-    var doc = Main_getElementById(docId);
-    doc.scrollTop = doc.scrollHeight;
-    if (Settings_Obj_default('app_animations')) {
-        var position = doc.scrollTop;
-        doc.scrollTop = 0;
-        scrollTo(doc, position, 200);
+    if (bounds.top < viewport.top + inset) {
+        list.scrollTop -= Math.ceil(viewport.top + inset - bounds.top);
+    } else if (bounds.bottom > viewport.bottom - inset) {
+        list.scrollTop += Math.ceil(bounds.bottom - viewport.bottom + inset);
     }
-}
-
-function Settings_Do_ScrollUp(docId) {
-    var doc = Main_getElementById(docId);
-    if (Settings_Obj_default('app_animations')) scrollTo(doc, 0, 200);
-    else doc.scrollTop = 0;
-}
-
-function Settings_ScrollTable() {
-    var scrolPos = 14,
-        offset = 1; //!Main_isTV || !Main_IsOn_OSInterface ? 1 : 0;
-
-    if (Settings_CurY < Settings_cursorY && Settings_cursorY === scrolPos + offset) {
-        Settings_ScrollDown();
-    } else if (Settings_CurY > Settings_cursorY && Settings_cursorY === scrolPos - 1 + offset) {
-        Settings_ScrollUp();
-    }
-
-    Settings_CurY = Settings_cursorY;
 }
 
 function Settings_ScrollTableReset() {
     Main_getElementById('settings_scroll').scrollTop = 0;
-    Settings_CurY = 0;
 }
-
-function scrollTo(element, to, duration) {
-    var start = element.scrollTop,
-        change = to - start,
-        currentTime = 0,
-        increment = 3;
-
-    var animateScroll = function () {
-        currentTime += increment;
-        var val = Math.easeInOutQuad(currentTime, start, change, duration);
-        element.scrollTop = val;
-        if (currentTime < duration) {
-            setTimeout(animateScroll, increment);
-        }
-    };
-    animateScroll();
-}
-
-//t = current time
-//b = start value
-//c = change in value
-//d = duration
-Math.easeInOutQuad = function (t, b, c, d) {
-    t /= d / 2;
-    if (t < 1) return (c / 2) * t * t + b;
-    t--;
-    return (-c / 2) * (t * (t - 2) - 1) + b;
-};
 
 function Settings_handleKeyLeft(key) {
     if (Settings_Obj_default(key) > 0) {

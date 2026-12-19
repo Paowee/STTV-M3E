@@ -126,3 +126,14 @@ window.addEventListener('resize', calculateFontSizeOnResize, false);
 function calculateFontSizeTizen() {
     if (!Main_IsOn_OSInterface) calculateFontSize();
 }
+
+// Observe remote confirmation without intercepting navigation or key repeat.
+function remotePressEnd() {
+    document.documentElement.classList.remove('remote-down');
+}
+
+window.addEventListener('keydown', function (event) {
+    if (event.keyCode === 13 && !event.repeat) document.documentElement.classList.add('remote-down');
+}, true);
+window.addEventListener('keyup', remotePressEnd, true);
+window.addEventListener('blur', remotePressEnd);

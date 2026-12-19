@@ -1,392 +1,331 @@
+/* STTV Expressive • 16:9 WebView. Keep dimensions used by the row scroller in index.html. */
 :root {
-    --m3e-background: #0f0c14;
-    --m3e-surface: #17131d;
-    --m3e-surface-container: #211b2a;
-    --m3e-surface-container-high: #2b2336;
-    --m3e-primary: #c9a7ff;
-    --m3e-primary-strong: #a970ff;
-    --m3e-primary-container: #43276a;
-    --m3e-on-primary: #190b2b;
-    --m3e-on-surface: #f4eff8;
-    --m3e-on-surface-variant: #c9bfce;
-    --m3e-outline: #665a70;
-    --m3e-focus-ring: rgba(201, 167, 255, 0.72);
-    --m3e-motion-short: 140ms cubic-bezier(0.2, 0, 0, 1);
+    --canvas: #100e16;
+    --rail: #1b1824;
+    --surface: #252130;
+    --raised: #342e42;
+    --rim: #564e64;
+    --ink: #f8f3ff;
+    --muted: #c9c1d7;
+    --primary: #d4baff;
+    --on-primary: #291247;
+    --selected: #513975;
+    --accent: #89e8d0;
+    --error: #ffb4ae;
+    --scrim: rgba(22,18,32,.94);
+    --pill: 100vh;
+    --corner: 1.75vh;
+    --large: 3.4vh;
+    --bold: 'Roboto-Bold', Roboto, sans-serif;
+    --snap: 135ms cubic-bezier(.2,0,0,1);
+    --spring: 185ms cubic-bezier(.18,.9,.28,1.2);
+    --card-ring: #e2cdff;
+    --ring: inset 0 0 0 .34vh var(--ink);
+}
+html, body, #scene2 { background-color: transparent; color: var(--ink); }
+#scene1 { background-color: var(--canvas) !important; }
+.screen_size, .screens, .scene_keys, .burn_in_protection { letter-spacing: normal; font-kerning: auto; }
+.topbar { background: var(--canvas); }
+.top_lable {
+    color: var(--ink);
+    letter-spacing: -.03em;
+    font-size: 124%;
+}
+.top_lable:not(:empty)::after {
+    content: '';
+    display: block;
+    width: 3.5vh;
+    height: .38vh;
+    border-radius: var(--pill);
+    margin: 0 auto;
+    background: var(--primary);
+}
+.top_clock, .controls_text, .controls_div, .counter_class { color: var(--muted); text-shadow: none; }
+.controls_div .strokedeline { text-shadow: none; }
+.controls_text { font-size: 1.85vh; }
+#dialog_counter_text { background: var(--raised); border-radius: var(--pill); padding: .08em .58em; }
+
+/* Fixed rail and expanded drawer use the same selected destination. */
+.side_panel, .side_panel_fix, .side_panel_background_color, #side_panel_new_row_1 { background: var(--rail) !important; }
+.side_panel, .side_panel_fix { border-radius: 0 var(--large) var(--large) 0; }
+.side_panel_fix_top, #side_panel_fix_center, #side_panel_fix_botton { background: transparent !important; }
+.side_panel_new_icons, .side_panel_new_icons_text_holder, .side_panel_new_text_options, .side_panel_div {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    text-shadow: none;
+    border-radius: var(--pill);
+    transition: background-color var(--snap), border-radius var(--spring);
+}
+.side_panel_movel_top_text, .side_panel_movel_user_text { color: var(--muted); text-decoration: none; }
+.side_panel_movel_bottom_holder { padding-left: 8vh; font-size: 86%; padding-top: 6vh; height: 44%; }
+.side_panel_new_text_options { padding: 0 .6em; }
+.side_panel_new_icons_start { background: var(--selected); color: var(--primary); }
+.side_panel_new_icons_text, .side_panel_new_icons_text_botton {
+    background: var(--primary);
+    color: var(--on-primary) !important;
+    border-radius: .7vh var(--pill) var(--pill) .7vh;
+    text-shadow: none;
+}
+.side_panel_div, .side_panel_feed_thumb { border-radius: var(--corner); }
+.side_panel_feed_thumb, .side_panel_feed_top { background: var(--surface); }
+.side_panel_new_game, .side_panel_feed_thumb_text { color: var(--muted); }
+.side_panel_div_focused, .side_panel_feed_img_focus, .playsideinfofocus, .cavas_holder_focused, .chat_emotes_focus {
+    background-color: var(--selected);
+    box-shadow: var(--ring);
 }
 
-html,
-body {
-    background-color: transparent !important;
-    color: var(--m3e-on-surface);
-    font-family: 'Roboto', Arial, sans-serif;
-}
-
-#scene1 {
-    background-color: var(--m3e-background) !important;
-}
-
-#scene2 {
-    background-color: transparent !important;
-}
-
-.topbar,
-.side_panel {
-    background-color: var(--m3e-surface) !important;
-}
-
-.side_panel {
-    box-shadow: 0.25em 0 1.1em rgba(0, 0, 0, 0.35);
-}
-
-.dialog_period,
-.dialog_exit,
-.about_dialogs {
-    background-color: var(--m3e-surface-container) !important;
-    border-color: var(--m3e-outline) !important;
-    border-image: none;
-    border-radius: 1em;
-}
-
-.settings_title,
-.settings_section,
-.about_text_title {
-    color: var(--m3e-primary);
-}
-
-.settings_summary,
-.next_info,
-.side_panel_feed_top {
-    color: var(--m3e-on-surface-variant);
-}
-
-.button_dialog,
-.button_search,
-.button_chat,
-.controls_button,
-.next_button,
-.pause_button,
-.dialog_end_icons {
-    border-radius: 0.9em;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short),
-        color var(--m3e-motion-short),
-        box-shadow var(--m3e-motion-short);
-}
-
-.button_dialog_focused,
-.button_search_focused,
-.button_chat_focused,
-.stream_switch_focused,
-.dialog_end_icons_focus,
-.side_panel_div_focused,
-.progress_bar_div_focus,
-.progress_bar_holder_focus,
-.chat_emotes_focus,
-.cavas_holder_focused,
-.side_panel_feed_img_focus {
-    outline: 0.12em solid var(--m3e-primary);
-    outline-offset: -0.12em;
-    box-shadow: 0 0 0 0.12em var(--m3e-focus-ring) !important;
-}
-
-.button_dialog_focused,
-.button_search_focused,
-.button_chat_focused {
-    background-color: var(--m3e-primary-strong) !important;
-    color: var(--m3e-on-primary) !important;
-}
-
-.stream_switch_focused,
-.side_panel_div_focused,
-.progress_bar_div_focus,
-.chat_emotes_focus {
-    background-color: var(--m3e-surface-container-high) !important;
-}
-
-.dialog_end_icons_focus {
-    background-color: var(--m3e-primary-container) !important;
-}
-
-.settings_div_focus {
-    background-color: transparent !important;
-    border-top-color: transparent !important;
-    border-bottom-color: transparent !important;
-    border-image: none !important;
-    box-shadow: inset 0.22em 0 0 var(--m3e-primary) !important;
-    outline: none !important;
-}
-
-.settings_div_focus .settings_name {
-    color: var(--m3e-primary);
-}
-
-.settings_value_focus {
-    background-color: var(--m3e-primary-container) !important;
-    border: 0.08em solid var(--m3e-primary) !important;
-    border-image: none !important;
-    border-radius: 0.45em;
-    box-sizing: border-box;
-    color: var(--m3e-on-surface) !important;
-    outline: none !important;
-    padding: 0.08em 0.3em;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short);
-}
-
-.feed_end_name_focus,
-.playsideinfofocus {
-    background-color: var(--m3e-primary-container) !important;
-    border-color: var(--m3e-primary) !important;
-    outline: 0.12em solid var(--m3e-primary);
-    outline-offset: 0.08em;
-}
-
-.stream_thumbnail_channel_vod,
-.stream_thumbnail_player_feed,
-.stream_thumbnail_game_feed,
-.stream_thumbnail_game,
-.stream_thumbnail_side,
-.stream_thumbnail_live,
-.stream_thumbnail_user,
-.stream_thumbnail_channel,
-.stream_thumbnail_live_game,
-.stream_thumbnail_feed_game {
-    background-color: var(--m3e-surface-container) !important;
-    border-radius: 0.7em;
+/* Media families. The image and captions share one focus boundary. */
+.stream_thumbnail_live, .stream_thumbnail_game, .stream_thumbnail_game_feed,
+.stream_thumbnail_player_feed, .stream_thumbnail_channel, .stream_thumbnail_user,
+.stream_thumbnail_side, .inner_banner_holder, .stream_thumbnail_channel_vod {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-radius: var(--corner);
     overflow: hidden;
 }
-
-.stream_thumbnail_live,
-.stream_thumbnail_channel,
-.stream_thumbnail_user,
-.stream_thumbnail_game,
-.stream_thumbnail_side {
-    transition:
-        border-color var(--m3e-motion-short),
-        box-shadow var(--m3e-motion-short);
+.stream_thumbnail_channel, .stream_thumbnail_user { border-radius: var(--large) var(--large) var(--corner) var(--corner); }
+.stream_thumbnail_game, .stream_thumbnail_game_feed { border-radius: var(--corner) var(--corner) .7vh .7vh; }
+.stream_thumbnail_live_img, .stream_thumbnail_live_game, .stream_thumbnail_feed_game, .stream_thumbnail_channel_img {
+    background-color: var(--rail);
 }
-
-.input_class {
-    background-color: var(--m3e-surface-container) !important;
-    border-color: var(--m3e-outline) !important;
-    border-radius: 0.8em;
-    color: var(--m3e-on-surface) !important;
-    caret-color: var(--m3e-primary);
+.stream_thumbnail_live_text_holder, .stream_thumbnail_game_text_holder, .stream_thumbnail_feed_text_holder,
+.stream_thumbnail_game_feed_text_holder { padding: .5% 3.4%; }
+.stream_info_live_name, .stream_info_game_name, .stream_info_channel_name, .stream_info_user_name {
+    letter-spacing: -.012em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
-
-.input_class:focus,
-.chat_input_class_focus {
-    border-color: var(--m3e-primary) !important;
-    outline: 0.12em solid var(--m3e-primary);
-    outline-offset: 0.08em;
-    caret-color: var(--m3e-primary);
+.stream_info_live_name { font-size: 92%; }
+.stream_info_live_title, .stream_info_live_title_single_line { font-family: Roboto, sans-serif; line-height: 1.15; }
+.stream_info_live, .stream_info_user_title { opacity: .88; }
+.stream_info_live_name .live_icon { text-shadow: none; }
+.stream_info_live_name .icon-circle { color: #ff657d !important; }
+.vod_watched { border-radius: 0 var(--pill) var(--pill) 0; }
+.stream_thumbnail_focused, .stream_thumbnail_focused_no_ani,
+.feed_thumbnail_focused, .feed_thumbnail_focused_no_ani {
+    outline: .32vh solid var(--card-ring);
+    outline-offset: -.04vh;
+    border-radius: .65vh .65vh var(--corner) var(--corner);
 }
+.stream_thumbnail_focused, .feed_thumbnail_focused { animation: arrive var(--spring); }
+@keyframes arrive { from { transform: scale(.983); } to { transform: scale(1); } }
+/* Leave clearance between the app bar and channel / sorting controls. */
+.screen_holder_switch { top: 3.85%; height: 96.15%; }
+.stream_switch_focused i { color: inherit !important; }
+.stream_thumbnail_channel_vod { border-radius: var(--pill); background-color: var(--raised); overflow: visible; }
+.stream_switch_focused { background: var(--primary); color: var(--on-primary); box-shadow: var(--ring); }
+.channel_about { color: inherit; line-height: 1.28; }
 
-#search_input::placeholder {
-    color: var(--m3e-on-surface-variant);
+/* Empty results keep the same grid slot as a banner. */
+.empty-result .inner_banner_holder {
+    width: 82% !important;
+    margin: 3% 9%;
+    display: flex;
+    align-items: center;
+    padding: 4% 0;
+    border-radius: var(--large);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .button_dialog,
-    .button_search,
-    .button_chat,
-    .controls_button,
-    .next_button,
-    .pause_button,
-    .dialog_end_icons,
-    .stream_thumbnail_live,
-    .stream_thumbnail_channel,
-    .stream_thumbnail_user,
-    .stream_thumbnail_game,
-    .stream_thumbnail_side {
-        transition-duration: 1ms;
-    }
+.empty-result .banner_img_holder {
+    background: var(--on-primary) !important;
+    color: var(--primary);
+    border-radius: 50% 50% 12% 50%;
+    padding: 0;
+    width: 12vh;
+    margin: 0 5%;
+    flex: none;
+    text-align: center;
+    line-height: 12vh;
+    font-size: 5vh;
 }
-
-.side_panel,
-.side_panel_fix {
-    background-color: var(--m3e-surface) !important;
-    border-radius: 0 1.1em 1.1em 0;
+.empty-result .banner_text_holder {
+    position: static;
+    height: auto;
+    padding-right: 5%;
+    font-size: 110%;
+    line-height: 1.35;
 }
+.empty-result .stream_text_holder { transform: none; text-align: left !important; }
 
-.side_panel_background_color {
-    background-color: var(--m3e-surface) !important;
-}
-
-.side_panel_fix_top,
-#side_panel_fix_center,
-#side_panel_fix_botton {
-    background-color: transparent !important;
-}
-
-.side_panel_new_icons_text_holder,
-.side_panel_new_icons {
-    background: transparent;
-    border: 0.06em solid transparent;
-    border-image: none !important;
-    border-radius: 0.72em;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short),
-        color var(--m3e-motion-short);
-}
-
-.side_panel_new_text_options {
-    background-color: transparent;
-    border: 0 !important;
-    border-image: none !important;
-    border-radius: 0;
-    color: var(--m3e-on-surface-variant);
-    padding: 0 0.45em;
-}
-
-.side_panel_movel_bottom_holder {
-    padding-left: 8vh;
-}
-
-.side_panel_new_icons_text,
-.side_panel_new_icons_text_botton {
-    position: relative;
-    background: transparent !important;
-    border: 0 !important;
-    border-image: none !important;
-    border-radius: 0;
+/* Connected options and text entry. */
+.input_text_box { background: var(--rail); border-radius: var(--large); padding: 2%; box-sizing: border-box; }
+.input_class, .chat_input_class {
+    background: var(--raised);
+    color: var(--ink);
+    caret-color: var(--primary);
+    border-color: transparent;
+    border-radius: var(--pill);
     box-shadow: none;
-    color: var(--m3e-primary) !important;
+}
+.input_class { height: 2.45em; box-sizing: border-box; padding: 0 1.6em; font-family: Roboto, sans-serif; }
+.input_class:focus, .chat_input_class_focus { border-color: var(--primary); background-color: var(--surface); }
+.chat_input_class_block { border-color: var(--error); color: var(--error); }
+.input_class::placeholder { color: var(--muted); }
+#search { position: relative; }
+#search::before {
+    content: 'h';
+    font: 125% icons;
+    color: var(--primary);
+    position: absolute;
+    left: 5%;
+    top: calc(2vw + 1.47em);
+    transform: translateY(-50%);
+}
+.button_search_container { width: 100%; justify-content: center; }
+.button_search, .button_dialog, .button_chat, .dialog_end_icons, .dialog_end_icons_start {
+    background-color: var(--raised);
+    color: var(--ink);
+    border-color: transparent;
+    border-radius: var(--pill);
+    box-shadow: none;
+    text-shadow: none;
+    white-space: nowrap;
+}
+.dialog_period .button_dialog { margin-right: .35vh; }
+.button_search { flex: 1; min-width: 0; margin: 2% .16vh 0; border-radius: .5vh; font-size: 118%; }
+.button_search:first-child { border-radius: var(--pill) .5vh .5vh var(--pill); }
+.button_search:last-child { border-radius: .5vh var(--pill) var(--pill) .5vh; }
+.dialog_end_icons, .dialog_end_icons_start { border-radius: var(--corner); background: var(--scrim); }
+.dialog_end_icons_focus { background: var(--selected); box-shadow: var(--ring); }
+.button_dialog_focused, .button_search_focused, .button_chat_focused,
+.button_dialog:hover, .button_search:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--pill);
+}
+.button_dialog, .button_search, .button_chat, .controls_button, .pause_button, .next_button, .dialog_end_icons {
+    transition: border-radius var(--spring), background-color var(--snap), transform var(--snap);
+}
+
+/* Lists use the existing line boxes so scrolling stays in sync. */
+.settings_title, .settings_section, .about_text_title, .dialog_multi_title { color: var(--primary); letter-spacing: -.02em; }
+.settings_summary { color: var(--muted); }
+.settings_div, .hist_div {
+    background: var(--surface);
+    border-color: var(--canvas);
+    border-radius: .55vh;
+    color: var(--ink);
+    transition: border-radius var(--spring), background-color var(--snap);
+}
+.settings_div:first-child, .hist_div:first-child { border-radius: var(--corner) var(--corner) .55vh .55vh; }
+.settings_div:last-child, .hist_div:last-child { border-radius: .55vh .55vh var(--corner) var(--corner); }
+.settings_value, .hist_value {
+    background: var(--raised);
+    color: var(--primary);
+    border-color: transparent;
+    text-shadow: none;
+    border-radius: var(--pill);
+}
+.settings_div_focus {
+    background: var(--selected);
+    border-radius: var(--corner);
+    box-shadow: var(--ring);
+}
+.settings_div_focus .settings_summary { color: var(--ink); }
+.settings_value_focus { background: var(--primary); color: var(--on-primary); }
+.dialog_period, .dialog_exit, .about_dialogs, .dialog_multi, .dialog_multi_help {
+    background: var(--surface) !important;
+    border-color: var(--rim) !important;
+    border-radius: var(--large);
+    color: var(--ink);
+}
+.dialog_text:not(:empty) {
+    background: var(--scrim);
+    color: var(--ink);
+    padding: .45em .9em;
+    max-width: 90%;
+    box-sizing: border-box;
+    border-radius: var(--corner);
+    line-height: 1.26;
     text-shadow: none;
 }
+[id*="warning"] .dialog_text { border-left: .22em solid var(--error); }
+.about_text, .exit_text, .settings_main .strokedeline { text-shadow: none; }
+.red_text { color: var(--error); }
 
-.side_panel_new_icons_text::before,
-.side_panel_new_icons_text_botton::before {
-    content: '';
-    position: absolute;
-    top: 26%;
-    left: 0.22em;
-    bottom: 26%;
-    width: 0.18em;
-    border-radius: 999px;
-    background-color: var(--m3e-primary);
+/* The main settings list scrolls by measured rows. Dialogs retain their own geometry. */
+#settings_scroll { margin-left: 7%; width: 90%; }
+#settings_main { margin: 0; width: 100%; }
+#settings_main .settings_div {
+    padding: .65vh .5%;
+    border-width: .15vh 0;
+    line-height: 1.04em;
 }
+#settings_main .settings_summary { margin: .16em 0 0; font-size: 78% !important; line-height: 1.26; }
+#settings_main .settings_value { padding: .35em 0; font-size: 62%; margin: 0 .35em; }
+#settings_main .settings_section { padding: .6em 0 .25em 1.5%; text-align: left; font-size: 112%; }
+#settings_main .settings_name { width: 73%; }
+#settings_main .settings_value_focus { border-radius: .5em; }
+#settings_main .settings_div_focus { border-radius: var(--corner); }
 
-.side_panel_new_icons_start {
-    position: relative;
-    background: transparent !important;
-    border: 0 !important;
-    border-image: none !important;
-    color: var(--m3e-primary) !important;
+/* Video is rendered below the WebView. Only paint visible chrome. */
+.playerinfo { background: linear-gradient(var(--scrim), transparent); }
+.controls_holder {
+    background: linear-gradient(transparent, var(--scrim) 36%);
+    padding-bottom: 1.35vh;
 }
+.controls_button_title { transform: scale(.9) translateX(-55.5556%); }
+.controls_text_title_holder { color: var(--ink); }
+.progress_pause_holder { bottom: calc(7ch + 1.35vh); }
+.chat_container, .chat_container1 { border-radius: 1vh; }
+.chat_container_name, .chat_container1_name { border-color: var(--rim); background-color: var(--rail); color: var(--primary); }
+.chat_line_animation { will-change: auto; animation-duration: 180ms; }
 
-.side_panel_new_icons_start::before {
-    content: '';
-    position: absolute;
-    top: 26%;
-    right: 0.22em;
-    bottom: 26%;
-    width: 0.18em;
-    border-radius: 999px;
-    background-color: var(--m3e-primary);
-}
-
-.side_panel_movel_top_text,
-.side_panel_movel_user_text {
-    color: var(--m3e-on-surface-variant);
-    text-decoration: none;
+.controls_button, .next_button, .pause_button, .feed_end_name {
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--pill);
     text-shadow: none;
 }
-
-.side_panel_div {
-    border-radius: 0.78em;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short);
+.controls_button { width: 2.06em; height: 2.06em; padding: 0; line-height: 2.06em; box-sizing: border-box; }
+.pause_button3d, .stream_channel_follow_game { color: inherit; text-shadow: none; }
+.pause_button { background: var(--primary); color: var(--on-primary); padding: .25em .7em; }
+.progress_bar_div { border-radius: var(--corner); }
+.progress_bar_div_focus, .feed_end_name_focus { background: var(--selected); box-shadow: var(--ring); }
+.controls_button.progress_bar_div_focus, .next_button.progress_bar_div_focus, .pause_button.progress_bar_div_focus {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: .52em;
+    transform: scale(1.06);
 }
+.progress_bar_holder_focus { box-shadow: 0 0 0 .12em var(--primary); }
+.progress_bar { background: var(--rim); border-color: var(--surface); border-radius: var(--pill); }
+.inner_progress_circle { background: var(--ink); border-color: var(--on-primary); }
+#inner_progress_bar { background-color: var(--primary) !important; }
+#inner_progress_bar_buffer { background-color: var(--accent) !important; }
+.next_img, .end_img, .seek_previews, .chat_result_holder, .chat_emotes_holder { border-radius: var(--corner); }
+.next_info, .chat_emotes_name { color: var(--muted); }
+.chat_emotes_div, .chat_result { background-color: var(--scrim); }
 
-.side_panel_div_focused {
-    background: var(--m3e-primary-container) !important;
-    border: 0.08em solid var(--m3e-primary) !important;
-    border-image: none !important;
-    border-radius: 0.78em;
+/* One composited three-petal mark, no timers or per-frame paints. */
+.loading {
+    display: inline-block;
+    background: var(--primary);
+    border-radius: 50% 50% 16% 50%;
+    width: 1.25em;
+    height: 1.25em;
+    box-shadow: 1.36em 0 var(--accent), 0 1.36em var(--raised);
+    transform-origin: 1.3em 1.3em;
+    margin-right: 1.36em;
+    animation: orbit 1.5s cubic-bezier(.45,0,.25,1) infinite;
 }
-
-.side_panel_feed_top {
-    border-radius: 0.65em;
+@keyframes orbit {
+    0% { transform: rotate(0); }
+    50% { transform: rotate(180deg); }
+    100% { transform: rotate(360deg); }
 }
-
-.side_panel_feed_img_focus {
-    border-radius: 0.78em;
-    outline: 0.12em solid var(--m3e-primary);
-    outline-offset: -0.12em;
-    box-shadow: 0 0 0 0.12em var(--m3e-focus-ring) !important;
+[aria-disabled="true"], button:disabled, input:disabled { opacity: .46; }
+.remote-down .button_search_focused, .remote-down .button_dialog_focused,
+.remote-down .controls_button.progress_bar_div_focus, .remote-down .button_chat_focused,
+.remote-down .stream_thumbnail_focused, .remote-down .stream_thumbnail_focused_no_ani,
+.remote-down .settings_value_focus, .remote-down .side_panel_new_icons_text {
+    border-radius: .55vh;
+    box-shadow: inset 0 0 0 .42vh var(--accent);
 }
-
-.controls_button {
-    align-items: center;
-    background-color: var(--m3e-surface-container) !important;
-    border: 0.06em solid rgba(201, 167, 255, 0.24) !important;
-    border-radius: 50%;
-    box-sizing: border-box;
-    color: var(--m3e-on-surface-variant);
-    display: inline-flex;
-    height: 1.9em;
-    justify-content: center;
-    padding: 0 !important;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short),
-        box-shadow var(--m3e-motion-short),
-        color var(--m3e-motion-short);
-    width: 1.9em;
-}
-
-.controls_button .pause_button3d {
-    color: var(--m3e-on-surface-variant);
-}
-
-.controls_button.progress_bar_div_focus {
-    background-color: var(--m3e-primary-container) !important;
-    border-color: var(--m3e-primary) !important;
-    box-shadow: 0 0 0 0.12em var(--m3e-focus-ring) !important;
-    color: var(--m3e-on-surface) !important;
-    outline: 0.12em solid var(--m3e-primary) !important;
-    outline-offset: 0.08em;
-}
-
-.controls_button.progress_bar_div_focus .pause_button3d {
-    color: var(--m3e-on-surface) !important;
-}
-
-#pause_button {
-    align-items: center;
-    background-color: var(--m3e-surface-container-high) !important;
-    border: 0.06em solid rgba(201, 167, 255, 0.32) !important;
-    border-radius: 50%;
-    box-sizing: border-box;
-    display: inline-flex !important;
-    height: 2.6em !important;
-    justify-content: center;
-    padding: 0 !important;
-    transition:
-        background-color var(--m3e-motion-short),
-        border-color var(--m3e-motion-short),
-        box-shadow var(--m3e-motion-short),
-        color var(--m3e-motion-short);
-    transform: translateY(-0.35em);
-    width: 2.6em !important;
-}
-
-#pause_button .pause_button3d {
-    color: var(--m3e-on-surface-variant);
-}
-
-#pause_button.progress_bar_div_focus {
-    background-color: var(--m3e-primary-strong) !important;
-    border-color: var(--m3e-primary) !important;
-    box-shadow: 0 0 0 0.16em var(--m3e-focus-ring) !important;
-    outline: none !important;
-}
-
-#pause_button.progress_bar_div_focus .pause_button3d {
-    color: var(--m3e-on-surface) !important;
+.no-motion { --snap: 0s; --spring: 0s; }
+.no-motion .chat_line_animation, .no-motion .loading, .no-motion .stream_thumbnail_focused, .no-motion .feed_thumbnail_focused { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+    :root { --snap: 0s; --spring: 0s; }
+    .chat_line_animation, .loading, .stream_thumbnail_focused, .feed_thumbnail_focused { animation: none; }
 }

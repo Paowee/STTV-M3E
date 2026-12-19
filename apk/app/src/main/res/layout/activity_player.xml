@@ -163,7 +163,7 @@
         android:layout_gravity="center"
         android:background="@drawable/shadow"
         android:indeterminate="true"
-        android:indeterminateTint="@android:color/white" />
+        android:indeterminateTint="@color/expressive_accent" />
 
     <ProgressBar
         android:id="@+id/loading2"
@@ -171,7 +171,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/shadow"
         android:indeterminate="true"
-        android:indeterminateTint="@android:color/white"
+        android:indeterminateTint="@color/expressive_accent"
         android:visibility="gone" />
 
     <TextView
@@ -182,7 +182,7 @@
         android:background="@drawable/shadow_text"
         android:gravity="center|top"
         android:padding="10dp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/expressive_text"
         android:textSize="14sp"
         android:textStyle="bold"
         android:visibility="gone" />

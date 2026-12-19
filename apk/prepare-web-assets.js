@@ -86,11 +86,13 @@ copyFile('release/githubio/js/Extrapage.js', 'githubio/js/Extrapage.js');
 copyFile('release/githubio/css/icons.min.css', 'githubio/css/icons.min.css');
 copyFile('app/styles/sttv-m3e.css', 'githubio/css/sttv-m3e.css');
 
-fs.cpSync(
-    path.join(repositoryRoot, 'release', 'githubio', 'css', 'fonts'),
-    path.join(outputDirectory, 'githubio', 'css', 'fonts'),
-    {recursive: true}
-);
+// Package the local WOFF2 faces and their WOFF fallbacks, without unused export formats.
+for (const font of ['Roboto-Regular', 'Roboto-Bold', 'icons']) {
+    for (const extension of ['woff2', 'woff']) {
+        const asset = 'githubio/css/fonts/' + font + '.' + extension;
+        copyFile('release/' + asset, asset);
+    }
+}
 
 for (const image of ['404_game.png', '404_logo.png', '404_video.png', 'bitcoin.png', 'favicon.png', 'paypal.png']) {
     copyFile('release/githubio/images/' + image, 'githubio/images/' + image);

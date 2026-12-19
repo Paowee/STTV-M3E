@@ -1929,13 +1929,14 @@ function ChatLive_checkEmotes(tags) {
             for (i; i < len; i++) {
                 emote = tags.emotes[i].split(':');
 
-                if (!emotes[emote[0]]) emotes[emote[0]] = [];
-
+                // Ignore empty or incomplete IRC entries without dropping valid neighbors.
+                if (!emote[0] || !emote[1] || emote[0] === '__proto__') continue;
                 replacements = emote[1].split(',');
 
                 for (j = 0, len_j = replacements.length; j < len_j; j++) {
+                    if (!/^\d+-\d+$/.test(replacements[j])) continue;
                     replacement = replacements[j].split('-');
-
+                    if (!Object.prototype.hasOwnProperty.call(emotes, emote[0])) emotes[emote[0]] = [];
                     emotes[emote[0]].push([parseInt(replacement[0]), parseInt(replacement[1])]);
                 }
             }
