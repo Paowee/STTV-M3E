@@ -123,7 +123,7 @@ This fork removes Firebase Analytics, Crashlytics, Google Analytics, and the ups
 
 STTV Expressive uses the original SmartTwitchTV codebase with a redesigned interface, developer telemetry removed, and changes to startup and playback error handling.
 
-If you can reproduce a problem in the original SmartTwitchTV app, please [report it to the original maintainer](https://github.com/fgl27/SmartTwitchTV/issues). If it only happens in STTV Expressive or you're unsure, contact the STTV Expressive maintainer with your TV model, app version, and steps to reproduce it.
+If you can reproduce a problem in the original SmartTwitchTV app, please [report it to the original maintainer](https://github.com/fgl27/SmartTwitchTV/issues). If you encounter a problem specific to STTV Expressive, please discontinue use of the app. If you're a developer, you're welcome to fork this repository and improve it.
 
 ## Build from source
 
