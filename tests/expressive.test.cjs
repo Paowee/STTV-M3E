@@ -178,3 +178,32 @@ test('ping monitoring defaults to on and respects the loaded Yes and No settings
         assert.deepEqual(calls, [expected]);
     }
 });
+
+test('player overlays track per-stream volume and mute in split and multistream layouts', () => {
+    const output = {};
+    const ctx = {
+        Play_volumes: [100, 30, 60, 0], Play_audio_enable: [false, true, true, true],
+        Play_MultiEnable: false, PlayExtra_PicturePicture: true, STR_SPACE_HTML: ' ',
+        Play_MultiArray: [{data: [1]}, {data: [2]}, {data: [3]}, {data: []}],
+        Main_innerHTML: (id, html) => { output[id] = html.trim(); }
+    };
+    for (const name of ['Play_VolumeIcon', 'Play_GetVolLevel', 'Play_GetAudioIcon', 'Play_SetAudioIcon']) {
+        ctx[name] = load('PlayEtc.js', name, ctx);
+    }
+    ctx.Play_SetAudioIcon();
+    assert.match(output.chat_container_sound_icon0, /^<svg /);
+    assert.equal(output.chat_container_sound_icon0, ctx.Play_VolumeIcon(0));
+    assert.equal(output.chat_container_sound_icon1, ctx.Play_VolumeIcon(2));
+    assert.equal(output.stream_info_pp_audio_1, output.chat_container_sound_icon1);
+    ctx.Play_audio_enable[0] = true;
+    ctx.PlayExtra_PicturePicture = false;
+    ctx.Play_SetAudioIcon();
+    assert.equal(output.stream_info_audio, ctx.Play_VolumeIcon(4));
+    ctx.Play_MultiEnable = true;
+    for (const suffix of ['', '_big']) {
+        ctx.Play_Multi_MainBig = !!suffix;
+        ctx.Play_SetAudioIcon();
+        assert.equal(output['stream_info_multi_audio' + suffix + 2], ctx.Play_VolumeIcon(3));
+        assert.equal(output['stream_info_multi_audio' + suffix + 3], '');
+    }
+});

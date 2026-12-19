@@ -86,9 +86,9 @@ function en_USLang() {
     STR_VIEWS = 'Views';
     STR_VIEWER = 'Viewer';
     STR_VIEWERS = 'Viewers';
-    STR_EXIT_AGAIN = 'Press again to exit.';
-    STR_EXIT_AGAIN_PICTURE = 'Press again to exit picture-in-picture.';
-    STR_EXIT_AGAIN_MULTI = 'Press again to exit multistream.';
+    STR_EXIT_AGAIN = 'Press Back again to exit.';
+    STR_EXIT_AGAIN_PICTURE = 'Press Back again to exit picture-in-picture.';
+    STR_EXIT_AGAIN_MULTI = 'Press Back again to exit multistream.';
     STR_EXIT_MESSAGE = 'Exit STTV Expressive?';
     STR_EXIT = 'Exit';
     STR_CHANGELOG = 'Changelog';
@@ -116,7 +116,7 @@ function en_USLang() {
     STR_CLIP_MONTH = '30d';
     STR_CLIP_ALL = 'all';
     STR_JUMP_TIME = 'Jumping';
-    STR_JUMP_TIME_CLICK_AGAIN = 'Press again to jump.';
+    STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
     STR_JUMP_T0 = 'to';
     STR_JUMP_CANCEL = 'Jump canceled';
     STR_JUMP_TIME_BIG = ', beyond the end of the video';

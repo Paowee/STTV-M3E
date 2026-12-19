@@ -1,5 +1,11 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.384
+
+- Show each stream's volume and mute state with matching speaker icons in the player controls, split-screen chat headers, picture-in-picture and multistream overlays.
+- Fix volume icon updates in the four-stream grid.
+- Name the Back button in exit prompts and clarify which number key to press again when jumping through a VOD.
+
 ## STTV Expressive 3.0.383
 
 - Center settings dialogs, keep focused rows visible in long menus, and clarify chat and playback instructions.

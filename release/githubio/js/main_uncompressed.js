@@ -1280,9 +1280,9 @@
         STR_VIEWS = 'Views';
         STR_VIEWER = 'Viewer';
         STR_VIEWERS = 'Viewers';
-        STR_EXIT_AGAIN = 'Press again to exit.';
-        STR_EXIT_AGAIN_PICTURE = 'Press again to exit picture-in-picture.';
-        STR_EXIT_AGAIN_MULTI = 'Press again to exit multistream.';
+        STR_EXIT_AGAIN = 'Press Back again to exit.';
+        STR_EXIT_AGAIN_PICTURE = 'Press Back again to exit picture-in-picture.';
+        STR_EXIT_AGAIN_MULTI = 'Press Back again to exit multistream.';
         STR_EXIT_MESSAGE = 'Exit STTV Expressive?';
         STR_EXIT = 'Exit';
         STR_CHANGELOG = 'Changelog';
@@ -1310,7 +1310,7 @@
         STR_CLIP_MONTH = '30d';
         STR_CLIP_ALL = 'all';
         STR_JUMP_TIME = 'Jumping';
-        STR_JUMP_TIME_CLICK_AGAIN = 'Press again to jump.';
+        STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
         STR_JUMP_T0 = 'to';
         STR_JUMP_CANCEL = 'Jump canceled';
         STR_JUMP_TIME_BIG = ', beyond the end of the video';
@@ -24439,24 +24439,40 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_textContentWithEle(obj.doc_name, Play_volumes[pos] + ' %');
 
-        Main_innerHTML(
-            'controls_button_icon_holder_' + obj.position,
-            '<i id="controls_button_icon_' + obj.position + '" class="pause_button3d icon-' + Play_GetVolLevel(pos) + '" ></i > '
+        Main_innerHTML('controls_button_icon_holder_' + obj.position, Play_VolumeIcon(Play_GetVolLevel(pos), obj.position));
+    }
+
+    function Play_VolumeIcon(level, position) {
+        var attributes =
+            position === undefined
+                ? 'class="strokicon_title" style="vertical-align: middle"'
+                : 'id="controls_button_icon_' + position + '" class="pause_button3d"';
+        var waves = '';
+        if (!level) waves = '<path d="M14 9l6 6m0-6-6 6"/>';
+        if (level >= 2) waves += '<path d="M13 9.5q2 2.5 0 5"/>';
+        if (level >= 3) waves += '<path d="M16 7q4 5 0 10"/>';
+        if (level === 4) waves += '<path d="M19 4.5q6 7.5 0 15"/>';
+
+        return (
+            '<svg ' +
+            attributes +
+            ' width="1em" height="1em" viewBox="0 0 24 24" ' +
+            'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<g transform="translate(' +
+            [1, 6, 4, 2, 0][level] +
+            ' 0)">' +
+            '<path d="M2 9h4l4-4v14l-4-4H2z"/>' +
+            waves +
+            '</g></svg>'
         );
     }
 
     function Play_GetVolLevel(pos) {
-        var icon = 'vol-level-4'; // 100%
-
-        if (!Play_volumes[pos])
-            icon = 'vol-level-0'; // 0%
-        else if (Play_volumes[pos] && Play_volumes[pos] < 30)
-            icon = 'vol-level-1'; // 0% - 29%
-        else if (Play_volumes[pos] && Play_volumes[pos] < 60)
-            icon = 'vol-level-2'; // 30% - 59%
-        else if (Play_volumes[pos] && Play_volumes[pos] < 100) icon = 'vol-level-3'; // 60% - 99%
-
-        return icon;
+        var volume = Play_volumes[pos];
+        if (!volume) return 0;
+        if (volume < 30) return 1;
+        if (volume < 60) return 2;
+        return volume < 100 ? 3 : 4;
     }
 
     function Play_ResetLowlatency() {
@@ -25735,9 +25751,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_GetAudioIcon(pos) {
-        var icon = Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 'vol-level-0';
-
-        return STR_SPACE_HTML + '<i class="icon-' + icon + ' strokicon_title" ></i>';
+        return STR_SPACE_HTML + Play_VolumeIcon(Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 0);
     }
 
     function Play_SetAudioIcon() {
@@ -25745,12 +25759,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icon;
 
         if (Play_MultiEnable) {
-            var extraText = Play_Multi_MainBig ? 'big' : '';
+            var extraText = Play_Multi_MainBig ? '_big' : '';
 
             for (i; i < 4; i++) {
                 icon = Play_MultiArray[i].data.length > 0 ? Play_GetAudioIcon(i) : '';
 
-                Main_innerHTML('stream_info_multi_audio_' + extraText + i, STR_SPACE_HTML + icon);
+                Main_innerHTML('stream_info_multi_audio' + extraText + i, STR_SPACE_HTML + icon);
             }
         } else if (PlayExtra_PicturePicture) {
             for (i; i < 2; i++) {
