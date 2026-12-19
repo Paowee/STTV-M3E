@@ -119,6 +119,12 @@ The APK bundles the HTML, CSS, JavaScript, and fonts. Android WebView loads the 
 
 This fork removes Firebase Analytics, Crashlytics, Google Analytics, and the upstream automatic interface and APK update checks. See the [network inventory](docs/NETWORK_ENDPOINTS.md) and [startup audit](docs/STARTUP_AUDIT.md) for implementation details.
 
+## Reporting issues
+
+STTV Expressive uses the original SmartTwitchTV codebase with a redesigned interface, developer telemetry removed, and changes to startup and playback error handling.
+
+If you can reproduce a problem in the original SmartTwitchTV app, please [report it to the original maintainer](https://github.com/fgl27/SmartTwitchTV/issues). If it only happens in STTV Expressive or you're unsure, contact the STTV Expressive maintainer with your TV model, app version, and steps to reproduce it.
+
 ## Build from source
 
 On Windows, install Git, JDK 17, Node.js 18 or later, Android SDK Platform 35, and Build Tools 35.0.0. From the repository root in PowerShell, run
