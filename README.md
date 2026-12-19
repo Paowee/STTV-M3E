@@ -145,6 +145,7 @@ Debug builds use a different signing key from GitHub releases. Use a separate te
 ## AI disclosure
 
 Two AI coding agents contributed code to this fork. JetBrains Junie (`junie-agent`) implemented the initial Material 3 Expressive redesign. OpenAI Codex refined the interface and made changes to startup, playback error handling, and the build process.
+As to why Codex was used: I got a free offer for ChatGPT Plus. Figured I should make it refine a program I use once in a while for entertainment.
 
 ## Credits and license
 
