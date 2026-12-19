@@ -11,7 +11,7 @@
 | AndroidX Leanback, TV Provider, Gson, Tray, desugaring | Existing UI, launcher integration, JSON, preferences, and compatibility | Retained. |
 | Firebase BOM, Analytics, Crashlytics, Google Services plugin | Developer telemetry | Removed from app and root Gradle configuration. Builds no longer need private Firebase configuration. |
 
-No new third-party runtime library was introduced. The project keeps its original Java package namespace (`com.fgl27.twitch`) while the stable Android application ID is `com.rifuni.tv`.
+No new third-party runtime library was introduced. The project keeps its original Java package namespace (`com.fgl27.twitch`) while the stable Android application ID is `bms.rifuni.twitch.expressive`.
 
 ## Web build dependencies
 

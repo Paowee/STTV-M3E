@@ -1,5 +1,7 @@
 # Build and regression test record
 
+The test results below describe the earlier SmartTwitchTV Lite build. For STTV Expressive, use the [current build guide](BUILD.md) and the [ADB checks](#repeatable-adb-checks).
+
 ## Build verification
 
 | Check | Result |
@@ -50,15 +52,16 @@ No authenticated account or personal credentials were entered. Interactive OAuth
 
 ## Repeatable ADB checks
 
-From PowerShell on Windows:
+Use a test device without the signed release installed. The debug APK uses a different signing key. Replace the example address with your device address.
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
-& $adb 'connect' '192.168.0.69:5555'
-& $adb 'install' '-r' 'apk\app\build\outputs\apk\debug\STTV-rifuni.apk'
-& $adb 'shell' 'am' 'start' '-n' 'com.rifuni.tv/com.fgl27.twitch.PlayerActivity'
-& $adb 'logcat' '-d' '-v' 'time' '-s' 'STTV_PlayerActivity:I' | Where-Object { $_ -match 'startup ' }
-& $adb 'logcat' '-d' '-v' 'time' '-s' 'AndroidRuntime:E'
+$device = '192.168.0.69:5555'
+& $adb connect $device
+& $adb -s $device 'install' '-r' 'apk\app\build\outputs\sttv-m3e\STTV-M3E.apk'
+& $adb -s $device 'shell' 'am' 'start' '-n' 'bms.rifuni.twitch.expressive/com.fgl27.twitch.PlayerActivity'
+& $adb -s $device 'logcat' '-d' '-v' 'time' '-s' 'STTV_PlayerActivity:I' | Where-Object { $_ -match 'startup ' }
+& $adb -s $device 'logcat' '-d' '-v' 'time' '-s' 'AndroidRuntime:E'
 ```
 
 The filtered startup output contains stage names and elapsed milliseconds only. Do not share unfiltered debug logs; playback/provider diagnostics may contain sensitive URLs or request data.
