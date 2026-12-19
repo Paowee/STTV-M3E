@@ -386,22 +386,41 @@ html, body, #scene2 { background-color: transparent; color: var(--ink); }
 .next_info, .chat_emotes_name { color: var(--muted); }
 .chat_emotes_div, .chat_result { background-color: var(--scrim); }
 
-/* One composited three-petal mark, no timers or per-frame paints. */
+/* Eight waves on a 48-unit ring. Only the visible stroke length and rotation change. */
 .loading {
     display: inline-block;
-    background: var(--primary);
-    border-radius: 50% 50% 16% 50%;
-    width: 1.25em;
-    height: 1.25em;
-    box-shadow: 1.36em 0 var(--accent), 0 1.36em var(--raised);
-    transform-origin: 1.3em 1.3em;
-    margin-right: 1.36em;
-    animation: orbit 1.5s cubic-bezier(.45,0,.25,1) infinite;
+    width: 2.6em;
+    height: 2.6em;
+    vertical-align: middle;
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 100 100;
+    animation: orbit 1.5s linear infinite;
+}
+#dialog_loading .loading, #dialog_loading_play .loading { position: relative; top: -1.3em; }
+.loading use {
+    stroke: var(--primary);
+    stroke-dashoffset: 44;
+    animation: wave-sweep 6s cubic-bezier(.2,0,0,1) infinite;
+}
+.loading > path {
+    stroke: var(--rim);
+    stroke-dashoffset: -62;
+    animation: wave-track 6s cubic-bezier(.2,0,0,1) infinite;
 }
 @keyframes orbit {
-    0% { transform: rotate(0); }
-    50% { transform: rotate(180deg); }
+    0% { transform: rotate(0); animation-timing-function: cubic-bezier(.2,0,.25,.72); }
+    20% { transform: rotate(144deg); }
     100% { transform: rotate(360deg); }
+}
+@keyframes wave-sweep {
+    0%, 100% { stroke-dashoffset: 90; }
+    50% { stroke-dashoffset: 13; }
+}
+@keyframes wave-track {
+    0%, 100% { stroke-dashoffset: -16; }
+    50% { stroke-dashoffset: -93; }
 }
 [aria-disabled="true"], button:disabled, input:disabled { opacity: .46; }
 .remote-down .button_search_focused, .remote-down .button_dialog_focused,
@@ -412,8 +431,8 @@ html, body, #scene2 { background-color: transparent; color: var(--ink); }
     box-shadow: inset 0 0 0 .42vh var(--accent);
 }
 .no-motion { --snap: 0s; --spring: 0s; }
-.no-motion .chat_line_animation, .no-motion .loading, .no-motion .stream_thumbnail_focused, .no-motion .feed_thumbnail_focused { animation: none; }
+.no-motion .chat_line_animation, .no-motion .loading, .no-motion .loading > *, .no-motion .stream_thumbnail_focused, .no-motion .feed_thumbnail_focused { animation: none; }
 @media (prefers-reduced-motion: reduce) {
     :root { --snap: 0s; --spring: 0s; }
-    .chat_line_animation, .loading, .stream_thumbnail_focused, .feed_thumbnail_focused { animation: none; }
+    .chat_line_animation, .loading, .loading > *, .stream_thumbnail_focused, .feed_thumbnail_focused { animation: none; }
 }

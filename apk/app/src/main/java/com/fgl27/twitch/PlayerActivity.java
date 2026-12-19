@@ -29,7 +29,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Point;
@@ -511,7 +510,7 @@ public class PlayerActivity extends Activity {
 
         for (int i = 0; i < PlayerAccountPlus; i++) {
             loadingView[i] = PlayerObj[i].playerView.findViewById(androidx.media3.ui.R.id.exo_buffering);
-            loadingView[i].setIndeterminateTintList(ColorStateList.valueOf(Color.WHITE));
+            loadingView[i].setIndeterminateDrawable(getDrawable(R.drawable.loading_wave));
             loadingView[i].setBackgroundResource(R.drawable.shadow);
             loadingView[i].setLayoutParams(DefaultLoadingLayout);
         }
