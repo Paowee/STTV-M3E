@@ -5,6 +5,5 @@
 - On the tested Android 14/API 34 device, layout inflation/WebView startup consumed about 5.8 seconds after preferences initialization. Total time to the initial interactive interface was 13.186 seconds on one clean-data run; network/VPN conditions were not recorded. No controlled before/after, warm-start, or VPN comparison exists yet.
 - Interactive Twitch OAuth/account switching and authenticated viewing, playback, VODs, clips, chat, emotes, multistream, picture-in-picture, Google Drive, notifications, and launcher-channel behavior were not fully regression-tested on a device.
 - Optional-service failure modes, startup while GitHub Pages/Firebase Hosting/analytics hosts are unavailable, and offline behavior were not simulated. The local interface no longer depends on those hosts, but all optional services have not been independently exercised.
-- The manual GitHub Actions workflow was added but not dispatched during this session; only the Windows local build was executed.
 - `npm ci` reports 9 dependency audit findings (4 moderate, 5 high) and deprecated transitive packages. They remain unresolved to avoid unrelated toolchain upgrades.
 - The debug APK is 9,569,755 bytes versus the preliminary approximately 4.16 MB upstream reference. Functionality and bundled local assets take priority over matching the original APK size; installed storage was not measured.

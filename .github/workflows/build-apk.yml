@@ -1,6 +1,8 @@
-name: Build private STTV APK
+name: Build STTV Expressive APK
 
 on:
+  push:
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Check out private source
+      - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
@@ -37,6 +39,9 @@ jobs:
       - name: Install web build dependencies
         run: npm ci
 
+      - name: Run regression tests
+        run: node --test tests/expressive.test.cjs
+
       - name: Prepare pinned Media3 source
         run: node apk/prepare-media.js
 
@@ -56,7 +61,7 @@ jobs:
           unzip -l "$apk" | grep -Fq 'assets/githubio/js/main.js'
           stat -c 'APK size: %s bytes' "$apk"
 
-      - name: Upload private workflow artifact
+      - name: Upload debug APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: STTV-M3E

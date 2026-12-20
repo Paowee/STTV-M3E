@@ -60,8 +60,12 @@ The checked-in workflow and Windows script produce a debug-signed APK; no person
 - `STTV_RELEASE_KEY_ALIAS`: signing key alias.
 - `STTV_RELEASE_KEY_PASSWORD`: key password.
 
-The Gradle configuration enables release signing only when all four values are present and fails if a partial configuration is supplied. Protect the keystore and passwords, back them up securely, and preserve the same signing identity for all future releases. Never commit the keystore or credentials. The private Actions workflow deliberately does not access or upload release-signing secrets.
+The Gradle configuration enables release signing only when all four values are present and fails if a partial configuration is supplied. Protect the keystore and passwords, back them up securely, and preserve the same signing identity for all future releases. Never commit the keystore or credentials. The Actions workflow deliberately does not access or upload release-signing secrets.
 
-## Private GitHub Actions build
+## GitHub Actions builds
 
-`.github/workflows/build-apk.yml` is manual-only (`workflow_dispatch`). It installs the SDK dependencies, builds the debug APK, verifies identity/signature/bundled assets, records size, and uploads an access-controlled Actions artifact for seven days. It does not create GitHub Releases, deploy Pages, push to any repository, or distribute a public binary.
+Every branch push runs [Build STTV Expressive APK](https://github.com/Paowee/STTV-M3E/actions/workflows/build-apk.yml). You can also select **Run workflow** on that page. Tag pushes do not start a build.
+
+The workflow runs the regression tests, builds a debug APK, and verifies its signature, package name, label, and bundled assets. Open a successful run and download **STTV-M3E** under **Artifacts** within seven days. Extract the ZIP to get `STTV-M3E.apk`.
+
+Use [GitHub Releases](https://github.com/Paowee/STTV-M3E/releases/latest) for updates to release-signed installations. The workflow uses a debug key and does not publish releases.
