@@ -19,7 +19,7 @@
  */
 
 //Variable initialization
-var smartTwitchTV;
+var sttvExpressive;
 var Main_isTV;
 var Main_isDebug = false;
 
@@ -187,9 +187,8 @@ function Main_StartApp() {
     Main_ready(function () {
         try {
             if (Main_A_includes_B(window.location.href, 'asset')) {
-                //Same as in smartTwitchTV/release/api.js
-                //The app is running from assets need to expose smartTwitchTV
-                smartTwitchTV = {
+                // Keep native callbacks in sync with release/api.js.
+                sttvExpressive = {
                     mainstart: Main_Start,
                     Play_PannelEndStart: Play_PannelEndStart,
                     Play_PlayerCheck: Play_PlayerCheck,
@@ -1558,7 +1557,11 @@ function Main_SetUpdateclock() {
     );
 }
 
+var Main_clockStyle = 0;
 function Main_updateClock() {
+    // Resolve once per clock refresh, not once per chat timestamp.
+    Main_clockStyle = Settings_value.clock_style.defaultValue;
+    if (Main_clockStyle === 3) Main_clockStyle = OSInterface_Is24HourFormat() ? 0 : 1;
     var clock = Main_getclock();
     Main_textContent('stream_clock_time', Main_clock_H_M);
     Main_textContent('stream_clock_date', Main_clock_date);
@@ -1596,12 +1599,10 @@ function Main_getclock() {
 function Main_getHours(date) {
     var hours = date.getHours(),
         minutes = date.getMinutes(),
-        ampm = '',
-        settings_AM_PM = Settings_value.clock_style.defaultValue,
-        settings_show_AM_PM = Settings_value.clock_style.defaultValue === 1;
+        ampm = '';
 
-    if (settings_AM_PM) {
-        if (settings_show_AM_PM) {
+    if (Main_clockStyle) {
+        if (Main_clockStyle === 1) {
             ampm += ' ' + (hours >= 12 ? 'PM' : 'AM');
         }
 
@@ -3108,8 +3109,8 @@ function Main_onNewIntentGetScreen(obj) {
 }
 
 function Main_Startfirebase() {}
-function Main_GetAppImageUrl(name, remoteUrl) {
-    return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : remoteUrl;
+function Main_GetAppImageUrl(name) {
+    return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : '../apk/app/src/main/res/mipmap-nodpi/' + name;
 }
 function Main_EventScreen() {}
 function Main_EventAgame() {}

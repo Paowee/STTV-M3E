@@ -18,32 +18,23 @@
  *
  */
 
-package com.fgl27.twitch;
+package bms.rifuni.twitch.expressive.notification;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
-import com.fgl27.twitch.channels.ChannelsUtils;
-import com.fgl27.twitch.notification.NotificationUtils;
-import net.grandcentrix.tray.AppPreferences;
+import bms.rifuni.twitch.expressive.Constants;
+import bms.rifuni.twitch.expressive.Tools;
 
-public class BootBroadcastReceiver extends BroadcastReceiver {
+public class ScreenReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
         String action = intent.getAction();
+        boolean screenOff = Intent.ACTION_SCREEN_OFF.equals(action);
 
-        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
-            AppPreferences appPreferences = new AppPreferences(context);
-
-            if (NotificationUtils.StartNotificationService(appPreferences)) {
-                Tools.SendNotificationIntent(Constants.ACTION_NOTIFY_BACKGROUND_START, context);
-            }
-
-            if (Tools.deviceIsTV(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && ChannelsUtils.isJobServiceNotSchedule(context)) {
-                ChannelsUtils.scheduleSyncingChannel(context);
-            }
+        if ((screenOff || Intent.ACTION_SCREEN_ON.equals(action))) {
+            Tools.SendNotificationIntent(screenOff ? Constants.ACTION_SCREEN_OFF : Constants.ACTION_SCREEN_ON, context);
         }
     }
 }

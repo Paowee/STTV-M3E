@@ -283,7 +283,8 @@ function en_USLang() {
     STR_CLOCK_OFFSET = 'Clock offset';
     STR_CLOCK_OFFSET_SUMMARY = 'Adjust the app’s main clock based on your preferred time offset.';
     STR_CLOCK_AM_PM = 'Clock style';
-    STR_CLOCK_AM_PM_SUMMARY = 'Choose a 24-hour clock or a 12-hour clock with or without AM and PM.';
+    STR_CLOCK_SYSTEM = 'Follow system';
+    STR_CLOCK_AM_PM_SUMMARY = 'Use the device’s clock format or choose a 12-hour or 24-hour clock.';
     STR_CONTENT_LANG = 'Content language';
     STR_CONTENT_LANG_SUMMARY = 'Filter streams, VODs, and clips by language.';
     STR_APP_LANG = 'Application language';
@@ -674,7 +675,7 @@ function en_USLang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Show shared chat badges';
     STR_CHAT_MESSAGE_DELETED = 'This message was deleted.';
     STR_CHAT_MESSAGE_DELETED_ALL = 'All messages from this user were deleted';
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT = '. The user was timed out for';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'This user was timed out for %duration. Their messages were removed.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         'Remove messages after a timeout or ban. When this is off, affected messages are highlighted in blue instead.';
     STR_OPEN_HOST_SETTINGS = 'Open the hosted stream when the current stream ends';

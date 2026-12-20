@@ -42,62 +42,62 @@
 -keep public class * extends java.lang.Exception  # Optional: Keep custom exceptions.
 
 -keepattributes InnerClasses
--keep class com.fgl27.twitch.Tools**
--keepclassmembers class com.fgl27.twitch.Tools** {
+-keep class bms.rifuni.twitch.expressive.Tools**
+-keepclassmembers class bms.rifuni.twitch.expressive.Tools** {
     *;
 }
 
--keep class com.fgl27.twitch.PlayerActivity**
--keepclassmembers class com.fgl27.twitch.PlayerActivity** {
+-keep class bms.rifuni.twitch.expressive.PlayerActivity**
+-keepclassmembers class bms.rifuni.twitch.expressive.PlayerActivity** {
     *;
 }
 
--keep class com.fgl27.twitch.BlackListMediaCodecSelector**
--keepclassmembers class com.fgl27.twitch.BlackListMediaCodecSelector** {
+-keep class bms.rifuni.twitch.expressive.BlackListMediaCodecSelector**
+-keepclassmembers class bms.rifuni.twitch.expressive.BlackListMediaCodecSelector** {
     *;
 }
 
--keep class com.fgl27.twitch.Constants**
--keepclassmembers class com.fgl27.twitch.Constants** {
+-keep class bms.rifuni.twitch.expressive.Constants**
+-keepclassmembers class bms.rifuni.twitch.expressive.Constants** {
     *;
 }
 
--keep class com.fgl27.twitch.DataSource.mDefaultHttpDataSourceFactory**
--keepclassmembers class com.fgl27.twitch.DataSource.mDefaultHttpDataSourceFactory** {
+-keep class bms.rifuni.twitch.expressive.DataSource.mDefaultHttpDataSourceFactory**
+-keepclassmembers class bms.rifuni.twitch.expressive.DataSource.mDefaultHttpDataSourceFactory** {
     *;
 }
 
--keep class com.fgl27.twitch.DataSource.mDefaultHttpDataSource**
--keepclassmembers class com.fgl27.twitch.DataSource.mDefaultHttpDataSource** {
+-keep class bms.rifuni.twitch.expressive.DataSource.mDefaultHttpDataSource**
+-keepclassmembers class bms.rifuni.twitch.expressive.DataSource.mDefaultHttpDataSource** {
     *;
 }
 
--keep class com.fgl27.twitch.BootBroadcastReceiver**
--keepclassmembers class com.fgl27.twitch.BootBroadcastReceiver** {
+-keep class bms.rifuni.twitch.expressive.BootBroadcastReceiver**
+-keepclassmembers class bms.rifuni.twitch.expressive.BootBroadcastReceiver** {
     *;
 }
 
--keep class com.fgl27.twitch.notification.NotificationService**
--keepclassmembers class com.fgl27.twitch.notification.NotificationService** {
+-keep class bms.rifuni.twitch.expressive.notification.NotificationService**
+-keepclassmembers class bms.rifuni.twitch.expressive.notification.NotificationService** {
     *;
 }
 
--keep class com.fgl27.twitch.notification.NotificationUtils**
--keepclassmembers class com.fgl27.twitch.notification.NotificationUtils** {
+-keep class bms.rifuni.twitch.expressive.notification.NotificationUtils**
+-keepclassmembers class bms.rifuni.twitch.expressive.notification.NotificationUtils** {
     *;
 }
 
--keep class com.fgl27.twitch.notification.ScreenReceiver**
--keepclassmembers class com.fgl27.twitch.notification.ScreenReceiver** {
+-keep class bms.rifuni.twitch.expressive.notification.ScreenReceiver**
+-keepclassmembers class bms.rifuni.twitch.expressive.notification.ScreenReceiver** {
     *;
 }
 
--keep class com.fgl27.twitch.channels.ChannelsUtils**
--keepclassmembers class com.fgl27.twitch.channels.ChannelsUtils** {
+-keep class bms.rifuni.twitch.expressive.channels.ChannelsUtils**
+-keepclassmembers class bms.rifuni.twitch.expressive.channels.ChannelsUtils** {
     *;
 }
 
--keep class com.fgl27.twitch.channels.SyncChannelJobService**
--keepclassmembers class com.fgl27.twitch.channels.SyncChannelJobService** {
+-keep class bms.rifuni.twitch.expressive.channels.SyncChannelJobService**
+-keepclassmembers class bms.rifuni.twitch.expressive.channels.SyncChannelJobService** {
     *;
 }

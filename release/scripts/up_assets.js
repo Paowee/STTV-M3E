@@ -4,7 +4,7 @@ require('shelljs/global');
 const assetDir = 'apk/app/src/main/assets';
 
 function clean() {
-    sed('-i', 'LoadFromAssets = true', 'LoadFromAssets = false', 'apk/app/src/main/java/com/fgl27/twitch/Constants.java');
+    sed('-i', 'LoadFromAssets = true', 'LoadFromAssets = false', 'apk/app/src/main/java/bms/rifuni/twitch/expressive/Constants.java');
 
     tools.deleteFolderSync(assetDir);
 
@@ -12,7 +12,7 @@ function clean() {
 }
 
 function set() {
-    sed('-i', 'LoadFromAssets = false', 'LoadFromAssets = true', 'apk/app/src/main/java/com/fgl27/twitch/Constants.java');
+    sed('-i', 'LoadFromAssets = false', 'LoadFromAssets = true', 'apk/app/src/main/java/bms/rifuni/twitch/expressive/Constants.java');
 
     //prepare folders
     tools.deleteFolderSync(assetDir);

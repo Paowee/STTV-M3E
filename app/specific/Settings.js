@@ -445,8 +445,9 @@ var Settings_value = {
     },
     clock_style: {
         //Migrated to dialog
-        values: ['24h', '12H AM PM', '12h'],
-        defaultValue: 1
+        // Saved choices are one-based. Keep the three manual formats in their original slots.
+        values: ['24h', '12h AM/PM', '12h', 'Follow system'],
+        defaultValue: 4
     },
     thumb_background: {
         //Migrated to dialog
@@ -2849,6 +2850,7 @@ function Settings_DialogShowDpad(click) {
 }
 
 function Settings_DialogShowUIOpt(click) {
+    Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
     Settings_value.app_animations.values = [STR_NO, STR_YES];
     Settings_value.videos_animation.values = [STR_NO, STR_YES];
     Settings_value.hide_screen_counter.values = [STR_NO, STR_YES];

@@ -33,7 +33,7 @@ tasks.register('prepareSttvWebAssets', Exec) {
 }
 
 android {
-    namespace "com.fgl27.twitch"
+    namespace "bms.rifuni.twitch.expressive"
     compileSdk 35
 
     buildFeatures {

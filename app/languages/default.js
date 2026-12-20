@@ -103,7 +103,6 @@ function DefaultLang() {
     STR_CHAT_BANNED += STR_SPACE;
     STR_CHAT_FOLLOWER_ONLY += STR_SPACE;
     STR_CHAT_FOLLOWER_ONLY_USER_TIME += STR_SPACE;
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT += STR_SPACE;
     STR_PLAYED += STR_SPACE;
     STR_FROM_SIMPLE += STR_SPACE;
     STR_REMAINING += STR_SPACE;
@@ -166,7 +165,7 @@ function DefaultLang() {
     }
 
     //Strings that have a link
-    STR_OAUTH_IN = DefaultReplaceLink('https://github.com/fgl27/SmartTwitchTV#authorization', STR_OAUTH_IN, true);
+    STR_OAUTH_IN = DefaultReplaceLink(STR_ABOUT_REPO + '#authorization', STR_OAUTH_IN, true);
 
     //Making the finals strings of strings
     STR_GUIDE_EXTRA = STR_SPACE_HTML + STR_GUIDE_EXTRA;

@@ -26,7 +26,7 @@
     <!--Notification-->
     <string name="notification_service">Сервіс сповіщень активний</string>
     <string name="notification_live_game">Гра в ефірі</string>
-    <string name="notification_live">Стрімер у прямому ефірі</string>
+    <string name="notification_live">%1$s у прямому ефірі</string>
     <string name="notification_title">Стрімер змінив заголовок</string>
     <string name="notification_game">Стрімер змінив гру</string>
     <string name="notification_title_game">Стрімер змінив гру та заголовок</string>

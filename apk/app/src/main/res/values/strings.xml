@@ -27,7 +27,7 @@
     <!--Notification-->
     <string name="notification_service">Notification service running</string>
     <string name="notification_live_game">Game is Live</string>
-    <string name="notification_live">Streamer is Live</string>
+    <string name="notification_live">%1$s is live</string>
     <string name="notification_title">Stream title changed</string>
     <string name="notification_game">Stream category changed</string>
     <string name="notification_title_game">Stream title and category changed</string>

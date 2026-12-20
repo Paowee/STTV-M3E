@@ -59,7 +59,7 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 $device = '192.168.0.69:5555'
 & $adb connect $device
 & $adb -s $device 'install' '-r' 'apk\app\build\outputs\sttv-m3e\STTV-M3E.apk'
-& $adb -s $device 'shell' 'am' 'start' '-n' 'bms.rifuni.twitch.expressive/com.fgl27.twitch.PlayerActivity'
+& $adb -s $device 'shell' 'am' 'start' '-n' 'bms.rifuni.twitch.expressive/bms.rifuni.twitch.expressive.PlayerActivity'
 & $adb -s $device 'logcat' '-d' '-v' 'time' '-s' 'STTV_PlayerActivity:I' | Where-Object { $_ -match 'startup ' }
 & $adb -s $device 'logcat' '-d' '-v' 'time' '-s' 'AndroidRuntime:E'
 ```

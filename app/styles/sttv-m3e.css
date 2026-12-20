@@ -516,6 +516,13 @@ button, input, textarea, select { font-family: inherit; }
     text-shadow: none;
     filter: none;
 }
+#sidepannel_counter {
+    position: absolute;
+    top: -3vh;
+    left: .75vh;
+    height: auto;
+    line-height: 1.2;
+}
 #feed_counter:empty, #sidepannel_counter:empty, #dialog_counter_text:empty,
 .chat_emotes_counter:empty { background: transparent; padding: 0; }
 
@@ -693,7 +700,7 @@ button, input, textarea, select { font-family: inherit; }
 .dialog_end_icons_focus { background: var(--primary); color: var(--on-primary); box-shadow: var(--ring); }
 .dialog_end_icons_focus .next_info { color: var(--on-primary); }
 
-/* Eight waves on a 48-unit ring. Only the visible stroke length and rotation change. */
+/* The track ends at 94% to leave a 6% gap at both rounded ends of the active arc. */
 .loading {
     display: inline-block;
     width: 2.6em;
@@ -708,26 +715,26 @@ button, input, textarea, select { font-family: inherit; }
 #dialog_loading .loading, #dialog_loading_play .loading { position: relative; top: -1.3em; }
 .loading use {
     stroke: var(--primary);
-    stroke-dashoffset: 44;
-    animation: wave-sweep 6s cubic-bezier(.2,0,0,1) infinite;
+    stroke-dashoffset: 20;
+    animation: ring-sweep 6s cubic-bezier(.2,0,0,1) infinite;
 }
 .loading > path {
     stroke: var(--rim);
-    stroke-dashoffset: -62;
-    animation: wave-track 6s cubic-bezier(.2,0,0,1) infinite;
+    stroke-dashoffset: -86;
+    animation: ring-track 6s cubic-bezier(.2,0,0,1) infinite;
 }
 @keyframes orbit {
     0% { transform: rotate(0); animation-timing-function: cubic-bezier(.2,0,.25,.72); }
     20% { transform: rotate(144deg); }
     100% { transform: rotate(360deg); }
 }
-@keyframes wave-sweep {
+@keyframes ring-sweep {
     0%, 100% { stroke-dashoffset: 90; }
-    50% { stroke-dashoffset: 13; }
+    50% { stroke-dashoffset: 20; }
 }
-@keyframes wave-track {
+@keyframes ring-track {
     0%, 100% { stroke-dashoffset: -16; }
-    50% { stroke-dashoffset: -93; }
+    50% { stroke-dashoffset: -86; }
 }
 [aria-disabled="true"], button:disabled, input:disabled { opacity: .46; }
 .remote-down .button_search_focused, .remote-down .button_dialog_focused,

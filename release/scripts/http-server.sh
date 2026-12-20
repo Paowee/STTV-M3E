@@ -6,7 +6,7 @@ gnome-terminal
 #npm install http-server -g
 
 #add a alias
-#alias alias_cmd='~/workspace/smartTwitchTV/release/scripts/http-server.sh & exit'
+#alias alias_cmd='~/workspace/STTV-M3E/release/scripts/http-server.sh & exit'
 
 #key
 #ssh-keygen -t rsa -m PEM

@@ -7,7 +7,7 @@ cd "$mainfolder" || exit
 
 if [ "$1" == 1 ]; then
 
-    	sed -i 's/LoadFromAssets = true/LoadFromAssets = false/' apk/app/src/main/java/com/fgl27/twitch/Constants.java;
+	sed -i 's/LoadFromAssets = true/LoadFromAssets = false/' apk/app/src/main/java/bms/rifuni/twitch/expressive/Constants.java;
 
 	rm -rf apk/app/src/main/assets
 
@@ -17,7 +17,7 @@ if [ "$1" == 1 ]; then
 	exit;
 fi;
 
-sed -i 's/LoadFromAssets = false/LoadFromAssets = true/' apk/app/src/main/java/com/fgl27/twitch/Constants.java;
+sed -i 's/LoadFromAssets = false/LoadFromAssets = true/' apk/app/src/main/java/bms/rifuni/twitch/expressive/Constants.java;
 
 rm -rf apk/app/src/main/assets
 mkdir apk/app/src/main/assets

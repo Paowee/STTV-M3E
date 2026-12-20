@@ -176,7 +176,7 @@ function js_jshint(source) {
     const predef = {
         Android: true,
         punycode: true,
-        smartTwitchTV: true,
+        sttvExpressive: true,
         ActiveXObject: true,
         Twitch: true,
         global: true

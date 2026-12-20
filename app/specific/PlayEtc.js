@@ -1475,7 +1475,7 @@ function Play_CheckPreviewLive(SkipSidepanelFocus) {
 }
 
 function Play_GetAudioIcon(pos) {
-    return STR_SPACE_HTML + Play_VolumeIcon(Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 0);
+    return Play_VolumeIcon(Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 0);
 }
 
 function Play_SetAudioIcon() {
@@ -1496,10 +1496,10 @@ function Play_SetAudioIcon() {
 
             Main_innerHTML('chat_container_sound_icon' + i, icon);
 
-            Main_innerHTML('stream_info_pp_audio_' + i, icon);
+            Main_innerHTML('stream_info_pp_audio_' + i, STR_SPACE_HTML + icon);
         }
     } else {
-        Main_innerHTML('stream_info_audio', Play_GetAudioIcon(0));
+        Main_innerHTML('stream_info_audio', STR_SPACE_HTML + Play_GetAudioIcon(0));
     }
 }
 

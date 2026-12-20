@@ -1,5 +1,13 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.385
+
+- Live notifications now fit their content, stay inside the screen edges, and use a translucent card with a left-aligned heading.
+- Back from Live Feed returns to the sidebar and restores the previous selection. The preview has rounded corners and more space for the counter.
+- A smooth circular loading indicator replaces the wavy ring. Split-screen chat icons are centered and timeout notices show the duration.
+- Clocks follow Android TV by default. Saved manual formats are preserved.
+- STTV Expressive now uses its own Android namespace and WebView bridge. The application ID and signing key are unchanged. If a pinned shortcut stops working, add it again from the TV launcher.
+
 ## STTV Expressive 3.0.384
 
 - Show each stream's volume and mute state with matching speaker icons in the player controls, split-screen chat headers, picture-in-picture and multistream overlays.

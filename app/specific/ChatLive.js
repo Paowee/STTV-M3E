@@ -1194,7 +1194,7 @@ function ChatLive_loadChatRequest(chat_number, id, SkipStartLine) {
                 //Main_Log(message);
                 ChatLive_CheckRoomState(message, chat_number);
                 //ROOMSTATE
-                //{"raw":"@badge-info=;badges=;color=;display-name=fglfgl27;emote-sets=0,300374282;mod=0;subscriber=0;user-type= :tmi.twitch.tv USERSTATE #kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #kimchi\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #kimchi :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #kimchi :End of /NAMES list","tags":{"badge-info":true,"badges":true,"color":true,"display-name":"fglfgl27","emote-sets":"0,300374282","mod":"0","subscriber":"0","user-type":true},"prefix":"tmi.twitch.tv","command":"USERSTATE","params":["#kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0","tmi.twitch.tv ROOMSTATE #kimchi\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #kimchi :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #kimchi :End of /NAMES list"]}
+                //{"raw":"@badge-info=;badges=;color=;display-name=exampleuser;emote-sets=0,300374282;mod=0;subscriber=0;user-type= :tmi.twitch.tv USERSTATE #kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #kimchi\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #kimchi :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #kimchi :End of /NAMES list","tags":{"badge-info":true,"badges":true,"color":true,"display-name":"exampleuser","emote-sets":"0,300374282","mod":"0","subscriber":"0","user-type":true},"prefix":"tmi.twitch.tv","command":"USERSTATE","params":["#kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0","tmi.twitch.tv ROOMSTATE #kimchi\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #kimchi :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #kimchi :End of /NAMES list"]}
 
                 // tags:
                 // badge-info: true
@@ -1345,7 +1345,7 @@ function ChatLive_CheckClear(chat_number) {
 
 function ChatLive_CheckRoomState(message, chat_number, retry) {
     if (useToken[chat_number]) {
-        //params = ["#yogscast\r\n@badge-info=;badges=;color=;display-name=fglfgl27;emote-sets=0,300374282;mod=0;subscriber=0;user-type=", "tmi.twitch.tv USERSTATE #yogscast\r\n@emote-only=0;followers-only=5;r9k=0;rituals=0;room-id=20786541;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #yogscast\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #yogscast :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #yogscast :End of /NAMES list"]
+        //params = ["#yogscast\r\n@badge-info=;badges=;color=;display-name=exampleuser;emote-sets=0,300374282;mod=0;subscriber=0;user-type=", "tmi.twitch.tv USERSTATE #yogscast\r\n@emote-only=0;followers-only=5;r9k=0;rituals=0;room-id=20786541;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #yogscast\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #yogscast :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #yogscast :End of /NAMES list"]
         var mparams = message.hasOwnProperty('params') ? JSON.stringify(message.params) : '';
         var array = ChatLive_ROOMSTATE_Regex.exec(mparams);
         ChatLive_ROOMSTATE_Regex.lastIndex = 0; //Reset index after use,only need for /g ... may not be using it but force reset in case I change and forget it
@@ -1639,7 +1639,7 @@ function ChatLive_CheckIfSub(message, chat_number) {
 
     if (!ChatLive_Show_SUB) return;
 
-    //reference smartTwitchTV/jsonreferences/sub.json
+    //reference jsonreferences/sub.json
     var tags = message.tags;
     var params = message.params;
 
@@ -2171,13 +2171,13 @@ function ChatLive_Clear(chat_number) {
 
 function ChatLive_CleanUser(chat_number, message) {
     if (message.tags && message.tags.hasOwnProperty('target-user-id')) {
-        var duration = message.tags['ban-duration'] || 0,
+        var duration = Number(message.tags['ban-duration']),
             msg = STR_CHAT_MESSAGE_DELETED_ALL,
             classId = message.tags['target-user-id'],
             array = Chat_div[chat_number].getElementsByClassName(classId); //The user id is added as a class
 
-        if (duration) {
-            msg += STR_CHAT_MESSAGE_DELETED_TIMEOUT + duration + (duration > 1 ? STR_SECONDS : STR_SECOND);
+        if (duration > 0) {
+            msg = STR_CHAT_MESSAGE_DELETED_TIMEOUT.replace('%duration', duration + (duration > 1 ? STR_SECONDS : STR_SECOND));
         }
 
         try {

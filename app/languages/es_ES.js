@@ -220,7 +220,8 @@ function es_ESLang() {
     STR_CLOCK_OFFSET = 'Desplazamiento del reloj';
     STR_CLOCK_OFFSET_SUMMARY = 'Ajustar el reloj de la aplicación principal en relación con su elección';
     STR_CLOCK_AM_PM = 'Estilo de reloj';
-    STR_CLOCK_AM_PM_SUMMARY = 'Elige entre 24H, 12H con AM/PM o 12H sin AM/PM.';
+    STR_CLOCK_SYSTEM = 'Usar formato del sistema';
+    STR_CLOCK_AM_PM_SUMMARY = 'Usa el formato del dispositivo o elige entre 12 y 24 horas.';
     STR_CONTENT_LANG = 'Idioma del contenido';
     STR_CONTENT_LANG_SUMMARY = 'El idioma del contenido en su pantalla, directo, vods, clips';
     STR_APP_LANG = 'Idioma de la aplicación';
@@ -473,6 +474,7 @@ function es_ESLang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Mostrar insignias del chat compartido';
     STR_CHAT_MESSAGE_DELETED = 'Se solicitó la eliminación de este mensaje de usuario único';
     STR_CHAT_MESSAGE_DELETED_ALL = 'Se solicitó la eliminación de todos los mensajes de este usuario';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Se silenció a este usuario durante %duration. Se eliminaron sus mensajes.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         'Borrar los mensajes de chat de un usuario específico (típicamente después de haber recibido un tiempo de espera o un baneo), los mensajes borrados siempre tendrán un fondo azul, el mensaje será borrado si esto se establece en sí, si no sólo el color de fondo cambiará';
     STR_OPEN_HOST_SETTINGS = 'Siempre abra el host en un extremo de la transmisión si está disponible';

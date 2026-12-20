@@ -17,7 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
-package com.fgl27.twitch.channels;
+package bms.rifuni.twitch.expressive.channels;
 
 import android.app.job.JobParameters;
 import android.app.job.JobService;
@@ -25,8 +25,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
-import com.fgl27.twitch.Constants;
-import com.fgl27.twitch.Tools;
+import bms.rifuni.twitch.expressive.Constants;
+import bms.rifuni.twitch.expressive.Tools;
 import net.grandcentrix.tray.AppPreferences;
 
 public class SyncChannelJobService extends JobService {

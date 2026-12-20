@@ -1,9 +1,5 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+Please report security vulnerabilities privately to [fgl27](mailto:fglfgl27@gmail.com), the original [SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV) maintainer. Mention that you are using STTV Expressive and include the affected version.
 
-I have told Codex to patch up some vulnerabilities it can find.
-
-However, it doesn't mean everything has been patched. If you find a vulnerability in the STTV Expressive app, then it extends to the original STTV app. In those cases, contact the original creator of the app and report it there. fglfgl27@gmail.com
-
-Do not reach out to me to go patch them.
+The STTV Expressive maintainer does not handle security reports or requests for fixes. Please do not post vulnerability details in public issues.

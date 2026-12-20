@@ -26,7 +26,7 @@
     <!--Notification-->
     <string name="notification_service">Serviço de notificação em execução</string>
     <string name="notification_live_game">O jogo está ao vivo</string>
-    <string name="notification_live">Streamer ao vivo</string>
+    <string name="notification_live">%1$s está ao vivo</string>
     <string name="notification_title">Streamer mudou o título</string>
     <string name="notification_game">Streamer mudou o jogo</string>
     <string name="notification_title_game">Streamer mudou jogo e título</string>

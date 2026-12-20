@@ -18,7 +18,7 @@
  *
  */
 
-package com.fgl27.twitch;
+package bms.rifuni.twitch.expressive;
 
 public final class Constants {
 

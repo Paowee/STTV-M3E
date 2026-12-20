@@ -18,10 +18,10 @@
  *
  */
 
-package com.fgl27.twitch.notification;
+package bms.rifuni.twitch.expressive.notification;
 
 import static androidx.core.content.ContextCompat.getSystemService;
-import static com.fgl27.twitch.Tools.getBoolean;
+import static bms.rifuni.twitch.expressive.Tools.getBoolean;
 import static com.google.gson.JsonParser.parseString;
 
 import android.annotation.SuppressLint;
@@ -49,10 +49,10 @@ import android.widget.Toast;
 import androidx.core.app.NotificationCompat;
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
-import com.fgl27.twitch.Constants;
-import com.fgl27.twitch.PlayerActivity;
-import com.fgl27.twitch.R;
-import com.fgl27.twitch.Tools;
+import bms.rifuni.twitch.expressive.Constants;
+import bms.rifuni.twitch.expressive.PlayerActivity;
+import bms.rifuni.twitch.expressive.R;
+import bms.rifuni.twitch.expressive.Tools;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -82,10 +82,10 @@ public final class NotificationUtils {
 
     private static final int[] ToastPositions = {
         Gravity.RIGHT | Gravity.TOP, //0
-        Gravity.CENTER | Gravity.TOP, //1
+        Gravity.CENTER_HORIZONTAL | Gravity.TOP, //1
         Gravity.LEFT | Gravity.TOP, //2
         Gravity.LEFT | Gravity.BOTTOM, //3
-        Gravity.CENTER | Gravity.BOTTOM, //4
+        Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, //4
         Gravity.RIGHT | Gravity.BOTTOM //5
     };
 
@@ -114,14 +114,14 @@ public final class NotificationUtils {
     private static class NotifyList {
 
         private final boolean isGame;
-        private final String notificationTitle;
+        private final int notificationTitle;
         private final String game;
         private final String name;
         private final Bitmap logo;
         private final String title;
         private final boolean live;
 
-        NotifyList(boolean isGame, String notificationTitle, String game, String name, Bitmap logo, String title, boolean live) {
+        NotifyList(boolean isGame, int notificationTitle, String game, String name, Bitmap logo, String title, boolean live) {
             this.isGame = isGame;
             this.notificationTitle = notificationTitle;
             this.game = game;
@@ -368,11 +368,7 @@ public final class NotificationUtils {
         String StreamCreated_at;
         boolean NotifyTime;
 
-        String live_title = context.getString(R.string.notification_live);
-        String title_title = context.getString(R.string.notification_title);
-        String game_title = context.getString(R.string.notification_game);
-        String game_and_title = context.getString(R.string.notification_title_game);
-        String NotificationTitle;
+        int notificationTitle;
 
         boolean gameChange;
         boolean titleChange;
@@ -403,7 +399,7 @@ public final class NotificationUtils {
                     currentLive.put(id, new StreamObj(game, title));
                     isLive = !obj.get("type").isJsonNull() && (obj.get("type").getAsString()).contains("live");
 
-                    NotificationTitle = null;
+                    notificationTitle = 0;
 
                     if (!oldLive.containsKey(id)) {
                         if (DoStreamLive) {
@@ -421,7 +417,7 @@ public final class NotificationUtils {
                                 }
                             }
 
-                            if (NotifyTime) NotificationTitle = live_title;
+                            if (NotifyTime) notificationTitle = R.string.notification_live;
                         }
                     } else if (DoStreamTitle || DoStreamGame) {
                         TempObj = oldLive.get(id);
@@ -429,17 +425,17 @@ public final class NotificationUtils {
                         titleChange = DoStreamTitle && TempObj != null && !Objects.equals(TempObj.title, title);
 
                         if (gameChange || titleChange) {
-                            if (gameChange && titleChange) NotificationTitle = game_and_title;
-                            else if (gameChange) NotificationTitle = game_title;
-                            else NotificationTitle = title_title;
+                            if (gameChange && titleChange) notificationTitle = R.string.notification_title_game;
+                            else if (gameChange) notificationTitle = R.string.notification_game;
+                            else notificationTitle = R.string.notification_title;
                         }
                     }
 
-                    if (NotificationTitle != null) {
+                    if (notificationTitle != 0) {
                         NotifyListResultAdd(
                             new NotifyList(
                                 false,
-                                NotificationTitle,
+                                notificationTitle,
                                 game,
                                 display_name,
                                 GetBitmap(currentLogo != null ? currentLogo.logo : Constants.LOGO_404),
@@ -665,11 +661,14 @@ public final class NotificationUtils {
     ) {
         boolean isAppInBackGround = !Tools.getBoolean(Constants.PREF_APP_RUNNING, false, appPreferences);
 
+        boolean started = result.notificationTitle == R.string.notification_live;
+        String heading = started ? context.getString(result.notificationTitle, result.name) : context.getString(result.notificationTitle);
+
         //https://developer.android.com/about/versions/11/behavior-changes-11#toasts
         if (isAppInBackGround && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             Toast.makeText(
                 context,
-                String.format(Locale.US, "%s - %s: %s", context.getString(R.string.short_app_name), result.notificationTitle, result.name),
+                context.getString(R.string.short_app_name) + " - " + (started ? heading : heading + ": " + result.name),
                 Toast.LENGTH_LONG
             ).show();
 
@@ -690,15 +689,25 @@ public final class NotificationUtils {
             LayoutWidth = (int) (LayoutWidth * 0.6f);
         }
 
-        if (LayoutWidth > 0) layout_text.getLayoutParams().width = LayoutWidth;
-        layout_text.requestLayout();
+        // Keep the whole card, including the avatar and padding, within the TV safe area.
+        android.util.DisplayMetrics display = context.getResources().getDisplayMetrics();
+        int gravity = ToastPositions[ToastPosition];
+        float inset = gravity == (Gravity.TOP | Gravity.RIGHT) ? 0.04f : 0.05f;
+        int insetX = Math.round(display.widthPixels * inset);
+        int insetY = Math.round(display.heightPixels * inset);
+        int available = display.widthPixels - 2 * insetX - layout.getPaddingLeft() - layout.getPaddingRight() - ImageSize;
+        int maxWidth = LayoutWidth > 0 ? Math.min(LayoutWidth, available) : available;
+        int maxTextWidth = Math.max(1, maxWidth - layout_text.getPaddingLeft() - layout_text.getPaddingRight());
 
         TextView not_title = layout.findViewById(R.id.not_title);
         TextView name = layout.findViewById(R.id.name);
         TextView title = layout.findViewById(R.id.title);
         TextView game = layout.findViewById(R.id.game);
 
-        if (!result.isGame) {
+        if (started) {
+            name.setVisibility(View.GONE);
+            game.setCompoundDrawablesWithIntrinsicBounds(R.drawable.circle, 0, 0, 0);
+        } else if (!result.isGame) {
             name.setCompoundDrawablesWithIntrinsicBounds(result.live ? R.drawable.circle : R.drawable.ic_refresh, 0, 0, 0);
         }
 
@@ -708,7 +717,12 @@ public final class NotificationUtils {
         title.setTypeface(font);
         game.setTypeface(font);
 
-        not_title.setText(result.notificationTitle);
+        // Wrap to the widest row, with the same ceiling for every line.
+        not_title.setMaxWidth(maxTextWidth);
+        name.setMaxWidth(maxTextWidth);
+        title.setMaxWidth(maxTextWidth);
+        game.setMaxWidth(maxTextWidth);
+        not_title.setText(heading);
         name.setText(result.name);
         title.setText(result.title.trim());
         game.setText(result.game);
@@ -724,7 +738,9 @@ public final class NotificationUtils {
         Bitmap bmp = result.logo;
         if (bmp != null) {
             if (LayoutWidth > 0) {
-                bmp = Bitmap.createScaledBitmap(bmp, ImageSize, result.isGame ? ImageSizeHeight : ImageSize, true);
+                image.getLayoutParams().width = ImageSize;
+                image.getLayoutParams().height = result.isGame ? ImageSizeHeight : ImageSize;
+                bmp = Bitmap.createScaledBitmap(bmp, ImageSize, image.getLayoutParams().height, true);
             }
 
             if (result.isGame) {
@@ -737,7 +753,8 @@ public final class NotificationUtils {
         } else image.setImageResource(android.R.color.transparent);
 
         Toast toast = new Toast(context);
-        toast.setGravity(ToastPositions[ToastPosition], 0, 0);
+        boolean centered = (gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL;
+        toast.setGravity(gravity, centered ? 0 : insetX, insetY);
         toast.setDuration(Toast.LENGTH_LONG);
         //TODO check deprecation
         toast.setView(layout);

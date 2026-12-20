@@ -274,7 +274,8 @@ function pt_BRLang() {
     STR_CLOCK_OFFSET = 'Clock offset';
     STR_CLOCK_OFFSET_SUMMARY = 'Ajuste o relógio do aplicativo em relação à sua escolha';
     STR_CLOCK_AM_PM = 'Estilo do relógio';
-    STR_CLOCK_AM_PM_SUMMARY = 'Escolha entre 24H, 12H com AM/PM ou 12H sem AM/PM.';
+    STR_CLOCK_SYSTEM = 'Seguir o sistema';
+    STR_CLOCK_AM_PM_SUMMARY = 'Use o formato do dispositivo ou escolha entre 12 e 24 horas.';
     STR_APP_LANG = 'Idioma do aplicativo';
     STR_APP_LANG_SUMMARY = 'A linguagem dos textos do aplicativo';
     STR_CONTENT_LANG = 'Idioma do conteúdo';
@@ -664,7 +665,7 @@ function pt_BRLang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Mostrar emblemas do chat compartilhado';
     STR_CHAT_MESSAGE_DELETED = 'Esta unica mensagem de usuário foi solicitada para ser excluída';
     STR_CHAT_MESSAGE_DELETED_ALL = 'Todas as mensagens deste usuário foram solicitadas para serem excluídas';
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', o tempo esgotou para';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Este usuário foi silenciado por %duration. Suas mensagens foram removidas.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         'Excluir mensagens de chat de um usuário específico (normalmente após receberem um intervalo ou banimento), as mensagens excluídas sempre terão um fundo azul, a mensagem será excluída se este estiver definido como SIM, se NÃO apenas a cor de fundo irá mudar';
     STR_OPEN_HOST_SETTINGS = 'Sempre abra o host no final da stream, se disponível';

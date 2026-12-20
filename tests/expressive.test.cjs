@@ -207,3 +207,101 @@ test('player overlays track per-stream volume and mute in split and multistream 
         assert.equal(output['stream_info_multi_audio' + suffix + 3], '');
     }
 });
+
+test('chat timeout notices use the localized duration and keep bans separate', () => {
+    const read = name => fs.readFileSync(path.join(__dirname, '../app/languages', name + '.js'), 'utf8');
+    const row = {};
+    const ctx = {
+        Chat_div: [{getElementsByClassName: () => [row]}], ChatLive_ClearChat: true,
+        Main_AddClassWithEle() {}, Main_RemoveClassWithEle() {}
+    };
+    for (const source of [read('en_US'), read('default')]) {
+        for (const line of source.split('\n')) {
+            if (/^\s*(?:var )?STR_(SPACE|SECONDS?|CHAT_MESSAGE_DELETED_(ALL|TIMEOUT)) [+:]?=/.test(line)) vm.runInNewContext(line, ctx);
+        }
+    }
+    const clean = load('ChatLive.js', 'ChatLive_CleanUser', ctx);
+    for (const duration of ['1', '30', '95', undefined]) {
+        clean(0, {tags: {'target-user-id': '42', 'ban-duration': duration}});
+        assert.equal(row.innerHTML, duration
+            ? 'This user was timed out for ' + duration + (duration === '1' ? ' second.' : ' seconds.') + ' Their messages were removed.'
+            : 'All messages from this user were deleted');
+    }
+});
+
+test('system clock follows Android on refresh and preserves manual formats', () => {
+    const source = fs.readFileSync(path.join(__dirname, '../app/specific/Settings.js'), 'utf8');
+    const style = vm.runInNewContext('(' + source.match(/clock_style: (\{[^}]+\})/)[1] + ')');
+    assert.equal(style.defaultValue, 4);
+    style.defaultValue--;
+    const output = {};
+    let use24 = true, reads = 0;
+    const ctx = vm.createContext({
+        Settings_value: {clock_style: style}, Main_IsOn_OSInterface: true,
+        Android: {Is24HourFormat() { reads++; return use24; }},
+        Main_textContent(id, text) { output[id] = text; },
+        Main_values: {}, UserLiveFeed_FeedPosX: 0, Main_clock_date: '',
+        Screens_SetLastRefresh() {}, UserLiveFeedobj_SetLastRefresh() {}, Sidepannel_SetLastRefresh() {},
+        Main_getclock() { return ctx.Main_clock_H_M = ctx.Main_getHours(new Date(2026, 0, 1, 20, 5)); }
+    });
+    ctx.Play_lessthanten = load('Play.js', 'Play_lessthanten', ctx);
+    ctx.OSInterface_Is24HourFormat = load('OSInterface.js', 'OSInterface_Is24HourFormat', ctx);
+    ctx.Main_getHours = load('Main.js', 'Main_getHours', ctx);
+    const refresh = load('Main.js', 'Main_updateClock', ctx);
+    for (const [index, format, expected] of [[3, true, '20:05'], [3, false, '08:05 PM'],
+        [0, false, '20:05'], [1, true, '08:05 PM'], [2, true, '08:05']]) {
+        style.defaultValue = index;
+        use24 = format;
+        refresh();
+        assert.equal(output.label_clock, expected);
+        assert.equal(output.stream_clock_time, expected);
+        if (index === 3 && !format) {
+            assert.equal(ctx.Main_getHours(new Date(2026, 0, 1, 0)), '12:00 AM');
+            assert.equal(ctx.Main_getHours(new Date(2026, 0, 1, 12)), '12:00 PM');
+        }
+    }
+    assert.equal(reads, 2);
+});
+
+test('Back from Live Feed restores the previous sidebar focus before returning to the screen', () => {
+    const calls = [];
+    const ctx = vm.createContext({
+        Sidepannel_Sidepannel_Pos: 10, Sidepannel_ThumbDoc: {}, Main_body: {},
+        Sidepannel_MovelDiv: {style: {}}, Sidepannel_FixDiv: {style: {}}, Sidepannel_FixdefaultMargin: 0,
+        Sidepannel_HideEle: (keep, full) => calls.push(['feed', keep, full]),
+        Sidepannel_Hidecenefeed() {}, Main_AddClassWithEle() {}, Main_EventScreen() {},
+        Main_removeEventListener: (type, fn) => calls.push(['remove', fn]),
+        Main_addEventListener: (type, fn) => calls.push(['add', fn]),
+        Sidepannel_AddFocusMain: () => calls.push(['focus', ctx.Sidepannel_Sidepannel_Pos]),
+        Sidepannel_Hide: () => calls.push('hide'), Main_SwitchScreen: () => calls.push('screen')
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/general/TVKeyValue.js'), 'utf8'), ctx);
+    assert.equal(ctx.KEY_RETURN, 113); // Android forwards Back to the WebView as F2.
+    for (const name of ['Sidepannel_handleKeyDown', 'Sidepannel_handleKeyDownMain', 'Sidepannel_userLiveKeyRight', 'Sidepannel_StartMain']) {
+        ctx[name] = load('Sidepannel.js', name, ctx);
+    }
+    for (const keyCode of [ctx.KEY_RETURN, ctx.KEY_KEYBOARD_BACKSPACE, ctx.KEY_RIGHT]) {
+        calls.length = 0;
+        ctx.Sidepannel_IsMain = false;
+        ctx.Sidepannel_handleKeyDown({keyCode});
+        assert.equal(ctx.Sidepannel_IsMain, true);
+        assert.deepEqual(calls, [['feed', false, true], ['remove', ctx.Sidepannel_handleKeyDown],
+            ['add', ctx.Sidepannel_handleKeyDownMain], ['focus', 10]]);
+        ctx.Sidepannel_handleKeyDownMain({keyCode: ctx.KEY_RETURN});
+        assert.deepEqual(calls.slice(4), ['hide', 'screen']);
+    }
+});
+
+test('the Android player and both WebView entry points expose the same native callbacks', () => {
+    const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    const player = read('apk/app/src/main/java/bms/rifuni/twitch/expressive/PlayerActivity.java');
+    const api = read('release/api.js');
+    const main = read('app/specific/Main.js');
+    assert.match(api, /root\.sttvExpressive = sttvExpressive/);
+    const callbacks = new Set(Array.from(player.matchAll(/sttvExpressive\.(\w+)\(/g), match => match[1]));
+    assert.ok(callbacks.has('Main_CheckResume'));
+    for (const source of [api, main]) {
+        const bridge = source.split('sttvExpressive = {')[1].split('};')[0];
+        for (const name of callbacks) assert.ok(bridge.includes(name + ':'), name);
+    }
+});

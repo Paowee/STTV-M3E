@@ -5,7 +5,7 @@
 
     <!-- Bildirimler -->
     <string name="notification_service">Bildirim servisi çalışıyor</string>
-    <string name="notification_live">Yayıncı Canlı</string>
+    <string name="notification_live">%1$s canlı yayında</string>
     <string name="notification_live_game">Oyun Canlı</string>
     <string name="notification_game">Yayıncı oyunu değiştirdi</string>
     <string name="notification_title">Yayıncı başlığı değiştirdi</string>

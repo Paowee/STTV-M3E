@@ -18,7 +18,7 @@
  *
  */
 
-package com.fgl27.twitch.notification;
+package bms.rifuni.twitch.expressive.notification;
 
 import static android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE;
 
@@ -33,9 +33,9 @@ import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.Looper;
 import androidx.core.app.NotificationCompat;
-import com.fgl27.twitch.Constants;
-import com.fgl27.twitch.R;
-import com.fgl27.twitch.Tools;
+import bms.rifuni.twitch.expressive.Constants;
+import bms.rifuni.twitch.expressive.R;
+import bms.rifuni.twitch.expressive.Tools;
 import java.util.Objects;
 import net.grandcentrix.tray.AppPreferences;
 

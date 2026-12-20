@@ -22,13 +22,13 @@
 //APISTART this line is here so release_maker can work don't remove APISPLITSTART
 (function (root) {
     /** Detect free variables */
-    var smartTwitchTVGlobal = typeof global === 'object' && global;
+    var sttvExpressiveGlobal = typeof global === 'object' && global;
     if (
-        smartTwitchTVGlobal.global === smartTwitchTVGlobal ||
-        smartTwitchTVGlobal.window === smartTwitchTVGlobal ||
-        smartTwitchTVGlobal.self === smartTwitchTVGlobal
+        sttvExpressiveGlobal.global === sttvExpressiveGlobal ||
+        sttvExpressiveGlobal.window === sttvExpressiveGlobal ||
+        sttvExpressiveGlobal.self === sttvExpressiveGlobal
     ) {
-        root = smartTwitchTVGlobal;
+        root = sttvExpressiveGlobal;
     }
     //APIMID this line is here so release_maker can work don't remove
     //APICENTER this line is here so release_maker can work don't remove APISPLITCENTER
@@ -36,10 +36,10 @@
     /**
      * Define the public API
      * and all function need to be called outiside the API
-     * smartTwitchTV + all functions called by java
+     * sttvExpressive + all functions called by java
      */
-    smartTwitchTV = {
-        // smartTwitchTV var is defined in app/specific/Main.js
+    sttvExpressive = {
+        // sttvExpressive var is defined in app/specific/Main.js
         mainstart: Main_Start,
         Play_PannelEndStart: Play_PannelEndStart,
         Play_PlayerCheck: Play_PlayerCheck,
@@ -79,11 +79,11 @@
         Screens_PlaybackTimeSetVodDuration: Screens_PlaybackTimeSetVodDuration
     };
 
-    /** Expose `smartTwitchTV` */
-    root.smartTwitchTV = smartTwitchTV;
+    /** Expose `sttvExpressive` */
+    root.sttvExpressive = sttvExpressive;
 })(this);
 
-smartTwitchTV.mainstart();
+sttvExpressive.mainstart();
 //If running from fs and not from internet add a timeout to prevent crash as the parsing of the file will not be defer
-//window.setTimeout(smartTwitchTV.mainstart, 10000);
+//window.setTimeout(sttvExpressive.mainstart, 10000);
 //APIEND this line is here so release_maker can work don't remove

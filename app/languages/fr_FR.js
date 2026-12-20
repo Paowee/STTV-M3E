@@ -280,7 +280,8 @@ function fr_FRLang() {
     STR_CLOCK_OFFSET = "Décalage de l'horloge";
     STR_CLOCK_OFFSET_SUMMARY = "Ajuster l'horloge principale de l'application selon le décalage souhaité.";
     STR_CLOCK_AM_PM = "Format d'horloge";
-    STR_CLOCK_AM_PM_SUMMARY = 'Choisir 24 h ou 12 h AM/PM ou 12 h.';
+    STR_CLOCK_SYSTEM = 'Format du système';
+    STR_CLOCK_AM_PM_SUMMARY = 'Utilisez le format de l’appareil ou choisissez le format 12 ou 24 heures.';
     STR_CONTENT_LANG = 'Langue du contenu';
     STR_CONTENT_LANG_SUMMARY = "Langue du contenu affiché à l'écran : lives, VOD, clips.";
     STR_APP_LANG = "Langue de l'application";
@@ -674,7 +675,7 @@ function fr_FRLang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Afficher les badges de chat partagés';
     STR_CHAT_MESSAGE_DELETED = 'Ce message utilisateur a été demandé à la suppression';
     STR_CHAT_MESSAGE_DELETED_ALL = 'Tous les messages de cet utilisateur ont été demandés à la suppression';
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', il/elle a été mis(e) en timeout pendant';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Cet utilisateur a été mis en sourdine pendant %duration. Ses messages ont été supprimés.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         "Supprimer les messages d'utilisateurs spécifiques (par exemple après un timeout ou un ban). Si activé, les messages sont supprimés ; sinon seul le fond devient bleu.";
     STR_OPEN_HOST_SETTINGS = 'Toujours ouvrir le live hébergé à la fin du stream si disponible';

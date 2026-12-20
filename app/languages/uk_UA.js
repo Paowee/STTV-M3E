@@ -274,7 +274,8 @@ function uk_UALang() {
     STR_CLOCK_OFFSET = 'Зміщення годинника';
     STR_CLOCK_OFFSET_SUMMARY = 'Налаштуйте основний годинник програми, задавши зміщення часу.';
     STR_CLOCK_AM_PM = 'Формат часу';
-    STR_CLOCK_AM_PM_SUMMARY = 'Обрати формат 24 год або 12 год (AM/PM).';
+    STR_CLOCK_SYSTEM = 'Як у системі';
+    STR_CLOCK_AM_PM_SUMMARY = 'Використовуйте системний формат часу або виберіть 12- чи 24-годинний формат.';
     STR_CONTENT_LANG = 'Мова контенту';
     STR_CONTENT_LANG_SUMMARY = 'Мова для контенту на екрані: ефіри, VOD, кліпи.';
     STR_APP_LANG = 'Мова додатку';
@@ -659,7 +660,7 @@ function uk_UALang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Показувати загальні бейджі чату';
     STR_CHAT_MESSAGE_DELETED = 'Це повідомлення користувача було видалено';
     STR_CHAT_MESSAGE_DELETED_ALL = 'Усі повідомлення цього користувача були видалені';
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', його/її було тимчасово заблоковано на';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Користувач отримав тайм-аут на %duration. Його повідомлення видалено.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         'Видаляє повідомлення користувача після тайм-ауту або бану. Якщо вимкнено — фон змінюється на синій, але повідомлення залишаються.';
     STR_OPEN_HOST_SETTINGS = 'Завжди відкривати хостинг після завершення стріму, якщо доступно';

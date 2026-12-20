@@ -833,12 +833,12 @@ function Sidepannel_handleKeyDown(event) {
     switch (event.keyCode) {
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:
+        case KEY_RIGHT:
+            Sidepannel_userLiveKeyRight();
+            break;
         case KEY_3:
             Sidepannel_Hide();
             Main_SwitchScreen();
-            break;
-        case KEY_RIGHT:
-            Sidepannel_userLiveKeyRight();
             break;
         case KEY_2:
         case KEY_LEFT:

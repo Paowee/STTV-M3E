@@ -284,7 +284,8 @@ function tr_TRLang() {
     STR_CLOCK_OFFSET = 'Saat Farkı';
     STR_CLOCK_OFFSET_SUMMARY = 'Uygulamanın ana saatini tercih ettiğiniz saat farkına göre ayarlayın.';
     STR_CLOCK_AM_PM = 'Saat Stili';
-    STR_CLOCK_AM_PM_SUMMARY = '24S, 12S (ÖÖ/ÖS) veya 12S olarak ayarlayın.';
+    STR_CLOCK_SYSTEM = 'Sistem ayarını kullan';
+    STR_CLOCK_AM_PM_SUMMARY = 'Cihazın saat biçimini kullanın veya 12 ya da 24 saatlik biçimi seçin.';
     STR_CONTENT_LANG = 'İçerik Dili';
     STR_CONTENT_LANG_SUMMARY = "Ekrandaki içeriğin, canlı yayınların, VOD'ların ve kliplerin dili.";
     STR_APP_LANG = 'Uygulama Dili';
@@ -680,7 +681,7 @@ function tr_TRLang() {
     STR_CHAT_SHOW_BADGES_SHARED = 'Paylaşılan sohbet rozetlerini göster';
     STR_CHAT_MESSAGE_DELETED = 'Bu tek kullanıcı mesajının silinmesi istendi';
     STR_CHAT_MESSAGE_DELETED_ALL = 'Bu kullanıcının tüm mesajlarının silinmesi istendi';
-    STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', şu süreyle zaman aşımına uğratıldılar:';
+    STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Bu kullanıcı %duration boyunca susturuldu. Mesajları silindi.';
     STR_CHAT_CLEAR_MSG_SUMMARY =
         'Belirli kullanıcılardan gelen mesajları silin (ör. bir zaman aşımı veya yasaklamadan sonra). Etkinleştirilirse mesajlar kaldırılır; aksi takdirde sadece arka plan maviye döner.';
     STR_OPEN_HOST_SETTINGS = 'Mümkünse, yayının sonunda her zaman hostlanan canlı yayını aç';

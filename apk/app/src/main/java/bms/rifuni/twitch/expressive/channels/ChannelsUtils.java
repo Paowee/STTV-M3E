@@ -18,7 +18,7 @@
  *
  */
 
-package com.fgl27.twitch.channels;
+package bms.rifuni.twitch.expressive.channels;
 
 import static com.google.gson.JsonParser.parseString;
 
@@ -42,11 +42,11 @@ import androidx.tvprovider.media.tv.Channel;
 import androidx.tvprovider.media.tv.ChannelLogoUtils;
 import androidx.tvprovider.media.tv.PreviewProgram;
 import androidx.tvprovider.media.tv.TvContractCompat;
-import com.fgl27.twitch.Constants;
-import com.fgl27.twitch.PlayerActivity;
-import com.fgl27.twitch.R;
-import com.fgl27.twitch.Tools;
-import com.fgl27.twitch.notification.NotificationUtils;
+import bms.rifuni.twitch.expressive.Constants;
+import bms.rifuni.twitch.expressive.PlayerActivity;
+import bms.rifuni.twitch.expressive.R;
+import bms.rifuni.twitch.expressive.Tools;
+import bms.rifuni.twitch.expressive.notification.NotificationUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;

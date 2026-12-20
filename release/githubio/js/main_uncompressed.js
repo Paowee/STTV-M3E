@@ -1,12 +1,12 @@
 (function (root) {
     /** Detect free variables */
-    var smartTwitchTVGlobal = typeof global === 'object' && global;
+    var sttvExpressiveGlobal = typeof global === 'object' && global;
     if (
-        smartTwitchTVGlobal.global === smartTwitchTVGlobal ||
-        smartTwitchTVGlobal.window === smartTwitchTVGlobal ||
-        smartTwitchTVGlobal.self === smartTwitchTVGlobal
+        sttvExpressiveGlobal.global === sttvExpressiveGlobal ||
+        sttvExpressiveGlobal.window === sttvExpressiveGlobal ||
+        sttvExpressiveGlobal.self === sttvExpressiveGlobal
     ) {
-        root = smartTwitchTVGlobal;
+        root = sttvExpressiveGlobal;
     }
     /*
      * Copyright (c) 2017–present Felipe de Leon <fglfgl27@gmail.com>
@@ -779,6 +779,7 @@
         STR_LOAD_ALL_LANG_WARNING,
         STR_DISABLE_SHARED_CHAT,
         STR_DISABLE_SHARED_CHAT_SUMMARY,
+        STR_CLOCK_SYSTEM,
         STR_CLOCK_AM_PM,
         STR_CLOCK_AM_PM_SUMMARY,
         STR_BACKUP_SYNC,
@@ -918,7 +919,6 @@
         STR_CHAT_BANNED += STR_SPACE;
         STR_CHAT_FOLLOWER_ONLY += STR_SPACE;
         STR_CHAT_FOLLOWER_ONLY_USER_TIME += STR_SPACE;
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT += STR_SPACE;
         STR_PLAYED += STR_SPACE;
         STR_FROM_SIMPLE += STR_SPACE;
         STR_REMAINING += STR_SPACE;
@@ -981,7 +981,7 @@
         }
 
         //Strings that have a link
-        STR_OAUTH_IN = DefaultReplaceLink('https://github.com/fgl27/SmartTwitchTV#authorization', STR_OAUTH_IN, true);
+        STR_OAUTH_IN = DefaultReplaceLink(STR_ABOUT_REPO + '#authorization', STR_OAUTH_IN, true);
 
         //Making the finals strings of strings
         STR_GUIDE_EXTRA = STR_SPACE_HTML + STR_GUIDE_EXTRA;
@@ -1469,7 +1469,8 @@
         STR_CLOCK_OFFSET = 'Clock offset';
         STR_CLOCK_OFFSET_SUMMARY = 'Adjust the app’s main clock based on your preferred time offset.';
         STR_CLOCK_AM_PM = 'Clock style';
-        STR_CLOCK_AM_PM_SUMMARY = 'Choose a 24-hour clock or a 12-hour clock with or without AM and PM.';
+        STR_CLOCK_SYSTEM = 'Follow system';
+        STR_CLOCK_AM_PM_SUMMARY = 'Use the device’s clock format or choose a 12-hour or 24-hour clock.';
         STR_CONTENT_LANG = 'Content language';
         STR_CONTENT_LANG_SUMMARY = 'Filter streams, VODs, and clips by language.';
         STR_APP_LANG = 'Application language';
@@ -1836,7 +1837,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Show shared chat badges';
         STR_CHAT_MESSAGE_DELETED = 'This message was deleted.';
         STR_CHAT_MESSAGE_DELETED_ALL = 'All messages from this user were deleted';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = '. The user was timed out for';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'This user was timed out for %duration. Their messages were removed.';
         STR_CHAT_CLEAR_MSG_SUMMARY = 'Remove messages after a timeout or ban. When this is off, affected messages are highlighted in blue instead.';
         STR_OPEN_HOST_SETTINGS = 'Open the hosted stream when the current stream ends';
         STR_ALWAYS_STAY = 'Keep the player open when a live stream ends';
@@ -2306,7 +2307,8 @@
         STR_CLOCK_OFFSET = 'Desplazamiento del reloj';
         STR_CLOCK_OFFSET_SUMMARY = 'Ajustar el reloj de la aplicación principal en relación con su elección';
         STR_CLOCK_AM_PM = 'Estilo de reloj';
-        STR_CLOCK_AM_PM_SUMMARY = 'Elige entre 24H, 12H con AM/PM o 12H sin AM/PM.';
+        STR_CLOCK_SYSTEM = 'Usar formato del sistema';
+        STR_CLOCK_AM_PM_SUMMARY = 'Usa el formato del dispositivo o elige entre 12 y 24 horas.';
         STR_CONTENT_LANG = 'Idioma del contenido';
         STR_CONTENT_LANG_SUMMARY = 'El idioma del contenido en su pantalla, directo, vods, clips';
         STR_APP_LANG = 'Idioma de la aplicación';
@@ -2560,6 +2562,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Mostrar insignias del chat compartido';
         STR_CHAT_MESSAGE_DELETED = 'Se solicitó la eliminación de este mensaje de usuario único';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Se solicitó la eliminación de todos los mensajes de este usuario';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Se silenció a este usuario durante %duration. Se eliminaron sus mensajes.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             'Borrar los mensajes de chat de un usuario específico (típicamente después de haber recibido un tiempo de espera o un baneo), los mensajes borrados siempre tendrán un fondo azul, el mensaje será borrado si esto se establece en sí, si no sólo el color de fondo cambiará';
         STR_OPEN_HOST_SETTINGS = 'Siempre abra el host en un extremo de la transmisión si está disponible';
@@ -2991,7 +2994,8 @@
         STR_CLOCK_OFFSET = "Décalage de l'horloge";
         STR_CLOCK_OFFSET_SUMMARY = "Ajuster l'horloge principale de l'application selon le décalage souhaité.";
         STR_CLOCK_AM_PM = "Format d'horloge";
-        STR_CLOCK_AM_PM_SUMMARY = 'Choisir 24 h ou 12 h AM/PM ou 12 h.';
+        STR_CLOCK_SYSTEM = 'Format du système';
+        STR_CLOCK_AM_PM_SUMMARY = 'Utilisez le format de l’appareil ou choisissez le format 12 ou 24 heures.';
         STR_CONTENT_LANG = 'Langue du contenu';
         STR_CONTENT_LANG_SUMMARY = "Langue du contenu affiché à l'écran : lives, VOD, clips.";
         STR_APP_LANG = "Langue de l'application";
@@ -3387,7 +3391,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Afficher les badges de chat partagés';
         STR_CHAT_MESSAGE_DELETED = 'Ce message utilisateur a été demandé à la suppression';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Tous les messages de cet utilisateur ont été demandés à la suppression';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', il/elle a été mis(e) en timeout pendant';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Cet utilisateur a été mis en sourdine pendant %duration. Ses messages ont été supprimés.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             "Supprimer les messages d'utilisateurs spécifiques (par exemple après un timeout ou un ban). Si activé, les messages sont supprimés ; sinon seul le fond devient bleu.";
         STR_OPEN_HOST_SETTINGS = 'Toujours ouvrir le live hébergé à la fin du stream si disponible';
@@ -3938,7 +3942,8 @@
         STR_CLOCK_OFFSET = 'Clock offset';
         STR_CLOCK_OFFSET_SUMMARY = 'Ajuste o relógio do aplicativo em relação à sua escolha';
         STR_CLOCK_AM_PM = 'Estilo do relógio';
-        STR_CLOCK_AM_PM_SUMMARY = 'Escolha entre 24H, 12H com AM/PM ou 12H sem AM/PM.';
+        STR_CLOCK_SYSTEM = 'Seguir o sistema';
+        STR_CLOCK_AM_PM_SUMMARY = 'Use o formato do dispositivo ou escolha entre 12 e 24 horas.';
         STR_APP_LANG = 'Idioma do aplicativo';
         STR_APP_LANG_SUMMARY = 'A linguagem dos textos do aplicativo';
         STR_CONTENT_LANG = 'Idioma do conteúdo';
@@ -4330,7 +4335,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Mostrar emblemas do chat compartilhado';
         STR_CHAT_MESSAGE_DELETED = 'Esta unica mensagem de usuário foi solicitada para ser excluída';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Todas as mensagens deste usuário foram solicitadas para serem excluídas';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', o tempo esgotou para';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Este usuário foi silenciado por %duration. Suas mensagens foram removidas.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             'Excluir mensagens de chat de um usuário específico (normalmente após receberem um intervalo ou banimento), as mensagens excluídas sempre terão um fundo azul, a mensagem será excluída se este estiver definido como SIM, se NÃO apenas a cor de fundo irá mudar';
         STR_OPEN_HOST_SETTINGS = 'Sempre abra o host no final da stream, se disponível';
@@ -4867,7 +4872,8 @@
         STR_CLOCK_OFFSET = 'Часы';
         STR_CLOCK_OFFSET_SUMMARY = 'Настройте разницу часов приложения в соответствии с вашим часовым поясом';
         STR_CLOCK_AM_PM = 'Стиль часов';
-        STR_CLOCK_AM_PM_SUMMARY = 'Выберите между 24-часовым форматом, 12-часовым с AM/PM или 12-часовым без AM/PM.';
+        STR_CLOCK_SYSTEM = 'Как в системе';
+        STR_CLOCK_AM_PM_SUMMARY = 'Используйте системный формат времени или выберите 12- или 24-часовой формат.';
         STR_CONTENT_LANG = 'Язык контента';
         STR_CONTENT_LANG_SUMMARY = 'Язык отображаемого контента, стримы, видео, клипы';
         STR_APP_LANG = 'Язык приложения';
@@ -5265,7 +5271,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Показывать значки общего чата';
         STR_CHAT_MESSAGE_DELETED = 'Это сообщение пользователя было запрошено на удаление';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Все сообщения от этого пользователя были запрошены на удаление';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', тайм-аут на';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Пользователь получил тайм-аут на %duration Его сообщения удалены.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             'Удалять сообщения от определенного пользователя (обычно после того, как он получил тайм-аут или бан). Удаленные сообщения будут иметь синий фон (если не изменялся цвет фона). Сообщение будет удалено, если стоит значение «Да»';
         STR_OPEN_HOST_SETTINGS = 'Всегда открывать рейд в конце стрима, если он доступен';
@@ -5824,7 +5830,8 @@
         STR_CLOCK_OFFSET = 'Saat Farkı';
         STR_CLOCK_OFFSET_SUMMARY = 'Uygulamanın ana saatini tercih ettiğiniz saat farkına göre ayarlayın.';
         STR_CLOCK_AM_PM = 'Saat Stili';
-        STR_CLOCK_AM_PM_SUMMARY = '24S, 12S (ÖÖ/ÖS) veya 12S olarak ayarlayın.';
+        STR_CLOCK_SYSTEM = 'Sistem ayarını kullan';
+        STR_CLOCK_AM_PM_SUMMARY = 'Cihazın saat biçimini kullanın veya 12 ya da 24 saatlik biçimi seçin.';
         STR_CONTENT_LANG = 'İçerik Dili';
         STR_CONTENT_LANG_SUMMARY = "Ekrandaki içeriğin, canlı yayınların, VOD'ların ve kliplerin dili.";
         STR_APP_LANG = 'Uygulama Dili';
@@ -6221,7 +6228,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Paylaşılan sohbet rozetlerini göster';
         STR_CHAT_MESSAGE_DELETED = 'Bu tek kullanıcı mesajının silinmesi istendi';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Bu kullanıcının tüm mesajlarının silinmesi istendi';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', şu süreyle zaman aşımına uğratıldılar:';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Bu kullanıcı %duration boyunca susturuldu. Mesajları silindi.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             'Belirli kullanıcılardan gelen mesajları silin (ör. bir zaman aşımı veya yasaklamadan sonra). Etkinleştirilirse mesajlar kaldırılır; aksi takdirde sadece arka plan maviye döner.';
         STR_OPEN_HOST_SETTINGS = 'Mümkünse, yayının sonunda her zaman hostlanan canlı yayını aç';
@@ -6769,7 +6776,8 @@
         STR_CLOCK_OFFSET = 'Зміщення годинника';
         STR_CLOCK_OFFSET_SUMMARY = 'Налаштуйте основний годинник програми, задавши зміщення часу.';
         STR_CLOCK_AM_PM = 'Формат часу';
-        STR_CLOCK_AM_PM_SUMMARY = 'Обрати формат 24 год або 12 год (AM/PM).';
+        STR_CLOCK_SYSTEM = 'Як у системі';
+        STR_CLOCK_AM_PM_SUMMARY = 'Використовуйте системний формат часу або виберіть 12- чи 24-годинний формат.';
         STR_CONTENT_LANG = 'Мова контенту';
         STR_CONTENT_LANG_SUMMARY = 'Мова для контенту на екрані: ефіри, VOD, кліпи.';
         STR_APP_LANG = 'Мова додатку';
@@ -7156,7 +7164,7 @@
         STR_CHAT_SHOW_BADGES_SHARED = 'Показувати загальні бейджі чату';
         STR_CHAT_MESSAGE_DELETED = 'Це повідомлення користувача було видалено';
         STR_CHAT_MESSAGE_DELETED_ALL = 'Усі повідомлення цього користувача були видалені';
-        STR_CHAT_MESSAGE_DELETED_TIMEOUT = ', його/її було тимчасово заблоковано на';
+        STR_CHAT_MESSAGE_DELETED_TIMEOUT = 'Користувач отримав тайм-аут на %duration. Його повідомлення видалено.';
         STR_CHAT_CLEAR_MSG_SUMMARY =
             'Видаляє повідомлення користувача після тайм-ауту або бану. Якщо вимкнено — фон змінюється на синій, але повідомлення залишаються.';
         STR_OPEN_HOST_SETTINGS = 'Завжди відкривати хостинг після завершення стріму, якщо доступно';
@@ -13340,7 +13348,7 @@
                     //Main_Log(message);
                     ChatLive_CheckRoomState(message, chat_number);
                     //ROOMSTATE
-                    //{"raw":"@badge-info=;badges=;color=;display-name=fglfgl27;emote-sets=0,300374282;mod=0;subscriber=0;user-type= :tmi.twitch.tv USERSTATE #kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #kimchi\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #kimchi :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #kimchi :End of /NAMES list","tags":{"badge-info":true,"badges":true,"color":true,"display-name":"fglfgl27","emote-sets":"0,300374282","mod":"0","subscriber":"0","user-type":true},"prefix":"tmi.twitch.tv","command":"USERSTATE","params":["#kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0","tmi.twitch.tv ROOMSTATE #kimchi\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #kimchi :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #kimchi :End of /NAMES list"]}
+                    //{"raw":"@badge-info=;badges=;color=;display-name=exampleuser;emote-sets=0,300374282;mod=0;subscriber=0;user-type= :tmi.twitch.tv USERSTATE #kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #kimchi\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #kimchi :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #kimchi :End of /NAMES list","tags":{"badge-info":true,"badges":true,"color":true,"display-name":"exampleuser","emote-sets":"0,300374282","mod":"0","subscriber":"0","user-type":true},"prefix":"tmi.twitch.tv","command":"USERSTATE","params":["#kimchi\r\n@emote-only=0;followers-only=-1;r9k=0;rituals=0;room-id=54281335;slow=0;subs-only=0","tmi.twitch.tv ROOMSTATE #kimchi\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #kimchi :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #kimchi :End of /NAMES list"]}
 
                     // tags:
                     // badge-info: true
@@ -13491,7 +13499,7 @@
 
     function ChatLive_CheckRoomState(message, chat_number, retry) {
         if (useToken[chat_number]) {
-            //params = ["#yogscast\r\n@badge-info=;badges=;color=;display-name=fglfgl27;emote-sets=0,300374282;mod=0;subscriber=0;user-type=", "tmi.twitch.tv USERSTATE #yogscast\r\n@emote-only=0;followers-only=5;r9k=0;rituals=0;room-id=20786541;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #yogscast\r\n:fglfgl27.tmi.twitch.tv 353 fglfgl27 = #yogscast :fglfgl27\r\n:fglfgl27.tmi.twitch.tv 366 fglfgl27 #yogscast :End of /NAMES list"]
+            //params = ["#yogscast\r\n@badge-info=;badges=;color=;display-name=exampleuser;emote-sets=0,300374282;mod=0;subscriber=0;user-type=", "tmi.twitch.tv USERSTATE #yogscast\r\n@emote-only=0;followers-only=5;r9k=0;rituals=0;room-id=20786541;slow=0;subs-only=0 :tmi.twitch.tv ROOMSTATE #yogscast\r\n:exampleuser.tmi.twitch.tv 353 exampleuser = #yogscast :exampleuser\r\n:exampleuser.tmi.twitch.tv 366 exampleuser #yogscast :End of /NAMES list"]
             var mparams = message.hasOwnProperty('params') ? JSON.stringify(message.params) : '';
             var array = ChatLive_ROOMSTATE_Regex.exec(mparams);
             ChatLive_ROOMSTATE_Regex.lastIndex = 0; //Reset index after use,only need for /g ... may not be using it but force reset in case I change and forget it
@@ -13785,7 +13793,7 @@
 
         if (!ChatLive_Show_SUB) return;
 
-        //reference smartTwitchTV/jsonreferences/sub.json
+        //reference jsonreferences/sub.json
         var tags = message.tags;
         var params = message.params;
 
@@ -14317,13 +14325,13 @@
 
     function ChatLive_CleanUser(chat_number, message) {
         if (message.tags && message.tags.hasOwnProperty('target-user-id')) {
-            var duration = message.tags['ban-duration'] || 0,
+            var duration = Number(message.tags['ban-duration']),
                 msg = STR_CHAT_MESSAGE_DELETED_ALL,
                 classId = message.tags['target-user-id'],
                 array = Chat_div[chat_number].getElementsByClassName(classId); //The user id is added as a class
 
-            if (duration) {
-                msg += STR_CHAT_MESSAGE_DELETED_TIMEOUT + duration + (duration > 1 ? STR_SECONDS : STR_SECOND);
+            if (duration > 0) {
+                msg = STR_CHAT_MESSAGE_DELETED_TIMEOUT.replace('%duration', duration + (duration > 1 ? STR_SECONDS : STR_SECOND));
             }
 
             try {
@@ -16352,7 +16360,7 @@
      */
 
     //Variable initialization
-    var smartTwitchTV;
+    var sttvExpressive;
     var Main_isTV;
     var Main_isDebug = false;
 
@@ -16519,9 +16527,8 @@
         Main_ready(function () {
             try {
                 if (Main_A_includes_B(window.location.href, 'asset')) {
-                    //Same as in smartTwitchTV/release/api.js
-                    //The app is running from assets need to expose smartTwitchTV
-                    smartTwitchTV = {
+                    // Keep native callbacks in sync with release/api.js.
+                    sttvExpressive = {
                         mainstart: Main_Start,
                         Play_PannelEndStart: Play_PannelEndStart,
                         Play_PlayerCheck: Play_PlayerCheck,
@@ -17891,7 +17898,11 @@
         );
     }
 
+    var Main_clockStyle = 0;
     function Main_updateClock() {
+        // Resolve once per clock refresh, not once per chat timestamp.
+        Main_clockStyle = Settings_value.clock_style.defaultValue;
+        if (Main_clockStyle === 3) Main_clockStyle = OSInterface_Is24HourFormat() ? 0 : 1;
         var clock = Main_getclock();
         Main_textContent('stream_clock_time', Main_clock_H_M);
         Main_textContent('stream_clock_date', Main_clock_date);
@@ -17929,12 +17940,10 @@
     function Main_getHours(date) {
         var hours = date.getHours(),
             minutes = date.getMinutes(),
-            ampm = '',
-            settings_AM_PM = Settings_value.clock_style.defaultValue,
-            settings_show_AM_PM = Settings_value.clock_style.defaultValue === 1;
+            ampm = '';
 
-        if (settings_AM_PM) {
-            if (settings_show_AM_PM) {
+        if (Main_clockStyle) {
+            if (Main_clockStyle === 1) {
                 ampm += ' ' + (hours >= 12 ? 'PM' : 'AM');
             }
 
@@ -19450,8 +19459,10 @@
     }
 
     function Main_Startfirebase() {}
-    function Main_GetAppImageUrl(name, remoteUrl) {
-        return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : remoteUrl;
+    function Main_GetAppImageUrl(name) {
+        return window.location.hostname === 'appassets.androidplatform.net'
+            ? 'githubio/images/' + name
+            : '../apk/app/src/main/res/mipmap-nodpi/' + name;
     }
     function Main_EventScreen() {}
     function Main_EventAgame() {}
@@ -20585,6 +20596,11 @@
     //lang =  lang to set in the us_US format
     //Android specific: false in the OS has multi player supports Samsung TV for example don't have
     //Sets mediaSources and start the player
+    function OSInterface_Is24HourFormat() {
+        if (Main_IsOn_OSInterface && Android.Is24HourFormat) return Android.Is24HourFormat();
+        return typeof Intl === 'undefined' || !new Intl.DateTimeFormat(undefined, {hour: 'numeric'}).resolvedOptions().hour12;
+    }
+
     function OSInterface_SetLanguage(lang) {
         if (Main_IsOn_OSInterface) {
             Android.SetLanguage(lang);
@@ -25751,7 +25767,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_GetAudioIcon(pos) {
-        return STR_SPACE_HTML + Play_VolumeIcon(Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 0);
+        return Play_VolumeIcon(Play_audio_enable[pos] ? Play_GetVolLevel(pos) : 0);
     }
 
     function Play_SetAudioIcon() {
@@ -25772,10 +25788,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                 Main_innerHTML('chat_container_sound_icon' + i, icon);
 
-                Main_innerHTML('stream_info_pp_audio_' + i, icon);
+                Main_innerHTML('stream_info_pp_audio_' + i, STR_SPACE_HTML + icon);
             }
         } else {
-            Main_innerHTML('stream_info_audio', Play_GetAudioIcon(0));
+            Main_innerHTML('stream_info_audio', STR_SPACE_HTML + Play_GetAudioIcon(0));
         }
     }
 
@@ -37370,10 +37386,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 var bannerString = this.enable_mature ? refreshProblemString : STR_MATURE_DISABLED;
                 ScreensObj_addBanner(
                     {
-                        image: Main_GetAppImageUrl(
-                            'ic_splash.png',
-                            'https://fgl27.github.io/SmartTwitchTV/apk/app/src/main/res/mipmap-nodpi/ic_splash.png'
-                        ),
+                        image: Main_GetAppImageUrl('ic_splash.png'),
                         text: this.emptyContent_STR ? this.emptyContent_STR() : bannerString,
                         empty: true
                     },
@@ -41142,8 +41155,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         },
         clock_style: {
             //Migrated to dialog
-            values: ['24h', '12H AM PM', '12h'],
-            defaultValue: 1
+            // Saved choices are one-based. Keep the three manual formats in their original slots.
+            values: ['24h', '12h AM/PM', '12h', 'Follow system'],
+            defaultValue: 4
         },
         thumb_background: {
             //Migrated to dialog
@@ -43560,6 +43574,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_DialogShowUIOpt(click) {
+        Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
         Settings_value.app_animations.values = [STR_NO, STR_YES];
         Settings_value.videos_animation.values = [STR_NO, STR_YES];
         Settings_value.hide_screen_counter.values = [STR_NO, STR_YES];
@@ -46022,12 +46037,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         switch (event.keyCode) {
             case KEY_KEYBOARD_BACKSPACE:
             case KEY_RETURN:
+            case KEY_RIGHT:
+                Sidepannel_userLiveKeyRight();
+                break;
             case KEY_3:
                 Sidepannel_Hide();
                 Main_SwitchScreen();
-                break;
-            case KEY_RIGHT:
-                Sidepannel_userLiveKeyRight();
                 break;
             case KEY_2:
             case KEY_LEFT:
@@ -51132,10 +51147,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     /**
      * Define the public API
      * and all function need to be called outiside the API
-     * smartTwitchTV + all functions called by java
+     * sttvExpressive + all functions called by java
      */
-    smartTwitchTV = {
-        // smartTwitchTV var is defined in app/specific/Main.js
+    sttvExpressive = {
+        // sttvExpressive var is defined in app/specific/Main.js
         mainstart: Main_Start,
         Play_PannelEndStart: Play_PannelEndStart,
         Play_PlayerCheck: Play_PlayerCheck,
@@ -51175,10 +51190,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_PlaybackTimeSetVodDuration: Screens_PlaybackTimeSetVodDuration
     };
 
-    /** Expose `smartTwitchTV` */
-    root.smartTwitchTV = smartTwitchTV;
+    /** Expose `sttvExpressive` */
+    root.sttvExpressive = sttvExpressive;
 })(this);
 
-smartTwitchTV.mainstart();
+sttvExpressive.mainstart();
 //If running from fs and not from internet add a timeout to prevent crash as the parsing of the file will not be defer
-//window.setTimeout(smartTwitchTV.mainstart, 10000);
+//window.setTimeout(sttvExpressive.mainstart, 10000);

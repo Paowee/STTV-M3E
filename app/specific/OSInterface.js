@@ -1066,6 +1066,11 @@ function OSInterface_ApplyAudio() {
 //lang =  lang to set in the us_US format
 //Android specific: false in the OS has multi player supports Samsung TV for example don't have
 //Sets mediaSources and start the player
+function OSInterface_Is24HourFormat() {
+    if (Main_IsOn_OSInterface && Android.Is24HourFormat) return Android.Is24HourFormat();
+    return typeof Intl === 'undefined' || !new Intl.DateTimeFormat(undefined, {hour: 'numeric'}).resolvedOptions().hour12;
+}
+
 function OSInterface_SetLanguage(lang) {
     if (Main_IsOn_OSInterface) {
         Android.SetLanguage(lang);
