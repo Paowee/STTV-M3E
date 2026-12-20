@@ -186,6 +186,7 @@ jobs:
             printf '**What’s new**\n\n%s\n\n' "${changes:-$subject}"
             printf '**Build details**\n\n'
             printf -- '- Commit [`%s`](%s/commit/%s) — %s\n' "$GITHUB_SHA" "$url" "$GITHUB_SHA" "$subject"
+            printf -- '- [Code checks and APK build](%s/actions/runs/%s)\n' "$url" "$GITHUB_RUN_ID"
             printf -- '- Signed APK · %s bytes\n' "$(stat -c %s STTV-M3E.apk)"
             printf -- '- APK SHA-256 · `%s`\n' "$(cut -d ' ' -f1 STTV-M3E.apk.sha256)"
             printf -- '- Signing certificate SHA-256 · `%s`\n\n' "$SIGNER_SHA256"
