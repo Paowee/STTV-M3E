@@ -114,6 +114,8 @@ function uk_UALang() {
     STR_CLIP_WEEK = 'за 7 днів';
     STR_CLIP_MONTH = 'за 30 днів';
     STR_CLIP_ALL = 'за весь час';
+    STR_SEEK_BACK = 'Назад';
+    STR_SEEK_FORWARD = 'Вперед';
     STR_JUMP_TIME = 'Перемотка';
     STR_JUMP_TIME_CLICK_AGAIN = 'Натисніть ще раз для перемотки';
     STR_JUMP_T0 = 'до';

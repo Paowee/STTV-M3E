@@ -108,6 +108,8 @@ function pt_BRLang() {
     STR_CLIP_WEEK = '7d';
     STR_CLIP_MONTH = '30d';
     STR_CLIP_ALL = 'todos';
+    STR_SEEK_BACK = 'Voltar';
+    STR_SEEK_FORWARD = 'Avançar';
     STR_JUMP_TIME = 'Salto';
     STR_JUMP_T0 = 'para';
     STR_JUMP_CANCEL = 'Salto cancelado';

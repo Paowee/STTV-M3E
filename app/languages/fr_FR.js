@@ -113,6 +113,8 @@ function fr_FRLang() {
     STR_CLIP_WEEK = '7j';
     STR_CLIP_MONTH = '30j';
     STR_CLIP_ALL = 'tout';
+    STR_SEEK_BACK = 'Reculer';
+    STR_SEEK_FORWARD = 'Avancer';
     STR_JUMP_TIME = 'Saut';
     STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
     STR_JUMP_T0 = 'vers';

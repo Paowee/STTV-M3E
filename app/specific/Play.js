@@ -1878,7 +1878,7 @@ function Play_SetChatPosString() {
 }
 
 function Play_ChatBackgroundChange(showDialog) {
-    Play_chat_container.style.backgroundColor = 'rgba(0, 0, 0, ' + Play_ChatBackground + ')';
+    Play_chat_container.style.setProperty('--chat-opacity', Play_ChatBackground);
     if (showDialog) Play_showChatBackgroundDialog(STR_BRIGHTNESS + (Play_ChatBackground * 100).toFixed(0) + '%');
 
     Chat_SetHighlights();

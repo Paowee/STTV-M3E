@@ -115,6 +115,8 @@ function en_USLang() {
     STR_CLIP_WEEK = '7d';
     STR_CLIP_MONTH = '30d';
     STR_CLIP_ALL = 'all';
+    STR_SEEK_BACK = 'Back';
+    STR_SEEK_FORWARD = 'Forward';
     STR_JUMP_TIME = 'Jumping';
     STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
     STR_JUMP_T0 = 'to';
@@ -264,7 +266,7 @@ function en_USLang() {
     STR_DARK_MODE = 'Dark mode';
     STR_BRIGHT_MODE = 'Bright mode';
     STR_RESTORE_PLAYBACK_WARN = 'Restoring your previous playback session…';
-    STR_RESTORE_PLAYBACK = 'Restore Previous Playback';
+    STR_RESTORE_PLAYBACK = 'Restore previous playback';
     STR_RESTORE_PLAYBACK_SUMMARY =
         'Resume playback if Android closes the app while you are watching or switching apps.';
     STR_CHAT_FONT = 'Chat Font Size';
@@ -275,7 +277,7 @@ function en_USLang() {
     STR_SIZE = 'Size';
     STR_BRIGHTNESS = 'Brightness';
     STR_FORBIDDEN = 'This content is restricted in your region or only accessible via the official Twitch app.';
-    STR_JUMPING_STEP = 'Jump step';
+    STR_JUMPING_STEP = 'Interval';
     STR_SECOND = 'second';
     STR_SECONDS = 'seconds';
     STR_MINUTE = 'minute';
@@ -584,7 +586,7 @@ function en_USLang() {
         'Set the volume of active streams while a preview plays.';
     STR_SIDE_PANEL_PLAYER = 'Video preview settings';
     STR_START_AT_USER = 'Open the account list at startup';
-    STR_START_AT_USER_SUMMARY = 'Choose an account each time the app starts. This turns off Restore Previous Playback.';
+    STR_START_AT_USER_SUMMARY = 'Choose an account each time the app starts. This turns off Restore previous playback.';
     STR_LAST_REFRESH = 'Last refreshed:';
     STR_PP_VOD_ERROR = 'Exit picture-in-picture or multistream to open this VOD.';
     STR_SETTINGS_ACCESSIBILITY = 'Warn when an accessibility service is active';
@@ -917,7 +919,7 @@ function en_USLang() {
 
     STR_BACKUP_SIZE = 'Backup size:';
     STR_BACKUP_NAME = 'Backup name:';
-    STR_BACKUP_SYNC = 'Sync, Backup and Restore';
+    STR_BACKUP_SYNC = 'Sync, backup, and restore';
     STR_BACKUP_SYNC_SUMMARY =
         'The app will be able to view, create, edit, and delete only the specific Google Drive files it creates, it will NOT be able to view, modify, or delete any other files in your Google Drive.' +
         '<br><br>' +

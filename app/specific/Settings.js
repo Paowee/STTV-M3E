@@ -523,6 +523,11 @@ var Settings_value = {
         set_values: [''],
         defaultValue: 1
     },
+    app_updates: {
+        values: ['None'],
+        set_values: [''],
+        defaultValue: 1
+    },
     backup_sync: {
         values: ['None'],
         set_values: [''],
@@ -938,6 +943,7 @@ function Settings_SetSettings() {
     div += Settings_Content(key, Settings_value[key].values, STR_APP_LANG, STR_APP_LANG_SUMMARY);
 
     //Dialog settings
+    if (Main_IsOn_OSInterface && Android.ShowAppUpdates) div += Settings_Content('app_updates', [STR_ENTER_TO_OPEN], 'App updates', null);
     div += Settings_Content('backup_sync', [STR_ENTER_TO_OPEN], STR_BACKUP_SYNC, null);
     div += Settings_Content('chat_opt', [STR_ENTER_TO_OPEN], STR_CHAT_OPTIONS, null);
     div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
@@ -2007,7 +2013,8 @@ function Settings_handleKeyDown(event) {
 }
 
 function Settings_KeyEnter(click) {
-    if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
+    if (Settings_value_keys[Settings_cursorY] === 'app_updates') Android.ShowAppUpdates();
+    else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'blocked_codecs')) Settings_CodecsShow(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_extracodecs')) Settings_DialogShowExtraCodecs(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_bitrate')) Settings_DialogShowBitrate(click);

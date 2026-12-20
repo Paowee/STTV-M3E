@@ -115,6 +115,8 @@ function ru_RULang() {
     STR_CLIP_WEEK = '7д';
     STR_CLIP_MONTH = '30д';
     STR_CLIP_ALL = 'все';
+    STR_SEEK_BACK = 'Назад';
+    STR_SEEK_FORWARD = 'Вперёд';
     STR_JUMP_TIME = 'Перемотка';
     STR_JUMP_TIME_CLICK_AGAIN = 'Нажмите снова, чтобы перейти';
     STR_JUMP_T0 = 'на';

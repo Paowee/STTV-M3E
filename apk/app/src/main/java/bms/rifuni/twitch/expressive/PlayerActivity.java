@@ -200,6 +200,12 @@ public class PlayerActivity extends Activity {
     private int mLowLatencyVod = 7;
     private boolean speedAdjustment = false;
     private boolean AlreadyStarted;
+    private AppUpdater updater;
+
+    boolean canShowUpdateNotice() {
+        return WebViewLoaded && hasWindowFocus() && PlayerObj[0] != null && AllMainPlayerNotInUse();
+    }
+
     private boolean onCreateReady;
     private boolean IsStopped;
     private boolean IsInAutoMode = true;
@@ -1460,6 +1466,10 @@ public class PlayerActivity extends Activity {
     @Override
     public void onResume() {
         super.onResume();
+        if (onCreateReady) {
+            if (updater == null) updater = new AppUpdater(this);
+            updater.resume();
+        }
 
         if (!IsStopped) {
             return; //Prevent onResume call after startActivityForResult() from OpenExternal()
@@ -1650,6 +1660,7 @@ public class PlayerActivity extends Activity {
     //This function is called when home key is pressed
     @Override
     public void onStop() {
+        if (updater != null) updater.stop();
         super.onStop();
         monStop();
     }
@@ -1711,6 +1722,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     public void onDestroy() {
+        if (updater != null) updater.close();
         super.onDestroy();
         StopPing();
         if (!AlreadyStarted) return;
@@ -2392,6 +2404,13 @@ public class PlayerActivity extends Activity {
          */
         WebAppInterface(Context context) {
             mWebViewContext = context;
+        }
+
+        @JavascriptInterface
+        public void ShowAppUpdates() {
+            runOnUiThread(() -> {
+                if (updater != null) updater.show();
+            });
         }
 
         @JavascriptInterface

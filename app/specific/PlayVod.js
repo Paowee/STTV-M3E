@@ -847,11 +847,9 @@ function PlayVod_jumpSteps(pos, signal) {
 
     Main_innerHTMLWithEle(
         Play_BottonIcons_Progress_Steps,
-        STR_JUMPING_STEP +
-            (signal ? signal : '') +
-            (PlayVod_isOn
-                ? Settings_value.vod_seek_min.values[pos] + STR_BR + (PlayVod_jumpStepsIncreaseLock ? STR_LOCKED : STR_UP_LOCKED)
-                : '1' + STR_SECONDS)
+        PlayVod_isOn
+            ? STR_JUMPING_STEP + Settings_value.vod_seek_min.values[pos] + STR_BR + (PlayVod_jumpStepsIncreaseLock ? STR_LOCKED : STR_UP_LOCKED)
+            : ''
     );
 
     PlayVod_last_multiplier = signal;
@@ -873,11 +871,14 @@ function PlayVod_jumpStepsIncrease() {
 }
 
 function PlayVod_jumpTime(position) {
-    var time_to_jump_string = Play_timeS(PlayVod_TimeToJump);
+    var time_to_jump_string = Play_timeS(PlayVod_TimeToJump),
+        seconds = Math.round(Math.abs(PlayVod_addToJump)),
+        distance = seconds < 60 ? seconds + 's' : Play_timeS(seconds),
+        direction = PlayVod_addToJump < 0 ? STR_SEEK_BACK : STR_SEEK_FORWARD;
 
     Main_textContentWithEle(
         Play_BottonIcons_Progress_JumpTo,
-        STR_JUMP_TIME + ' (' + (PlayVod_addToJump < 0 ? '-' : '') + Play_timeS(Math.abs(PlayVod_addToJump)) + ')' + STR_JUMP_T0 + time_to_jump_string
+        (seconds ? direction + ' ' + distance + ' · ' : '') + time_to_jump_string
     );
 
     var offset_X_position = Math.min(PlayVod_ProgresMaxSize + position * 100, PlayVod_ProgresMinSize);

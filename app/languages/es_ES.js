@@ -104,6 +104,8 @@ function es_ESLang() {
     STR_CLIP_WEEK = '7d';
     STR_CLIP_MONTH = '30d';
     STR_CLIP_ALL = 'todo';
+    STR_SEEK_BACK = 'Atrás';
+    STR_SEEK_FORWARD = 'Adelante';
     STR_JUMP_TIME = 'Saltar';
     STR_JUMP_T0 = 'a';
     STR_JUMP_CANCEL = 'Salto cancelado';

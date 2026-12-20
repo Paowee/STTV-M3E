@@ -99,6 +99,8 @@
         STR_CLIP_WEEK,
         STR_CLIP_MONTH,
         STR_CLIP_ALL,
+        STR_SEEK_BACK,
+        STR_SEEK_FORWARD,
         STR_JUMP_TIME,
         STR_JUMP_T0,
         STR_JUMP_CANCEL,
@@ -1323,6 +1325,8 @@
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
         STR_CLIP_ALL = 'all';
+        STR_SEEK_BACK = 'Back';
+        STR_SEEK_FORWARD = 'Forward';
         STR_JUMP_TIME = 'Jumping';
         STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
         STR_JUMP_T0 = 'to';
@@ -1466,7 +1470,7 @@
         STR_DARK_MODE = 'Dark mode';
         STR_BRIGHT_MODE = 'Bright mode';
         STR_RESTORE_PLAYBACK_WARN = 'Restoring your previous playback session…';
-        STR_RESTORE_PLAYBACK = 'Restore Previous Playback';
+        STR_RESTORE_PLAYBACK = 'Restore previous playback';
         STR_RESTORE_PLAYBACK_SUMMARY = 'Resume playback if Android closes the app while you are watching or switching apps.';
         STR_CHAT_FONT = 'Chat Font Size';
         STR_VIDEOS_ANIMATION = 'Animated Video Thumbnails';
@@ -1475,7 +1479,7 @@
         STR_SIZE = 'Size';
         STR_BRIGHTNESS = 'Brightness';
         STR_FORBIDDEN = 'This content is restricted in your region or only accessible via the official Twitch app.';
-        STR_JUMPING_STEP = 'Jump step';
+        STR_JUMPING_STEP = 'Interval';
         STR_SECOND = 'second';
         STR_SECONDS = 'seconds';
         STR_MINUTE = 'minute';
@@ -1767,7 +1771,7 @@
         STR_PREVIEW_OTHERS_VOLUME_SUMMARY = 'Set the volume of active streams while a preview plays.';
         STR_SIDE_PANEL_PLAYER = 'Video preview settings';
         STR_START_AT_USER = 'Open the account list at startup';
-        STR_START_AT_USER_SUMMARY = 'Choose an account each time the app starts. This turns off Restore Previous Playback.';
+        STR_START_AT_USER_SUMMARY = 'Choose an account each time the app starts. This turns off Restore previous playback.';
         STR_LAST_REFRESH = 'Last refreshed:';
         STR_PP_VOD_ERROR = 'Exit picture-in-picture or multistream to open this VOD.';
         STR_SETTINGS_ACCESSIBILITY = 'Warn when an accessibility service is active';
@@ -2083,7 +2087,7 @@
 
         STR_BACKUP_SIZE = 'Backup size:';
         STR_BACKUP_NAME = 'Backup name:';
-        STR_BACKUP_SYNC = 'Sync, Backup and Restore';
+        STR_BACKUP_SYNC = 'Sync, backup, and restore';
         STR_BACKUP_SYNC_SUMMARY =
             'The app will be able to view, create, edit, and delete only the specific Google Drive files it creates, it will NOT be able to view, modify, or delete any other files in your Google Drive.' +
             '<br><br>' +
@@ -2220,6 +2224,8 @@
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
         STR_CLIP_ALL = 'todo';
+        STR_SEEK_BACK = 'Atrás';
+        STR_SEEK_FORWARD = 'Adelante';
         STR_JUMP_TIME = 'Saltar';
         STR_JUMP_T0 = 'a';
         STR_JUMP_CANCEL = 'Salto cancelado';
@@ -2871,6 +2877,8 @@
         STR_CLIP_WEEK = '7j';
         STR_CLIP_MONTH = '30j';
         STR_CLIP_ALL = 'tout';
+        STR_SEEK_BACK = 'Reculer';
+        STR_SEEK_FORWARD = 'Avancer';
         STR_JUMP_TIME = 'Saut';
         STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
         STR_JUMP_T0 = 'vers';
@@ -3833,6 +3841,8 @@
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
         STR_CLIP_ALL = 'todos';
+        STR_SEEK_BACK = 'Voltar';
+        STR_SEEK_FORWARD = 'Avançar';
         STR_JUMP_TIME = 'Salto';
         STR_JUMP_T0 = 'para';
         STR_JUMP_CANCEL = 'Salto cancelado';
@@ -4777,6 +4787,8 @@
         STR_CLIP_WEEK = '7д';
         STR_CLIP_MONTH = '30д';
         STR_CLIP_ALL = 'все';
+        STR_SEEK_BACK = 'Назад';
+        STR_SEEK_FORWARD = 'Вперёд';
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Нажмите снова, чтобы перейти';
         STR_JUMP_T0 = 'на';
@@ -5746,6 +5758,8 @@
         STR_CLIP_WEEK = '7g';
         STR_CLIP_MONTH = '30g';
         STR_CLIP_ALL = 'tümü';
+        STR_SEEK_BACK = 'Geri';
+        STR_SEEK_FORWARD = 'İleri';
         STR_JUMP_TIME = 'Atlanıyor';
         STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
         STR_JUMP_T0 = 'konumuna';
@@ -6715,6 +6729,8 @@
         STR_CLIP_WEEK = 'за 7 днів';
         STR_CLIP_MONTH = 'за 30 днів';
         STR_CLIP_ALL = 'за весь час';
+        STR_SEEK_BACK = 'Назад';
+        STR_SEEK_FORWARD = 'Вперед';
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Натисніть ще раз для перемотки';
         STR_JUMP_T0 = 'до';
@@ -23235,7 +23251,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_ChatBackgroundChange(showDialog) {
-        Play_chat_container.style.backgroundColor = 'rgba(0, 0, 0, ' + Play_ChatBackground + ')';
+        Play_chat_container.style.setProperty('--chat-opacity', Play_ChatBackground);
         if (showDialog) Play_showChatBackgroundDialog(STR_BRIGHTNESS + (Play_ChatBackground * 100).toFixed(0) + '%');
 
         Chat_SetHighlights();
@@ -31975,11 +31991,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_innerHTMLWithEle(
             Play_BottonIcons_Progress_Steps,
-            STR_JUMPING_STEP +
-                (signal ? signal : '') +
-                (PlayVod_isOn
-                    ? Settings_value.vod_seek_min.values[pos] + STR_BR + (PlayVod_jumpStepsIncreaseLock ? STR_LOCKED : STR_UP_LOCKED)
-                    : '1' + STR_SECONDS)
+            PlayVod_isOn
+                ? STR_JUMPING_STEP + Settings_value.vod_seek_min.values[pos] + STR_BR + (PlayVod_jumpStepsIncreaseLock ? STR_LOCKED : STR_UP_LOCKED)
+                : ''
         );
 
         PlayVod_last_multiplier = signal;
@@ -32001,18 +32015,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function PlayVod_jumpTime(position) {
-        var time_to_jump_string = Play_timeS(PlayVod_TimeToJump);
+        var time_to_jump_string = Play_timeS(PlayVod_TimeToJump),
+            seconds = Math.round(Math.abs(PlayVod_addToJump)),
+            distance = seconds < 60 ? seconds + 's' : Play_timeS(seconds),
+            direction = PlayVod_addToJump < 0 ? STR_SEEK_BACK : STR_SEEK_FORWARD;
 
-        Main_textContentWithEle(
-            Play_BottonIcons_Progress_JumpTo,
-            STR_JUMP_TIME +
-                ' (' +
-                (PlayVod_addToJump < 0 ? '-' : '') +
-                Play_timeS(Math.abs(PlayVod_addToJump)) +
-                ')' +
-                STR_JUMP_T0 +
-                time_to_jump_string
-        );
+        Main_textContentWithEle(Play_BottonIcons_Progress_JumpTo, (seconds ? direction + ' ' + distance + ' · ' : '') + time_to_jump_string);
 
         var offset_X_position = Math.min(PlayVod_ProgresMaxSize + position * 100, PlayVod_ProgresMinSize);
 
@@ -41651,6 +41659,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             set_values: [''],
             defaultValue: 1
         },
+        app_updates: {
+            values: ['None'],
+            set_values: [''],
+            defaultValue: 1
+        },
         backup_sync: {
             values: ['None'],
             set_values: [''],
@@ -42066,6 +42079,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         div += Settings_Content(key, Settings_value[key].values, STR_APP_LANG, STR_APP_LANG_SUMMARY);
 
         //Dialog settings
+        if (Main_IsOn_OSInterface && Android.ShowAppUpdates) div += Settings_Content('app_updates', [STR_ENTER_TO_OPEN], 'App updates', null);
         div += Settings_Content('backup_sync', [STR_ENTER_TO_OPEN], STR_BACKUP_SYNC, null);
         div += Settings_Content('chat_opt', [STR_ENTER_TO_OPEN], STR_CHAT_OPTIONS, null);
         div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
@@ -43148,7 +43162,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_KeyEnter(click) {
-        if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
+        if (Settings_value_keys[Settings_cursorY] === 'app_updates') Android.ShowAppUpdates();
+        else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'blocked_codecs')) Settings_CodecsShow(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_extracodecs')) Settings_DialogShowExtraCodecs(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_bitrate')) Settings_DialogShowBitrate(click);

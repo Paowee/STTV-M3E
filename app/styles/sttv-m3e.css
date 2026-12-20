@@ -205,6 +205,15 @@ button, input, textarea, select { font-family: inherit; }
 }
 .stream_info_live_name { font-size: 92%; }
 .stream_info_live_title, .stream_info_live_title_single_line { font-weight: normal; line-height: 1.15; }
+#stream_table_live .stream_info_live_title,
+#stream_table_user_live .stream_info_live_title,
+#stream_table_search_live .stream_info_live_title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    height: 2.3em;
+    overflow: hidden;
+}
 .stream_info_live, .stream_info_user_title { opacity: .88; }
 .stream_info_live_name .live_icon { text-shadow: none; }
 .stream_info_live_name .icon-circle { color: var(--live) !important; }
@@ -418,7 +427,24 @@ button, input, textarea, select { font-family: inherit; }
 .controls_button_title { transform: scale(.9) translateX(-55.5556%); }
 .controls_text_title_holder { color: var(--ink); }
 .progress_pause_holder { bottom: calc(7ch + 1.35vh); }
-.chat_container, .chat_container1 { border-radius: 1vh; }
+.chat_container, .chat_container1 {
+    box-sizing: border-box;
+    padding: .95vh;
+    background: transparent;
+}
+.chat_size {
+    --glass: var(--chat-opacity, .65);
+    box-sizing: border-box;
+    padding: .55vh .65vh .7vh;
+    overflow: hidden;
+    border-radius: 2.35vh;
+    border: .12vh solid rgba(235,225,255,calc(var(--glass) * .55));
+    background: linear-gradient(145deg,
+        rgba(107,94,145,var(--glass)),
+        rgba(65,56,93,var(--glass)) 44%,
+        rgba(48,42,71,var(--glass)));
+    box-shadow: 0 .3vh .75vh rgba(0,0,0,calc(var(--glass) * .56));
+}
 .chat_container_name, .chat_container1_name { border-color: var(--rim); background-color: var(--rail); color: var(--primary); }
 .chat_line_animation { will-change: auto; animation-duration: 180ms; }
 

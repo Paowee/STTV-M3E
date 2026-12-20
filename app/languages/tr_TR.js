@@ -114,6 +114,8 @@ function tr_TRLang() {
     STR_CLIP_WEEK = '7g';
     STR_CLIP_MONTH = '30g';
     STR_CLIP_ALL = 'tümü';
+    STR_SEEK_BACK = 'Geri';
+    STR_SEEK_FORWARD = 'İleri';
     STR_JUMP_TIME = 'Atlanıyor';
     STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
     STR_JUMP_T0 = 'konumuna';
