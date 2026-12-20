@@ -3,6 +3,9 @@ name: Build STTV Expressive APK
 on:
   push:
     branches: ['**']
+    paths-ignore:
+      - 'README.md'
+      - 'docs/screenshots/**'
   workflow_dispatch:
 
 permissions:

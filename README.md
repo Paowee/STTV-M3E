@@ -32,16 +32,16 @@ STTV Expressive is [Paowee’s](https://github.com/Paowee) Android TV fork of [S
 
 ## Inside the player
 
-![Live player showing channel details, playback statistics, timeline, pause button and remote controls](docs/screenshots/player.png)
+![robcdee live with stream details, playback statistics, the clock, and the pause button in focus](docs/screenshots/player.png)
 
 Press **OK** while watching to bring up the timeline and controls. The highlighted button shows what **OK** will do next. Press **Down** with the controls closed to toggle chat.
 
 | Seek through the stream | Keep chat open |
 | --- | --- |
 | [![Focused seek bar with a one-second jump and target timestamp](docs/screenshots/seek.png)](docs/screenshots/seek.png) | [![Live Twitch chat along the right edge of the screen](docs/screenshots/chat.png)](docs/screenshots/chat.png) |
-| The highlighted timeline shows the target time as you move. | Chat stays on the right when the playback controls disappear. |
+| Press **Up** from Pause, then **Left** or **Right** to preview a seek. | Press **2** or **Fast Forward** to put chat beside the video. |
 
-<sub>The TV capture shows the player interface and public chat. The video itself appears black in screenshots.</sub>
+<sub>Captured on Android TV during a live stream by robcdee. The TV captures the controls and public chat, but the video appears black.</sub>
 
 ## Watching and browsing
 
