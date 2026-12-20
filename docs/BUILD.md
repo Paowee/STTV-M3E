@@ -60,7 +60,7 @@ The checked-in workflow and Windows script produce a debug-signed APK; no person
 - `STTV_RELEASE_KEY_ALIAS`: signing key alias.
 - `STTV_RELEASE_KEY_PASSWORD`: key password.
 
-The Gradle configuration enables release signing only when all four values are present and fails if a partial configuration is supplied. Protect the keystore and passwords, back them up securely, and preserve the same signing identity for all future releases. Never commit the keystore or credentials. The Actions workflow deliberately does not access or upload release-signing secrets.
+The Gradle configuration enables release signing only when all four values are present and fails if a partial configuration is supplied. Protect the keystore and passwords, back them up securely, and preserve the same signing identity for all future releases. Never commit the keystore or credentials. The debug build runs without release credentials.
 
 ## GitHub Actions builds
 
@@ -68,4 +68,6 @@ Every branch push runs [Build STTV Expressive APK](https://github.com/Paowee/STT
 
 The workflow runs the regression tests, builds a debug APK, and verifies its signature, package name, label, and bundled assets. Open a successful run and download **STTV-M3E** under **Artifacts** within seven days. Extract the ZIP to get `STTV-M3E.apk`.
 
-Use [GitHub Releases](https://github.com/Paowee/STTV-M3E/releases/latest) for updates to release-signed installations. The workflow uses a debug key and does not publish releases.
+Use [GitHub Releases](https://github.com/Paowee/STTV-M3E/releases/latest) for updates to release-signed installations. Only pushes to `main` can publish. After the debug build passes, a separate job signs the release APK using the `release` environment, restricted to `main`. It verifies the signing certificate and package identity before publishing the latest stable release. A newer push supersedes an older build that has yet to publish.
+
+The version code is 384 plus the workflow run number. Manual runs and other branches can leave gaps. For a matching local build, pass `-PsttvVersionCode=386` to Gradle, replacing 386 with the desired version code. Keep the workflow run counter intact when renaming or replacing the workflow.

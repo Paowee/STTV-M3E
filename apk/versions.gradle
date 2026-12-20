@@ -1,4 +1,5 @@
 ext.versions = [
         publishVersion    : '3.0.',
-        publishVersionCode: 385
+        // Workflow run 1 built 3.0.385. Local builds retain a fixed default.
+        publishVersionCode: (findProperty('sttvVersionCode') ?: '386').toInteger()
 ]
