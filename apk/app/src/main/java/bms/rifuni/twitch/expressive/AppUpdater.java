@@ -18,7 +18,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,7 +42,10 @@ final class AppUpdater {
     private final Runnable scheduled = this::daily;
     private Dialog dialog;
     private TextView status, action, check, autoCheck, autoDownload;
-    private ProgressBar progress;
+    private UpdateProgressView progress;
+    private LinearLayout progressRow;
+    private TextView percentage;
+    private int downloadPercent = -1;
     private boolean visible, busy, ready, destroyed;
     private String message = "";
     private UpdateRelease available;
@@ -152,6 +154,7 @@ final class AppUpdater {
         UpdateRelease release = available;
         busy = true;
         ready = false;
+        downloadPercent = 0;
         message = "Downloading…";
         render();
         worker.execute(() -> {
@@ -159,10 +162,12 @@ final class AppUpdater {
             try {
                 if (!partial.getParentFile().isDirectory() && !partial.getParentFile().mkdirs()) throw new IOException();
                 release.download(partial, percent -> main.post(() -> {
-                    if (destroyed || dialog == null) return;
-                    progress.setIndeterminate(false);
-                    progress.setProgress(percent);
-                    status.setText(percent == 100 ? "Verifying update…" : "Downloading " + percent + "%");
+                    if (destroyed) return;
+                    downloadPercent = percent;
+                    if (percent == 100) message = "Verifying update…";
+                    if (dialog == null) return;
+                    if (percent == 100) status.setText(message);
+                    updateProgress();
                 }));
                 verify(partial, release);
                 if (!partial.renameTo(apk)) throw new IOException();
@@ -269,8 +274,16 @@ final class AppUpdater {
         text(panel, "STTV Expressive " + BuildConfig.VERSION_NAME + "  ·  GitHub stable releases", 15).setTextColor(0xffc9c1d7);
         status = text(panel, "", 16);
         status.setPadding(0, dp(10), 0, dp(8));
-        progress = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
-        panel.addView(progress, -1, dp(8));
+        progressRow = new LinearLayout(activity);
+        progressRow.setGravity(Gravity.CENTER_VERTICAL);
+        panel.addView(progressRow, -1, -2);
+        progress = new UpdateProgressView(activity);
+        progressRow.addView(progress, new LinearLayout.LayoutParams(0, dp(24), 1f));
+        percentage = text(progressRow, "", 15);
+        percentage.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        percentage.setMinWidth(dp(56));
+        percentage.setGravity(Gravity.END);
+        percentage.setTextColor(0xffd4baff);
         action = button(panel, "", v -> { if (ready) install(); else download(false); });
         check = button(panel, "Check for updates now", v -> checkLatest(false));
         autoCheck = button(panel, "", v -> {
@@ -293,7 +306,14 @@ final class AppUpdater {
         (available != null ? action : check).requestFocus();
     }
 
+    private void updateProgress() {
+        progress.setProgress(downloadPercent);
+        percentage.setVisibility(downloadPercent < 0 ? View.GONE : View.VISIBLE);
+        if (downloadPercent >= 0) percentage.setText(downloadPercent + "%");
+    }
+
     private void render() {
+        if (!busy) downloadPercent = -1;
         if (dialog == null) return;
         String summary = message;
         if (available != null && !busy) {
@@ -303,8 +323,8 @@ final class AppUpdater {
         }
         status.setText(summary);
         status.setVisibility(summary.isEmpty() ? View.GONE : View.VISIBLE);
-        progress.setVisibility(busy ? View.VISIBLE : View.GONE);
-        progress.setIndeterminate(busy);
+        progressRow.setVisibility(busy ? View.VISIBLE : View.GONE);
+        if (busy) updateProgress();
         action.setVisibility(available == null ? View.GONE : View.VISIBLE);
         action.setText(!ready ? "Download update" : needsPermission() ? "Allow installs in Android settings" : "Install update");
         action.setAlpha(busy ? .5f : 1f);
