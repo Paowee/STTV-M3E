@@ -154,3 +154,5 @@ STTV Expressive builds on [fgl27’s SmartTwitchTV](https://github.com/fgl27/Sma
 The application is licensed under the [GNU General Public License v3.0](LICENSE). Google Sans Flex is bundled under the [SIL Open Font License](app/styles/fonts/GoogleSansFlex-OFL.txt). See the [dependency inventory](docs/DEPENDENCIES.md) for additional components.
 
 This is an independent community project with no affiliation with or endorsement by Twitch or Google.
+
+This is also a proof-of-concept that I made to test if AI can really make a developer's interface be rebuilt from the ground up with "optimizations" and a UI overhaul that uses full Material 3 Design (w/ Expressive).
