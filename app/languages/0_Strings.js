@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 // Keep this file named as (zero)*** so it loads first in release_maker
 var STR_NUMBER_SEPARATOR,

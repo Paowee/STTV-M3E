@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-20. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

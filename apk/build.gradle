@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-17. */
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 apply from: './versions.gradle'
 

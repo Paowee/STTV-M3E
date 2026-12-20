@@ -20,6 +20,7 @@
  *
  */
 -->
+<!-- Modified for STTV Expressive by Paowee on 2026-12-19. -->
 <resources>
     <color name="primary">#000000</color>
     <color name="expressive_accent">#D4BAFF</color>

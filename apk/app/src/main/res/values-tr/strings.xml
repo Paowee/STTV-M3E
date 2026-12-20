@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for STTV Expressive by Paowee on 2026-12-20. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Uygulama Bilgileri -->
     <string name="app_name">STTV Expressive</string>

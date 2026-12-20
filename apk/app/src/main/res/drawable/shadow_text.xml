@@ -20,6 +20,7 @@
  *
  */
 -->
+<!-- Modified for STTV Expressive by Paowee on 2026-12-19. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
 
     <solid android:color="@color/expressive_surface" />

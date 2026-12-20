@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
 var SettingsColor_DefaultColorsPos = 0;
 //Add a new Theme add the array pos + a name on STR_STYLES_ARRAY that is it

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified for STTV Expressive by Paowee on 2026-12-20.
 
 mainfolder="$(dirname ""$(dirname "$0")"")";
 mainfolder="$(dirname "$mainfolder")";

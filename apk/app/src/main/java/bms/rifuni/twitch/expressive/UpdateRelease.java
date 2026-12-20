@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-20. */
 package bms.rifuni.twitch.expressive;
 
 import com.google.gson.JsonElement;
@@ -46,6 +47,7 @@ final class UpdateRelease {
             throw new IOException("Invalid APK metadata");
         size = (int) bytes;
         String body = release.has("body") && !release.get("body").isJsonNull() ? release.get("body").getAsString() : "";
+        body = body.split("(?m)^\\*\\*Build details\\*\\*$", 2)[0];
         body = body.replaceAll("(?m)^\\*\\*Full Changelog\\*\\*.*$", "").replace("**", "").trim();
         notes = body.length() > 320 ? body.substring(0, 317) + "…" : body;
     }

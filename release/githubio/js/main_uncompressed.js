@@ -27,6 +27,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     // Keep this file named as (zero)*** so it loads first in release_maker
     var STR_NUMBER_SEPARATOR,
@@ -849,6 +850,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     // Bellow here are the all untranslatable string,they are a combination of strings and html code use by pats of the code
     var LINK_COLOR = 'var(--accent)';
@@ -1228,6 +1230,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function en_USLang() {
@@ -2136,6 +2139,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function es_ESLang() {
@@ -2781,6 +2785,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function fr_FRLang() {
@@ -3750,6 +3755,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function pt_BRLang() {
@@ -4689,6 +4695,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function ru_RULang() {
@@ -5660,6 +5667,7 @@
      * almış olmanız gerekir. Almadıysanız, bkz <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Sürüm oluşturucunun jshint'ten hata vermemesi için boşluk bırakılmıştır
     function tr_TRLang() {
@@ -6632,6 +6640,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     function uk_UALang() {
@@ -7648,6 +7657,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     // Adapted from:
     // https://developer.tizen.org/community/tip-tech/using-css3-units-support-low-and-high-density-screens
@@ -7792,6 +7802,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-17. */
 
     //https://developer.android.com/reference/android/view/KeyEvent
     //overwrite from java dispatchKeyEvent()
@@ -7869,6 +7880,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-17. */
 
     //Spacing for release maker not trow errors from jshint
     var version = {
@@ -7934,6 +7946,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var AddCode_IsFollowing = false;
@@ -8643,6 +8656,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var AddUser_UsernameArray = [];
@@ -9201,6 +9215,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var GDriveValidateTokenUrl = 'https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=';
@@ -10003,6 +10018,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     function GDriveRestore() {
         GDriveConfig = Main_getItemJson(GDriveConfigItemName, {});
@@ -10261,6 +10277,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     function GDriveStart() {
         GDriveGetCodes(GDriveGetCodesSuccess, noop_fun, 0, 0);
@@ -10414,6 +10431,7 @@
             GDrivePreventClose = false;
         }
     }
+    /* Modified for STTV Expressive by Paowee on 2026-12-17. */
     var yOnwheel = 0;
     var OnwheelId;
     var OnClickId;
@@ -11802,6 +11820,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var ChannelContent_cursorY = 0;
@@ -12585,6 +12604,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var Chat_Id = [];
@@ -14826,6 +14846,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     var ChatLiveControls_inputFocusId;
     var ChatLiveControls_keyBoardOn = false;
@@ -15872,6 +15893,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var Chat_Messages = [];
@@ -16785,6 +16807,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var sttvExpressive;
@@ -16850,7 +16873,8 @@
         Play_ChatForceDisable: false,
         Never_run_new: true,
         Chat_font_size_new: 75,
-        ChatBackground: 12,
+        ChatBackground: 16,
+        ChatTransparent: false,
         Main_selectedChannelPartner: false,
         Sidepannel_IsUser: false,
         My_channel: false,
@@ -19984,6 +20008,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //This file holds all 'Android.' function of the app
     //Android is the JavascriptInterface or the OSInterface
@@ -21108,6 +21133,7 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var Password_cursorY = 0;
@@ -21387,11 +21413,12 @@
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var Play_ChatPositions = 0;
     var Play_ChatPositionConvertBefore = Play_ChatPositions;
-    var Play_ChatBackground = 0.55;
+    var Play_ChatBackground = 0.8;
     var Play_ChatSizeValue = 4;
     var Play_MaxChatSizeValue = 4;
     var Play_PanelHideID = null;
@@ -23251,6 +23278,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_ChatBackgroundChange(showDialog) {
+        Play_ChatBackground = Main_values.ChatTransparent ? '0.00' : (Math.max(10, Main_values.ChatBackground) * 0.05).toFixed(2);
         Play_chat_container.style.setProperty('--chat-opacity', Play_ChatBackground);
         if (showDialog) Play_showChatBackgroundDialog(STR_BRIGHTNESS + (Play_ChatBackground * 100).toFixed(0) + '%');
 
@@ -23634,6 +23662,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var PlayClip_isOn = false;
@@ -24742,6 +24771,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Etc player fun and controls
     var Play_MultiChatBeffore;
@@ -26735,6 +26765,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Play_controlsChatPos = temp_controls_pos++;
     var Play_controlsChatSize = temp_controls_pos++;
     var Play_controlsChatBright = temp_controls_pos++;
+    var Play_controlsChatTransparent = temp_controls_pos++;
     var Play_controlsChatFont = temp_controls_pos++;
 
     var Play_controlsAudioAll = temp_controls_pos++;
@@ -28149,30 +28180,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icons: 'chat-brig',
             offsetY: -5,
             string: STR_CHAT_BRIGHTNESS,
-            values: [
-                '0%',
-                '5%',
-                '10%',
-                '15%',
-                '20%',
-                '25%',
-                '30%',
-                '35%',
-                '40%',
-                '45%',
-                '50%',
-                '55%',
-                '60%',
-                '65%',
-                '70%',
-                '75%',
-                '80%',
-                '85%',
-                '90%',
-                '95%',
-                '100%'
-            ],
-            defaultValue: Main_values.ChatBackground,
+            values: ['50%', '55%', '60%', '65%', '70%', '75%', '80%', '85%', '90%', '95%', '100%'],
+            defaultValue: Math.max(0, Main_values.ChatBackground - 10),
             isChat: true,
             updown: function (adder) {
                 if (!Play_isChatShown() || (!Play_isFullScreen && !Play_MultiEnable) || Play_Multi_MainBig) return;
@@ -28180,9 +28189,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 this.defaultValue += adder;
                 if (this.defaultValue < 0) this.defaultValue = 0;
                 else if (this.defaultValue > this.values.length - 1) this.defaultValue = this.values.length - 1;
-                Main_values.ChatBackground = this.defaultValue;
+                Main_values.ChatBackground = this.defaultValue + 10;
 
-                Play_ChatBackground = (this.defaultValue * 0.05).toFixed(2);
+                Main_values.ChatTransparent = false;
+                Play_controls[Play_controlsChatTransparent].setLabel();
                 Play_ChatBackgroundChange(false);
 
                 this.setLabel();
@@ -28194,6 +28204,51 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             },
             bottomArrows: function () {
                 Play_BottomArrows(this.position);
+            }
+        };
+
+        Play_controls[Play_controlsChatTransparent] = {
+            ShowInLive: false,
+            ShowInVod: false,
+            ShowInClip: false,
+            ShowInPP: false,
+            ShowInMulti: false,
+            ShowInChat: true,
+            ShowInAudio: false,
+            ShowInAudioPP: false,
+            ShowInAudioMulti: false,
+            ShowInPreview: false,
+            ShowInStay: false,
+            icons: 'chat',
+            offsetY: -5,
+            string: 'Fully transparent background',
+            values: null,
+            defaultValue: null,
+            enterKey: function () {
+                Main_values.ChatTransparent = !Main_values.ChatTransparent;
+                Play_ChatBackgroundChange(false);
+                this.setLabel();
+                Main_SaveValuesWithTimeout();
+            },
+            setLabel: function () {
+                var transparent = Main_values.ChatTransparent;
+                var bubble = 'M7 3h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-5l-5 4v-4a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z';
+                var glyph = transparent
+                    ? '<path d="' +
+                      bubble +
+                      '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+                      '<path d="M6 6h3v3H6zm6 0h3v3h-3zM9 9h3v3H9zm6 0h3v3h-3zM6 12h3v3H6zm6 0h3v3h-3z"/>'
+                    : '<path fill-rule="evenodd" d="' + bubble + 'M7 8h10v2H7zm0 4h7v2H7z"/>';
+                Main_innerHTML(
+                    'controls_button_icon_holder_' + this.position,
+                    '<svg id="controls_button_icon_' +
+                        this.position +
+                        '" class="pause_button3d" width="1em" height="1em" ' +
+                        'viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+                        glyph +
+                        '</svg>'
+                );
+                Main_textContent('controls_text_summary_' + this.position, transparent ? STR_YES : STR_NO);
             }
         };
 
@@ -29250,7 +29305,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_ChatSizeValue = Main_getItemInt('ChatSizeValue', 4);
         Play_ChatEnable = Main_getItemBool('ChatEnable', false);
         Play_isFullScreen = Main_getItemBool('Play_isFullScreen', true);
-        Play_ChatBackground = (Main_values.ChatBackground * 0.05).toFixed(2);
         Play_ChatDelayValue = Main_getItemInt('Play_ChatDelayValue', 0);
 
         Play_PicturePicturePos = Main_getItemInt('Play_PicturePicturePos', 4);
@@ -29429,6 +29483,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var PlayExtra_KeyEnterID;
@@ -29890,6 +29945,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //To pass to Java
     var Play_Headers;
@@ -30263,6 +30319,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //All multistream related fun are placed here
     var Play_MultiArray_length = 4;
@@ -31148,6 +31205,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var PlayVod_quality = 'Auto';
@@ -33090,6 +33148,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var ScreenObj = {};
@@ -37399,6 +37458,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     var Main_ItemsLimitMax = 100;
@@ -40928,6 +40988,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     //Variable initialization
     var Search_cursorY = 0;
@@ -41153,6 +41214,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Variable initialization
     var Settings_cursorY = 0;
@@ -44920,6 +44982,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
     var SettingsColor_DefaultColorsPos = 0;
     //Add a new Theme add the array pos + a name on STR_STYLES_ARRAY that is it
@@ -45690,6 +45753,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     var Sidepannel_PosFeed = 0;
@@ -46673,6 +46737,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Spacing for release maker not trow errors from jshint
     var UserLiveFeed_loadingData = [];
@@ -47760,6 +47825,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
      * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
      *
      */
+    /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     //Global
     var UserLiveFeedobj_AGamesPos = 0;

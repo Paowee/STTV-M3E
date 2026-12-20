@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-20. */
 package bms.rifuni.twitch.expressive;
 
 import android.animation.ValueAnimator;

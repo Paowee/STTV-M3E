@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 // Bellow here are the all untranslatable string,they are a combination of strings and html code use by pats of the code
 var LINK_COLOR = 'var(--accent)';

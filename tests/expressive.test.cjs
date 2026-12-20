@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-20. */
 // Run with node --test tests/expressive.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -421,4 +422,25 @@ test('VOD feed distinguishes empty, disabled and recorded history independently 
     show();
     assert.deepEqual(messages, ['no VODs', 'off', 'off']);
     assert.deepEqual(cards, ['123']);
+});
+
+test('full transparency overrides the chat opacity floor without losing the saved level', () => {
+    const settings = {ChatBackground: 15, ChatTransparent: false};
+    const style = new Map();
+    const apply = load('Play.js', 'Play_ChatBackgroundChange', {
+        Main_values: settings,
+        Play_chat_container: {style: {setProperty: (key, value) => style.set(key, value)}},
+        Chat_SetHighlights() {}
+    });
+    function opacity() {
+        apply(false);
+        return Number(style.get('--chat-opacity'));
+    }
+    assert.equal(opacity(), 0.75);
+    settings.ChatTransparent = true;
+    assert.equal(opacity(), 0);
+    settings.ChatTransparent = false;
+    assert.equal(opacity(), 0.75);
+    settings.ChatBackground = 4; // Older versions allowed 20%.
+    assert.equal(opacity(), 0.5);
 });

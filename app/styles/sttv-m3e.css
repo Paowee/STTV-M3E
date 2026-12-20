@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-20. */
 /* STTV Expressive • 16:9 WebView. Keep dimensions used by the row scroller in index.html. */
 /* Google Sans Flex v5.000, ROND 100. Text 440/opsz 16, headings 560/opsz 28.
    Both local faces are registered with the shared icon and fallback fonts. */
@@ -433,9 +434,9 @@ button, input, textarea, select { font-family: inherit; }
     background: transparent;
 }
 .chat_size {
-    --glass: var(--chat-opacity, .65);
+    --glass: var(--chat-opacity, .8);
     box-sizing: border-box;
-    padding: .55vh .65vh .7vh;
+    padding: .55vh 1vh .7vh;
     overflow: hidden;
     border-radius: 2.35vh;
     border: .12vh solid rgba(235,225,255,calc(var(--glass) * .55));
@@ -642,7 +643,7 @@ button, input, textarea, select { font-family: inherit; }
 .chat_emotes_focus { background: var(--selected); box-shadow: var(--ring); border-radius: var(--corner); }
 .chat_emotes_name { color: var(--ink); }
 .chat_emotes_counter { margin: .4vh 1.25vh; font-size: 2vh; }
-.chat_line { text-shadow: 0 .04em .1em #000, 0 .02em .18em #000; }
+.chat_line { text-shadow: 0 1px 2px rgba(0,0,0,.85); }
 .chat_container_name, .chat_container1_name { border-radius: var(--corner) var(--corner) .4vh .4vh; }
 
 /* VOD seek positions are set by the existing time-based translate transforms. */

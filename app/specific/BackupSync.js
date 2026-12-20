@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
 //Variable initialization
 var GDriveValidateTokenUrl = 'https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=';

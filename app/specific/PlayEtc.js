@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 //Etc player fun and controls
 var Play_MultiChatBeffore;
@@ -2002,6 +2003,7 @@ var Play_controlsChatDelay = temp_controls_pos++;
 var Play_controlsChatPos = temp_controls_pos++;
 var Play_controlsChatSize = temp_controls_pos++;
 var Play_controlsChatBright = temp_controls_pos++;
+var Play_controlsChatTransparent = temp_controls_pos++;
 var Play_controlsChatFont = temp_controls_pos++;
 
 var Play_controlsAudioAll = temp_controls_pos++;
@@ -3409,16 +3411,6 @@ function Play_MakeControls() {
         offsetY: -5,
         string: STR_CHAT_BRIGHTNESS,
         values: [
-            '0%',
-            '5%',
-            '10%',
-            '15%',
-            '20%',
-            '25%',
-            '30%',
-            '35%',
-            '40%',
-            '45%',
             '50%',
             '55%',
             '60%',
@@ -3431,7 +3423,7 @@ function Play_MakeControls() {
             '95%',
             '100%'
         ],
-        defaultValue: Main_values.ChatBackground,
+        defaultValue: Math.max(0, Main_values.ChatBackground - 10),
         isChat: true,
         updown: function (adder) {
             if (!Play_isChatShown() || (!Play_isFullScreen && !Play_MultiEnable) || Play_Multi_MainBig) return;
@@ -3439,9 +3431,10 @@ function Play_MakeControls() {
             this.defaultValue += adder;
             if (this.defaultValue < 0) this.defaultValue = 0;
             else if (this.defaultValue > this.values.length - 1) this.defaultValue = this.values.length - 1;
-            Main_values.ChatBackground = this.defaultValue;
+            Main_values.ChatBackground = this.defaultValue + 10;
 
-            Play_ChatBackground = (this.defaultValue * 0.05).toFixed(2);
+            Main_values.ChatTransparent = false;
+            Play_controls[Play_controlsChatTransparent].setLabel();
             Play_ChatBackgroundChange(false);
 
             this.setLabel();
@@ -3453,6 +3446,45 @@ function Play_MakeControls() {
         },
         bottomArrows: function () {
             Play_BottomArrows(this.position);
+        }
+    };
+
+    Play_controls[Play_controlsChatTransparent] = {
+        ShowInLive: false,
+        ShowInVod: false,
+        ShowInClip: false,
+        ShowInPP: false,
+        ShowInMulti: false,
+        ShowInChat: true,
+        ShowInAudio: false,
+        ShowInAudioPP: false,
+        ShowInAudioMulti: false,
+        ShowInPreview: false,
+        ShowInStay: false,
+        icons: 'chat',
+        offsetY: -5,
+        string: 'Fully transparent background',
+        values: null,
+        defaultValue: null,
+        enterKey: function () {
+            Main_values.ChatTransparent = !Main_values.ChatTransparent;
+            Play_ChatBackgroundChange(false);
+            this.setLabel();
+            Main_SaveValuesWithTimeout();
+        },
+        setLabel: function () {
+            var transparent = Main_values.ChatTransparent;
+            var bubble = 'M7 3h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-5l-5 4v-4a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z';
+            var glyph = transparent
+                ? '<path d="' + bubble + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+                  '<path d="M6 6h3v3H6zm6 0h3v3h-3zM9 9h3v3H9zm6 0h3v3h-3zM6 12h3v3H6zm6 0h3v3h-3z"/>'
+                : '<path fill-rule="evenodd" d="' + bubble + 'M7 8h10v2H7zm0 4h7v2H7z"/>';
+            Main_innerHTML(
+                'controls_button_icon_holder_' + this.position,
+                '<svg id="controls_button_icon_' + this.position + '" class="pause_button3d" width="1em" height="1em" ' +
+                'viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + glyph + '</svg>'
+            );
+            Main_textContent('controls_text_summary_' + this.position, transparent ? STR_YES : STR_NO);
         }
     };
 
@@ -4508,7 +4540,6 @@ function Play_PreStart() {
     Play_ChatSizeValue = Main_getItemInt('ChatSizeValue', 4);
     Play_ChatEnable = Main_getItemBool('ChatEnable', false);
     Play_isFullScreen = Main_getItemBool('Play_isFullScreen', true);
-    Play_ChatBackground = (Main_values.ChatBackground * 0.05).toFixed(2);
     Play_ChatDelayValue = Main_getItemInt('Play_ChatDelayValue', 0);
 
     Play_PicturePicturePos = Main_getItemInt('Play_PicturePicturePos', 4);

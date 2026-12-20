@@ -1,3 +1,4 @@
+# Added for STTV Expressive by Paowee on 2026-12-19.
 $ErrorActionPreference = 'Stop'
 
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path

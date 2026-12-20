@@ -16,6 +16,7 @@
  * almış olmanız gerekir. Almadıysanız, bkz <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 //Sürüm oluşturucunun jshint'ten hata vermemesi için boşluk bırakılmıştır
 function tr_TRLang() {

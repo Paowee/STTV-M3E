@@ -17,11 +17,12 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 //Variable initialization
 var Play_ChatPositions = 0;
 var Play_ChatPositionConvertBefore = Play_ChatPositions;
-var Play_ChatBackground = 0.55;
+var Play_ChatBackground = 0.8;
 var Play_ChatSizeValue = 4;
 var Play_MaxChatSizeValue = 4;
 var Play_PanelHideID = null;
@@ -1878,6 +1879,7 @@ function Play_SetChatPosString() {
 }
 
 function Play_ChatBackgroundChange(showDialog) {
+    Play_ChatBackground = Main_values.ChatTransparent ? '0.00' : (Math.max(10, Main_values.ChatBackground) * 0.05).toFixed(2);
     Play_chat_container.style.setProperty('--chat-opacity', Play_ChatBackground);
     if (showDialog) Play_showChatBackgroundDialog(STR_BRIGHTNESS + (Play_ChatBackground * 100).toFixed(0) + '%');
 

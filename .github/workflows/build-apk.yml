@@ -1,3 +1,4 @@
+# Added for STTV Expressive by Paowee on 2026-12-20.
 name: Build STTV Expressive APK
 
 on:
@@ -12,7 +13,42 @@ permissions:
   contents: read
 
 jobs:
+  checks:
+    name: Code checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Lint WebView code
+        run: node release/scripts/maker.js jsh
+
+      - name: Check build scripts and tests for syntax errors
+        run: |
+          for file in apk/*.js release/scripts/*.js tests/*.cjs; do
+            node --check "$file"
+          done
+
+      - name: Validate Android XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          for path in Path("apk/app/src").rglob("*.xml"):
+              ElementTree.parse(path)
+          PY
+
+      - name: Run regression tests
+        run: node --test tests/*.test.cjs
+
   build:
+    needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -41,9 +77,6 @@ jobs:
 
       - name: Install web build dependencies
         run: npm ci
-
-      - name: Run regression tests
-        run: node --test tests/*.test.cjs
 
       - name: Prepare pinned Media3 source
         run: node apk/prepare-media.js
@@ -130,6 +163,9 @@ jobs:
           grep -Fq "leanback-launchable-activity: name='bms.rifuni.twitch.expressive.PlayerActivity'" <<< "$info"
           unzip -tq "$apk" assets/index.html assets/LICENSE assets/githubio/js/main.js
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          sha256sum "$apk" > "$apk.sha256"
+          sha256sum --check "$apk.sha256"
+          sed -n 's/^Signer #1 certificate SHA-256 digest: /SIGNER_SHA256=/p' <<< "$cert" >> "$GITHUB_ENV"
 
       - name: Publish stable release
         env:
@@ -140,5 +176,20 @@ jobs:
             echo "Skipping superseded commit $GITHUB_SHA"
             exit 0
           fi
-          gh release create "v$VERSION" STTV-M3E.apk -R "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "STTV Expressive $VERSION" --generate-notes --latest
+          # Use the pushed commit body for the TV-friendly feature list.
+          message=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq .message)
+          subject=$(head -n 1 <<< "$message")
+          changes=$(sed '1d; /^[[:space:]]*$/d' <<< "$message")
+          previous=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          {
+            printf '**What’s new**\n\n%s\n\n' "${changes:-$subject}"
+            printf '**Build details**\n\n'
+            printf -- '- Commit [`%s`](%s/commit/%s) — %s\n' "$GITHUB_SHA" "$url" "$GITHUB_SHA" "$subject"
+            printf -- '- Signed APK · %s bytes\n' "$(stat -c %s STTV-M3E.apk)"
+            printf -- '- APK SHA-256 · `%s`\n' "$(cut -d ' ' -f1 STTV-M3E.apk.sha256)"
+            printf -- '- Signing certificate SHA-256 · `%s`\n\n' "$SIGNER_SHA256"
+            printf '[Full changelog](%s/compare/%s...v%s)\n' "$url" "$previous" "$VERSION"
+          } > release-notes.md
+          gh release create "v$VERSION" STTV-M3E.apk STTV-M3E.apk.sha256 -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "STTV Expressive $VERSION" --notes-file release-notes.md --latest

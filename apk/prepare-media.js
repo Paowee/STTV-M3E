@@ -1,3 +1,4 @@
+/* Added for STTV Expressive by Paowee on 2026-12-17. */
 const childProcess = require('child_process');
 const fs = require('fs');
 const path = require('path');

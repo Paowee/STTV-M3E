@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 apply from: '../versions.gradle'
 apply plugin: 'com.android.application'
 
@@ -19,11 +20,7 @@ tasks.register('prepareSttvWebAssets', Exec) {
         new File(repositoryRoot, 'release/githubio/images/404_game.png'),
         new File(repositoryRoot, 'release/githubio/images/404_logo.png'),
         new File(repositoryRoot, 'release/githubio/images/404_video.png'),
-        new File(repositoryRoot, 'release/githubio/images/bitcoin.png'),
         new File(repositoryRoot, 'release/githubio/images/favicon.png'),
-        new File(repositoryRoot, 'release/githubio/images/paypal.png'),
-        new File(repositoryRoot, 'screenshot/chart.png'),
-        new File(repositoryRoot, 'screenshot/donoqr.png'),
         new File(repositoryRoot, 'apk/app/src/main/res/mipmap-nodpi/ic_splash.png'),
         new File(repositoryRoot, 'release/githubio/images/refresh.png'),
         new File(repositoryRoot, 'release/githubio/images/add_user.png')

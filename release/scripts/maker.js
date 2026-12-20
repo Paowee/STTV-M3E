@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 const minify = require('html-minifier').minify;
 const jshint = require('jshint').JSHINT;
 

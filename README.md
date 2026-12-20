@@ -97,7 +97,7 @@ You can browse and watch public streams without signing in. Connect your Twitch 
 The [original SmartTwitchTV example](https://fgl27.github.io/SmartTwitchTV/screenshot/logging.png) shows **SmartTV Android TV by fgl27**. The name, layout, and permissions on your screen may differ. Review the live prompt before approving access.
 
 <p align="center">
-  <img src="screenshot/logging.png" width="400" alt="Twitch authorization example showing the account, requested permissions, and Authorize and Cancel buttons">
+  <img src="docs/screenshots/authorization.png" width="400" alt="Twitch authorization example showing the account, requested permissions, and Authorize and Cancel buttons">
 </p>
 
 </details>
@@ -150,6 +150,10 @@ As to why Codex was used: I got a free offer for ChatGPT Plus. Figured I should 
 ## Credits and license
 
 STTV Expressive builds on [fgl27’s SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV) and [modified AndroidX Media3](https://github.com/fgl27/media). The project traces its roots to [CazuzaCzz’s Tizen fork](https://github.com/CazuzaCzz/smarttv-twitch/tree/tizen) of [Nikita Katchik’s smarttv-twitch](https://github.com/nkatchik/smarttv-twitch).
+
+Paowee maintains STTV Expressive. The initial fork changes were made December 17–20, 2026.
+
+Original contributions by Paowee are copyright © 2026 Paowee. Felipe de Leon and other contributors retain their respective copyrights.
 
 The application is licensed under the [GNU General Public License v3.0](LICENSE). Google Sans Flex is bundled under the [SIL Open Font License](app/styles/fonts/GoogleSansFlex-OFL.txt). See the [dependency inventory](docs/DEPENDENCIES.md) for additional components.
 

@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-17. */
 fs = require('fs');
 
 function mWriteFile(path, text, LogMsg) {

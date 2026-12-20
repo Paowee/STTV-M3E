@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Advance 144 degrees in 300 ms, then coast at half a turn per second. -->
+<!-- Added for STTV Expressive by Paowee on 2026-12-19. -->
 <pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
     android:pathData="M0,0 C0.04,0 0.05,0.288 0.2,0.4 L1,1" />

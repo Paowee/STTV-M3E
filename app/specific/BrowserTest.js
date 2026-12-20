@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-17. */
 var yOnwheel = 0;
 var OnwheelId;
 var OnClickId;

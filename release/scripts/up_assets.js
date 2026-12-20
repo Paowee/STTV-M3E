@@ -1,3 +1,4 @@
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 const tools = require('./tools');
 require('shelljs/global');
 

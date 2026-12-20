@@ -17,6 +17,7 @@
  * along with SmartTwitchTV.  If not, see <https://github.com/fgl27/SmartTwitchTV/blob/master/LICENSE>.
  *
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 //Variable initialization
 var sttvExpressive;
@@ -82,7 +83,8 @@ var Main_values = {
     Play_ChatForceDisable: false,
     Never_run_new: true,
     Chat_font_size_new: 75,
-    ChatBackground: 12,
+    ChatBackground: 16,
+    ChatTransparent: false,
     Main_selectedChannelPartner: false,
     Sidepannel_IsUser: false,
     My_channel: false,

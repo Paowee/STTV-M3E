@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified for STTV Expressive by Paowee on 2026-12-20.
 
 # Copyright (c) 2017–present Felipe de Leon <fglfgl27@gmail.com>
 #

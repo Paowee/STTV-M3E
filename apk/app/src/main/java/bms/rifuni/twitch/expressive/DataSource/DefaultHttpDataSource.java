@@ -18,6 +18,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
 package bms.rifuni.twitch.expressive.DataSource;
 
 import static androidx.media3.common.util.Assertions.checkNotNull;
