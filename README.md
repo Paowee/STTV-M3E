@@ -41,7 +41,7 @@ Press **OK** while watching to bring up the timeline and controls. The highlight
 | [![Focused seek bar with a one-second jump and target timestamp](docs/screenshots/seek.png)](docs/screenshots/seek.png) | [![Live Twitch chat along the right edge of the screen](docs/screenshots/chat.png)](docs/screenshots/chat.png) |
 | Press **Up** from Pause, then **Left** or **Right** to preview a seek. | Press **2** or **Fast Forward** to put chat beside the video. |
 
-<sub>Captured on Android TV during a live stream by robcdee. The TV captures the controls and public chat, but the video appears black.</sub>
+<sub>Captured on Android TV during a live stream by robcdee. The TV captures the controls and public chat, but the video appears black (sorry, widevine is a PITA).</sub>
 
 ## Watching and browsing
 
