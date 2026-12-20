@@ -36,6 +36,7 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -77,6 +78,8 @@ import net.grandcentrix.tray.AppPreferences;
 public final class NotificationUtils {
 
     private static final String TAG = "STTV_NotificationUtils";
+    private static final int DEFAULT_LIVE_TOAST_DURATION_SECONDS = 7;
+    private static final long LONG_TOAST_DURATION_MS = 3_500L;
 
     private static final Type MapStringType = new TypeToken<Map<String, StreamObj>>() {}.getType();
 
@@ -589,10 +592,14 @@ public final class NotificationUtils {
                     textSizeBig = 0.68f * ScaleDensity;
                 }
 
-                for (int i = 0; i < ResultSize; i++) {
+                long delayMs = 0;
+                long liveDurationMs = GetLiveToastDurationMs(appPreferences);
+                for (NotifyList notification : NotifyListResult) {
+                    long durationMs = notification.notificationTitle == R.string.notification_live ? liveDurationMs : 0;
                     ShowNotification(
-                        NotifyListResult.get(i),
-                        i,
+                        notification,
+                        delayMs,
+                        durationMs,
                         ToastHandler,
                         context,
                         ToastPosition,
@@ -603,9 +610,10 @@ public final class NotificationUtils {
                         textSizeBig,
                         appPreferences
                     );
+                    delayMs += durationMs > 0 ? durationMs + 500L : 5000L;
                 }
 
-                appPreferences.put(Constants.PREF_NOTIFICATION_WILL_END, (System.currentTimeMillis() + (ResultSize * 5000L)));
+                appPreferences.put(Constants.PREF_NOTIFICATION_WILL_END, System.currentTimeMillis() + delayMs);
             }
         } catch (Exception e) {
             Tools.recordException(TAG, "CheckNotifications e ", e);
@@ -614,7 +622,8 @@ public final class NotificationUtils {
 
     private static void ShowNotification(
         NotifyList NotifyListResult,
-        int delay,
+        long delayMs,
+        long durationMs,
         Handler ToastHandler,
         Context context,
         int ToastPosition,
@@ -630,7 +639,9 @@ public final class NotificationUtils {
                 try {
                     DoToast(
                         NotifyListResult,
+                        durationMs,
                         context,
+                        ToastHandler,
                         ToastPosition,
                         LayoutWidth,
                         ImageSize,
@@ -643,14 +654,16 @@ public final class NotificationUtils {
                     Tools.recordException(TAG, "ShowNotification e ", e);
                 }
             },
-            5000L * delay
+            delayMs
         );
     }
 
     @SuppressLint("InflateParams")
     private static void DoToast(
         NotifyList result,
+        long durationMs,
         Context context,
+        Handler ToastHandler,
         int ToastPosition,
         int LayoutWidth,
         int ImageSize,
@@ -666,11 +679,13 @@ public final class NotificationUtils {
 
         //https://developer.android.com/about/versions/11/behavior-changes-11#toasts
         if (isAppInBackGround && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Toast.makeText(
+            Toast toast = Toast.makeText(
                 context,
                 context.getString(R.string.short_app_name) + " - " + (started ? heading : heading + ": " + result.name),
                 Toast.LENGTH_LONG
-            ).show();
+            );
+
+            ShowToast(toast, ToastHandler, durationMs);
 
             return;
         }
@@ -758,7 +773,57 @@ public final class NotificationUtils {
         toast.setDuration(Toast.LENGTH_LONG);
         //TODO check deprecation
         toast.setView(layout);
+        ShowToast(toast, ToastHandler, durationMs);
+    }
+
+    private static void ShowToast(Toast toast, Handler handler, long liveToastDurationMs) {
+        if (liveToastDurationMs == 0) {
+            toast.show();
+            return;
+        }
+
+        long startTime = SystemClock.elapsedRealtime();
+        handler.postDelayed(toast::cancel, liveToastDurationMs);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            toast.addCallback(new Toast.Callback() {
+                @Override
+                public void onToastHidden() {
+                    if (SystemClock.elapsedRealtime() - startTime < liveToastDurationMs) toast.show();
+                }
+            });
+            toast.show();
+            return;
+        }
+
+        Runnable showAgain = new Runnable() {
+            @Override
+            public void run() {
+                if (SystemClock.elapsedRealtime() - startTime < liveToastDurationMs) {
+                    toast.show();
+                    handler.postDelayed(this, LONG_TOAST_DURATION_MS);
+                }
+            }
+        };
+
         toast.show();
+        handler.postDelayed(showAgain, LONG_TOAST_DURATION_MS);
+    }
+
+    public static boolean isLiveDurationValid(int seconds) {
+        return seconds == 7 || (seconds >= 5 && seconds <= 30 && seconds % 5 == 0);
+    }
+
+    private static long GetLiveToastDurationMs(AppPreferences appPreferences) {
+        int durationSeconds = Tools.getInt(
+            Constants.PREF_NOTIFICATION_LIVE_DURATION,
+            DEFAULT_LIVE_TOAST_DURATION_SECONDS,
+            appPreferences
+        );
+        if (!isLiveDurationValid(durationSeconds)) {
+            durationSeconds = DEFAULT_LIVE_TOAST_DURATION_SECONDS;
+        }
+        return durationSeconds * 1000L;
     }
 
     public static boolean StartNotificationService(AppPreferences appPreferences) {

@@ -400,6 +400,8 @@ function tr_TRLang() {
     STR_SINGLE_EXIT = 'Tek geri tuşuyla çıkış';
     STR_SINGLE_EXIT_SUMMARY = 'Tek bir geri tuşu tıklamasıyla oynatıcıdan, resim içinde resim, 50/50 veya çoklu yayın modundan çıkın.';
     STR_NOTIFICATION_OPT = 'Bildirim seçenekleri';
+    STR_NOTIFICATION_LIVE_DURATION = '"Yayıncı canlı yayında" bildirimi süresi (saniye)';
+    STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'Android gösterim süresini kontrol ettiği için gerçek süre değişebilir.';
     STR_NOW_LIVE_SHOW = "Takip edilen kanallar için 'Yayıncı canlı yayında' bildirimini göster";
     STR_TITLE_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı başlığı değiştirdi' bildirimini göster";
     STR_GAME_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı oyunu değiştirdi' bildirimini göster";
@@ -439,6 +441,8 @@ function tr_TRLang() {
         "Yan paneldeki canlı akışı ve oynatıcı önizlemesini sıralar. Önizlemede bu sadece kullanıcının canlı yayınları ve ana sayfası için geçerlidir (geçmiş dışındaki her şey izlenme sayısına, geçmiş en son izlenene ve VOD'lar en yeniye göre sıralanır).";
     STR_A_Z = 'Alfabetik A - Z';
     STR_Z_A = 'Alfabetik Z - A';
+    STR_LARGE_PROMPT_TEXT = 'Büyük metin';
+    STR_LARGE_PROMPT_TEXT_SUMMARY = 'Uyarıları ve Geri tuşuyla ilgili mesajları daha büyük yazıyla göster.';
     STR_APP_ANIMATIONS = 'Uygulama animasyonlarını etkinleştir';
     STR_APP_ANIMATIONS_SUMMARY = 'Yan panel, kaydırma ve ilgili animasyonları etkinleştirir.';
     STR_UI_SETTINGS = 'Arayüzü, renk stilini, animasyonları ve ilgili ayarları özelleştirin';
@@ -478,6 +482,17 @@ function tr_TRLang() {
     STR_PP_WORKAROUND = 'Çoklu oyuncu, RİR ve önizleme modu geçici çözümü';
     STR_PP_WORKAROUND_SUMMARY =
         'Bazı cihazlarda, çoklu oyuncu modunun düzgün çalışması için bunu etkinleştirmek gerekir. Sorun genellikle iki oynatıcıdan birinin siyah ekran olmasıdır. Sorun yaşamıyorsanız etkinleştirmeyin, çünkü bu daha düşük görüntü kalitesine ve zayıf performansa neden olur.';
+    STR_HISTORY_DISABLED = 'Bu kategori için izleme geçmişi kapalı.';
+    STR_HISTORY_VOD_EMPTY = 'Geçmişinizde henüz VOD yok.';
+    STR_HISTORY_EMPTY_CONTENT = 'İzleme geçmişiniz boş.';
+    STR_TWITCH_BLOCK = 'Twitch’te engelle';
+    STR_TWITCH_UNBLOCK = 'Twitch’te engeli kaldır';
+    STR_TWITCH_BLOCKED = 'Twitch’te engellendi.';
+    STR_TWITCH_UNBLOCKED = 'Twitch’te engel kaldırıldı.';
+    STR_TWITCH_BLOCK_AUTH = 'Engelleri eşitlemek için aynı Twitch hesabını tekrar ekleyin. Yerel engeller korunur.';
+    STR_TWITCH_BLOCK_ERROR = 'Twitch değişikliği doğrulayamadı. Engel listesini kontrol edin.';
+    STR_TWITCH_BLOCK_RETRY = 'Kanal seçeneklerini yeniden açıp tekrar deneyin.';
+    STR_TWITCH_LOCAL = 'Yalnızca uygulamada engellendi. Eşitleme kullanılamıyor.';
     STR_HISTORY = 'Geçmiş';
     STR_WATCHED = 'İzlenme tarihi';
     STR_UNTIL = 'kadar';
@@ -773,7 +788,6 @@ function tr_TRLang() {
     STR_AVG = 'Ort';
     STR_OFFSET = 'Fark';
 
-    STR_HISTORY_EMPTY_CONTENT = 'Uygulama geçmişi, yalnızca geçmiş etkinse uygulamada ne izlediğinizi gösterir';
     STR_PREVIEW = 'önizleme';
 
     STR_EMBED = 'Gömülü oynatıcı ';

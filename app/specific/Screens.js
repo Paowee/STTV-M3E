@@ -2163,7 +2163,6 @@ function Screens_handleKeyUpClear(key) {
 function Screens_handleKeyUpAnimationFast() {
     Screens_ChangeFocusAnimationFast = false;
     Sidepannel_ChangeFocusAnimationFast = false;
-    UserLiveFeed_ChangeFocusAnimationFast = false;
 }
 
 function Screens_keyRight(key) {
@@ -3122,19 +3121,11 @@ function Screens_ThumbOptionStringSet(key) {
     Main_textContent('dialog_thumb_opt_setting_name_3', STR_BLOCK_CHANNEL);
     Main_textContent('dialog_thumb_opt_setting_name_4', STR_BLOCK_GAME);
     if (AddUser_IsUserSet()) {
-        var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id];
-        if (!blockedObj.blocked) {
-            return;
-        }
-
         var channelId = Screens_BlockChannelGetId(key),
             gameId = Screens_BlockGameGetId(key),
-            isGameBlocked = Screens_getGameIsBlocked(gameId),
-            isChannelBlocked = Screens_getChannelIsBlocked(channelId);
+            isGameBlocked = Screens_getGameIsBlocked(gameId);
 
-        if (isChannelBlocked) {
-            Main_textContent('dialog_thumb_opt_setting_name_3', STR_UNBLOCK_CHANNEL);
-        }
+        Main_textContent('dialog_thumb_opt_setting_name_3', TwitchBlocks_Label(channelId, Screens_LocalChannelBlocked(channelId)));
 
         if (isGameBlocked) {
             Main_textContent('dialog_thumb_opt_setting_name_4', STR_UNBLOCK_GAME);
@@ -3422,14 +3413,10 @@ function Screens_BlockChannel(key) {
 
     Screens_BlockSetDefaultObj();
 
-    if (Screens_getChannelIsBlocked(channelId)) {
-        Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId] = JSON.parse(
-            JSON.stringify(Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId])
-        );
-
-        Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId].date = new Date().getTime();
-
-        delete Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId];
+    var local = Screens_LocalChannelBlocked(channelId);
+    if (TwitchBlocks_Apply(key, channelId, channelName, local)) return;
+    if (local) {
+        Screens_RemoveLocalBlock(channelId);
 
         if (ScreenObj[key].screen === Main_Blocked) {
             Screens_deleteUpdateRows(key);
@@ -3458,8 +3445,16 @@ function Screens_BlockChannel(key) {
         Screens_BlockCheckDeleteChannel(key);
 
         delete Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId];
+        Main_setHistoryItem();
     }
+}
 
+function Screens_RemoveLocalBlock(id) {
+    if (!Screens_LocalChannelBlocked(id)) return;
+    Screens_BlockSetDefaultObj();
+    var blocked = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
+    blocked.deleted.channel[id] = {date: Date.now(), data: blocked.channel[id].data};
+    delete blocked.channel[id];
     Main_setHistoryItem();
 }
 
@@ -3716,12 +3711,6 @@ function Screens_isNotBlocked(channelId, gameId, skip) {
         return 1;
     }
 
-    var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id];
-
-    if (!blockedObj.blocked) {
-        return 1;
-    }
-
     var isBLocked = Screens_getGameIsBlocked(gameId) || Screens_getChannelIsBlocked(channelId);
 
     return isBLocked ? 0 : 1;
@@ -3734,6 +3723,10 @@ function Screens_getGameIsBlocked(gameId) {
 }
 
 function Screens_getChannelIsBlocked(channelId) {
+    return TwitchBlocks_Has(channelId) || Screens_LocalChannelBlocked(channelId);
+}
+
+function Screens_LocalChannelBlocked(channelId) {
     var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
 
     return Boolean(channelId && blockedObj && blockedObj.channel && blockedObj.channel[channelId]);

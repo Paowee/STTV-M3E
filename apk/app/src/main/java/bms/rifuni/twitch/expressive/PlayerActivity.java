@@ -2595,6 +2595,12 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void SetNotificationLiveDuration(int seconds) {
+            if (!NotificationUtils.isLiveDurationValid(seconds)) return;
+            appPreferences.put(Constants.PREF_NOTIFICATION_LIVE_DURATION, seconds);
+        }
+
+        @JavascriptInterface
         public void SetNotificationSinceTime(long time) {
             appPreferences.put(Constants.PREF_NOTIFICATION_SINCE_TIME, time);
         }

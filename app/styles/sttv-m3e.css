@@ -21,6 +21,7 @@
     --live: #ff91a4;
     --warning: #ffd18a;
     --info: #b6cdff;
+    --player-motion: 110ms cubic-bezier(.2,0,.2,1);
     --snap: 135ms cubic-bezier(.2,0,0,1);
     --spring: 185ms cubic-bezier(.18,.9,.28,1.2);
     --card-ring: #e2cdff;
@@ -214,7 +215,7 @@ button, input, textarea, select { font-family: inherit; }
     outline-offset: -.04vh;
     border-radius: .65vh .65vh var(--corner) var(--corner);
 }
-.stream_thumbnail_focused, .feed_thumbnail_focused { animation: arrive var(--spring); }
+.stream_thumbnail_focused { animation: arrive var(--spring); }
 @keyframes arrive { from { transform: scale(.983); } to { transform: scale(1); } }
 /* Leave clearance between the app bar and channel / sorting controls. */
 .screen_holder_switch { top: 3.85%; height: 96.15%; }
@@ -365,7 +366,11 @@ button, input, textarea, select { font-family: inherit; }
 #settings_scroll_container .settings_value { width: 24%; font-size: 64%; padding: .28em 0; overflow-wrap: break-word; }
 #settings_scroll_container .settings_arraw_div { width: 1.6vw; }
 #dialog_setting_close_text:not(:empty) { margin-top: 1vh; }
+#play_dialog_exit_text { font-size: 2.15vh; }
+.large-prompt-text #play_dialog_exit_text,
+.large-prompt-text .dialog_text:not(:empty) { font-size: 3vh; }
 .dialog_text:not(:empty) {
+    font-size: 2.3vh;
     background: var(--scrim);
     color: var(--ink);
     padding: .45em .9em;
@@ -422,6 +427,9 @@ button, input, textarea, select { font-family: inherit; }
     color: var(--ink);
     border-radius: var(--pill);
     text-shadow: none;
+}
+.controls_button, .next_button, .pause_button {
+    transition: transform var(--player-motion), background-color var(--player-motion);
 }
 .controls_button { width: 2.06em; height: 2.06em; padding: 0; line-height: 2.06em; box-sizing: border-box; }
 .pause_button3d, .stream_channel_follow_game { color: inherit; text-shadow: none; }
@@ -546,7 +554,7 @@ button, input, textarea, select { font-family: inherit; }
 #stream_info .playmaininfo { width: 50%; }
 #stream_info, #playsideinfo { filter: none; }
 #stream_info_game, #stream_live_time, #stream_watching_time, .next_info { color: var(--muted); }
-#stream_live_viewers, #stream_quality { color: var(--accent); }
+#stream_live_viewers, #stream_info_pp_viewers0, #stream_info_pp_viewers1, #stream_quality { color: var(--accent); }
 /* Keep both pinned and temporary stats legible directly over video. */
 #playsideinfo { right: 14vw; width: 23.5vw; box-sizing: border-box; }
 #playsideinfo, #stream_info_pp .div_panel_pp {
@@ -750,10 +758,10 @@ button, input, textarea, select { font-family: inherit; }
     border-radius: .55vh;
     box-shadow: inset 0 0 0 .42vh var(--accent);
 }
-.no-motion { --snap: 0s; --spring: 0s; }
+.no-motion { --snap: 0s; --spring: 0s; --player-motion: 0s; }
 .no-motion .chat_line_animation, .no-motion .loading, .no-motion .loading > *, .no-motion .stream_thumbnail_focused, .no-motion .feed_thumbnail_focused { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-    :root { --snap: 0s; --spring: 0s; }
+    :root { --snap: 0s; --spring: 0s; --player-motion: 0s; }
     .side_panel_movel, .side_panel_fix, .side_panel_inner, .side_panel, .side_panel_holder_ani,
     .chat_emotes, .inner_progress_bar, .inner_progress_bar_muted { transition: none !important; }
     .chat_line_animation, .loading, .loading > *, .stream_thumbnail_focused, .feed_thumbnail_focused { animation: none; }

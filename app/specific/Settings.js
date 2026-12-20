@@ -211,6 +211,10 @@ var Settings_value = {
         values: ['no', 'yes'],
         defaultValue: 1
     },
+    large_prompt_text: {
+        values: ['no', 'yes'],
+        defaultValue: 1
+    },
     app_animations: {
         //Migrated to dialog
         values: ['no', 'yes'],
@@ -355,6 +359,10 @@ var Settings_value = {
     live_notification_position: {
         //Migrated to dialog
         values: [0, 1, 2, 3, 4, 5],
+        defaultValue: 2
+    },
+    live_notification_duration: {
+        values: [5, 7, 10, 15, 20, 25, 30],
         defaultValue: 2
     },
     repeat_notification: {
@@ -1120,9 +1128,11 @@ function Settings_SetDefaults() {
     Settings_SetAutoMinimizeTimeout();
     Settings_HideEtcHelp();
     Main_SetThumb();
+    Settings_SetLargePromptText();
     if (!Settings_Obj_default('app_animations')) Settings_SetAnimations();
     Settings_notification_background();
     Settings_notification_position();
+    Settings_notification_live_duration();
     Settings_notification_repeat();
     Settings_notification_sicetime();
     Play_EndSettingsCounter = Settings_Obj_default('end_dialog_counter');
@@ -1374,10 +1384,12 @@ function Settings_SetDefault(position) {
     else if (position === 'game_notification') Settings_notification_game();
     else if (position === 'live_notification_background') Settings_notification_background();
     else if (position === 'live_notification_position') Settings_notification_position();
+    else if (position === 'live_notification_duration') Settings_notification_live_duration();
     else if (position === 'repeat_notification') Settings_notification_repeat();
     else if (position === 'since_notification') Settings_notification_sicetime();
     else if (position === 'ping_warn') Settings_SetPingWarning();
     else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
+    else if (position === 'large_prompt_text') Settings_SetLargePromptText();
     else if (position === 'app_animations') Settings_SetAnimations();
     else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
     else if (position === 'av1_codec' || position === 'hevc_codec') Settings_ExtraCodecs(true);
@@ -1396,7 +1408,6 @@ function Settings_SetDefault(position) {
     else if (position === 'global_font_offset') {
         calculateFontSize();
         AddUser_UpdateSidePanelAfterShow();
-        UserLiveFeed_ResetAddCellsize();
         Sidepannel_Scroll(true);
     } else if (position === 'hide_screen_counter') Settings_ShowCounter();
     else if (position === 'round_images') Settings_UpdateRoundImages();
@@ -1644,6 +1655,10 @@ function Settings_notification_position() {
     OSInterface_SetNotificationPosition(Settings_Obj_default('live_notification_position'));
 }
 
+function Settings_notification_live_duration() {
+    OSInterface_SetNotificationLiveDuration(Settings_Obj_values('live_notification_duration'));
+}
+
 function Settings_notification_repeat() {
     OSInterface_SetNotificationRepeat(Settings_Obj_values('repeat_notification'));
 }
@@ -1747,6 +1762,10 @@ function Settings_DisableAutoMinimizeTimeout() {
     window.removeEventListener('keydown', Settings_MinimizePreventClickfun, true);
     window.removeEventListener('keyup', Settings_MinimizePreventClickfun, true);
     window.removeEventListener('keypress', Settings_MinimizePreventClickfun, true);
+}
+
+function Settings_SetLargePromptText() {
+    document.documentElement.classList.toggle('large-prompt-text', Settings_Obj_default('large_prompt_text') === 1);
 }
 
 function Settings_SetAnimations() {
@@ -2807,6 +2826,12 @@ function Settings_DialogShowNotification(click) {
             title: STR_NOTIFICATION_POS,
             summary: null
         },
+        live_notification_duration: {
+            defaultValue: Settings_value.live_notification_duration.defaultValue,
+            values: Settings_value.live_notification_duration.values,
+            title: STR_NOTIFICATION_LIVE_DURATION,
+            summary: STR_NOTIFICATION_LIVE_DURATION_SUMMARY
+        },
         repeat_notification: {
             defaultValue: Settings_value.repeat_notification.defaultValue,
             values: Settings_value.repeat_notification.values,
@@ -2851,6 +2876,7 @@ function Settings_DialogShowDpad(click) {
 
 function Settings_DialogShowUIOpt(click) {
     Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
+    Settings_value.large_prompt_text.values = [STR_NO, STR_YES];
     Settings_value.app_animations.values = [STR_NO, STR_YES];
     Settings_value.videos_animation.values = [STR_NO, STR_YES];
     Settings_value.hide_screen_counter.values = [STR_NO, STR_YES];
@@ -2888,6 +2914,12 @@ function Settings_DialogShowUIOpt(click) {
             values: Settings_value.videos_animation.values,
             title: STR_VIDEOS_ANIMATION,
             summary: STR_VIDEOS_ANIMATION_SUMMARY
+        },
+        large_prompt_text: {
+            defaultValue: Settings_value.large_prompt_text.defaultValue,
+            values: Settings_value.large_prompt_text.values,
+            title: STR_LARGE_PROMPT_TEXT,
+            summary: STR_LARGE_PROMPT_TEXT_SUMMARY
         },
         global_font_offset: {
             defaultValue: Settings_value.global_font_offset.defaultValue,

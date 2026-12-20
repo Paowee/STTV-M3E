@@ -317,6 +317,8 @@
         STR_LIVE_FEED_SORT_SUMMARY,
         STR_A_Z,
         STR_Z_A,
+        STR_LARGE_PROMPT_TEXT,
+        STR_LARGE_PROMPT_TEXT_SUMMARY,
         STR_APP_ANIMATIONS,
         STR_CONTROLS_PLAY_13,
         STR_RUNNINGTIME,
@@ -582,6 +584,8 @@
         STR_ALWAYS_STAY,
         STR_NOTIFICATION_REPEAT,
         STR_NOTIFICATION_REPEAT_SUMMARY,
+        STR_NOTIFICATION_LIVE_DURATION,
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY,
         STR_CHAT_TIMESTAMP,
         STR_CHAT_USER_NOTICE,
         STR_CHAT_USER_NOTICE_SUMMARY,
@@ -689,6 +693,8 @@
         STR_AVG,
         STR_OFFSET,
         STR_CHAT_BOTS,
+        STR_HISTORY_DISABLED,
+        STR_HISTORY_VOD_EMPTY,
         STR_HISTORY_EMPTY_CONTENT,
         STR_PREVIEW,
         STR_CLICK_EXIT,
@@ -741,6 +747,14 @@
         STR_SCREEN_OFF,
         STR_UNBLOCK_CHANNEL,
         STR_UNBLOCK_GAME,
+        STR_TWITCH_BLOCK,
+        STR_TWITCH_UNBLOCK,
+        STR_TWITCH_BLOCKED,
+        STR_TWITCH_UNBLOCKED,
+        STR_TWITCH_BLOCK_AUTH,
+        STR_TWITCH_BLOCK_ERROR,
+        STR_TWITCH_BLOCK_RETRY,
+        STR_TWITCH_LOCAL,
         STR_BLOCK_CHANNEL,
         STR_BLOCK_GAME,
         STR_BLOCK_NO_USER,
@@ -1578,6 +1592,9 @@
         STR_SINGLE_EXIT = 'Exit with one press of Back';
         STR_SINGLE_EXIT_SUMMARY = 'Press Back once to exit playback, picture-in-picture, 50/50, or multistream.';
         STR_NOTIFICATION_OPT = 'Notification options';
+        STR_NOTIFICATION_LIVE_DURATION = 'Streamer is Live notification duration (seconds)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY =
+            'Choose how long the “Streamer is Live” notification stays visible. Android may limit the exact display time.';
         STR_NOW_LIVE_SHOW = 'Notify me when a channel I follow goes live';
         STR_TITLE_CHANGE_SHOW = 'Notify me when a channel I follow changes its title';
         STR_GAME_CHANGE_SHOW = 'Notify me when a channel I follow changes games';
@@ -1614,6 +1631,8 @@
             'Choose how to sort the sidebar feed and live previews. History shows the last item watched first. VODs show the newest first.';
         STR_A_Z = 'Alphabetical A - Z';
         STR_Z_A = 'Alphabetical Z - A';
+        STR_LARGE_PROMPT_TEXT = 'Large text';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Use larger text for warnings and Back button prompts.';
         STR_APP_ANIMATIONS = 'Enable app animations';
         STR_APP_ANIMATIONS_SUMMARY = 'Animate the sidebar, scrolling, and other transitions.';
         STR_UI_SETTINGS = 'Appearance, colors, and animations';
@@ -1650,6 +1669,17 @@
         STR_USER_LIVE = 'Press Left from the sidebar or press 3 to open your live feed.';
         STR_PP_WORKAROUND = 'Compatibility mode for multiple streams and previews';
         STR_PP_WORKAROUND_SUMMARY = 'Try this if one video turns black when multiple streams are open. Leave it off if playback works normally.';
+        STR_HISTORY_DISABLED = 'Watch history is turned off for this category.';
+        STR_HISTORY_VOD_EMPTY = 'No VODs in your history yet.';
+        STR_HISTORY_EMPTY_CONTENT = 'No watch history yet.';
+        STR_TWITCH_BLOCK = 'Block on Twitch';
+        STR_TWITCH_UNBLOCK = 'Unblock on Twitch';
+        STR_TWITCH_BLOCKED = 'Blocked on Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Unblocked on Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'To sync blocks, use Add User to sign in to the same Twitch account again. Local blocks stay on this app.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch could not confirm the change. Check your block list.';
+        STR_TWITCH_BLOCK_RETRY = 'Reopen the channel options and try again.';
+        STR_TWITCH_LOCAL = 'Blocked in this app only. Twitch sync is unavailable.';
         STR_HISTORY = 'History';
         STR_WATCHED = 'Watched on';
         STR_UNTIL = 'until';
@@ -1920,7 +1950,6 @@
         STR_AVG = 'Avg';
         STR_OFFSET = 'Offset';
 
-        STR_HISTORY_EMPTY_CONTENT = 'Turn on watch history to see videos you watch in this app.';
         STR_PREVIEW = 'the preview';
 
         STR_EMBED = 'Embed player ';
@@ -2384,6 +2413,8 @@
         STR_SINGLE_EXIT = 'Pulsar una sola tecla de retorno';
         STR_SINGLE_EXIT_SUMMARY = 'Salir del reproductor, del modo picture in picture, 50/50 o Multistream con un solo clic de retorno de la tecla';
         STR_NOTIFICATION_OPT = 'Opciones de notificación';
+        STR_NOTIFICATION_LIVE_DURATION = 'Duración de la notificación "Streamer está en directo" (segundos)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'La duración puede variar porque Android controla el tiempo de visualización.';
         STR_NOW_LIVE_SHOW = 'Mostrar la notificación "Streamer está en directo" para los canales seguidos';
         STR_TITLE_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambio de título" para los canales seguidos';
         STR_GAME_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambió de juego" para los canales seguidos';
@@ -2420,6 +2451,8 @@
         STR_LIVE_FEED_SORT_SUMMARY =
             'Ordena el panel lateral en directo y la vista previa del reproductor, en la vista previa esto sólo se aplica al usuario en directo y destacado (todos los que no son historia son base de vistas, la historia es la última vista primero, y vod es la más reciente)';
 
+        STR_LARGE_PROMPT_TEXT = 'Texto grande';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Usar texto más grande en los avisos y mensajes del botón Atrás.';
         STR_APP_ANIMATIONS = 'Activar las animaciones de la aplicación';
         STR_APP_ANIMATIONS_SUMMARY = 'Activa el panel lateral, el desplazamiento y las animaciones relacionadas';
         STR_UI_SETTINGS = 'Personalización de la interfaz, estilo de color, animaciones y otros aspectos';
@@ -2452,6 +2485,17 @@
         STR_MAX_INSTANCES = 'Instancias máximas:';
         STR_UNKNOWN = 'Desconocido';
 
+        STR_HISTORY_DISABLED = 'El historial está desactivado para esta categoría.';
+        STR_HISTORY_VOD_EMPTY = 'Aún no hay vídeos en tu historial.';
+        STR_HISTORY_EMPTY_CONTENT = 'Tu historial está vacío.';
+        STR_TWITCH_BLOCK = 'Bloquear en Twitch';
+        STR_TWITCH_UNBLOCK = 'Desbloquear en Twitch';
+        STR_TWITCH_BLOCKED = 'Usuario bloqueado en Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Usuario desbloqueado en Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'Para sincronizar los bloqueos, vuelve a añadir la misma cuenta de Twitch. Los bloqueos locales se conservan.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch no pudo confirmar el cambio. Revisa la lista de bloqueos.';
+        STR_TWITCH_BLOCK_RETRY = 'Vuelve a abrir las opciones del canal e inténtalo de nuevo.';
+        STR_TWITCH_LOCAL = 'Bloqueado solo en la aplicación. Sincronización no disponible.';
         STR_HISTORY = 'Historial';
 
         STR_HISTORY_LIVE_DIS = 'Habilitar el historial en directo';
@@ -3109,6 +3153,8 @@
         STR_SINGLE_EXIT = 'Retour simple';
         STR_SINGLE_EXIT_SUMMARY = 'Quitter le lecteur, le picture-in-picture, le mode 50/50 ou multistream avec une seule pression sur Retour.';
         STR_NOTIFICATION_OPT = 'Options de notification';
+        STR_NOTIFICATION_LIVE_DURATION = 'Durée de la notification « Le streamer est en live » (secondes)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'La durée réelle peut varier, car Android contrôle le temps d’affichage.';
         STR_NOW_LIVE_SHOW = 'Afficher la notification « Le streamer est en live » pour les chaînes suivies';
         STR_TITLE_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de titre » pour les chaînes suivies';
         STR_GAME_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de jeu » pour les chaînes suivies';
@@ -3148,6 +3194,8 @@
             "Trie le flux live du panneau latéral et l'aperçu du lecteur. Sur l'aperçu, cela ne s'applique qu'aux lives de l'utilisateur et à la page d'accueil (tout ce qui n'est pas historique est trié par vues, l'historique est du plus récemment regardé au plus ancien, et les VOD sont les plus récentes).";
         STR_A_Z = 'Alphabétique A - Z';
         STR_Z_A = 'Alphabétique Z - A';
+        STR_LARGE_PROMPT_TEXT = 'Texte agrandi';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Agrandir le texte des avertissements et des messages associés au bouton Retour.';
         STR_APP_ANIMATIONS = "Activer les animations de l'app";
         STR_APP_ANIMATIONS_SUMMARY = 'Active les animations du panneau latéral, du défilement et animations associées.';
         STR_UI_SETTINGS = "Personnaliser l'interface, les couleurs, les animations et associés";
@@ -3187,6 +3235,17 @@
         STR_PP_WORKAROUND = 'Solution multijoueur, PIP et mode aperçu';
         STR_PP_WORKAROUND_SUMMARY =
             "Sur certains appareils, il est nécessaire d'activer ceci pour que le mode multistream fonctionne correctement. Le problème est généralement qu'un des deux lecteurs reste en écran noir. Ne l'activez pas si vous n'avez pas de problème, car cela réduit la qualité d'image et les performances.";
+        STR_HISTORY_DISABLED = 'L’historique est désactivé pour cette catégorie.';
+        STR_HISTORY_VOD_EMPTY = 'Aucune vidéo à la demande dans votre historique pour le moment.';
+        STR_HISTORY_EMPTY_CONTENT = 'Votre historique est vide.';
+        STR_TWITCH_BLOCK = 'Bloquer sur Twitch';
+        STR_TWITCH_UNBLOCK = 'Débloquer sur Twitch';
+        STR_TWITCH_BLOCKED = 'Compte bloqué sur Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Compte débloqué sur Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'Pour synchroniser les blocages, ajoutez à nouveau le même compte Twitch. Les blocages locaux sont conservés.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch n’a pas confirmé la modification. Vérifiez votre liste de blocage.';
+        STR_TWITCH_BLOCK_RETRY = 'Rouvrez les options de la chaîne et réessayez.';
+        STR_TWITCH_LOCAL = 'Blocage local uniquement. Synchronisation indisponible.';
         STR_HISTORY = 'Historique';
         STR_WATCHED = 'Regardé le';
         STR_UNTIL = "jusqu'à";
@@ -3494,7 +3553,6 @@
         STR_AVG = 'Moy.';
         STR_OFFSET = 'Décalage';
 
-        STR_HISTORY_EMPTY_CONTENT = "L'historique affiche ce que vous avez regardé dans l'application uniquement si l'historique est activé";
         STR_PREVIEW = "l'aperçu";
 
         STR_EMBED = 'Lecteur intégré ';
@@ -4056,6 +4114,8 @@
         STR_SINGLE_EXIT = 'Pressione a tecla de retorno único';
         STR_SINGLE_EXIT_SUMMARY = 'Saia do player, Picture in Picture, modo 50/50 ou Multistream com um único clique de retorno da tecla';
         STR_NOTIFICATION_OPT = 'Opções de notificação';
+        STR_NOTIFICATION_LIVE_DURATION = 'Duração da notificação "Streamer está ao vivo" (segundos)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'A duração real pode variar, pois o Android controla o tempo de exibição.';
         STR_NOW_LIVE_SHOW = 'Mostrar notificação "Streamer está ao vivo" para canais seguidos';
         STR_TITLE_CHANGE_SHOW = 'Mostrar notificação de "Título alterado do Streamer" para canais seguidos';
         STR_GAME_CHANGE_SHOW = 'Mostrar notificação de "Streamer mudou jogo" para canais seguidos';
@@ -4095,6 +4155,8 @@
             'Ordena o painel lateral e o preview do player, este se aplica apenas ao usuário ao vivo e em destaque (todos os históricos são ordenados por ultimo visto e os Vídeos é o mais recente)';
         STR_A_Z = 'Alfabético A - Z';
         STR_Z_A = 'Alfabético Z - A';
+        STR_LARGE_PROMPT_TEXT = 'Texto grande';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Aumentar o texto dos avisos e das mensagens do botão Voltar.';
         STR_APP_ANIMATIONS = 'Ativar animações do aplicativos';
         STR_APP_ANIMATIONS_SUMMARY = 'Habilita animações no painel lateral e de rolagem';
         STR_UI_SETTINGS = 'Personalização da interface, estilo de cor, animações e afins';
@@ -4136,6 +4198,17 @@
         STR_PP_WORKAROUND = 'Solução alternativa modo multiplayer, PP e preview';
         STR_PP_WORKAROUND_SUMMARY =
             'Para alguns dispositivos que geralmente rodam versões antigas do Android, é necessário habilitár este para que o modo com varios players funcione corretamente. Normalmente, o problema é que o player (PP ou preview) não ficará visível, ou mesmo quando não estiver em uso fica visível como uma caixa preta sobre o player principal. Não habilite este se você não tiver problemas, pois isso resultará em qualidade de imagem inferior e possível perda de desempenho';
+        STR_HISTORY_DISABLED = 'O histórico está desativado para esta categoria.';
+        STR_HISTORY_VOD_EMPTY = 'Ainda não há VODs no seu histórico.';
+        STR_HISTORY_EMPTY_CONTENT = 'Seu histórico está vazio.';
+        STR_TWITCH_BLOCK = 'Bloquear na Twitch';
+        STR_TWITCH_UNBLOCK = 'Desbloquear na Twitch';
+        STR_TWITCH_BLOCKED = 'Usuário bloqueado na Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Usuário desbloqueado na Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'Para sincronizar os bloqueios, adicione a mesma conta da Twitch novamente. Os bloqueios locais serão mantidos.';
+        STR_TWITCH_BLOCK_ERROR = 'A Twitch não confirmou a alteração. Confira a lista de bloqueios.';
+        STR_TWITCH_BLOCK_RETRY = 'Reabra as opções do canal e tente novamente.';
+        STR_TWITCH_LOCAL = 'Bloqueado apenas no aplicativo. Sincronização indisponível.';
         STR_HISTORY = 'Histórico';
         STR_WATCHED = 'Assistido em';
         STR_UNTIL = 'até';
@@ -4443,7 +4516,6 @@
         STR_AVG = 'Méd';
         STR_OFFSET = 'Offset';
 
-        STR_HISTORY_EMPTY_CONTENT = 'O histórico do aplicativo mostra o que você assistiu no aplicativo apenas, se o histórico estiver habilitada';
         STR_PREVIEW = 'a pré-visualização';
 
         STR_CLICK_EXIT = 'Clique aqui para sair do player';
@@ -4989,6 +5061,8 @@
         STR_SINGLE_EXIT = 'Однократное нажатие кнопки назад';
         STR_SINGLE_EXIT_SUMMARY = 'Закрыть плеер, картинку в картинке, 50/50 или мультистрим, нажав один раз назад.';
         STR_NOTIFICATION_OPT = 'Уведомления';
+        STR_NOTIFICATION_LIVE_DURATION = 'Длительность уведомления «Стример в прямом эфире» (секунды)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'Фактическая длительность может отличаться: время показа контролирует Android.';
         STR_NOW_LIVE_SHOW = 'Показать "Стример в прямом эфире" для отслеживаемых каналов';
         STR_TITLE_CHANGE_SHOW = 'Показать "Стример изменил заголовок" для отслеживаемых каналов';
         STR_GAME_CHANGE_SHOW = 'Показать "Стример изменил игру" для отслеживаемых каналов';
@@ -5028,6 +5102,8 @@
             'Сортировка прямых трансляций на боковой панели и превью плеера, при предпросмотре это применимо только к пользователям в эфире и избранным (вся история без базы просмотра, история просматривается в первую очередь, а видео - самые последние)';
         STR_A_Z = 'Алфавит A - Z';
         STR_Z_A = 'Алфавит Z - A';
+        STR_LARGE_PROMPT_TEXT = 'Крупный текст';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Увеличить текст предупреждений и подсказок для кнопки «Назад».';
         STR_APP_ANIMATIONS = 'Включить анимации';
         STR_APP_ANIMATIONS_SUMMARY = 'Управляет боковой панелью, прокруткой, уведомлениями и связанными анимациями';
         STR_UI_SETTINGS = 'Настройка интерфейса,цветовой стиль,анимация и т.п.';
@@ -5068,6 +5144,17 @@
         STR_PP_WORKAROUND_SUMMARY =
             'Для некоторых устройств необходимо включить эту настройку, чтобы многопользовательский режим работал корректно. Обычно проблема заключается в том, что один из плееров отображает чёрный экран. Не включайте эту опцию, если нет проблем, так как она может снизить качество изображения и производительность.';
 
+        STR_HISTORY_DISABLED = 'История просмотров для этой категории отключена.';
+        STR_HISTORY_VOD_EMPTY = 'В истории пока нет записей трансляций.';
+        STR_HISTORY_EMPTY_CONTENT = 'История просмотров пока пуста.';
+        STR_TWITCH_BLOCK = 'Заблокировать на Twitch';
+        STR_TWITCH_UNBLOCK = 'Разблокировать на Twitch';
+        STR_TWITCH_BLOCKED = 'Пользователь заблокирован на Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Пользователь разблокирован на Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'Для синхронизации блокировок снова добавьте тот же аккаунт Twitch. Локальные блокировки сохранятся.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch не подтвердил изменение. Проверьте список блокировок.';
+        STR_TWITCH_BLOCK_RETRY = 'Снова откройте меню канала и повторите попытку.';
+        STR_TWITCH_LOCAL = 'Заблокировано только в приложении. Синхронизация недоступна.';
         STR_HISTORY = 'История';
         STR_WATCHED = 'Смотрел на';
         STR_UNTIL = 'до';
@@ -5373,7 +5460,6 @@
         STR_TOP = 'Сверху';
         STR_AVG = 'ср.';
         STR_OFFSET = 'Смещение';
-        STR_HISTORY_EMPTY_CONTENT = 'История показывает что вы смотрели в приложении только если она включена';
         STR_PREVIEW = 'превью';
         STR_EMBED = 'Встроить плеер ';
         STR_CLICK_EXIT = 'Нажмите, чтобы выйти из плеера';
@@ -5946,6 +6032,8 @@
         STR_SINGLE_EXIT = 'Tek geri tuşuyla çıkış';
         STR_SINGLE_EXIT_SUMMARY = 'Tek bir geri tuşu tıklamasıyla oynatıcıdan, resim içinde resim, 50/50 veya çoklu yayın modundan çıkın.';
         STR_NOTIFICATION_OPT = 'Bildirim seçenekleri';
+        STR_NOTIFICATION_LIVE_DURATION = '"Yayıncı canlı yayında" bildirimi süresi (saniye)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'Android gösterim süresini kontrol ettiği için gerçek süre değişebilir.';
         STR_NOW_LIVE_SHOW = "Takip edilen kanallar için 'Yayıncı canlı yayında' bildirimini göster";
         STR_TITLE_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı başlığı değiştirdi' bildirimini göster";
         STR_GAME_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı oyunu değiştirdi' bildirimini göster";
@@ -5985,6 +6073,8 @@
             "Yan paneldeki canlı akışı ve oynatıcı önizlemesini sıralar. Önizlemede bu sadece kullanıcının canlı yayınları ve ana sayfası için geçerlidir (geçmiş dışındaki her şey izlenme sayısına, geçmiş en son izlenene ve VOD'lar en yeniye göre sıralanır).";
         STR_A_Z = 'Alfabetik A - Z';
         STR_Z_A = 'Alfabetik Z - A';
+        STR_LARGE_PROMPT_TEXT = 'Büyük metin';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Uyarıları ve Geri tuşuyla ilgili mesajları daha büyük yazıyla göster.';
         STR_APP_ANIMATIONS = 'Uygulama animasyonlarını etkinleştir';
         STR_APP_ANIMATIONS_SUMMARY = 'Yan panel, kaydırma ve ilgili animasyonları etkinleştirir.';
         STR_UI_SETTINGS = 'Arayüzü, renk stilini, animasyonları ve ilgili ayarları özelleştirin';
@@ -6024,6 +6114,17 @@
         STR_PP_WORKAROUND = 'Çoklu oyuncu, RİR ve önizleme modu geçici çözümü';
         STR_PP_WORKAROUND_SUMMARY =
             'Bazı cihazlarda, çoklu oyuncu modunun düzgün çalışması için bunu etkinleştirmek gerekir. Sorun genellikle iki oynatıcıdan birinin siyah ekran olmasıdır. Sorun yaşamıyorsanız etkinleştirmeyin, çünkü bu daha düşük görüntü kalitesine ve zayıf performansa neden olur.';
+        STR_HISTORY_DISABLED = 'Bu kategori için izleme geçmişi kapalı.';
+        STR_HISTORY_VOD_EMPTY = 'Geçmişinizde henüz VOD yok.';
+        STR_HISTORY_EMPTY_CONTENT = 'İzleme geçmişiniz boş.';
+        STR_TWITCH_BLOCK = 'Twitch’te engelle';
+        STR_TWITCH_UNBLOCK = 'Twitch’te engeli kaldır';
+        STR_TWITCH_BLOCKED = 'Twitch’te engellendi.';
+        STR_TWITCH_UNBLOCKED = 'Twitch’te engel kaldırıldı.';
+        STR_TWITCH_BLOCK_AUTH = 'Engelleri eşitlemek için aynı Twitch hesabını tekrar ekleyin. Yerel engeller korunur.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch değişikliği doğrulayamadı. Engel listesini kontrol edin.';
+        STR_TWITCH_BLOCK_RETRY = 'Kanal seçeneklerini yeniden açıp tekrar deneyin.';
+        STR_TWITCH_LOCAL = 'Yalnızca uygulamada engellendi. Eşitleme kullanılamıyor.';
         STR_HISTORY = 'Geçmiş';
         STR_WATCHED = 'İzlenme tarihi';
         STR_UNTIL = 'kadar';
@@ -6323,7 +6424,6 @@
         STR_AVG = 'Ort';
         STR_OFFSET = 'Fark';
 
-        STR_HISTORY_EMPTY_CONTENT = 'Uygulama geçmişi, yalnızca geçmiş etkinse uygulamada ne izlediğinizi gösterir';
         STR_PREVIEW = 'önizleme';
 
         STR_EMBED = 'Gömülü oynatıcı ';
@@ -6892,6 +6992,8 @@
         STR_SINGLE_EXIT = 'Одинарне натискання назад';
         STR_SINGLE_EXIT_SUMMARY = 'Вихід з плеєра, режиму картинка-в-картинці, 50/50 або мультистріму одним натисканням назад';
         STR_NOTIFICATION_OPT = 'Налаштування сповіщень';
+        STR_NOTIFICATION_LIVE_DURATION = 'Тривалість сповіщення «Стрімер у прямому ефірі» (секунди)';
+        STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'Фактична тривалість може відрізнятися, оскільки Android керує часом показу.';
         STR_NOW_LIVE_SHOW = "Показувати сповіщення 'Стрімер у прямому ефірі' для підписаних каналів";
         STR_TITLE_CHANGE_SHOW = "Показувати сповіщення 'Зміна заголовка' для підписаних каналів";
         STR_GAME_CHANGE_SHOW = "Показувати сповіщення 'Зміна гри' для підписаних каналів";
@@ -6928,6 +7030,8 @@
             'Сортування стрічки у бічній панелі та перегляду у плеєрі. Для попереднього перегляду застосовується лише до ефірів і головної сторінки.';
         STR_A_Z = 'За алфавітом А – Я';
         STR_Z_A = 'За алфавітом Я – А';
+        STR_LARGE_PROMPT_TEXT = 'Великий текст';
+        STR_LARGE_PROMPT_TEXT_SUMMARY = 'Збільшити текст попереджень і підказок для кнопки «Назад».';
         STR_APP_ANIMATIONS = 'Увімкнути анімації додатку';
         STR_APP_ANIMATIONS_SUMMARY = 'Увімкнути анімації бічної панелі, прокрутки тощо';
         STR_UI_SETTINGS = 'Налаштування інтерфейсу: кольори, анімації тощо';
@@ -6967,6 +7071,17 @@
         STR_PP_WORKAROUND = 'Обхід для мультиплеєра, картинка-в-картинці та режиму попереднього перегляду';
         STR_PP_WORKAROUND_SUMMARY =
             'Для деяких пристроїв це необхідно для правильної роботи мультиплеєра. Інакше один із плеєрів може бути чорним екраном. Не вмикайте, якщо немає проблем — це знизить якість та продуктивність.';
+        STR_HISTORY_DISABLED = 'Історію переглядів для цієї категорії вимкнено.';
+        STR_HISTORY_VOD_EMPTY = 'В історії ще немає записів трансляцій.';
+        STR_HISTORY_EMPTY_CONTENT = 'Історія переглядів поки порожня.';
+        STR_TWITCH_BLOCK = 'Заблокувати на Twitch';
+        STR_TWITCH_UNBLOCK = 'Розблокувати на Twitch';
+        STR_TWITCH_BLOCKED = 'Користувача заблоковано на Twitch.';
+        STR_TWITCH_UNBLOCKED = 'Користувача розблоковано на Twitch.';
+        STR_TWITCH_BLOCK_AUTH = 'Для синхронізації блокувань знову додайте той самий обліковий запис Twitch. Локальні блокування збережуться.';
+        STR_TWITCH_BLOCK_ERROR = 'Twitch не підтвердив зміну. Перевірте список блокувань.';
+        STR_TWITCH_BLOCK_RETRY = 'Знову відкрийте меню каналу й повторіть спробу.';
+        STR_TWITCH_LOCAL = 'Заблоковано лише в застосунку. Синхронізація недоступна.';
         STR_HISTORY = 'Історія';
         STR_WATCHED = 'Переглянуто';
         STR_UNTIL = 'до';
@@ -7266,7 +7381,6 @@
         STR_AVG = 'Середнє';
         STR_OFFSET = 'Зсув';
 
-        STR_HISTORY_EMPTY_CONTENT = 'Історія показує, що ви дивились у додатку, лише якщо вона увімкнена';
         STR_PREVIEW = 'попередній перегляд';
 
         STR_EMBED = 'Вбудований плеєр ';
@@ -7812,7 +7926,15 @@
     var AddCode_Channel_id = '';
     //var AddCode_Expires_in_offset = 100;
 
-    var AddCode_Scopes = ['chat:edit', 'chat:read', 'user:read:follows', 'user:read:subscriptions', 'user_follows_edit', 'user_read'];
+    var AddCode_Scopes = [
+        'chat:edit',
+        'chat:read',
+        'user:manage:blocked_users',
+        'user:read:follows',
+        'user:read:subscriptions',
+        'user_follows_edit',
+        'user_read'
+    ];
     //Variable initialization end
 
     var checkiko;
@@ -8203,6 +8325,289 @@
     var AddCode_Url = 'https://id.twitch.tv/oauth2/';
     var AddCode_UrlToken = AddCode_Url + 'token?';
     var AddCode_ValidateUrl = AddCode_Url + 'validate';
+
+    // Twitch blocks stay separate from local channel/game blocks and Drive backups.
+    // A complete read proves the token belongs to the active account before any write.
+    var TwitchBlocks_session,
+        TwitchBlocks_serial = 0,
+        TwitchBlocks_action;
+
+    function TwitchBlocks_Start() {
+        var user = AddUser_UsernameArray && AddUser_UsernameArray[0],
+            old = TwitchBlocks_session;
+        if (old && user && user.id === old.id && user.access_token === old.token) return;
+        if (old) Main_clearTimeout(old.timer);
+        TwitchBlocks_session = null;
+        TwitchBlocks_action = null;
+        if (!user || !user.access_token || !/^\d+$/.test(user.id)) return;
+        var cache = 'twitchBlocks_' + user.id;
+        TwitchBlocks_session = {
+            id: user.id,
+            token: user.access_token,
+            cache: cache,
+            channels: Main_getItemJson(cache, {}),
+            ready: false,
+            pending: null
+        };
+        TwitchBlocks_Schedule(3000);
+    }
+
+    function TwitchBlocks_Current() {
+        var user = AddUser_UsernameArray[0],
+            session = TwitchBlocks_session;
+        return user && session && user.id === session.id && user.access_token === session.token ? session : null;
+    }
+
+    function TwitchBlocks_Schedule(delay) {
+        var session = TwitchBlocks_Current();
+        if (session) session.timer = Main_setTimeout(TwitchBlocks_Refresh, delay, session.timer);
+    }
+
+    function TwitchBlocks_Refresh() {
+        var session = TwitchBlocks_Current();
+        if (!session || session.pending || session.denied) return;
+        if (document.hidden) {
+            TwitchBlocks_Schedule(300000);
+            return;
+        }
+        TwitchBlocks_Request(session, {method: 'GET', channels: {}, cursors: {}, count: 0});
+    }
+
+    function TwitchBlocks_Request(session, request, cursor) {
+        var query =
+            request.method === 'GET'
+                ? 'broadcaster_id=' + session.id + '&first=100' + (cursor ? '&after=' + encodeURIComponent(cursor) : '')
+                : 'target_user_id=' + request.target;
+        request.serial = ++TwitchBlocks_serial;
+        session.pending = request;
+        Main_clearTimeout(session.timer);
+        FullxmlHttpGet(
+            Main_helix_api + 'users/blocks?' + query,
+            [
+                [clientIdHeader, AddCode_backup_client_id],
+                [Bearer_Header, Bearer + session.token]
+            ],
+            TwitchBlocks_Result,
+            noop_fun,
+            request.serial,
+            0,
+            request.method,
+            null
+        );
+    }
+
+    function TwitchBlocks_Result(result, serial) {
+        var session = TwitchBlocks_Current(),
+            request = session && session.pending;
+        if (!request || request.serial !== serial) return;
+        session.pending = null;
+        var reading = request.method === 'GET',
+            page,
+            cursor,
+            i,
+            item;
+        if (reading && result && result.status === 200) {
+            try {
+                page = JSON.parse(result.responseText);
+            } catch (e) {
+                page = null;
+            }
+            if (page && Array.isArray(page.data) && page.pagination) {
+                for (i = 0; i < page.data.length; i++) {
+                    item = page.data[i];
+                    if (!item || !/^\d+$/.test(item.user_id) || !item.user_login) break;
+                    request.channels[item.user_id] = TwitchBlocks_Entry(item.user_id, item.user_login, item.display_name, -request.count);
+                    request.count++;
+                }
+                cursor = page.pagination.cursor;
+                if (i === page.data.length && !cursor) {
+                    // Merge at completion so a concurrent picture lookup is preserved.
+                    Object.keys(request.channels).forEach(function (id) {
+                        var previous = session.channels[id];
+                        if (previous && previous.pictureTime) {
+                            request.channels[id].data[2] = previous.data[2];
+                            request.channels[id].pictureTime = previous.pictureTime;
+                        }
+                    });
+                    session.channels = request.channels;
+                    session.ready = true;
+                    TwitchBlocks_Save(session);
+                    return;
+                }
+                if (i === page.data.length && typeof cursor === 'string' && cursor && !request.cursors[cursor]) {
+                    request.cursors[cursor] = true;
+                    TwitchBlocks_Request(session, request, cursor);
+                    return;
+                }
+            }
+        } else if (!reading && result && result.status === 204) {
+            if (request.method === 'PUT') {
+                session.channels[request.target] = TwitchBlocks_Entry(request.target, request.name, request.name, Date.now());
+            } else {
+                delete session.channels[request.target];
+                Screens_RemoveLocalBlock(request.target);
+            }
+            TwitchBlocks_Save(session);
+            // Never remove a different card if the viewer moved before Twitch replied.
+            var screen = ScreenObj[request.key];
+            if (
+                Main_values.Main_Go === request.key &&
+                screen &&
+                screen.DataObj &&
+                screen.DataObj[screen.posY + '_' + screen.posX] === request.card &&
+                request.card
+            ) {
+                if (request.method === 'PUT') Screens_BlockCheckDeleteChannel(request.key);
+                else if (request.key === Main_Blocked) Screens_deleteUpdateRows(request.key);
+            }
+            Main_showWarningDialog(request.method === 'PUT' ? STR_TWITCH_BLOCKED : STR_TWITCH_UNBLOCKED, 2500);
+            return;
+        }
+        if (result && (result.status === 401 || result.status === 403)) {
+            session.ready = false;
+            session.denied = true;
+        } else TwitchBlocks_Schedule(300000);
+        if (!reading || (session.denied && Main_values.Main_Go === Main_Blocked)) {
+            Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_BLOCK_ERROR, 5000);
+        }
+    }
+
+    function TwitchBlocks_Entry(id, login, display, date) {
+        return {date: date, data: [login, id, IMG_404_LOGO, display || login, false]};
+    }
+
+    // Fetch pictures only when the channel list is viewed, never during startup.
+    function TwitchBlocks_LoadPictures(session) {
+        if (!session || session.pictures) return;
+        var cutoff = Date.now() - 86400000;
+        var ids = Object.keys(session.channels).filter(function (id) {
+            return /^\d+$/.test(id) && (session.channels[id].pictureTime || 0) <= cutoff;
+        });
+        if (ids.length) TwitchBlocks_PictureBatch(session, ids);
+    }
+
+    function TwitchBlocks_PictureBatch(session, ids) {
+        var batch = ids.splice(0, 100);
+        session.pictures = {serial: ++TwitchBlocks_serial, remaining: ids};
+        FullxmlHttpGet(
+            Main_helix_api + 'users?id=' + batch.join('&id='),
+            [
+                [clientIdHeader, AddCode_backup_client_id],
+                [Bearer_Header, Bearer + session.token]
+            ],
+            TwitchBlocks_PictureResult,
+            noop_fun,
+            session.pictures.serial,
+            0,
+            'GET',
+            null
+        );
+    }
+
+    function TwitchBlocks_PictureResult(result, serial) {
+        var session = TwitchBlocks_Current(),
+            request = session && session.pictures,
+            users;
+        if (!request || request.serial !== serial) return;
+        session.pictures = null;
+        if (!result || result.status !== 200) return;
+        try {
+            users = JSON.parse(result.responseText).data;
+        } catch (e) {
+            return;
+        }
+        if (!Array.isArray(users)) return;
+
+        var pictures = {},
+            now = Date.now(),
+            screen = ScreenObj[Main_Blocked];
+        users.forEach(function (user) {
+            var entry = user && session.channels[user.id];
+            if (!entry || !/^https:\/\/[^"'<>\s]+$/.test(user.profile_image_url)) return;
+            entry.data[2] = pictures[user.id] = user.profile_image_url;
+            entry.pictureTime = now;
+        });
+        Main_setItem(session.cache, JSON.stringify(session.channels));
+
+        // Update mounted and detached rows without rebuilding the grid or losing focus.
+        if (screen && !screen.isGame && screen.DataObj) {
+            Object.keys(screen.DataObj).forEach(function (pos) {
+                var data = screen.DataObj[pos],
+                    url = data && pictures[data[1]];
+                if (!url) return;
+                data[2] = url;
+                var row = screen.Cells[pos.split('_')[0]],
+                    image = row && row.querySelector('img[id="' + screen.ids[1] + pos + '"]');
+                if (image && image.src !== url) image.src = url;
+            });
+        }
+        if (request.remaining.length && Main_values.Main_Go === Main_Blocked && screen && !screen.isGame) {
+            TwitchBlocks_PictureBatch(session, request.remaining);
+        }
+    }
+
+    function TwitchBlocks_Save(session) {
+        TwitchBlocks_Schedule(300000);
+        var value = JSON.stringify(session.channels);
+        if (localStorage.getItem(session.cache) !== value) {
+            Main_setItem(session.cache, value);
+            OSInterface_UpdateBlockedChannels();
+        }
+    }
+
+    function TwitchBlocks_Has(id) {
+        var session = TwitchBlocks_Current();
+        return Boolean(id && session && session.channels[id]);
+    }
+
+    function TwitchBlocks_Combined(local) {
+        var session = TwitchBlocks_Current();
+        return session ? Screens_assign({}, session.channels, local || {}) : local || {};
+    }
+
+    function TwitchBlocks_Label(id, local) {
+        var session = TwitchBlocks_Current(),
+            remote = TwitchBlocks_Has(id);
+        // Freeze the action shown in the menu. A background sync must never turn
+        // a local action into an account-wide write or reverse an unblock.
+        TwitchBlocks_action = {session: session, target: id, remote: remote, local: local, online: remote || (!local && session && session.ready)};
+        if (TwitchBlocks_action.online) return remote ? STR_TWITCH_UNBLOCK : STR_TWITCH_BLOCK;
+        return local ? STR_UNBLOCK_CHANNEL : STR_BLOCK_CHANNEL;
+    }
+
+    function TwitchBlocks_Apply(key, target, name, local) {
+        var session = TwitchBlocks_Current(),
+            action = TwitchBlocks_action,
+            screen = ScreenObj[key];
+        TwitchBlocks_action = null;
+        if (
+            !action ||
+            action.session !== session ||
+            action.target !== target ||
+            action.remote !== TwitchBlocks_Has(target) ||
+            action.local !== local
+        ) {
+            Main_showWarningDialog(STR_TWITCH_BLOCK_RETRY, 3000);
+            return true;
+        }
+        if (!action.online) {
+            if (!local && session) Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_LOCAL, 5000);
+            return false;
+        }
+        if (!session.ready || !/^\d+$/.test(target) || (session.pending && session.pending.method !== 'GET')) {
+            Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_BLOCK_RETRY, 4000);
+            return true;
+        }
+        // Supersede an in-flight read. Its serial can no longer match the write.
+        TwitchBlocks_Request(session, {
+            method: action.remote ? 'DELETE' : 'PUT',
+            target: target,
+            name: name || String(target),
+            key: key,
+            card: screen.DataObj[screen.posY + '_' + screen.posX]
+        });
+        return true;
+    }
     /*
      * Copyright (c) 2017–present Felipe de Leon <fglfgl27@gmail.com>
      *
@@ -8603,7 +9008,10 @@
                 expires_when: 0,
                 timeout_id: null
             };
-            AddUser_UsernameArray.push(userObj);
+            // Reauthorizing an existing account must retain history and its position.
+            var existing = AddUser_UserFindPos(userObj.id);
+            if (existing === -1) AddUser_UsernameArray.push(userObj);
+            else AddUser_UsernameArray[existing] = userObj;
             delete AddUser_UsernameArrayRemoved[userObj.id];
 
             if (!Main_values_History_data[userObj.id]) {
@@ -8621,7 +9029,7 @@
             AddUser_exit();
             Main_values.Main_Go = Main_Users;
             Main_HideLoadDialog();
-            if (AddUser_UsernameArray.length === 1) {
+            if (AddUser_UsernameArray.length === 1 || existing === 0) {
                 AddUser_SaveNewUserRefreshTokens(0);
             }
             Main_SwitchScreen();
@@ -8649,7 +9057,9 @@
             AddUser_UsernameArrayRemoved[AddUser_UsernameArray[index].id].date = new Date().getTime();
 
             Main_clearTimeout(AddUser_UsernameArray[position].timeout_id);
+            localStorage.removeItem('twitchBlocks_' + AddUser_UsernameArray[index].id);
             AddUser_UsernameArray.splice(index, 1);
+            TwitchBlocks_Start();
         }
 
         // reset localStorage usernames
@@ -13898,6 +14308,7 @@
 
         if (
             !tags ||
+            TwitchBlocks_Has(tags['user-id']) ||
             !tags.hasOwnProperty('display-name') ||
             (ChatLive_HideBots && KnowBots[tags['display-name']]) ||
             (Settings_value.disabled_shared.defaultValue &&
@@ -15962,7 +16373,7 @@
             Chat_comment_ids[comments[i].id] = true;
 
             //some comments have no commenter I assume those have ben deleted during live chat but not fully from chat history
-            if (!comments[i].commenter) continue;
+            if (!comments[i].commenter || TwitchBlocks_Has(comments[i].commenter.id)) continue;
 
             atstreamer = false;
             atuser = false;
@@ -18201,6 +18612,7 @@
     }
 
     function HttpGetSetUserHeader() {
+        TwitchBlocks_Start();
         Main_Bearer_User_Headers = [[clientIdHeader, AddCode_backup_client_id]];
         Main_OAuth_User_Headers = [[clientIdHeader, AddCode_backup_client_id]];
         var header = [[clientIdHeader, AddCode_backup_client_id]];
@@ -18273,6 +18685,11 @@
         return text.replace(/[^\x00-\x7F]/g, function (match) {
             return '<span style="font-size: 0.8em;">' + match + '</span>';
         });
+    }
+
+    function Main_history_EmptyText(screen) {
+        if (screen.histPosX[1]) return STR_HISTORY_DISABLED;
+        return screen.Type === 'vod' ? STR_HISTORY_VOD_EMPTY : STR_HISTORY_EMPTY_CONTENT;
     }
 
     function Main_Set_history(type, Data, skipUpdateDate) {
@@ -18543,6 +18960,7 @@
     }
 
     function Main_UpdateBlockedHomeScreen() {
+        TwitchBlocks_Start();
         OSInterface_UpdateBlockedChannels();
         OSInterface_UpdateBlockedGames();
     }
@@ -18552,7 +18970,9 @@
             return '[]';
         }
 
-        var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type];
+        var history = Main_values_History_data[AddUser_UsernameArray[0].id],
+            blockedObj = (history && history.blocked && history.blocked[type]) || {};
+        if (type === 'channel') blockedObj = TwitchBlocks_Combined(blockedObj);
         return JSON.stringify(Object.keys(blockedObj));
     }
 
@@ -19568,6 +19988,11 @@
     //Allows to Set Notification Position
     function OSInterface_SetNotificationPosition(position) {
         if (Main_IsOn_OSInterface) Android.SetNotificationPosition(position);
+    }
+
+    //Set how many seconds the "Streamer is Live" notification stays visible
+    function OSInterface_SetNotificationLiveDuration(seconds) {
+        if (Main_IsOn_OSInterface) Android.SetNotificationLiveDuration(seconds);
     }
 
     //public void SetNotificationRepeat(int times)
@@ -34816,7 +35241,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Screens_handleKeyUpAnimationFast() {
         Screens_ChangeFocusAnimationFast = false;
         Sidepannel_ChangeFocusAnimationFast = false;
-        UserLiveFeed_ChangeFocusAnimationFast = false;
     }
 
     function Screens_keyRight(key) {
@@ -35778,19 +36202,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_textContent('dialog_thumb_opt_setting_name_3', STR_BLOCK_CHANNEL);
         Main_textContent('dialog_thumb_opt_setting_name_4', STR_BLOCK_GAME);
         if (AddUser_IsUserSet()) {
-            var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id];
-            if (!blockedObj.blocked) {
-                return;
-            }
-
             var channelId = Screens_BlockChannelGetId(key),
                 gameId = Screens_BlockGameGetId(key),
-                isGameBlocked = Screens_getGameIsBlocked(gameId),
-                isChannelBlocked = Screens_getChannelIsBlocked(channelId);
+                isGameBlocked = Screens_getGameIsBlocked(gameId);
 
-            if (isChannelBlocked) {
-                Main_textContent('dialog_thumb_opt_setting_name_3', STR_UNBLOCK_CHANNEL);
-            }
+            Main_textContent('dialog_thumb_opt_setting_name_3', TwitchBlocks_Label(channelId, Screens_LocalChannelBlocked(channelId)));
 
             if (isGameBlocked) {
                 Main_textContent('dialog_thumb_opt_setting_name_4', STR_UNBLOCK_GAME);
@@ -36080,14 +36496,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Screens_BlockSetDefaultObj();
 
-        if (Screens_getChannelIsBlocked(channelId)) {
-            Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId] = JSON.parse(
-                JSON.stringify(Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId])
-            );
-
-            Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId].date = new Date().getTime();
-
-            delete Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId];
+        var local = Screens_LocalChannelBlocked(channelId);
+        if (TwitchBlocks_Apply(key, channelId, channelName, local)) return;
+        if (local) {
+            Screens_RemoveLocalBlock(channelId);
 
             if (ScreenObj[key].screen === Main_Blocked) {
                 Screens_deleteUpdateRows(key);
@@ -36116,8 +36528,16 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Screens_BlockCheckDeleteChannel(key);
 
             delete Main_values_History_data[AddUser_UsernameArray[0].id].blocked.deleted.channel[channelId];
+            Main_setHistoryItem();
         }
+    }
 
+    function Screens_RemoveLocalBlock(id) {
+        if (!Screens_LocalChannelBlocked(id)) return;
+        Screens_BlockSetDefaultObj();
+        var blocked = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
+        blocked.deleted.channel[id] = {date: Date.now(), data: blocked.channel[id].data};
+        delete blocked.channel[id];
         Main_setHistoryItem();
     }
 
@@ -36374,12 +36794,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             return 1;
         }
 
-        var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id];
-
-        if (!blockedObj.blocked) {
-            return 1;
-        }
-
         var isBLocked = Screens_getGameIsBlocked(gameId) || Screens_getChannelIsBlocked(channelId);
 
         return isBLocked ? 0 : 1;
@@ -36392,6 +36806,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_getChannelIsBlocked(channelId) {
+        return TwitchBlocks_Has(channelId) || Screens_LocalChannelBlocked(channelId);
+    }
+
+    function Screens_LocalChannelBlocked(channelId) {
         var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
 
         return Boolean(channelId && blockedObj && blockedObj.channel && blockedObj.channel[channelId]);
@@ -37915,7 +38333,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             key_pgUp: Main_UserChannels,
             histPosY: 0,
             emptyContent_STR: function () {
-                return STR_HISTORY_EMPTY_CONTENT;
+                return Main_history_EmptyText(this);
             },
             histPosXTemp: [0, 0, 0, 0],
             sorting: [],
@@ -39715,12 +40133,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 },
                 blocked_concatenate: function () {
                     var type = this.isGame ? 'game' : 'channel';
-                    this.data =
-                        AddUser_UserIsSet() &&
-                        Main_values_History_data[AddUser_UsernameArray[0].id].blocked &&
-                        Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type]
-                            ? Object.values(Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type])
-                            : [];
+                    var history = AddUser_UserIsSet() && Main_values_History_data[AddUser_UsernameArray[0].id],
+                        local = (history && history.blocked && history.blocked[type]) || {},
+                        session = TwitchBlocks_Current();
+                    this.data = Object.values(this.isGame ? local : TwitchBlocks_Combined(local));
+                    if (!this.isGame) TwitchBlocks_LoadPictures(session);
+                    if (!this.isGame && session && session.denied) Main_showWarningDialog(STR_TWITCH_BLOCK_AUTH, 6000);
 
                     this.blockedSort();
                     this.dataEnded = true;
@@ -40921,6 +41339,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             values: ['no', 'yes'],
             defaultValue: 1
         },
+        large_prompt_text: {
+            values: ['no', 'yes'],
+            defaultValue: 1
+        },
         app_animations: {
             //Migrated to dialog
             values: ['no', 'yes'],
@@ -41065,6 +41487,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         live_notification_position: {
             //Migrated to dialog
             values: [0, 1, 2, 3, 4, 5],
+            defaultValue: 2
+        },
+        live_notification_duration: {
+            values: [5, 7, 10, 15, 20, 25, 30],
             defaultValue: 2
         },
         repeat_notification: {
@@ -41835,9 +42261,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Settings_SetAutoMinimizeTimeout();
         Settings_HideEtcHelp();
         Main_SetThumb();
+        Settings_SetLargePromptText();
         if (!Settings_Obj_default('app_animations')) Settings_SetAnimations();
         Settings_notification_background();
         Settings_notification_position();
+        Settings_notification_live_duration();
         Settings_notification_repeat();
         Settings_notification_sicetime();
         Play_EndSettingsCounter = Settings_Obj_default('end_dialog_counter');
@@ -42089,10 +42517,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else if (position === 'game_notification') Settings_notification_game();
         else if (position === 'live_notification_background') Settings_notification_background();
         else if (position === 'live_notification_position') Settings_notification_position();
+        else if (position === 'live_notification_duration') Settings_notification_live_duration();
         else if (position === 'repeat_notification') Settings_notification_repeat();
         else if (position === 'since_notification') Settings_notification_sicetime();
         else if (position === 'ping_warn') Settings_SetPingWarning();
         else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
+        else if (position === 'large_prompt_text') Settings_SetLargePromptText();
         else if (position === 'app_animations') Settings_SetAnimations();
         else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
         else if (position === 'av1_codec' || position === 'hevc_codec') Settings_ExtraCodecs(true);
@@ -42111,7 +42541,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else if (position === 'global_font_offset') {
             calculateFontSize();
             AddUser_UpdateSidePanelAfterShow();
-            UserLiveFeed_ResetAddCellsize();
             Sidepannel_Scroll(true);
         } else if (position === 'hide_screen_counter') Settings_ShowCounter();
         else if (position === 'round_images') Settings_UpdateRoundImages();
@@ -42359,6 +42788,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         OSInterface_SetNotificationPosition(Settings_Obj_default('live_notification_position'));
     }
 
+    function Settings_notification_live_duration() {
+        OSInterface_SetNotificationLiveDuration(Settings_Obj_values('live_notification_duration'));
+    }
+
     function Settings_notification_repeat() {
         OSInterface_SetNotificationRepeat(Settings_Obj_values('repeat_notification'));
     }
@@ -42462,6 +42895,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         window.removeEventListener('keydown', Settings_MinimizePreventClickfun, true);
         window.removeEventListener('keyup', Settings_MinimizePreventClickfun, true);
         window.removeEventListener('keypress', Settings_MinimizePreventClickfun, true);
+    }
+
+    function Settings_SetLargePromptText() {
+        document.documentElement.classList.toggle('large-prompt-text', Settings_Obj_default('large_prompt_text') === 1);
     }
 
     function Settings_SetAnimations() {
@@ -43531,6 +43968,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 title: STR_NOTIFICATION_POS,
                 summary: null
             },
+            live_notification_duration: {
+                defaultValue: Settings_value.live_notification_duration.defaultValue,
+                values: Settings_value.live_notification_duration.values,
+                title: STR_NOTIFICATION_LIVE_DURATION,
+                summary: STR_NOTIFICATION_LIVE_DURATION_SUMMARY
+            },
             repeat_notification: {
                 defaultValue: Settings_value.repeat_notification.defaultValue,
                 values: Settings_value.repeat_notification.values,
@@ -43575,6 +44018,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Settings_DialogShowUIOpt(click) {
         Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
+        Settings_value.large_prompt_text.values = [STR_NO, STR_YES];
         Settings_value.app_animations.values = [STR_NO, STR_YES];
         Settings_value.videos_animation.values = [STR_NO, STR_YES];
         Settings_value.hide_screen_counter.values = [STR_NO, STR_YES];
@@ -43612,6 +44056,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 values: Settings_value.videos_animation.values,
                 title: STR_VIDEOS_ANIMATION,
                 summary: STR_VIDEOS_ANIMATION_SUMMARY
+            },
+            large_prompt_text: {
+                defaultValue: Settings_value.large_prompt_text.defaultValue,
+                values: Settings_value.large_prompt_text.values,
+                title: STR_LARGE_PROMPT_TEXT,
+                summary: STR_LARGE_PROMPT_TEXT_SUMMARY
             },
             global_font_offset: {
                 defaultValue: Settings_value.global_font_offset.defaultValue,
@@ -46222,21 +46672,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var UserLiveFeed_PreloadImgs = [];
     var UserLiveFeed_FeedHolderDocId;
-    var UserLiveFeed_AnimationTimeout = 200; //Same value as user_feed_scroll
 
     var UserLiveFeed_FeedPosY = [];
     var UserLiveFeed_itemsCount = [];
     var UserLiveFeed_obj = {};
     var UserLiveFeed_cell = [];
-    var UserLiveFeed_cellVisible = [];
-    var UserLiveFeed_FeedSetPosLast = [];
     var UserLiveFeed_lastRefresh = [];
     var UserLiveFeed_RefreshId = [];
     var UserLiveFeed_DataObj = [];
     var UserLiveFeed_Headers = [];
-
-    var UserLiveFeed_ChangeFocusAnimationFast = false;
-    var UserLiveFeed_ChangeFocusAnimationFinished = [];
 
     var UserLiveFeed_ids = [
         'ulf_thumbdiv_', //0
@@ -46287,12 +46731,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             UserLiveFeed_idObject[i] = {};
             UserLiveFeed_itemsCount[i] = 0;
             UserLiveFeed_cell[i] = [];
-            UserLiveFeed_cellVisible[i] = 7;
 
-            UserLiveFeed_obj[i].AddCell = UserLiveFeed_FeedAddCellVideo;
-            UserLiveFeed_obj[i].before = 3;
             UserLiveFeed_obj[i].IsGame = false;
-            UserLiveFeed_obj[i].AddCellsize = 0;
+            UserLiveFeed_obj[i].windowStart = 0;
+            UserLiveFeed_obj[i].windowEnd = 0;
             UserLiveFeed_obj[i].offset = 0;
             UserLiveFeed_obj[i].loadingMore = false;
             UserLiveFeed_obj[i].dataEnded = false;
@@ -46305,13 +46747,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             UserLiveFeed_obj[i].CheckContentLang = 0;
             UserLiveFeed_obj[i].BannerTime = 0;
 
-            UserLiveFeed_FeedSetPosLast[i] = 0;
             UserLiveFeed_obj[i].offsettopFontsize = 0;
             UserLiveFeed_lastRefresh[i] = 0;
             UserLiveFeed_loadingData[i] = false;
             UserLiveFeed_obj[i].checkPreview = true;
             UserLiveFeed_RefreshId[i] = null;
-            UserLiveFeed_ChangeFocusAnimationFinished[i] = true;
             UserLiveFeed_DataObj[i] = {};
             UserLiveFeed_Headers[i] = Main_base_string_header;
 
@@ -46389,9 +46829,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].show = UserLiveFeedobj_ShowUserGames;
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].hide = UserLiveFeedobj_HideUserGames;
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].div = Main_getElementById('user_games_scroll');
-        UserLiveFeed_cellVisible[UserLiveFeedobj_UserGamesPos] = 10;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].before = 5;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].AddCell = UserLiveFeed_FeedAddCellGame;
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].IsGame = true;
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].checkPreview = false;
         UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].HasMore = true;
@@ -46404,9 +46841,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].show = UserLiveFeedobj_ShowGames;
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].hide = UserLiveFeedobj_HideGames;
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].div = Main_getElementById('games_scroll');
-        UserLiveFeed_cellVisible[UserLiveFeedobj_GamesPos] = 10;
-        UserLiveFeed_obj[UserLiveFeedobj_GamesPos].before = 5;
-        UserLiveFeed_obj[UserLiveFeedobj_GamesPos].AddCell = UserLiveFeed_FeedAddCellGame;
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].IsGame = true;
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].HasMore = true;
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].checkPreview = false;
@@ -46507,78 +46941,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_Some_Screen_Is_Refreshing = false;
         UserLiveFeed_status[pos] = true;
 
-        var len = UserLiveFeed_cell[pos].length;
-        if (len) {
-            //Start checking from left to right
-            var min = Math.max(0, UserLiveFeed_FeedPosY[pos] - UserLiveFeed_obj[pos].before),
-                max = Math.min(len, min + UserLiveFeed_cellVisible[pos]),
-                i,
-                j = 0;
-
-            // if less then UserLiveFeed_cellVisible check right to left
-            if (max - min < UserLiveFeed_cellVisible[pos]) {
-                max = len;
-                min = Math.max(0, max - UserLiveFeed_cellVisible[pos]);
-            }
-
-            for (i = min; i < max; i++) {
-                if (UserLiveFeed_cell[pos][i]) {
-                    UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][i]);
-                    UserLiveFeed_cell[pos][i].style.position = '';
-                    UserLiveFeed_cell[pos][i].style.transition = 'none';
-                }
-            }
-
-            if (!UserLiveFeed_obj[pos].AddCellsize) {
-                var feedtypeNotshow = !Main_isElementShowingWithEle(UserLiveFeed_obj[pos].div);
-                //feedShow = UserLiveFeed_isPreviewShowing();
-
-                // if (!feedShow) {
-                //     Main_AddClassWithEle(UserLiveFeed_FeedHolderDocId, 'opacity_zero');
-                //     UserLiveFeed_Show();
-                // }
-                if (feedtypeNotshow) {
-                    Main_AddClassWithEle(UserLiveFeed_obj[pos].div, 'opacity_zero');
-                    Main_RemoveClassWithEle(UserLiveFeed_obj[pos].div, 'hide');
-                }
-
-                //Show screen offseted to calculated Screens_setOffset as display none doesn't allow calculation
-                // if (!Main_isScene2DocVisible()) {
-                //     Main_AddClassWithEle(Main_Scene2Doc, 'opacity_zero');
-                //     Main_showScene2Doc();
-
-                //     UserLiveFeed_obj[pos].AddCellsize =
-                //         UserLiveFeed_cell[pos][UserLiveFeed_FeedPosY[pos]].offsetWidth / BodyfontSize;
-
-                //     Main_hideScene2Doc();
-                //     Main_RemoveClassWithEle(Main_Scene2Doc, 'opacity_zero');
-                // } else {
-
-                UserLiveFeed_obj[pos].AddCellsize = UserLiveFeed_cell[pos][UserLiveFeed_FeedPosY[pos]].offsetWidth / BodyfontSize;
-                //}
-
-                // if (!feedShow) {
-                //     UserLiveFeed_HideAfter();
-                //     Main_RemoveClassWithEle(UserLiveFeed_FeedHolderDocId, 'opacity_zero');
-                // }
-                if (feedtypeNotshow) {
-                    Main_AddClassWithEle(UserLiveFeed_obj[pos].div, 'hide');
-                    Main_RemoveClassWithEle(UserLiveFeed_obj[pos].div, 'opacity_zero');
-                }
-            }
-
-            for (i = min; i < max; i++, j++) {
-                if (UserLiveFeed_cell[pos][i]) {
-                    UserLiveFeed_cell[pos][i].style.transform = 'translateX(' + j * UserLiveFeed_obj[pos].AddCellsize + 'em)';
-                }
-            }
-        }
-
         //Async tasks the show may come after the hide, so re check the hide here
         if (pos !== UserLiveFeed_FeedPosX) UserLiveFeed_obj[pos].div.classList.add('hide');
         else UserLiveFeedobj_SetLastRefresh(pos);
 
-        UserLiveFeed_FeedAddFocus(true, pos, 1);
+        UserLiveFeed_FeedAddFocus(true, pos);
         UserLiveFeed_SetRefresh(pos);
         UserLiveFeed_Showloading(false);
 
@@ -46714,38 +47081,34 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    function UserLiveFeed_FeedSetPos(skipAnimation, pos, position) {
-        if (UserLiveFeed_FeedSetPosLast[pos] === position) return;
+    // Move only the row. Keep one offscreen card on either side for continuous D-pad scrolling.
+    function UserLiveFeed_PositionRow(pos, total, skipAnimation) {
+        var row = UserLiveFeed_obj[pos],
+            cells = UserLiveFeed_cell[pos],
+            selected = UserLiveFeed_FeedPosY[pos],
+            visible = row.IsGame ? 8 : 5,
+            first = Math.max(0, Math.min(selected - Math.floor(visible / 2), total - visible)),
+            start = Math.max(0, first - 1),
+            end = Math.min(total, first + visible + 1),
+            next = null,
+            i;
 
-        if (
-            !skipAnimation &&
-            UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-            Screens_SettingDoAnimations &&
-            !UserLiveFeed_ChangeFocusAnimationFast
-        ) {
-            UserLiveFeed_ChangeFocusAnimationFinished[pos] = false;
-            UserLiveFeed_ChangeFocusAnimationFast = pos === UserLiveFeed_FeedPosX;
-
-            UserLiveFeed_obj[pos].div.style.transition = '';
-
-            Main_setTimeout(function () {
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] = true;
-            }, UserLiveFeed_AnimationTimeout);
-        } else {
-            UserLiveFeed_obj[pos].div.style.transition = 'none';
+        for (i = row.windowStart; i < row.windowEnd; i++) {
+            if (i < start || i >= end) Main_RemoveElement(cells[i]);
         }
-
-        UserLiveFeed_obj[pos].div.style.transform = 'translateX(' + position + 'em)';
-        UserLiveFeed_FeedSetPosLast[pos] = position;
-    }
-
-    function UserLiveFeed_ResetAddCellsize() {
-        var i = 0,
-            len = UserLiveFeedobj_MAX + 1;
-
-        for (i; i < len; i++) {
-            UserLiveFeed_obj[i].AddCellsize = 0;
+        for (i = end - 1; i >= start; i--) {
+            var cell = cells[i];
+            if (!cell) continue;
+            if (cell.parentNode !== row.div) {
+                cell.style.left = 'calc(var(--feed-step) * ' + i + ')';
+                row.div.insertBefore(cell, next);
+            }
+            next = cell;
         }
+        row.windowStart = start;
+        row.windowEnd = end;
+        row.div.style.transition = skipAnimation || !Screens_SettingDoAnimations ? 'none' : '';
+        row.div.style.transform = 'translateX(calc(var(--feed-step) * ' + -first + '))';
     }
 
     function UserLiveFeed_GetObj(pos) {
@@ -46783,7 +47146,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    function UserLiveFeed_FeedAddFocus(skipAnimation, pos, Adder) {
+    function UserLiveFeed_FeedAddFocus(skipAnimation, pos) {
         var total = UserLiveFeed_GetSize(pos),
             ObjNotNull = UserLiveFeed_ObjNotNull(pos),
             isBanner;
@@ -46798,7 +47161,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             return;
         }
 
-        var isGame = UserLiveFeed_obj[UserLiveFeed_FeedPosX].IsGame;
+        UserLiveFeed_PositionRow(pos, total, skipAnimation);
+        var isGame = UserLiveFeed_obj[pos].IsGame;
 
         if (!Play_EndFocus) {
             var id = pos + '_' + UserLiveFeed_FeedPosY[pos],
@@ -46818,37 +47182,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 UserLiveFeed_UpdateSince(pos);
                 UserLiveFeed_refreshThumb(pos);
                 UserLiveFeed_updateThumbInfo(pos);
-            }
-        }
-
-        if (!UserLiveFeed_obj[pos].AddCellsize) {
-            UserLiveFeed_obj[pos].AddCellsize =
-                Main_getElementById(UserLiveFeed_ids[3] + pos + '_' + UserLiveFeed_FeedPosY[pos]).offsetWidth / BodyfontSize;
-        }
-
-        if (isGame) {
-            if (UserLiveFeed_FeedPosY[pos] < 5 || total < 9) {
-                UserLiveFeed_FeedSetPos(Adder < 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 4 : true, pos, 0);
-            } else if (UserLiveFeed_FeedPosY[pos] < total - 4 || total < UserLiveFeed_cellVisible[pos]) {
-                UserLiveFeed_FeedSetPos(
-                    Adder > 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 5 : true && total - UserLiveFeed_FeedPosY[pos] !== 5,
-                    pos,
-                    -1 * UserLiveFeed_obj[pos].AddCellsize
-                );
-            } else {
-                UserLiveFeed_FeedSetPos(skipAnimation, pos, -2 * UserLiveFeed_obj[pos].AddCellsize);
-            }
-        } else {
-            if (UserLiveFeed_FeedPosY[pos] < 3 || total < 6) {
-                UserLiveFeed_FeedSetPos(Adder < 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 2 : true, pos, 0);
-            } else if (UserLiveFeed_FeedPosY[pos] < total - 3 || total < UserLiveFeed_cellVisible[pos]) {
-                UserLiveFeed_FeedSetPos(
-                    Adder > 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 3 : true && total - UserLiveFeed_FeedPosY[pos] !== 4,
-                    pos,
-                    -1 * UserLiveFeed_obj[pos].AddCellsize
-                );
-            } else {
-                UserLiveFeed_FeedSetPos(skipAnimation, pos, -2 * UserLiveFeed_obj[pos].AddCellsize);
             }
         }
 
@@ -47119,212 +47452,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    function UserLiveFeed_FeedAddCellAnimated(pos, x, x_plus, x_plus_offset, for_in, for_out, for_offset, eleRemovePos, right) {
-        UserLiveFeed_ChangeFocusAnimationFinished[pos] = false;
-        UserLiveFeed_ChangeFocusAnimationFast = true;
-
-        if (right) UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][x + x_plus]);
-        else UserLiveFeed_obj[pos].div.insertBefore(UserLiveFeed_cell[pos][x + x_plus], UserLiveFeed_obj[pos].div.childNodes[0]);
-
-        UserLiveFeed_cell[pos][x + x_plus].style.transform = 'translateX(' + x_plus_offset * UserLiveFeed_obj[pos].AddCellsize + 'em)';
-
-        Main_ready(function () {
-            //First calculate the changes then set it
-            var array = [],
-                i = for_in,
-                mpos;
-
-            for (i; i < for_out; i++) {
-                mpos = x + i;
-
-                if (UserLiveFeed_cell[pos][mpos]) {
-                    if (UserLiveFeed_cell[pos][mpos]) {
-                        UserLiveFeed_cell[pos][mpos].style.transition = '';
-
-                        array.push({
-                            transform: 'translateX(' + UserLiveFeed_obj[pos].AddCellsize * (for_offset + i) + 'em)',
-                            pos: mpos
-                        });
-                    }
-                }
-            }
-
-            var len = array.length;
-            i = 0;
-
-            for (i; i < len; i++) {
-                UserLiveFeed_cell[pos][array[i].pos].style.transform = array[i].transform;
-            }
-
-            Main_setTimeout(function () {
-                Main_RemoveElement(UserLiveFeed_cell[pos][x + eleRemovePos]);
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] = true;
-            }, Screens_ScrollAnimationTimeout);
-        });
-    }
-
-    function UserLiveFeed_FeedAddCellNotAnimated(pos, x, x_plus, for_in, for_out, for_offset, eleRemovePos, right) {
-        if (right) UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][x + x_plus]);
-        else UserLiveFeed_obj[pos].div.insertBefore(UserLiveFeed_cell[pos][x + x_plus], UserLiveFeed_obj[pos].div.childNodes[0]);
-
-        for (var i = for_in; i < for_out; i++) {
-            if (UserLiveFeed_cell[pos][x + i]) {
-                UserLiveFeed_cell[pos][x + i].style.transition = 'none';
-                UserLiveFeed_cell[pos][x + i].style.transform = 'translateX(' + UserLiveFeed_obj[pos].AddCellsize * (for_offset + i) + 'em)';
-            }
-        }
-
-        Main_RemoveElement(UserLiveFeed_cell[pos][x + eleRemovePos]);
-    }
-
-    function UserLiveFeed_FeedAddCellVideo(Adder, pos, x) {
-        if (Adder > 0) {
-            // right
-            if (x > 3 && UserLiveFeed_cell[pos][x + 3]) {
-                if (
-                    UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                    pos === UserLiveFeed_FeedPosX &&
-                    Screens_SettingDoAnimations &&
-                    !UserLiveFeed_ChangeFocusAnimationFast
-                ) {
-                    //If with animation
-
-                    UserLiveFeed_FeedAddCellAnimated(
-                        pos,
-                        x,
-                        3, //x_plus
-                        6, //x_plus_offset
-                        -3, //for_in
-                        3, //for_out
-                        3, //for_offset
-                        -4, //eleRemovePos
-                        1 //right?
-                    );
-                } else {
-                    UserLiveFeed_FeedAddCellNotAnimated(
-                        pos,
-                        x,
-                        3, //x_plus
-                        -3, //for_in
-                        4, //for_out
-                        3, //for_offset
-                        -4, //eleRemovePos
-                        1 //right?
-                    );
-                }
-            }
-        } else {
-            // Left
-            if (x > 2 && UserLiveFeed_cell[pos].length > x + 3) {
-                if (
-                    UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                    pos === UserLiveFeed_FeedPosX &&
-                    Screens_SettingDoAnimations &&
-                    !UserLiveFeed_ChangeFocusAnimationFast
-                ) {
-                    //If with animation
-
-                    UserLiveFeed_FeedAddCellAnimated(
-                        pos,
-                        x,
-                        -3, //x_plus
-                        0, //x_plus_offset
-                        -3, //for_in
-                        4, //for_out
-                        3, //for_offset
-                        4, //eleRemovePos
-                        0 //right?
-                    );
-                } else {
-                    UserLiveFeed_FeedAddCellNotAnimated(
-                        pos,
-                        x,
-                        -3, //x_plus
-                        -3, //for_in
-                        5, //for_out
-                        3, //for_offset
-                        4, //eleRemovePos
-                        0 //right?
-                    );
-                }
-            }
-        }
-    }
-
-    function UserLiveFeed_FeedAddCellGame(Adder, pos, x) {
-        if (Adder > 0) {
-            // right
-            if (x > 5 && UserLiveFeed_cell[pos][x + 4]) {
-                if (
-                    UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                    pos === UserLiveFeed_FeedPosX &&
-                    Screens_SettingDoAnimations &&
-                    !UserLiveFeed_ChangeFocusAnimationFast
-                ) {
-                    //If with animation
-
-                    UserLiveFeed_FeedAddCellAnimated(
-                        pos,
-                        x,
-                        4, //x_plus
-                        9, //x_plus_offset
-                        -5, //for_in
-                        4, //for_out
-                        5, //for_offset
-                        -6, //eleRemovePos
-                        1 //right?
-                    );
-                } else {
-                    UserLiveFeed_FeedAddCellNotAnimated(
-                        pos,
-                        x,
-                        4, //x_plus
-                        -5, //for_in
-                        5, //for_out
-                        5, //for_offset
-                        -6, //eleRemovePos
-                        1 //right?
-                    );
-                }
-            }
-        } else {
-            // Left
-            if (x > 4 && UserLiveFeed_cell[pos].length > x + 4) {
-                if (
-                    UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                    pos === UserLiveFeed_FeedPosX &&
-                    Screens_SettingDoAnimations &&
-                    !UserLiveFeed_ChangeFocusAnimationFast
-                ) {
-                    //If with animation
-
-                    UserLiveFeed_FeedAddCellAnimated(
-                        pos,
-                        x,
-                        -5, //x_plus
-                        0, //x_plus_offset
-                        -5, //for_in
-                        5, //for_out
-                        5, //for_offset
-                        5, //eleRemovePos
-                        0 //right?
-                    );
-                } else {
-                    UserLiveFeed_FeedAddCellNotAnimated(
-                        pos,
-                        x,
-                        -5, //x_plus
-                        -5, //for_in
-                        6, //for_out
-                        5, //for_offset
-                        5, //eleRemovePos
-                        0 //right?
-                    );
-                }
-            }
-        }
-    }
-
     function UserLiveFeed_FeedRemoveFocus(pos) {
         UserLiveFeed_CheckIfIsLiveSTop();
 
@@ -47363,7 +47490,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function UserLiveFeed_KeyRightLeft(Adder) {
         UserLiveFeed_ResetFeedId();
 
-        if (UserLiveFeed_ChangeFocusAnimationFinished[UserLiveFeed_FeedPosX] && !UserLiveFeed_loadingData[UserLiveFeed_FeedPosX]) {
+        if (!UserLiveFeed_loadingData[UserLiveFeed_FeedPosX]) {
             var NextPos = UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] + Adder;
 
             if (NextPos > UserLiveFeed_GetSize(UserLiveFeed_FeedPosX) - 1 || NextPos < 0) {
@@ -47372,9 +47499,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
             UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
             UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] = NextPos;
-            UserLiveFeed_FeedAddFocus(false, UserLiveFeed_FeedPosX, Adder);
-
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].AddCell(Adder, UserLiveFeed_FeedPosX, NextPos);
+            UserLiveFeed_FeedAddFocus(false, UserLiveFeed_FeedPosX);
 
             Main_values.UserLiveFeed_LastPositionId[UserLiveFeed_FeedPosX] =
                 UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]][14];
@@ -47384,79 +47509,77 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function UserLiveFeed_KeyUpDown(Adder) {
         UserLiveFeed_ResetFeedId();
 
-        if (UserLiveFeed_ChangeFocusAnimationFinished[UserLiveFeed_FeedPosX]) {
-            var NextPos = UserLiveFeed_FeedPosX + Adder,
-                userSet = AddUser_UserIsSet();
+        var NextPos = UserLiveFeed_FeedPosX + Adder,
+            userSet = AddUser_UserIsSet();
 
-            if (NextPos > (userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user)) {
-                NextPos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
-                if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-            } else if (NextPos < (UserLiveFeedobj_CurrentAGameEnable ? 0 : 1)) {
-                NextPos = userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user;
-                if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-            }
+        if (NextPos > (userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user)) {
+            NextPos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
+            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
+        } else if (NextPos < (UserLiveFeedobj_CurrentAGameEnable ? 0 : 1)) {
+            NextPos = userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user;
+            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
+        }
 
-            //If current game is empty, skip current game screen
-            if (NextPos === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3] && Play_data.data[3] === '') {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
-            //If in user games skip one as next is user a game
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && Adder === 1) {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
-            //If in user vod and user a game is not enable skip one as next is user a game
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && !UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
-            //If in user a game and user a game is enable skip one as next is user games
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos && UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
-            //If in a game skip one as next is featured
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos && Adder === 1) {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
+        //If current game is empty, skip current game screen
+        if (NextPos === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3] && Play_data.data[3] === '') {
             UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
             UserLiveFeed_FeedPosX = NextPos;
-
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && UserLiveFeedobj_CurrentUserAGameEnable) {
-                UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-                return;
-            } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) {
-                UserLiveFeed_FeedPosX = UserLiveFeedobj_AGamesPos;
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-                return;
-            } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && (!userSet || !AddUser_UsernameArray[0].access_token)) {
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = NextPos;
-                UserLiveFeed_KeyUpDown(Adder);
-                return;
-            }
-
-            Main_AddClass('icon_feed_back', 'opacity_zero');
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
         }
+
+        //If in user games skip one as next is user a game
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && Adder === 1) {
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+            UserLiveFeed_FeedPosX = NextPos;
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
+        }
+
+        //If in user vod and user a game is not enable skip one as next is user a game
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && !UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+            UserLiveFeed_FeedPosX = NextPos;
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
+        }
+
+        //If in user a game and user a game is enable skip one as next is user games
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos && UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+            UserLiveFeed_FeedPosX = NextPos;
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
+        }
+
+        //If in a game skip one as next is featured
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos && Adder === 1) {
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+            UserLiveFeed_FeedPosX = NextPos;
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
+        }
+
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && UserLiveFeedobj_CurrentUserAGameEnable) {
+            UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+            return;
+        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) {
+            UserLiveFeed_FeedPosX = UserLiveFeedobj_AGamesPos;
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+            return;
+        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && (!userSet || !AddUser_UsernameArray[0].access_token)) {
+            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+            UserLiveFeed_FeedPosX = NextPos;
+            UserLiveFeed_KeyUpDown(Adder);
+            return;
+        }
+
+        Main_AddClass('icon_feed_back', 'opacity_zero');
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
 
         GDriveBackup();
     }
@@ -47709,7 +47832,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_emptyWithEle(UserLiveFeed_obj[pos].div);
         UserLiveFeed_status[pos] = false;
         UserLiveFeed_FeedPosY[pos] = 0;
-        UserLiveFeed_FeedSetPosLast[pos] = 0;
+        UserLiveFeed_obj[pos].windowStart = 0;
+        UserLiveFeed_obj[pos].windowEnd = 0;
+        UserLiveFeed_obj[pos].div.style.transition = 'none';
         UserLiveFeed_obj[pos].offset = 0;
         UserLiveFeed_obj[pos].loadingMore = false;
         UserLiveFeed_obj[pos].cursor = null;
@@ -47792,10 +47917,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_Empty(pos) {
-        UserLiveFeedobj_HolderDiv(
-            pos,
-            pos === UserLiveFeedobj_UserVodHistoryPos || pos === UserLiveFeedobj_UserHistoryPos ? STR_HISTORY_EMPTY_CONTENT : STR_REFRESH_PROBLEM
-        );
+        var text = STR_REFRESH_PROBLEM;
+        if (pos === UserLiveFeedobj_UserVodHistoryPos) text = Main_history_EmptyText(ScreenObj[Main_HistoryVod]);
+        else if (pos === UserLiveFeedobj_UserHistoryPos) text = Main_history_EmptyText(ScreenObj[Main_HistoryLive]);
+        UserLiveFeedobj_HolderDiv(pos, text);
     }
 
     function UserLiveFeedobj_HolderDiv(pos, text) {
@@ -47827,7 +47952,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             !UserLiveFeed_ObjNotNull(pos) ||
             new Date().getTime() > UserLiveFeed_lastRefresh[pos] + Settings_GetAutoRefreshTimeout() ||
             UserLiveFeed_obj[pos].offsettopFontsize !== Settings_Obj_default('global_font_offset') ||
-            !UserLiveFeed_obj[pos].AddCellsize ||
             (UserLiveFeed_obj[pos].CheckContentLang && !Main_A_equals_B(UserLiveFeed_obj[pos].ContentLang, Main_ContentLang)) ||
             (UserLiveFeed_obj[pos].CheckSort && !Main_A_equals_B(UserLiveFeed_obj[pos].sorting, Settings_value.live_feed_sort.defaultValue)) ||
             UserLiveFeed_obj[pos].enable_mature !== Settings_value.enable_mature.defaultValue ||

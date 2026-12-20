@@ -31,21 +31,16 @@ var UserLiveFeed_PreventHide = false;
 
 var UserLiveFeed_PreloadImgs = [];
 var UserLiveFeed_FeedHolderDocId;
-var UserLiveFeed_AnimationTimeout = 200; //Same value as user_feed_scroll
 
 var UserLiveFeed_FeedPosY = [];
 var UserLiveFeed_itemsCount = [];
 var UserLiveFeed_obj = {};
 var UserLiveFeed_cell = [];
-var UserLiveFeed_cellVisible = [];
-var UserLiveFeed_FeedSetPosLast = [];
 var UserLiveFeed_lastRefresh = [];
 var UserLiveFeed_RefreshId = [];
 var UserLiveFeed_DataObj = [];
 var UserLiveFeed_Headers = [];
 
-var UserLiveFeed_ChangeFocusAnimationFast = false;
-var UserLiveFeed_ChangeFocusAnimationFinished = [];
 
 var UserLiveFeed_ids = [
     'ulf_thumbdiv_', //0
@@ -96,12 +91,10 @@ function UserLiveFeed_Prepare() {
         UserLiveFeed_idObject[i] = {};
         UserLiveFeed_itemsCount[i] = 0;
         UserLiveFeed_cell[i] = [];
-        UserLiveFeed_cellVisible[i] = 7;
 
-        UserLiveFeed_obj[i].AddCell = UserLiveFeed_FeedAddCellVideo;
-        UserLiveFeed_obj[i].before = 3;
         UserLiveFeed_obj[i].IsGame = false;
-        UserLiveFeed_obj[i].AddCellsize = 0;
+        UserLiveFeed_obj[i].windowStart = 0;
+        UserLiveFeed_obj[i].windowEnd = 0;
         UserLiveFeed_obj[i].offset = 0;
         UserLiveFeed_obj[i].loadingMore = false;
         UserLiveFeed_obj[i].dataEnded = false;
@@ -114,13 +107,11 @@ function UserLiveFeed_Prepare() {
         UserLiveFeed_obj[i].CheckContentLang = 0;
         UserLiveFeed_obj[i].BannerTime = 0;
 
-        UserLiveFeed_FeedSetPosLast[i] = 0;
         UserLiveFeed_obj[i].offsettopFontsize = 0;
         UserLiveFeed_lastRefresh[i] = 0;
         UserLiveFeed_loadingData[i] = false;
         UserLiveFeed_obj[i].checkPreview = true;
         UserLiveFeed_RefreshId[i] = null;
-        UserLiveFeed_ChangeFocusAnimationFinished[i] = true;
         UserLiveFeed_DataObj[i] = {};
         UserLiveFeed_Headers[i] = Main_base_string_header;
 
@@ -198,9 +189,6 @@ function UserLiveFeed_Prepare() {
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].show = UserLiveFeedobj_ShowUserGames;
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].hide = UserLiveFeedobj_HideUserGames;
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].div = Main_getElementById('user_games_scroll');
-    UserLiveFeed_cellVisible[UserLiveFeedobj_UserGamesPos] = 10;
-    UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].before = 5;
-    UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].AddCell = UserLiveFeed_FeedAddCellGame;
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].IsGame = true;
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].checkPreview = false;
     UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].HasMore = true;
@@ -213,9 +201,6 @@ function UserLiveFeed_Prepare() {
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].show = UserLiveFeedobj_ShowGames;
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].hide = UserLiveFeedobj_HideGames;
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].div = Main_getElementById('games_scroll');
-    UserLiveFeed_cellVisible[UserLiveFeedobj_GamesPos] = 10;
-    UserLiveFeed_obj[UserLiveFeedobj_GamesPos].before = 5;
-    UserLiveFeed_obj[UserLiveFeedobj_GamesPos].AddCell = UserLiveFeed_FeedAddCellGame;
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].IsGame = true;
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].HasMore = true;
     UserLiveFeed_obj[UserLiveFeedobj_GamesPos].checkPreview = false;
@@ -316,78 +301,11 @@ function UserLiveFeed_loadDataSuccessFinish(pos) {
     Screens_Some_Screen_Is_Refreshing = false;
     UserLiveFeed_status[pos] = true;
 
-    var len = UserLiveFeed_cell[pos].length;
-    if (len) {
-        //Start checking from left to right
-        var min = Math.max(0, UserLiveFeed_FeedPosY[pos] - UserLiveFeed_obj[pos].before),
-            max = Math.min(len, min + UserLiveFeed_cellVisible[pos]),
-            i,
-            j = 0;
-
-        // if less then UserLiveFeed_cellVisible check right to left
-        if (max - min < UserLiveFeed_cellVisible[pos]) {
-            max = len;
-            min = Math.max(0, max - UserLiveFeed_cellVisible[pos]);
-        }
-
-        for (i = min; i < max; i++) {
-            if (UserLiveFeed_cell[pos][i]) {
-                UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][i]);
-                UserLiveFeed_cell[pos][i].style.position = '';
-                UserLiveFeed_cell[pos][i].style.transition = 'none';
-            }
-        }
-
-        if (!UserLiveFeed_obj[pos].AddCellsize) {
-            var feedtypeNotshow = !Main_isElementShowingWithEle(UserLiveFeed_obj[pos].div);
-            //feedShow = UserLiveFeed_isPreviewShowing();
-
-            // if (!feedShow) {
-            //     Main_AddClassWithEle(UserLiveFeed_FeedHolderDocId, 'opacity_zero');
-            //     UserLiveFeed_Show();
-            // }
-            if (feedtypeNotshow) {
-                Main_AddClassWithEle(UserLiveFeed_obj[pos].div, 'opacity_zero');
-                Main_RemoveClassWithEle(UserLiveFeed_obj[pos].div, 'hide');
-            }
-
-            //Show screen offseted to calculated Screens_setOffset as display none doesn't allow calculation
-            // if (!Main_isScene2DocVisible()) {
-            //     Main_AddClassWithEle(Main_Scene2Doc, 'opacity_zero');
-            //     Main_showScene2Doc();
-
-            //     UserLiveFeed_obj[pos].AddCellsize =
-            //         UserLiveFeed_cell[pos][UserLiveFeed_FeedPosY[pos]].offsetWidth / BodyfontSize;
-
-            //     Main_hideScene2Doc();
-            //     Main_RemoveClassWithEle(Main_Scene2Doc, 'opacity_zero');
-            // } else {
-
-            UserLiveFeed_obj[pos].AddCellsize = UserLiveFeed_cell[pos][UserLiveFeed_FeedPosY[pos]].offsetWidth / BodyfontSize;
-            //}
-
-            // if (!feedShow) {
-            //     UserLiveFeed_HideAfter();
-            //     Main_RemoveClassWithEle(UserLiveFeed_FeedHolderDocId, 'opacity_zero');
-            // }
-            if (feedtypeNotshow) {
-                Main_AddClassWithEle(UserLiveFeed_obj[pos].div, 'hide');
-                Main_RemoveClassWithEle(UserLiveFeed_obj[pos].div, 'opacity_zero');
-            }
-        }
-
-        for (i = min; i < max; i++, j++) {
-            if (UserLiveFeed_cell[pos][i]) {
-                UserLiveFeed_cell[pos][i].style.transform = 'translateX(' + j * UserLiveFeed_obj[pos].AddCellsize + 'em)';
-            }
-        }
-    }
-
     //Async tasks the show may come after the hide, so re check the hide here
     if (pos !== UserLiveFeed_FeedPosX) UserLiveFeed_obj[pos].div.classList.add('hide');
     else UserLiveFeedobj_SetLastRefresh(pos);
 
-    UserLiveFeed_FeedAddFocus(true, pos, 1);
+    UserLiveFeed_FeedAddFocus(true, pos);
     UserLiveFeed_SetRefresh(pos);
     UserLiveFeed_Showloading(false);
 
@@ -519,33 +437,34 @@ function UserLiveFeed_FeedRefresh() {
     }
 }
 
-function UserLiveFeed_FeedSetPos(skipAnimation, pos, position) {
-    if (UserLiveFeed_FeedSetPosLast[pos] === position) return;
+// Move only the row. Keep one offscreen card on either side for continuous D-pad scrolling.
+function UserLiveFeed_PositionRow(pos, total, skipAnimation) {
+    var row = UserLiveFeed_obj[pos],
+        cells = UserLiveFeed_cell[pos],
+        selected = UserLiveFeed_FeedPosY[pos],
+        visible = row.IsGame ? 8 : 5,
+        first = Math.max(0, Math.min(selected - Math.floor(visible / 2), total - visible)),
+        start = Math.max(0, first - 1),
+        end = Math.min(total, first + visible + 1),
+        next = null,
+        i;
 
-    if (!skipAnimation && UserLiveFeed_ChangeFocusAnimationFinished[pos] && Screens_SettingDoAnimations && !UserLiveFeed_ChangeFocusAnimationFast) {
-        UserLiveFeed_ChangeFocusAnimationFinished[pos] = false;
-        UserLiveFeed_ChangeFocusAnimationFast = pos === UserLiveFeed_FeedPosX;
-
-        UserLiveFeed_obj[pos].div.style.transition = '';
-
-        Main_setTimeout(function () {
-            UserLiveFeed_ChangeFocusAnimationFinished[pos] = true;
-        }, UserLiveFeed_AnimationTimeout);
-    } else {
-        UserLiveFeed_obj[pos].div.style.transition = 'none';
+    for (i = row.windowStart; i < row.windowEnd; i++) {
+        if (i < start || i >= end) Main_RemoveElement(cells[i]);
     }
-
-    UserLiveFeed_obj[pos].div.style.transform = 'translateX(' + position + 'em)';
-    UserLiveFeed_FeedSetPosLast[pos] = position;
-}
-
-function UserLiveFeed_ResetAddCellsize() {
-    var i = 0,
-        len = UserLiveFeedobj_MAX + 1;
-
-    for (i; i < len; i++) {
-        UserLiveFeed_obj[i].AddCellsize = 0;
+    for (i = end - 1; i >= start; i--) {
+        var cell = cells[i];
+        if (!cell) continue;
+        if (cell.parentNode !== row.div) {
+            cell.style.left = 'calc(var(--feed-step) * ' + i + ')';
+            row.div.insertBefore(cell, next);
+        }
+        next = cell;
     }
+    row.windowStart = start;
+    row.windowEnd = end;
+    row.div.style.transition = skipAnimation || !Screens_SettingDoAnimations ? 'none' : '';
+    row.div.style.transform = 'translateX(calc(var(--feed-step) * ' + -first + '))';
 }
 
 function UserLiveFeed_GetObj(pos) {
@@ -583,7 +502,7 @@ function UserLiveFeed_OpenBanner() {
     }
 }
 
-function UserLiveFeed_FeedAddFocus(skipAnimation, pos, Adder) {
+function UserLiveFeed_FeedAddFocus(skipAnimation, pos) {
     var total = UserLiveFeed_GetSize(pos),
         ObjNotNull = UserLiveFeed_ObjNotNull(pos),
         isBanner;
@@ -598,7 +517,8 @@ function UserLiveFeed_FeedAddFocus(skipAnimation, pos, Adder) {
         return;
     }
 
-    var isGame = UserLiveFeed_obj[UserLiveFeed_FeedPosX].IsGame;
+    UserLiveFeed_PositionRow(pos, total, skipAnimation);
+    var isGame = UserLiveFeed_obj[pos].IsGame;
 
     if (!Play_EndFocus) {
         var id = pos + '_' + UserLiveFeed_FeedPosY[pos],
@@ -618,37 +538,6 @@ function UserLiveFeed_FeedAddFocus(skipAnimation, pos, Adder) {
             UserLiveFeed_UpdateSince(pos);
             UserLiveFeed_refreshThumb(pos);
             UserLiveFeed_updateThumbInfo(pos);
-        }
-    }
-
-    if (!UserLiveFeed_obj[pos].AddCellsize) {
-        UserLiveFeed_obj[pos].AddCellsize =
-            Main_getElementById(UserLiveFeed_ids[3] + pos + '_' + UserLiveFeed_FeedPosY[pos]).offsetWidth / BodyfontSize;
-    }
-
-    if (isGame) {
-        if (UserLiveFeed_FeedPosY[pos] < 5 || total < 9) {
-            UserLiveFeed_FeedSetPos(Adder < 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 4 : true, pos, 0);
-        } else if (UserLiveFeed_FeedPosY[pos] < total - 4 || total < UserLiveFeed_cellVisible[pos]) {
-            UserLiveFeed_FeedSetPos(
-                Adder > 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 5 : true && total - UserLiveFeed_FeedPosY[pos] !== 5,
-                pos,
-                -1 * UserLiveFeed_obj[pos].AddCellsize
-            );
-        } else {
-            UserLiveFeed_FeedSetPos(skipAnimation, pos, -2 * UserLiveFeed_obj[pos].AddCellsize);
-        }
-    } else {
-        if (UserLiveFeed_FeedPosY[pos] < 3 || total < 6) {
-            UserLiveFeed_FeedSetPos(Adder < 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 2 : true, pos, 0);
-        } else if (UserLiveFeed_FeedPosY[pos] < total - 3 || total < UserLiveFeed_cellVisible[pos]) {
-            UserLiveFeed_FeedSetPos(
-                Adder > 0 ? skipAnimation || UserLiveFeed_FeedPosY[pos] !== 3 : true && total - UserLiveFeed_FeedPosY[pos] !== 4,
-                pos,
-                -1 * UserLiveFeed_obj[pos].AddCellsize
-            );
-        } else {
-            UserLiveFeed_FeedSetPos(skipAnimation, pos, -2 * UserLiveFeed_obj[pos].AddCellsize);
         }
     }
 
@@ -909,212 +798,6 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
     }
 }
 
-function UserLiveFeed_FeedAddCellAnimated(pos, x, x_plus, x_plus_offset, for_in, for_out, for_offset, eleRemovePos, right) {
-    UserLiveFeed_ChangeFocusAnimationFinished[pos] = false;
-    UserLiveFeed_ChangeFocusAnimationFast = true;
-
-    if (right) UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][x + x_plus]);
-    else UserLiveFeed_obj[pos].div.insertBefore(UserLiveFeed_cell[pos][x + x_plus], UserLiveFeed_obj[pos].div.childNodes[0]);
-
-    UserLiveFeed_cell[pos][x + x_plus].style.transform = 'translateX(' + x_plus_offset * UserLiveFeed_obj[pos].AddCellsize + 'em)';
-
-    Main_ready(function () {
-        //First calculate the changes then set it
-        var array = [],
-            i = for_in,
-            mpos;
-
-        for (i; i < for_out; i++) {
-            mpos = x + i;
-
-            if (UserLiveFeed_cell[pos][mpos]) {
-                if (UserLiveFeed_cell[pos][mpos]) {
-                    UserLiveFeed_cell[pos][mpos].style.transition = '';
-
-                    array.push({
-                        transform: 'translateX(' + UserLiveFeed_obj[pos].AddCellsize * (for_offset + i) + 'em)',
-                        pos: mpos
-                    });
-                }
-            }
-        }
-
-        var len = array.length;
-        i = 0;
-
-        for (i; i < len; i++) {
-            UserLiveFeed_cell[pos][array[i].pos].style.transform = array[i].transform;
-        }
-
-        Main_setTimeout(function () {
-            Main_RemoveElement(UserLiveFeed_cell[pos][x + eleRemovePos]);
-            UserLiveFeed_ChangeFocusAnimationFinished[pos] = true;
-        }, Screens_ScrollAnimationTimeout);
-    });
-}
-
-function UserLiveFeed_FeedAddCellNotAnimated(pos, x, x_plus, for_in, for_out, for_offset, eleRemovePos, right) {
-    if (right) UserLiveFeed_obj[pos].div.appendChild(UserLiveFeed_cell[pos][x + x_plus]);
-    else UserLiveFeed_obj[pos].div.insertBefore(UserLiveFeed_cell[pos][x + x_plus], UserLiveFeed_obj[pos].div.childNodes[0]);
-
-    for (var i = for_in; i < for_out; i++) {
-        if (UserLiveFeed_cell[pos][x + i]) {
-            UserLiveFeed_cell[pos][x + i].style.transition = 'none';
-            UserLiveFeed_cell[pos][x + i].style.transform = 'translateX(' + UserLiveFeed_obj[pos].AddCellsize * (for_offset + i) + 'em)';
-        }
-    }
-
-    Main_RemoveElement(UserLiveFeed_cell[pos][x + eleRemovePos]);
-}
-
-function UserLiveFeed_FeedAddCellVideo(Adder, pos, x) {
-    if (Adder > 0) {
-        // right
-        if (x > 3 && UserLiveFeed_cell[pos][x + 3]) {
-            if (
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                pos === UserLiveFeed_FeedPosX &&
-                Screens_SettingDoAnimations &&
-                !UserLiveFeed_ChangeFocusAnimationFast
-            ) {
-                //If with animation
-
-                UserLiveFeed_FeedAddCellAnimated(
-                    pos,
-                    x,
-                    3, //x_plus
-                    6, //x_plus_offset
-                    -3, //for_in
-                    3, //for_out
-                    3, //for_offset
-                    -4, //eleRemovePos
-                    1 //right?
-                );
-            } else {
-                UserLiveFeed_FeedAddCellNotAnimated(
-                    pos,
-                    x,
-                    3, //x_plus
-                    -3, //for_in
-                    4, //for_out
-                    3, //for_offset
-                    -4, //eleRemovePos
-                    1 //right?
-                );
-            }
-        }
-    } else {
-        // Left
-        if (x > 2 && UserLiveFeed_cell[pos].length > x + 3) {
-            if (
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                pos === UserLiveFeed_FeedPosX &&
-                Screens_SettingDoAnimations &&
-                !UserLiveFeed_ChangeFocusAnimationFast
-            ) {
-                //If with animation
-
-                UserLiveFeed_FeedAddCellAnimated(
-                    pos,
-                    x,
-                    -3, //x_plus
-                    0, //x_plus_offset
-                    -3, //for_in
-                    4, //for_out
-                    3, //for_offset
-                    4, //eleRemovePos
-                    0 //right?
-                );
-            } else {
-                UserLiveFeed_FeedAddCellNotAnimated(
-                    pos,
-                    x,
-                    -3, //x_plus
-                    -3, //for_in
-                    5, //for_out
-                    3, //for_offset
-                    4, //eleRemovePos
-                    0 //right?
-                );
-            }
-        }
-    }
-}
-
-function UserLiveFeed_FeedAddCellGame(Adder, pos, x) {
-    if (Adder > 0) {
-        // right
-        if (x > 5 && UserLiveFeed_cell[pos][x + 4]) {
-            if (
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                pos === UserLiveFeed_FeedPosX &&
-                Screens_SettingDoAnimations &&
-                !UserLiveFeed_ChangeFocusAnimationFast
-            ) {
-                //If with animation
-
-                UserLiveFeed_FeedAddCellAnimated(
-                    pos,
-                    x,
-                    4, //x_plus
-                    9, //x_plus_offset
-                    -5, //for_in
-                    4, //for_out
-                    5, //for_offset
-                    -6, //eleRemovePos
-                    1 //right?
-                );
-            } else {
-                UserLiveFeed_FeedAddCellNotAnimated(
-                    pos,
-                    x,
-                    4, //x_plus
-                    -5, //for_in
-                    5, //for_out
-                    5, //for_offset
-                    -6, //eleRemovePos
-                    1 //right?
-                );
-            }
-        }
-    } else {
-        // Left
-        if (x > 4 && UserLiveFeed_cell[pos].length > x + 4) {
-            if (
-                UserLiveFeed_ChangeFocusAnimationFinished[pos] &&
-                pos === UserLiveFeed_FeedPosX &&
-                Screens_SettingDoAnimations &&
-                !UserLiveFeed_ChangeFocusAnimationFast
-            ) {
-                //If with animation
-
-                UserLiveFeed_FeedAddCellAnimated(
-                    pos,
-                    x,
-                    -5, //x_plus
-                    0, //x_plus_offset
-                    -5, //for_in
-                    5, //for_out
-                    5, //for_offset
-                    5, //eleRemovePos
-                    0 //right?
-                );
-            } else {
-                UserLiveFeed_FeedAddCellNotAnimated(
-                    pos,
-                    x,
-                    -5, //x_plus
-                    -5, //for_in
-                    6, //for_out
-                    5, //for_offset
-                    5, //eleRemovePos
-                    0 //right?
-                );
-            }
-        }
-    }
-}
-
 function UserLiveFeed_FeedRemoveFocus(pos) {
     UserLiveFeed_CheckIfIsLiveSTop();
 
@@ -1153,7 +836,7 @@ function UserLiveFeed_SetHoldUp() {
 function UserLiveFeed_KeyRightLeft(Adder) {
     UserLiveFeed_ResetFeedId();
 
-    if (UserLiveFeed_ChangeFocusAnimationFinished[UserLiveFeed_FeedPosX] && !UserLiveFeed_loadingData[UserLiveFeed_FeedPosX]) {
+    if (!UserLiveFeed_loadingData[UserLiveFeed_FeedPosX]) {
         var NextPos = UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] + Adder;
 
         if (NextPos > UserLiveFeed_GetSize(UserLiveFeed_FeedPosX) - 1 || NextPos < 0) {
@@ -1162,9 +845,8 @@ function UserLiveFeed_KeyRightLeft(Adder) {
 
         UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
         UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] = NextPos;
-        UserLiveFeed_FeedAddFocus(false, UserLiveFeed_FeedPosX, Adder);
+        UserLiveFeed_FeedAddFocus(false, UserLiveFeed_FeedPosX);
 
-        UserLiveFeed_obj[UserLiveFeed_FeedPosX].AddCell(Adder, UserLiveFeed_FeedPosX, NextPos);
 
         Main_values.UserLiveFeed_LastPositionId[UserLiveFeed_FeedPosX] =
             UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]][14];
@@ -1174,79 +856,77 @@ function UserLiveFeed_KeyRightLeft(Adder) {
 function UserLiveFeed_KeyUpDown(Adder) {
     UserLiveFeed_ResetFeedId();
 
-    if (UserLiveFeed_ChangeFocusAnimationFinished[UserLiveFeed_FeedPosX]) {
-        var NextPos = UserLiveFeed_FeedPosX + Adder,
-            userSet = AddUser_UserIsSet();
+    var NextPos = UserLiveFeed_FeedPosX + Adder,
+        userSet = AddUser_UserIsSet();
 
-        if (NextPos > (userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user)) {
-            NextPos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
-            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-        } else if (NextPos < (UserLiveFeedobj_CurrentAGameEnable ? 0 : 1)) {
-            NextPos = userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user;
-            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-        }
+    if (NextPos > (userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user)) {
+        NextPos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
+        if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
+    } else if (NextPos < (UserLiveFeedobj_CurrentAGameEnable ? 0 : 1)) {
+        NextPos = userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user;
+        if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
+    }
 
-        //If current game is empty, skip current game screen
-        if (NextPos === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3] && Play_data.data[3] === '') {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user games skip one as next is user a game
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && Adder === 1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user vod and user a game is not enable skip one as next is user a game
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && !UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user a game and user a game is enable skip one as next is user games
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos && UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in a game skip one as next is featured
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos && Adder === 1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
+    //If current game is empty, skip current game screen
+    if (NextPos === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3] && Play_data.data[3] === '') {
         UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
         UserLiveFeed_FeedPosX = NextPos;
-
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && UserLiveFeedobj_CurrentUserAGameEnable) {
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-            return;
-        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) {
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_AGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-            return;
-        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && (!userSet || !AddUser_UsernameArray[0].access_token)) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        Main_AddClass('icon_feed_back', 'opacity_zero');
-        UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
     }
+
+    //If in user games skip one as next is user a game
+    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && Adder === 1) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
+    }
+
+    //If in user vod and user a game is not enable skip one as next is user a game
+    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && !UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
+    }
+
+    //If in user a game and user a game is enable skip one as next is user games
+    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos && UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
+    }
+
+    //If in a game skip one as next is featured
+    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos && Adder === 1) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
+    }
+
+    UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+    UserLiveFeed_FeedPosX = NextPos;
+
+    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && UserLiveFeedobj_CurrentUserAGameEnable) {
+        UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+        return;
+    } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) {
+        UserLiveFeed_FeedPosX = UserLiveFeedobj_AGamesPos;
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+        return;
+    } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && (!userSet || !AddUser_UsernameArray[0].access_token)) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        UserLiveFeed_FeedPosX = NextPos;
+        UserLiveFeed_KeyUpDown(Adder);
+        return;
+    }
+
+    Main_AddClass('icon_feed_back', 'opacity_zero');
+    UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
 
     GDriveBackup();
 }

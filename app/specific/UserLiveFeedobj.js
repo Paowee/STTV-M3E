@@ -104,7 +104,9 @@ function UserLiveFeedobj_StartDefault(pos) {
     Main_emptyWithEle(UserLiveFeed_obj[pos].div);
     UserLiveFeed_status[pos] = false;
     UserLiveFeed_FeedPosY[pos] = 0;
-    UserLiveFeed_FeedSetPosLast[pos] = 0;
+    UserLiveFeed_obj[pos].windowStart = 0;
+    UserLiveFeed_obj[pos].windowEnd = 0;
+    UserLiveFeed_obj[pos].div.style.transition = 'none';
     UserLiveFeed_obj[pos].offset = 0;
     UserLiveFeed_obj[pos].loadingMore = false;
     UserLiveFeed_obj[pos].cursor = null;
@@ -187,10 +189,10 @@ function UserLiveFeedobj_loadDataError(pos) {
 }
 
 function UserLiveFeedobj_Empty(pos) {
-    UserLiveFeedobj_HolderDiv(
-        pos,
-        pos === UserLiveFeedobj_UserVodHistoryPos || pos === UserLiveFeedobj_UserHistoryPos ? STR_HISTORY_EMPTY_CONTENT : STR_REFRESH_PROBLEM
-    );
+    var text = STR_REFRESH_PROBLEM;
+    if (pos === UserLiveFeedobj_UserVodHistoryPos) text = Main_history_EmptyText(ScreenObj[Main_HistoryVod]);
+    else if (pos === UserLiveFeedobj_UserHistoryPos) text = Main_history_EmptyText(ScreenObj[Main_HistoryLive]);
+    UserLiveFeedobj_HolderDiv(pos, text);
 }
 
 function UserLiveFeedobj_HolderDiv(pos, text) {
@@ -222,7 +224,6 @@ function UserLiveFeedobj_ShowFeedCheck(pos, forceRefressh) {
         !UserLiveFeed_ObjNotNull(pos) ||
         new Date().getTime() > UserLiveFeed_lastRefresh[pos] + Settings_GetAutoRefreshTimeout() ||
         UserLiveFeed_obj[pos].offsettopFontsize !== Settings_Obj_default('global_font_offset') ||
-        !UserLiveFeed_obj[pos].AddCellsize ||
         (UserLiveFeed_obj[pos].CheckContentLang && !Main_A_equals_B(UserLiveFeed_obj[pos].ContentLang, Main_ContentLang)) ||
         (UserLiveFeed_obj[pos].CheckSort && !Main_A_equals_B(UserLiveFeed_obj[pos].sorting, Settings_value.live_feed_sort.defaultValue)) ||
         UserLiveFeed_obj[pos].enable_mature !== Settings_value.enable_mature.defaultValue ||

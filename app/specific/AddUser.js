@@ -398,7 +398,10 @@ function AddUser_SaveNewUser(responseText) {
             expires_when: 0,
             timeout_id: null
         };
-        AddUser_UsernameArray.push(userObj);
+        // Reauthorizing an existing account must retain history and its position.
+        var existing = AddUser_UserFindPos(userObj.id);
+        if (existing === -1) AddUser_UsernameArray.push(userObj);
+        else AddUser_UsernameArray[existing] = userObj;
         delete AddUser_UsernameArrayRemoved[userObj.id];
 
         if (!Main_values_History_data[userObj.id]) {
@@ -416,7 +419,7 @@ function AddUser_SaveNewUser(responseText) {
         AddUser_exit();
         Main_values.Main_Go = Main_Users;
         Main_HideLoadDialog();
-        if (AddUser_UsernameArray.length === 1) {
+        if (AddUser_UsernameArray.length === 1 || existing === 0) {
             AddUser_SaveNewUserRefreshTokens(0);
         }
         Main_SwitchScreen();
@@ -444,7 +447,9 @@ function AddUser_removeUser(position, skipInitUser) {
         AddUser_UsernameArrayRemoved[AddUser_UsernameArray[index].id].date = new Date().getTime();
 
         Main_clearTimeout(AddUser_UsernameArray[position].timeout_id);
+        localStorage.removeItem('twitchBlocks_' + AddUser_UsernameArray[index].id);
         AddUser_UsernameArray.splice(index, 1);
+        TwitchBlocks_Start();
     }
 
     // reset localStorage usernames

@@ -40,7 +40,7 @@ jobs:
         run: npm ci
 
       - name: Run regression tests
-        run: node --test tests/expressive.test.cjs
+        run: node --test tests/*.test.cjs
 
       - name: Prepare pinned Media3 source
         run: node apk/prepare-media.js

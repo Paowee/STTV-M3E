@@ -1860,6 +1860,7 @@ function HttpGetSetMainHeader() {
 }
 
 function HttpGetSetUserHeader() {
+    TwitchBlocks_Start();
     Main_Bearer_User_Headers = [[clientIdHeader, AddCode_backup_client_id]];
     Main_OAuth_User_Headers = [[clientIdHeader, AddCode_backup_client_id]];
     var header = [[clientIdHeader, AddCode_backup_client_id]];
@@ -1932,6 +1933,11 @@ function Main_ReplaceLargeFont(text) {
     return text.replace(/[^\x00-\x7F]/g, function (match) {
         return '<span style="font-size: 0.8em;">' + match + '</span>';
     });
+}
+
+function Main_history_EmptyText(screen) {
+    if (screen.histPosX[1]) return STR_HISTORY_DISABLED;
+    return screen.Type === 'vod' ? STR_HISTORY_VOD_EMPTY : STR_HISTORY_EMPTY_CONTENT;
 }
 
 function Main_Set_history(type, Data, skipUpdateDate) {
@@ -2202,6 +2208,7 @@ function Main_SaveHistoryItem() {
 }
 
 function Main_UpdateBlockedHomeScreen() {
+    TwitchBlocks_Start();
     OSInterface_UpdateBlockedChannels();
     OSInterface_UpdateBlockedGames();
 }
@@ -2211,7 +2218,9 @@ function Main_GetBlockedJson(type) {
         return '[]';
     }
 
-    var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type];
+    var history = Main_values_History_data[AddUser_UsernameArray[0].id],
+        blockedObj = (history && history.blocked && history.blocked[type]) || {};
+    if (type === 'channel') blockedObj = TwitchBlocks_Combined(blockedObj);
     return JSON.stringify(Object.keys(blockedObj));
 }
 

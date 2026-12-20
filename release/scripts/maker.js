@@ -110,6 +110,7 @@ function make_JS(jshOnly) {
     if (js_jshint(mainJSContent)) {
         console.log('\nFile ' + mainJSFile);
         console.log('');
+        process.exitCode = 1;
         return false;
     }
 
@@ -118,6 +119,7 @@ function make_JS(jshOnly) {
     if (js_jshint(extraJSContent)) {
         console.log('\nFile ' + 'app/Extrapage/Extrapage.js');
         console.log('');
+        process.exitCode = 1;
         return false;
     }
 

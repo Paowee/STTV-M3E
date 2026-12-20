@@ -395,6 +395,8 @@ function fr_FRLang() {
     STR_SINGLE_EXIT = 'Retour simple';
     STR_SINGLE_EXIT_SUMMARY = 'Quitter le lecteur, le picture-in-picture, le mode 50/50 ou multistream avec une seule pression sur Retour.';
     STR_NOTIFICATION_OPT = 'Options de notification';
+    STR_NOTIFICATION_LIVE_DURATION = 'Durée de la notification « Le streamer est en live » (secondes)';
+    STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'La durée réelle peut varier, car Android contrôle le temps d’affichage.';
     STR_NOW_LIVE_SHOW = 'Afficher la notification « Le streamer est en live » pour les chaînes suivies';
     STR_TITLE_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de titre » pour les chaînes suivies';
     STR_GAME_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de jeu » pour les chaînes suivies';
@@ -434,6 +436,8 @@ function fr_FRLang() {
         "Trie le flux live du panneau latéral et l'aperçu du lecteur. Sur l'aperçu, cela ne s'applique qu'aux lives de l'utilisateur et à la page d'accueil (tout ce qui n'est pas historique est trié par vues, l'historique est du plus récemment regardé au plus ancien, et les VOD sont les plus récentes).";
     STR_A_Z = 'Alphabétique A - Z';
     STR_Z_A = 'Alphabétique Z - A';
+    STR_LARGE_PROMPT_TEXT = 'Texte agrandi';
+    STR_LARGE_PROMPT_TEXT_SUMMARY = 'Agrandir le texte des avertissements et des messages associés au bouton Retour.';
     STR_APP_ANIMATIONS = "Activer les animations de l'app";
     STR_APP_ANIMATIONS_SUMMARY = 'Active les animations du panneau latéral, du défilement et animations associées.';
     STR_UI_SETTINGS = "Personnaliser l'interface, les couleurs, les animations et associés";
@@ -473,6 +477,17 @@ function fr_FRLang() {
     STR_PP_WORKAROUND = 'Solution multijoueur, PIP et mode aperçu';
     STR_PP_WORKAROUND_SUMMARY =
         "Sur certains appareils, il est nécessaire d'activer ceci pour que le mode multistream fonctionne correctement. Le problème est généralement qu'un des deux lecteurs reste en écran noir. Ne l'activez pas si vous n'avez pas de problème, car cela réduit la qualité d'image et les performances.";
+    STR_HISTORY_DISABLED = 'L’historique est désactivé pour cette catégorie.';
+    STR_HISTORY_VOD_EMPTY = 'Aucune vidéo à la demande dans votre historique pour le moment.';
+    STR_HISTORY_EMPTY_CONTENT = 'Votre historique est vide.';
+    STR_TWITCH_BLOCK = 'Bloquer sur Twitch';
+    STR_TWITCH_UNBLOCK = 'Débloquer sur Twitch';
+    STR_TWITCH_BLOCKED = 'Compte bloqué sur Twitch.';
+    STR_TWITCH_UNBLOCKED = 'Compte débloqué sur Twitch.';
+    STR_TWITCH_BLOCK_AUTH = 'Pour synchroniser les blocages, ajoutez à nouveau le même compte Twitch. Les blocages locaux sont conservés.';
+    STR_TWITCH_BLOCK_ERROR = 'Twitch n’a pas confirmé la modification. Vérifiez votre liste de blocage.';
+    STR_TWITCH_BLOCK_RETRY = 'Rouvrez les options de la chaîne et réessayez.';
+    STR_TWITCH_LOCAL = 'Blocage local uniquement. Synchronisation indisponible.';
     STR_HISTORY = 'Historique';
     STR_WATCHED = 'Regardé le';
     STR_UNTIL = "jusqu'à";
@@ -769,7 +784,6 @@ function fr_FRLang() {
     STR_AVG = 'Moy.';
     STR_OFFSET = 'Décalage';
 
-    STR_HISTORY_EMPTY_CONTENT = "L'historique affiche ce que vous avez regardé dans l'application uniquement si l'historique est activé";
     STR_PREVIEW = "l'aperçu";
 
     STR_EMBED = 'Lecteur intégré ';

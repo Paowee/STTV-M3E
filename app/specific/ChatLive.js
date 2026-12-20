@@ -1744,6 +1744,7 @@ function ChatLive_loadChatSuccess(message, chat_number, addToStart) {
 
     if (
         !tags ||
+        TwitchBlocks_Has(tags['user-id']) ||
         !tags.hasOwnProperty('display-name') ||
         (ChatLive_HideBots && KnowBots[tags['display-name']]) ||
         (Settings_value.disabled_shared.defaultValue &&

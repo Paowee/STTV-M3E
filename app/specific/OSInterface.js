@@ -39,6 +39,11 @@ function OSInterface_SetNotificationPosition(position) {
     if (Main_IsOn_OSInterface) Android.SetNotificationPosition(position);
 }
 
+//Set how many seconds the "Streamer is Live" notification stays visible
+function OSInterface_SetNotificationLiveDuration(seconds) {
+    if (Main_IsOn_OSInterface) Android.SetNotificationLiveDuration(seconds);
+}
+
 //public void SetNotificationRepeat(int times)
 //times number of time ot repeat
 //Android specific: true

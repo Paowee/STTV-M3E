@@ -25,7 +25,7 @@ var AddCode_PlayRequest = false;
 var AddCode_Channel_id = '';
 //var AddCode_Expires_in_offset = 100;
 
-var AddCode_Scopes = ['chat:edit', 'chat:read', 'user:read:follows', 'user:read:subscriptions', 'user_follows_edit', 'user_read'];
+var AddCode_Scopes = ['chat:edit', 'chat:read', 'user:manage:blocked_users', 'user:read:follows', 'user:read:subscriptions', 'user_follows_edit', 'user_read'];
 //Variable initialization end
 
 var checkiko;
@@ -416,3 +416,230 @@ var Chat_token = 'a2QxdW5iNGIzcTR0NThmd2xwY2J6Y2JubTc2YThmcA==';
 var AddCode_Url = 'https://id.twitch.tv/oauth2/';
 var AddCode_UrlToken = AddCode_Url + 'token?';
 var AddCode_ValidateUrl = AddCode_Url + 'validate';
+
+// Twitch blocks stay separate from local channel/game blocks and Drive backups.
+// A complete read proves the token belongs to the active account before any write.
+var TwitchBlocks_session, TwitchBlocks_serial = 0, TwitchBlocks_action;
+
+function TwitchBlocks_Start() {
+    var user = AddUser_UsernameArray && AddUser_UsernameArray[0], old = TwitchBlocks_session;
+    if (old && user && user.id === old.id && user.access_token === old.token) return;
+    if (old) Main_clearTimeout(old.timer);
+    TwitchBlocks_session = null;
+    TwitchBlocks_action = null;
+    if (!user || !user.access_token || !/^\d+$/.test(user.id)) return;
+    var cache = 'twitchBlocks_' + user.id;
+    TwitchBlocks_session = {
+        id: user.id, token: user.access_token, cache: cache,
+        channels: Main_getItemJson(cache, {}), ready: false, pending: null
+    };
+    TwitchBlocks_Schedule(3000);
+}
+
+function TwitchBlocks_Current() {
+    var user = AddUser_UsernameArray[0], session = TwitchBlocks_session;
+    return user && session && user.id === session.id && user.access_token === session.token ? session : null;
+}
+
+function TwitchBlocks_Schedule(delay) {
+    var session = TwitchBlocks_Current();
+    if (session) session.timer = Main_setTimeout(TwitchBlocks_Refresh, delay, session.timer);
+}
+
+function TwitchBlocks_Refresh() {
+    var session = TwitchBlocks_Current();
+    if (!session || session.pending || session.denied) return;
+    if (document.hidden) {
+        TwitchBlocks_Schedule(300000);
+        return;
+    }
+    TwitchBlocks_Request(session, {method: 'GET', channels: {}, cursors: {}, count: 0});
+}
+
+function TwitchBlocks_Request(session, request, cursor) {
+    var query = request.method === 'GET'
+        ? 'broadcaster_id=' + session.id + '&first=100' + (cursor ? '&after=' + encodeURIComponent(cursor) : '')
+        : 'target_user_id=' + request.target;
+    request.serial = ++TwitchBlocks_serial;
+    session.pending = request;
+    Main_clearTimeout(session.timer);
+    FullxmlHttpGet(Main_helix_api + 'users/blocks?' + query,
+        [[clientIdHeader, AddCode_backup_client_id], [Bearer_Header, Bearer + session.token]],
+        TwitchBlocks_Result, noop_fun, request.serial, 0, request.method, null);
+}
+
+function TwitchBlocks_Result(result, serial) {
+    var session = TwitchBlocks_Current(), request = session && session.pending;
+    if (!request || request.serial !== serial) return;
+    session.pending = null;
+    var reading = request.method === 'GET', page, cursor, i, item;
+    if (reading && result && result.status === 200) {
+        try {
+            page = JSON.parse(result.responseText);
+        } catch (e) {
+            page = null;
+        }
+        if (page && Array.isArray(page.data) && page.pagination) {
+            for (i = 0; i < page.data.length; i++) {
+                item = page.data[i];
+                if (!item || !/^\d+$/.test(item.user_id) || !item.user_login) break;
+                request.channels[item.user_id] = TwitchBlocks_Entry(item.user_id, item.user_login, item.display_name, -request.count);
+                request.count++;
+            }
+            cursor = page.pagination.cursor;
+            if (i === page.data.length && !cursor) {
+                // Merge at completion so a concurrent picture lookup is preserved.
+                Object.keys(request.channels).forEach(function (id) {
+                    var previous = session.channels[id];
+                    if (previous && previous.pictureTime) {
+                        request.channels[id].data[2] = previous.data[2];
+                        request.channels[id].pictureTime = previous.pictureTime;
+                    }
+                });
+                session.channels = request.channels;
+                session.ready = true;
+                TwitchBlocks_Save(session);
+                return;
+            }
+            if (i === page.data.length && typeof cursor === 'string' && cursor && !request.cursors[cursor]) {
+                request.cursors[cursor] = true;
+                TwitchBlocks_Request(session, request, cursor);
+                return;
+            }
+        }
+    } else if (!reading && result && result.status === 204) {
+        if (request.method === 'PUT') {
+            session.channels[request.target] = TwitchBlocks_Entry(request.target, request.name, request.name, Date.now());
+        } else {
+            delete session.channels[request.target];
+            Screens_RemoveLocalBlock(request.target);
+        }
+        TwitchBlocks_Save(session);
+        // Never remove a different card if the viewer moved before Twitch replied.
+        var screen = ScreenObj[request.key];
+        if (Main_values.Main_Go === request.key && screen && screen.DataObj &&
+            screen.DataObj[screen.posY + '_' + screen.posX] === request.card && request.card) {
+            if (request.method === 'PUT') Screens_BlockCheckDeleteChannel(request.key);
+            else if (request.key === Main_Blocked) Screens_deleteUpdateRows(request.key);
+        }
+        Main_showWarningDialog(request.method === 'PUT' ? STR_TWITCH_BLOCKED : STR_TWITCH_UNBLOCKED, 2500);
+        return;
+    }
+    if (result && (result.status === 401 || result.status === 403)) {
+        session.ready = false;
+        session.denied = true;
+    } else TwitchBlocks_Schedule(300000);
+    if (!reading || (session.denied && Main_values.Main_Go === Main_Blocked)) {
+        Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_BLOCK_ERROR, 5000);
+    }
+}
+
+function TwitchBlocks_Entry(id, login, display, date) {
+    return {date: date, data: [login, id, IMG_404_LOGO, display || login, false]};
+}
+
+// Fetch pictures only when the channel list is viewed, never during startup.
+function TwitchBlocks_LoadPictures(session) {
+    if (!session || session.pictures) return;
+    var cutoff = Date.now() - 86400000;
+    var ids = Object.keys(session.channels).filter(function (id) {
+        return /^\d+$/.test(id) && (session.channels[id].pictureTime || 0) <= cutoff;
+    });
+    if (ids.length) TwitchBlocks_PictureBatch(session, ids);
+}
+
+function TwitchBlocks_PictureBatch(session, ids) {
+    var batch = ids.splice(0, 100);
+    session.pictures = {serial: ++TwitchBlocks_serial, remaining: ids};
+    FullxmlHttpGet(Main_helix_api + 'users?id=' + batch.join('&id='),
+        [[clientIdHeader, AddCode_backup_client_id], [Bearer_Header, Bearer + session.token]],
+        TwitchBlocks_PictureResult, noop_fun, session.pictures.serial, 0, 'GET', null);
+}
+
+function TwitchBlocks_PictureResult(result, serial) {
+    var session = TwitchBlocks_Current(), request = session && session.pictures, users;
+    if (!request || request.serial !== serial) return;
+    session.pictures = null;
+    if (!result || result.status !== 200) return;
+    try {
+        users = JSON.parse(result.responseText).data;
+    } catch (e) {
+        return;
+    }
+    if (!Array.isArray(users)) return;
+
+    var pictures = {}, now = Date.now(), screen = ScreenObj[Main_Blocked];
+    users.forEach(function (user) {
+        var entry = user && session.channels[user.id];
+        if (!entry || !/^https:\/\/[^"'<>\s]+$/.test(user.profile_image_url)) return;
+        entry.data[2] = pictures[user.id] = user.profile_image_url;
+        entry.pictureTime = now;
+    });
+    Main_setItem(session.cache, JSON.stringify(session.channels));
+
+    // Update mounted and detached rows without rebuilding the grid or losing focus.
+    if (screen && !screen.isGame && screen.DataObj) {
+        Object.keys(screen.DataObj).forEach(function (pos) {
+            var data = screen.DataObj[pos], url = data && pictures[data[1]];
+            if (!url) return;
+            data[2] = url;
+            var row = screen.Cells[pos.split('_')[0]],
+                image = row && row.querySelector('img[id="' + screen.ids[1] + pos + '"]');
+            if (image && image.src !== url) image.src = url;
+        });
+    }
+    if (request.remaining.length && Main_values.Main_Go === Main_Blocked && screen && !screen.isGame) {
+        TwitchBlocks_PictureBatch(session, request.remaining);
+    }
+}
+
+function TwitchBlocks_Save(session) {
+    TwitchBlocks_Schedule(300000);
+    var value = JSON.stringify(session.channels);
+    if (localStorage.getItem(session.cache) !== value) {
+        Main_setItem(session.cache, value);
+        OSInterface_UpdateBlockedChannels();
+    }
+}
+
+function TwitchBlocks_Has(id) {
+    var session = TwitchBlocks_Current();
+    return Boolean(id && session && session.channels[id]);
+}
+
+function TwitchBlocks_Combined(local) {
+    var session = TwitchBlocks_Current();
+    return session ? Screens_assign({}, session.channels, local || {}) : local || {};
+}
+
+function TwitchBlocks_Label(id, local) {
+    var session = TwitchBlocks_Current(), remote = TwitchBlocks_Has(id);
+    // Freeze the action shown in the menu. A background sync must never turn
+    // a local action into an account-wide write or reverse an unblock.
+    TwitchBlocks_action = {session: session, target: id, remote: remote, local: local,
+        online: remote || (!local && session && session.ready)};
+    if (TwitchBlocks_action.online) return remote ? STR_TWITCH_UNBLOCK : STR_TWITCH_BLOCK;
+    return local ? STR_UNBLOCK_CHANNEL : STR_BLOCK_CHANNEL;
+}
+
+function TwitchBlocks_Apply(key, target, name, local) {
+    var session = TwitchBlocks_Current(), action = TwitchBlocks_action, screen = ScreenObj[key];
+    TwitchBlocks_action = null;
+    if (!action || action.session !== session || action.target !== target ||
+        action.remote !== TwitchBlocks_Has(target) || action.local !== local) {
+        Main_showWarningDialog(STR_TWITCH_BLOCK_RETRY, 3000);
+        return true;
+    }
+    if (!action.online) {
+        if (!local && session) Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_LOCAL, 5000);
+        return false;
+    }
+    if (!session.ready || !/^\d+$/.test(target) || (session.pending && session.pending.method !== 'GET')) {
+        Main_showWarningDialog(session.denied ? STR_TWITCH_BLOCK_AUTH : STR_TWITCH_BLOCK_RETRY, 4000);
+        return true;
+    }
+    // Supersede an in-flight read. Its serial can no longer match the write.
+    TwitchBlocks_Request(session, {method: action.remote ? 'DELETE' : 'PUT', target: target,
+        name: name || String(target), key: key, card: screen.DataObj[screen.posY + '_' + screen.posX]});
+    return true;
+}

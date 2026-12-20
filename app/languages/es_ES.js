@@ -297,6 +297,8 @@ function es_ESLang() {
     STR_SINGLE_EXIT = 'Pulsar una sola tecla de retorno';
     STR_SINGLE_EXIT_SUMMARY = 'Salir del reproductor, del modo picture in picture, 50/50 o Multistream con un solo clic de retorno de la tecla';
     STR_NOTIFICATION_OPT = 'Opciones de notificación';
+    STR_NOTIFICATION_LIVE_DURATION = 'Duración de la notificación "Streamer está en directo" (segundos)';
+    STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'La duración puede variar porque Android controla el tiempo de visualización.';
     STR_NOW_LIVE_SHOW = 'Mostrar la notificación "Streamer está en directo" para los canales seguidos';
     STR_TITLE_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambio de título" para los canales seguidos';
     STR_GAME_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambió de juego" para los canales seguidos';
@@ -333,6 +335,8 @@ function es_ESLang() {
     STR_LIVE_FEED_SORT_SUMMARY =
         'Ordena el panel lateral en directo y la vista previa del reproductor, en la vista previa esto sólo se aplica al usuario en directo y destacado (todos los que no son historia son base de vistas, la historia es la última vista primero, y vod es la más reciente)';
 
+    STR_LARGE_PROMPT_TEXT = 'Texto grande';
+    STR_LARGE_PROMPT_TEXT_SUMMARY = 'Usar texto más grande en los avisos y mensajes del botón Atrás.';
     STR_APP_ANIMATIONS = 'Activar las animaciones de la aplicación';
     STR_APP_ANIMATIONS_SUMMARY = 'Activa el panel lateral, el desplazamiento y las animaciones relacionadas';
     STR_UI_SETTINGS = 'Personalización de la interfaz, estilo de color, animaciones y otros aspectos';
@@ -365,6 +369,17 @@ function es_ESLang() {
     STR_MAX_INSTANCES = 'Instancias máximas:';
     STR_UNKNOWN = 'Desconocido';
 
+    STR_HISTORY_DISABLED = 'El historial está desactivado para esta categoría.';
+    STR_HISTORY_VOD_EMPTY = 'Aún no hay vídeos en tu historial.';
+    STR_HISTORY_EMPTY_CONTENT = 'Tu historial está vacío.';
+    STR_TWITCH_BLOCK = 'Bloquear en Twitch';
+    STR_TWITCH_UNBLOCK = 'Desbloquear en Twitch';
+    STR_TWITCH_BLOCKED = 'Usuario bloqueado en Twitch.';
+    STR_TWITCH_UNBLOCKED = 'Usuario desbloqueado en Twitch.';
+    STR_TWITCH_BLOCK_AUTH = 'Para sincronizar los bloqueos, vuelve a añadir la misma cuenta de Twitch. Los bloqueos locales se conservan.';
+    STR_TWITCH_BLOCK_ERROR = 'Twitch no pudo confirmar el cambio. Revisa la lista de bloqueos.';
+    STR_TWITCH_BLOCK_RETRY = 'Vuelve a abrir las opciones del canal e inténtalo de nuevo.';
+    STR_TWITCH_LOCAL = 'Bloqueado solo en la aplicación. Sincronización no disponible.';
     STR_HISTORY = 'Historial';
 
     STR_HISTORY_LIVE_DIS = 'Habilitar el historial en directo';

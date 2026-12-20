@@ -534,7 +534,7 @@ function Chat_loadChatSuccess(responseObj, id) {
         Chat_comment_ids[comments[i].id] = true;
 
         //some comments have no commenter I assume those have ben deleted during live chat but not fully from chat history
-        if (!comments[i].commenter) continue;
+        if (!comments[i].commenter || TwitchBlocks_Has(comments[i].commenter.id)) continue;
 
         atstreamer = false;
         atuser = false;

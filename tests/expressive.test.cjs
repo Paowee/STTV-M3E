@@ -305,3 +305,120 @@ test('the Android player and both WebView entry points expose the same native ca
         for (const name of callbacks) assert.ok(bridge.includes(name + ':'), name);
     }
 });
+
+test('live notification duration defaults to seven seconds and passes every choice to Android', () => {
+    const source = fs.readFileSync(path.join(__dirname, '../app/specific/Settings.js'), 'utf8');
+    const setting = vm.runInNewContext('(' + source.match(/live_notification_duration: (\{[^}]+\})/)[1] + ')');
+    const sent = [];
+    const ctx = vm.createContext({
+        Settings_value: {live_notification_duration: setting},
+        Main_IsOn_OSInterface: true,
+        Android: {SetNotificationLiveDuration: seconds => sent.push(seconds)}
+    });
+    for (const name of ['Settings_Obj_default', 'Settings_Obj_values', 'Settings_notification_live_duration']) {
+        ctx[name] = load('Settings.js', name, ctx);
+    }
+    ctx.OSInterface_SetNotificationLiveDuration = load('OSInterface.js', 'OSInterface_SetNotificationLiveDuration', ctx);
+    setting.defaultValue--; // Settings_SetDefaults converts stored choices to zero-based indices.
+    ctx.Settings_notification_live_duration();
+    assert.equal(sent.pop(), 7);
+    setting.values.forEach((_, index) => {
+        setting.defaultValue = index;
+        ctx.Settings_notification_live_duration();
+    });
+    assert.deepEqual(sent, [5, 7, 10, 15, 20, 25, 30]);
+});
+
+test('player feed keeps focus and DOM order during rapid scrolling and instant jumps', () => {
+    for (const visible of [5, 8]) {
+        const mounted = [];
+        const div = {style: {}, insertBefore(cell, next) {
+            mounted.splice(next ? mounted.indexOf(next) : mounted.length, 0, cell);
+            cell.parentNode = this;
+        }};
+        const cells = Array.from({length: 40}, (_, index) => ({index, style: {}}));
+        const context = {
+            UserLiveFeed_obj: [{div, IsGame: visible === 8, windowStart: 0, windowEnd: 0}],
+            UserLiveFeed_cell: [cells], UserLiveFeed_FeedPosY: [0], Screens_SettingDoAnimations: true,
+            Main_RemoveElement(cell) {
+                mounted.splice(mounted.indexOf(cell), 1);
+                cell.parentNode = null;
+            }
+        };
+        const position = load('UserLiveFeed.js', 'UserLiveFeed_PositionRow', context);
+        const indices = cells.map(cell => cell.index);
+        for (const index of [...indices, ...indices.reverse(), 39, 9, 6, 0]) {
+            context.UserLiveFeed_FeedPosY[0] = index;
+            position(0, cells.length, false);
+            assert.ok(mounted.includes(cells[index]));
+            assert.ok(mounted.length <= visible + 2);
+            assert.ok(mounted.every((cell, i) => cell.index === mounted[0].index + i));
+            assert.equal(div.style.transition, '');
+            const first = Math.max(0, Math.min(index - Math.floor(visible / 2), cells.length - visible));
+            assert.equal(div.style.transform, 'translateX(calc(var(--feed-step) * ' + -first + '))');
+        }
+        position(0, cells.length, true);
+        assert.equal(div.style.transition, 'none');
+        context.Screens_SettingDoAnimations = false;
+        position(0, cells.length, false);
+        assert.equal(div.style.transition, 'none');
+    }
+});
+
+test('large prompt text starts off and follows the saved or newly selected value', () => {
+    const source = fs.readFileSync(path.join(__dirname, '../app/specific/Settings.js'), 'utf8');
+    const initial = Number(source.match(/large_prompt_text: \{[^}]*defaultValue: (\d+)/)[1]);
+    let saved = initial;
+    const classes = new Set();
+    const apply = load('Settings.js', 'Settings_SetLargePromptText', {
+        Settings_Obj_default: key => {
+            assert.equal(key, 'large_prompt_text');
+            return saved - 1;
+        },
+        document: {documentElement: {classList: {toggle(name, on) {
+            if (on) classes.add(name);
+            else classes.delete(name);
+        }}}}
+    });
+    apply();
+    assert.equal(classes.size, 0);
+    saved = 2;
+    apply();
+    assert.ok(classes.has('large-prompt-text'));
+    saved = 1;
+    apply();
+    assert.equal(classes.size, 0);
+});
+
+test('VOD feed distinguishes empty, disabled and recorded history independently of live history', () => {
+    const vod = {Type: 'vod', histPosX: [0, 0]}, live = {Type: 'live', histPosX: [0, 1]};
+    const history = {vod: []};
+    const messages = [], cards = [];
+    const context = {
+        ScreenObj: [vod, live], Main_HistoryVod: 0, Main_HistoryLive: 1,
+        STR_HISTORY_DISABLED: 'off', STR_HISTORY_VOD_EMPTY: 'no VODs', STR_HISTORY_EMPTY_CONTENT: 'empty',
+        STR_REFRESH_PROBLEM: 'error', UserLiveFeedobj_UserVodHistoryPos: 10, UserLiveFeedobj_UserHistoryPos: 7,
+        UserLiveFeedobj_HolderDiv: (pos, text) => messages.push(text),
+        AddUser_IsUserSet: () => true, AddUser_UsernameArray: [{id: 'test'}], Main_values_History_data: {test: history},
+        Main_history_GetById: () => null, Main_history_Clean_deleted() {}, Main_Slice: data => data.slice(),
+        Main_setHistoryItem() {}, UserLiveFeedobj_StartDefault() {}, UserLiveFeed_itemsCount: {10: 0},
+        UserLiveFeed_idObject: {10: {}}, UserLiveFeed_cell: {10: cards}, UserLiveFeedobj_SetLastPosition() {},
+        UserLiveFeed_loadDataSuccessFinish() {}, UserLiveFeedobj_CreateVodFeed: (pos, index, id, data) => data[7]
+    };
+    context.Main_history_EmptyText = load('Main.js', 'Main_history_EmptyText', context);
+    context.UserLiveFeedobj_Empty = load('UserLiveFeedobj.js', 'UserLiveFeedobj_Empty', context);
+    const save = load('Main.js', 'Main_Set_history', context);
+    const show = load('UserLiveFeedobj.js', 'UserLiveFeedobj_UserVodHistory', context);
+    const data = ['thumbnail', '', '', '', '', '', 'channel', '123'];
+    show();
+    context.UserLiveFeedobj_Empty(7);
+    vod.histPosX[1] = 1;
+    save('vod', data);
+    assert.equal(history.vod.length, 0);
+    show();
+    vod.histPosX[1] = 0;
+    save('vod', data);
+    show();
+    assert.deepEqual(messages, ['no VODs', 'off', 'off']);
+    assert.deepEqual(cards, ['123']);
+});

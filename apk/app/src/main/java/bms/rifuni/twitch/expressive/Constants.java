@@ -32,6 +32,7 @@ public final class Constants {
     public static final String PREF_NOTIFY_OLD_STREAM_LIST = "stream_list";
     public static final String PREF_NOTIFY_OLD_GAME_LIST = "game_list";
     public static final String PREF_NOTIFICATION_BACKGROUND = "notification_background";
+    public static final String PREF_NOTIFICATION_LIVE_DURATION = "notification_live_duration";
     public static final String PREF_NOTIFICATION_REPEAT = "notification_repeat";
     public static final String PREF_NOTIFICATION_SINCE_TIME = "notification_since";
     public static final String PREF_NOTIFICATION_POSITION = "notification_position";

@@ -950,7 +950,7 @@ function ScreensObj_StartAllVars() {
         key_pgUp: Main_UserChannels,
         histPosY: 0,
         emptyContent_STR: function () {
-            return STR_HISTORY_EMPTY_CONTENT;
+            return Main_history_EmptyText(this);
         },
         histPosXTemp: [0, 0, 0, 0],
         sorting: [],
@@ -2737,12 +2737,12 @@ function ScreensObj_Blocked() {
             },
             blocked_concatenate: function () {
                 var type = this.isGame ? 'game' : 'channel';
-                this.data =
-                    AddUser_UserIsSet() &&
-                    Main_values_History_data[AddUser_UsernameArray[0].id].blocked &&
-                    Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type]
-                        ? Object.values(Main_values_History_data[AddUser_UsernameArray[0].id].blocked[type])
-                        : [];
+                var history = AddUser_UserIsSet() && Main_values_History_data[AddUser_UsernameArray[0].id],
+                    local = (history && history.blocked && history.blocked[type]) || {},
+                    session = TwitchBlocks_Current();
+                this.data = Object.values(this.isGame ? local : TwitchBlocks_Combined(local));
+                if (!this.isGame) TwitchBlocks_LoadPictures(session);
+                if (!this.isGame && session && session.denied) Main_showWarningDialog(STR_TWITCH_BLOCK_AUTH, 6000);
 
                 this.blockedSort();
                 this.dataEnded = true;

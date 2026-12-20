@@ -387,6 +387,8 @@ function pt_BRLang() {
     STR_SINGLE_EXIT = 'Pressione a tecla de retorno único';
     STR_SINGLE_EXIT_SUMMARY = 'Saia do player, Picture in Picture, modo 50/50 ou Multistream com um único clique de retorno da tecla';
     STR_NOTIFICATION_OPT = 'Opções de notificação';
+    STR_NOTIFICATION_LIVE_DURATION = 'Duração da notificação "Streamer está ao vivo" (segundos)';
+    STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'A duração real pode variar, pois o Android controla o tempo de exibição.';
     STR_NOW_LIVE_SHOW = 'Mostrar notificação "Streamer está ao vivo" para canais seguidos';
     STR_TITLE_CHANGE_SHOW = 'Mostrar notificação de "Título alterado do Streamer" para canais seguidos';
     STR_GAME_CHANGE_SHOW = 'Mostrar notificação de "Streamer mudou jogo" para canais seguidos';
@@ -426,6 +428,8 @@ function pt_BRLang() {
         'Ordena o painel lateral e o preview do player, este se aplica apenas ao usuário ao vivo e em destaque (todos os históricos são ordenados por ultimo visto e os Vídeos é o mais recente)';
     STR_A_Z = 'Alfabético A - Z';
     STR_Z_A = 'Alfabético Z - A';
+    STR_LARGE_PROMPT_TEXT = 'Texto grande';
+    STR_LARGE_PROMPT_TEXT_SUMMARY = 'Aumentar o texto dos avisos e das mensagens do botão Voltar.';
     STR_APP_ANIMATIONS = 'Ativar animações do aplicativos';
     STR_APP_ANIMATIONS_SUMMARY = 'Habilita animações no painel lateral e de rolagem';
     STR_UI_SETTINGS = 'Personalização da interface, estilo de cor, animações e afins';
@@ -467,6 +471,17 @@ function pt_BRLang() {
     STR_PP_WORKAROUND = 'Solução alternativa modo multiplayer, PP e preview';
     STR_PP_WORKAROUND_SUMMARY =
         'Para alguns dispositivos que geralmente rodam versões antigas do Android, é necessário habilitár este para que o modo com varios players funcione corretamente. Normalmente, o problema é que o player (PP ou preview) não ficará visível, ou mesmo quando não estiver em uso fica visível como uma caixa preta sobre o player principal. Não habilite este se você não tiver problemas, pois isso resultará em qualidade de imagem inferior e possível perda de desempenho';
+    STR_HISTORY_DISABLED = 'O histórico está desativado para esta categoria.';
+    STR_HISTORY_VOD_EMPTY = 'Ainda não há VODs no seu histórico.';
+    STR_HISTORY_EMPTY_CONTENT = 'Seu histórico está vazio.';
+    STR_TWITCH_BLOCK = 'Bloquear na Twitch';
+    STR_TWITCH_UNBLOCK = 'Desbloquear na Twitch';
+    STR_TWITCH_BLOCKED = 'Usuário bloqueado na Twitch.';
+    STR_TWITCH_UNBLOCKED = 'Usuário desbloqueado na Twitch.';
+    STR_TWITCH_BLOCK_AUTH = 'Para sincronizar os bloqueios, adicione a mesma conta da Twitch novamente. Os bloqueios locais serão mantidos.';
+    STR_TWITCH_BLOCK_ERROR = 'A Twitch não confirmou a alteração. Confira a lista de bloqueios.';
+    STR_TWITCH_BLOCK_RETRY = 'Reabra as opções do canal e tente novamente.';
+    STR_TWITCH_LOCAL = 'Bloqueado apenas no aplicativo. Sincronização indisponível.';
     STR_HISTORY = 'Histórico';
     STR_WATCHED = 'Assistido em';
     STR_UNTIL = 'até';
@@ -769,7 +784,6 @@ function pt_BRLang() {
     STR_AVG = 'Méd';
     STR_OFFSET = 'Offset';
 
-    STR_HISTORY_EMPTY_CONTENT = 'O histórico do aplicativo mostra o que você assistiu no aplicativo apenas, se o histórico estiver habilitada';
     STR_PREVIEW = 'a pré-visualização';
 
     STR_CLICK_EXIT = 'Clique aqui para sair do player';

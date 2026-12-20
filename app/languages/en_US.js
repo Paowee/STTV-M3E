@@ -400,6 +400,8 @@ function en_USLang() {
     STR_SINGLE_EXIT = 'Exit with one press of Back';
     STR_SINGLE_EXIT_SUMMARY = 'Press Back once to exit playback, picture-in-picture, 50/50, or multistream.';
     STR_NOTIFICATION_OPT = 'Notification options';
+    STR_NOTIFICATION_LIVE_DURATION = 'Streamer is Live notification duration (seconds)';
+    STR_NOTIFICATION_LIVE_DURATION_SUMMARY = 'Choose how long the “Streamer is Live” notification stays visible. Android may limit the exact display time.';
     STR_NOW_LIVE_SHOW = 'Notify me when a channel I follow goes live';
     STR_TITLE_CHANGE_SHOW = 'Notify me when a channel I follow changes its title';
     STR_GAME_CHANGE_SHOW = 'Notify me when a channel I follow changes games';
@@ -439,6 +441,8 @@ function en_USLang() {
         'Choose how to sort the sidebar feed and live previews. History shows the last item watched first. VODs show the newest first.';
     STR_A_Z = 'Alphabetical A - Z';
     STR_Z_A = 'Alphabetical Z - A';
+    STR_LARGE_PROMPT_TEXT = 'Large text';
+    STR_LARGE_PROMPT_TEXT_SUMMARY = 'Use larger text for warnings and Back button prompts.';
     STR_APP_ANIMATIONS = 'Enable app animations';
     STR_APP_ANIMATIONS_SUMMARY = 'Animate the sidebar, scrolling, and other transitions.';
     STR_UI_SETTINGS = 'Appearance, colors, and animations';
@@ -478,6 +482,17 @@ function en_USLang() {
     STR_PP_WORKAROUND = 'Compatibility mode for multiple streams and previews';
     STR_PP_WORKAROUND_SUMMARY =
         'Try this if one video turns black when multiple streams are open. Leave it off if playback works normally.';
+    STR_HISTORY_DISABLED = 'Watch history is turned off for this category.';
+    STR_HISTORY_VOD_EMPTY = 'No VODs in your history yet.';
+    STR_HISTORY_EMPTY_CONTENT = 'No watch history yet.';
+    STR_TWITCH_BLOCK = 'Block on Twitch';
+    STR_TWITCH_UNBLOCK = 'Unblock on Twitch';
+    STR_TWITCH_BLOCKED = 'Blocked on Twitch.';
+    STR_TWITCH_UNBLOCKED = 'Unblocked on Twitch.';
+    STR_TWITCH_BLOCK_AUTH = 'To sync blocks, use Add User to sign in to the same Twitch account again. Local blocks stay on this app.';
+    STR_TWITCH_BLOCK_ERROR = 'Twitch could not confirm the change. Check your block list.';
+    STR_TWITCH_BLOCK_RETRY = 'Reopen the channel options and try again.';
+    STR_TWITCH_LOCAL = 'Blocked in this app only. Twitch sync is unavailable.';
     STR_HISTORY = 'History';
     STR_WATCHED = 'Watched on';
     STR_UNTIL = 'until';
@@ -761,7 +776,6 @@ function en_USLang() {
     STR_AVG = 'Avg';
     STR_OFFSET = 'Offset';
 
-    STR_HISTORY_EMPTY_CONTENT = 'Turn on watch history to see videos you watch in this app.';
     STR_PREVIEW = 'the preview';
 
     STR_EMBED = 'Embed player ';
