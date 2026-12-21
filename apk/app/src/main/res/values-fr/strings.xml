@@ -26,7 +26,6 @@
     <string name="short_app_name">STTV</string>
     <!--Notification-->
     <string name="notification_service">Service de notifications en cours d\'exécution</string>
-    <string name="notification_live_game">Le jeu est en live</string>
     <string name="notification_live">%1$s est en direct</string>
     <string name="notification_title">Le streamer a changé de titre</string>
     <string name="notification_game">Le streamer a changé de jeu</string>
@@ -61,7 +60,6 @@
     <string name="channel_last_refresh">Dernière actualisation - %s %s %02d:%02d</string>
     <string name="channel_refreshed">%s canal de l\'écran d\'accueil actualisé</string>
     <string name="channel_live_title">%s %s depuis %s pour %s spectateurs\n%s</string>
-    <string name="channel_game_title">%s chaînes\nPour %s spectateurs</string>
     <string name="playing">Joue à</string>
     <string name="streaming">En live</string>
 </resources>

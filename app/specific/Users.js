@@ -32,7 +32,6 @@ var Users_Userlastadded = '';
 
 var Users_ids;
 var Users_status = false;
-var Users_loadingData = true;
 var Users_Lang = '';
 //Variable initialization end
 
@@ -67,7 +66,7 @@ function Users_init() {
 
     Main_values.Main_Go = Main_Users;
     Main_HideWarningDialog();
-    ScreensObj_SetTopLable(STR_USER, STR_MAIN_USER + ' ' + AddUser_UsernameArray[0].display_name);
+    ScreensObj_SetTopLable(STR_MAIN_USER, '&middot; ' + AddUser_UsernameArray[0].display_name);
     Main_addEventListener('keydown', Users_handleKeyDown);
 
     if (Main_CheckAccessibilityVisible()) Main_CheckAccessibilitySet();
@@ -77,8 +76,6 @@ function Users_init() {
         Users_addFocus();
         Main_SaveValues();
     } else Users_StartLoad();
-
-    Main_EventScreen('Users');
 }
 
 function Users_exit() {
@@ -101,10 +98,8 @@ function Users_StartLoad() {
     Users_Lang = Settings_AppLang;
     Users_cursorX = 0;
     Users_cursorY = 0;
-    Users_loadingData = true;
     Main_CounterDialogRst();
     Main_ready(Users_loadData);
-    Main_EventScreen('Users');
 }
 
 function Users_loadData() {
@@ -209,7 +204,6 @@ function Users_loadDataSuccessFinish() {
         }
         Main_ShowElement(Users_ids[5]);
         Main_FirstLoad = false;
-        Users_loadingData = false;
         if (Users_ShowAuthentication) {
             Users_ShowAuthentication = false;
             Users_showUserDialogPos = AddUser_UserFindPos(Users_Userlastadded);
@@ -270,7 +264,6 @@ function Users_showUserDialog() {
     Users_showUserDialogPos = parseInt(Main_getElementById(Users_ids[4] + Users_cursorY + '_' + Users_cursorX).getAttribute(Main_DataAttribute));
 
     Main_innerHTML('main_dialog_user_text', STR_USER_OPTION + ' ' + AddUser_UsernameArray[Users_showUserDialogPos].display_name);
-    // Main_innerHTML('main_dialog_user_key', AddUser_UsernameArray[Users_showUserDialogPos].access_token ? STR_USER_CODE_OK : STR_USER_CODE);
 
     Main_ShowElement('main_dialog_user');
 }

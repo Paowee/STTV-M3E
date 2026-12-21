@@ -28,7 +28,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.PixelFormat;
 import android.os.Build;
+import android.provider.Settings;
+import android.view.View;
+import android.view.WindowManager;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
@@ -48,6 +52,8 @@ public class NotificationService extends Service {
     private HandlerThread NotificationThread;
     private Handler NotificationHandler;
     private Handler ToastHandler;
+    private final Handler overlayHandler = new Handler(Looper.getMainLooper());
+    private View activeCard;
 
     private BroadcastReceiver mReceiver = null;
     private AppPreferences appPreferences;
@@ -120,7 +126,59 @@ public class NotificationService extends Service {
         mUnRegisterReceiver();
     }
 
+    boolean canShowCard() {
+        return Tools.getBoolean(Constants.PREF_NOTIFICATION_OVERLAY, false, appPreferences) &&
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this));
+    }
+
+    void showCard(View card, int gravity, int x, int y, long duration, Runnable fallback) {
+        overlayHandler.post(() -> {
+            if (!isRunning || !screenOn || Tools.getBoolean(Constants.PREF_APP_RUNNING, false, appPreferences) ||
+                !Tools.getBoolean(Constants.PREF_NOTIFICATION_BACKGROUND, false, appPreferences)) return;
+            if (!canShowCard()) {
+                fallback.run();
+                return;
+            }
+            int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE;
+            WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, type,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                PixelFormat.TRANSLUCENT
+            );
+            params.gravity = gravity;
+            params.x = x;
+            params.y = y;
+            removeCard();
+            card.setAlpha(0f);
+            try {
+                ((WindowManager) getSystemService(WINDOW_SERVICE)).addView(card, params);
+            } catch (WindowManager.BadTokenException | SecurityException | WindowManager.InvalidDisplayException denied) {
+                fallback.run();
+                return;
+            }
+            activeCard = card;
+            NotificationUtils.animateCard(card, duration, () -> {
+                if (activeCard == card) removeCard();
+            });
+        });
+    }
+
+    private void removeCard() {
+        if (activeCard == null) return;
+        activeCard.animate().cancel();
+        try {
+            ((WindowManager) getSystemService(WINDOW_SERVICE)).removeViewImmediate(activeCard);
+        } catch (IllegalArgumentException ignored) {
+            // Android may already have removed the window after a permission change.
+        }
+        activeCard = null;
+    }
+
     private void StopRunningNotifications() {
+        overlayHandler.removeCallbacksAndMessages(null);
+        if (Looper.myLooper() == Looper.getMainLooper()) removeCard();
+        else overlayHandler.post(this::removeCard);
         if (NotificationHandler != null) NotificationHandler.removeCallbacksAndMessages(null);
         if (ToastHandler != null) ToastHandler.removeCallbacksAndMessages(null);
         if (appPreferences != null) appPreferences.put(Constants.PREF_NOTIFICATION_WILL_END, 0);
@@ -207,7 +265,7 @@ public class NotificationService extends Service {
     private void RunNotifications() {
         if (CheckCanRun() || !Tools.isConnected(context)) return;
 
-        NotificationUtils.CheckNotifications(UserId, appPreferences, ToastHandler, context);
+        NotificationUtils.CheckNotifications(UserId, appPreferences, ToastHandler, this);
     }
 
     private boolean CheckCanRun() {

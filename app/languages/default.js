@@ -30,10 +30,6 @@ var STR_DIV_MIDLE_LEFT = '<div style="text-align: left;">';
 var STR_DIV_LINK = '<div style="text-align: center; width: 100%; display: inline-block; color: ' + LINK_COLOR + ';">';
 var STR_SPAN_LINK = '<span style="color: ' + LINK_COLOR + ';">';
 var STR_RED_DIV = '<div class="class_bold" style="text-align: center; width: 100%; display: inline-block; color: #FF0000; font-size: 110%;">';
-var STR_CONTROL_KEY = '';
-var STR_SEARCH_KEY = '';
-var STR_ABOUT_KEY = '';
-var STR_SETTINGS_KEY = '';
 var STR_BACKUP_ACCOUNT_MAIN_0 = '';
 var STR_CONTROLS_MAIN_0 = '';
 var STR_CONTROLS_PLAYER_0 = '';
@@ -112,6 +108,7 @@ function DefaultLang() {
     STR_KEY_UP_DOWN = STR_SPACE + STR_KEY_UP_DOWN;
     STR_KEY_MEDIA_FF = STR_SPACE + STR_KEY_MEDIA_FF;
     STR_GUIDE_EXTRA2 = STR_SPACE + STR_GUIDE_EXTRA2;
+    if (!STR_LIVE_STREAM) STR_LIVE_STREAM = STR_LIVE.toLowerCase();
     STR_IS_OFFLINE = STR_SPACE + STR_IS_OFFLINE;
     STR_IS_SUB_ONLY_ERROR = STR_SPACE + STR_IS_SUB_ONLY_ERROR;
     STR_VODS = STR_SPACE + STR_VODS;
@@ -171,10 +168,6 @@ function DefaultLang() {
     //Making the finals strings of strings
     STR_GUIDE_EXTRA = STR_SPACE_HTML + STR_GUIDE_EXTRA;
     STR_CONTROLS_PLAY_0 = STR_SPACE_HTML + STR_CONTROLS_PLAY_0;
-    STR_CONTROL_KEY = STR_CONTROLS + ' (C)';
-    STR_SEARCH_KEY = STR_SEARCH + ' (D)';
-    STR_SETTINGS_KEY = STR_SETTINGS + ' (A)';
-    STR_ABOUT_KEY = STR_ABOUT + ' (A)';
     STR_SWITCH = STR_SWITCH + STR_KEY_UP_DOWN;
     STR_SWITCH_USER = STR_SWITCH_USER + STR_KEY_UP_DOWN;
     STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
@@ -312,8 +305,6 @@ function DefaultLang() {
 
     STR_TTV_LOL_SUMMARY =
         STR_PROXY_DONATE_SUMMARY + STR_SPACE_HTML + STR_SPACE_HTML + STR_SPAN_LINK + DefaultMakeLink('https://ttv.lol/donate') + '</span>';
-
-    STR_PROXY_CONTROLS_ARRAY = [STR_K_TWITCH, STR_TTV_LOL, STR_T1080, STR_DISABLED];
 
     SEEK_PREVIEW_ARRAY = [STR_DISABLED, SEEK_PREVIEW_SINGLE, SEEK_PREVIEW_CAROUSEL];
 

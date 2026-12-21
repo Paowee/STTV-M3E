@@ -68,18 +68,10 @@ function OSInterface_RunNotificationService() {
     if (Main_IsOn_OSInterface) Android.RunNotificationService();
 }
 
-//public void upNotificationState(boolean Notify)
-//Notify  background notification are enable
-//Android specific: true
-//Allows to stop the notification service from js side
-function OSInterface_upNotificationState(Notify) {
-    if (Main_IsOn_OSInterface) Android.upNotificationState(Notify);
+function OSInterface_upNotificationState(enabled, overlay, requestAccess) {
+    if (Main_IsOn_OSInterface) Android.upNotificationState(enabled, overlay, requestAccess);
 }
 
-//public void upNotificationState(boolean Notify)
-//Notify  background notification are enable
-//Android specific: true
-//Allows to stop the notification service from js side
 function OSInterface_hasNotificationPermission() {
     try {
         if (Main_IsOn_OSInterface) {

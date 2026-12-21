@@ -424,8 +424,6 @@ function AddUser_SaveNewUser(responseText) {
             AddUser_SaveNewUserRefreshTokens(0);
         }
         Main_SwitchScreen();
-
-        Main_Eventsimple('User_Added');
     } else {
         AddUser_getCodeError();
     }

@@ -140,9 +140,6 @@ function UserLiveFeedobj_CheckToken() {
     Sidepannel_Html = '';
     Main_getElementById('side_panel_warn').style.display = 'none';
 
-    UserLiveFeed_loadChannelOffsset = 0;
-    UserLiveFeed_followerChannels = [];
-
     UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserLivePos);
 
     UserLiveFeed_token = AddUser_UsernameArray[0].access_token;
@@ -245,10 +242,6 @@ function UserLiveFeedobj_ShowFeedCheck(pos, forceRefressh) {
     }
 
     UserLiveFeedobj_SetLastRefresh(pos);
-
-    if (UserLiveFeed_obj[pos].Screen) {
-        Main_EventScreen(UserLiveFeed_obj[pos].Screen);
-    }
 }
 
 function UserLiveFeedobj_SetLastRefresh(pos) {
@@ -753,7 +746,6 @@ function UserLiveFeedobj_ShowCurrentUserAGame() {
     UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserAGamesPos, UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed);
     Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_USER + STR_SPACE_HTML + STR_GAMES);
     if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-    Main_EventAgame(UserLiveFeedobj_CurrentUserAGameName);
 }
 
 function UserLiveFeedobj_HideCurrentUserAGame() {
@@ -923,7 +915,6 @@ function UserLiveFeedobj_ShowCurrentAGame() {
     UserLiveFeedobj_CurrentAGameName = UserLiveFeedobj_CurrentAGameNameEnter;
     Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_GAMES);
     if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-    Main_EventAgame(UserLiveFeedobj_CurrentAGameName);
 }
 
 function UserLiveFeedobj_HideCurrentAGame() {
@@ -1076,7 +1067,7 @@ function UserLiveFeedobj_CreatFeed(pos, y, id, data, Extra_when, Extra_vodimg, f
             : '<div style="display: none;"></div>') + //empty div to prevent error when childNodes[2].classList.remove
         data[1] +
         '</div><div class="stream_info_live" style="width: 36%; float: right; text-align: right; display: inline-block; font-size: 70%;">' +
-        data[5] +
+        Main_LanguageBadge(data[5]) +
         '</div></div><div class="' +
         (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
         '" id="' +
@@ -1172,7 +1163,7 @@ function UserLiveFeedobj_CreateVodFeed(pos, x, id, data, Extra_when, Extra_until
         '<i class="icon-circle live_icon strokedeline" style="color: #00a94b;"></i> ' +
         data[1] +
         '</div><div class="stream_info_live" style="width:36%; float: right; text-align: right; display: inline-block; font-size: 70%;">' +
-        data[5] +
+        Main_LanguageBadge(data[5]) +
         '</div></div><div class="' +
         (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
         '">' +
@@ -1230,6 +1221,7 @@ function UserLiveFeedobj_CreatGameFeed(pos, x, id, data) {
 }
 
 function UserLiveFeedobj_loadChannelUserLive() {
+    UserLiveFeed_obj[UserLiveFeedobj_UserLivePos].feedOwner = AddUser_UsernameArray[0].id;
     FullxmlHttpGet(
         PlayClip_BaseUrl,
         Main_OAuth_User_Headers,
@@ -1288,7 +1280,11 @@ function UserLiveFeedobj_loadDataSuccess(responseText) {
         UserLiveFeed_obj[pos].cursor = null;
     }
 
+    // Retain references to this account's live streams, without copying the card DOM.
+    var feed = UserLiveFeed_obj[pos];
+    feed.recommendations = {owner: feed.feedOwner, time: Date.now(), rows: response.slice()};
     UserLiveFeed_loadDataSuccessEnd(response);
+    if (feed.onRecommendations) feed.onRecommendations();
 }
 
 function UserLiveFeed_loadDataSuccessEnd(response) {

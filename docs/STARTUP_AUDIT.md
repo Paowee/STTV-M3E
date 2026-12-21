@@ -18,7 +18,7 @@ This records the baseline and the STTV changes verified against the current sour
 | Essential Twitch content | Helix/GraphQL and related Twitch content requests remain on their existing paths. Browsing, followed channels, history, categories, and search were not replaced with local data. |
 | Essential playback | Twitch playback access tokens, HLS/VOD URLs, chat, and playback requests remain unchanged. Third-party playback proxies remain part of the existing optional playback settings. |
 | Optional functionality | Google Drive backup, notification behavior, third-party emote providers, and Android TV launcher channels are retained. The ICMP ping monitor follows the saved preference and defaults to on as of 3.0.380. Launcher synchronization remains deferred by the existing startup delay. |
-| Developer telemetry | Firebase/Google Analytics scripts, native Firebase Analytics and Crashlytics, and their reporting calls were removed. Compatibility event functions are local no-ops; exception reporting uses Android `Log.w`. |
+| Developer telemetry | Firebase/Google Analytics scripts, native Firebase Analytics and Crashlytics, and their reporting calls were removed. The unused event stubs and their callers were removed. Exception reporting uses Android `Log.w`. |
 | Redundant/obsolete activity | Automatic upstream version checks, update timers, interface replacement, APK download/install methods, and update-only settings/dialogs were removed. Local About/version information remains. |
 
 ## Modified startup sequence

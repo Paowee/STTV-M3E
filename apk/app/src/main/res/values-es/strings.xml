@@ -26,7 +26,6 @@
 
     <!--Notification-->
     <string name="notification_service">Servicio de notificación en funcionamiento</string>
-    <string name="notification_live_game">Juego en directo</string>
     <string name="notification_live">%1$s está en directo</string>
     <string name="notification_title">Streamer cambió el título</string>
     <string name="notification_game">Streamer cambió el juego</string>
@@ -47,7 +46,6 @@
     <string name="channel_last_refresh">Última actualización - %s %s %02d:%02d</string> <!--Last refresh - Sunday May 2 12:35-->
     <string name="channel_refreshed">%s canal de la pantalla de inicio actualizado</string> <!--Live home screen channel refreshed-->
     <string name="channel_live_title">%s %s desde %s para %s espectadores\n%s</string> <!--Playing a game, since 10:10:10 for 27.272 viewers-->
-    <string name="channel_game_title">%s Canales\nPara %s espectadores</string> <!--27,272 Channel \n (new line) For 272.272 viewers-->
     <string name="playing">Reproduciendo</string>
     <string name="streaming">Transmitiendo</string>
 

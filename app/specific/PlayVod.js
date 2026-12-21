@@ -29,13 +29,11 @@ var PlayVod_playlist = null;
 
 var PlayVod_isOn = false;
 
-var Play_jumping = false;
 var PlayVod_SizeClearID;
 var PlayVod_addToJump = 0;
 var PlayVod_IsJumping = false;
 var PlayVod_jumpCount = 0;
 var PlayVod_jump_max_step = 10;
-var PlayVod_currentTime = 0;
 var PlayVod_VodPositions = 0;
 var PlayVod_PanelY = 0;
 var PlayVod_ProgressBaroffset = 0;
@@ -44,7 +42,6 @@ var PlayVod_TimeToJump = 0;
 var PlayVod_replay = false;
 var PlayVod_PreviewType;
 
-var PlayVod_updateChaptersId;
 var PlayVod_RefreshProgressBarrID;
 var PlayVod_SaveOffsetId;
 var PlayVod_VodOffset;
@@ -57,9 +54,7 @@ function PlayVod_Start() {
 
     Play_HideEndDialog();
     //Play_SupportsSource = true;
-    PlayVod_currentTime = 0;
     PlayVod_previewsId = 0;
-    PlayVod_updateChaptersId = 0;
     PlayVod_ChaptersArray = [];
     PlayVod_ProgressBarrUpdateNoAnimation(0, 1, true);
 
@@ -208,7 +203,6 @@ function PlayVod_PosStart() {
     Play_IsWarning = false;
     PlayVod_jumpCount = Settings_value.vod_seek_min.defaultValue;
     PlayVod_IsJumping = false;
-    Play_jumping = false;
     PlayVod_isOn = true;
 
     if (!Play_PreviewId) {
@@ -990,7 +984,6 @@ function PlayVod_DialogPressed(fromStart) {
 
 function PlayVod_DialogPressedClick(time) {
     Main_vodOffset = time;
-    PlayVod_currentTime = Main_vodOffset * 1000;
     PlayVod_ProgressBarrUpdate(Main_vodOffset, Play_DurationSeconds, true);
     PlayVod_PosStart();
 }
@@ -1510,7 +1503,6 @@ function PlayVod_updateVodInfoPanel(obj) {
 
     Main_textContentWithEle(Play_BottonIcons_Progress_Duration, Play_timeS(Play_DurationSeconds));
 
-    PlayVod_currentTime = Main_vodOffset * 1000;
     PlayVod_ProgressBarrUpdate(Main_vodOffset, Play_DurationSeconds, true);
 
     Play_CheckFollow(Main_values.Main_selectedChannel_id);
@@ -1603,7 +1595,6 @@ function PlayVod_previews_pre_start(seek_previews_url) {
 
 function PlayVod_previews_clear() {
     PlayVod_previews_obj.images = [];
-    PlayVod_previews_images_pos = -1;
     PlayVod_previews_clear_img();
 }
 
@@ -1688,7 +1679,6 @@ function PlayVod_previews_clear_img() {
 var PlayVod_previews_obj = {};
 PlayVod_previews_obj.images = [];
 
-var PlayVod_previews_images_pos = -1;
 var PlayVod_previews_tmp_images = [];
 
 var PlayVod_previews_scale = 1.55;

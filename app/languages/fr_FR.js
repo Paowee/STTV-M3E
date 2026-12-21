@@ -40,14 +40,13 @@ function fr_FRLang() {
     STR_SETTINGS = 'Paramètres';
     STR_CONTROLS = 'Commandes';
     STR_ABOUT = 'À propos';
-    STR_HIDE = 'Masquer';
     STR_SEARCH_EMPTY = 'Vous avez saisi une recherche vide';
-    STR_SEARCH_RESULT_EMPTY = 'Aucun résultat trouvé';
     STR_SWITCH = "Changer d'écran";
     STR_SWITCH_USER = "Changer d'écran utilisateur";
     STR_SWITCH_VOD = 'Changer : VOD ou temps forts';
     STR_SWITCH_CLIP = 'Changer : Période (24 h, 7 j, 30 j, tout)';
     STR_GO_TO = "Aller à l'écran";
+    STR_FOR_YOU = 'Pour vous';
     STR_USER = 'Utilisateur';
     STR_GAMES = 'Jeux';
     STR_PLAYING = 'Joue à';
@@ -55,14 +54,10 @@ function fr_FRLang() {
     STR_WATCHING = 'Temps de visionnage';
     STR_WAITING = "Temps d'attente";
     STR_SINCE = 'Depuis';
-    STR_AGAME = 'Un jeu';
     STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
     STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
-    STR_PLACEHOLDER_OAUTH = "Entrez votre clé d'autorisation...";
-    STR_PLACEHOLDER_USER = "Entrez votre nom d'utilisateur puis appuyez sur OK...";
     STR_PLACEHOLDER_PRESS = 'Appuyez sur OK ou Sélectionner pour';
     STR_CHANNELS = 'Chaînes';
-    STR_CHANNEL = 'Chaîne';
     STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
     STR_IS_OFFLINE = "s'est terminé";
     STR_CHECK_HOST = ", vérification de l'hôte";
@@ -76,7 +71,6 @@ function fr_FRLang() {
         'Échec de la connexion ou aucun contenu pour cette langue. Changez la langue du contenu (maintenez Gauche) ou appuyez sur OK pour actualiser';
     STR_NO = 'Non';
     STR_FOR_THIS = 'pour ceci';
-    STR_PLAYER_PROBLEM = 'Échec de la connexion, impossible de charger la vidéo, fermeture...';
     STR_VODS = 'VOD';
     STR_HIGHLIGHTS = 'Temps forts';
     STR_CONTENT = 'Contenu';
@@ -98,19 +92,16 @@ function fr_FRLang() {
     STR_CANCEL = 'Annuler';
     STR_RERUN = 'Relancer';
     STR_LIVE_CHANNELS = 'Chaînes en live';
-    STR_LIVE_HOSTS = 'Hôtes';
     STR_LIVE_GAMES = 'Jeux en live';
     STR_USER_CHANNEL = 'Chaînes suivies';
     STR_USER_MY_CHANNEL = 'Ma chaîne';
     STR_USER_ADD = 'Ajouter un utilisateur';
     STR_USER_REMOVE = 'Supprimer un utilisateur';
-    STR_USER_ERROR = "L'utilisateur n'existe pas";
     STR_USER_HOSTING = 'héberge';
     STR_USER_HOSTED_BY = 'hébergé par';
     STR_USER_SET = 'déjà défini';
     STR_USER_MAKE_ONE = 'Basculer sur';
     STR_USER_NUMBER_ONE = 'Le premier utilisateur peut voir le flux des chaînes en live et suivre/ne plus suivre';
-    STR_ADD_USER_SH = "Ajoutez un utilisateur Twitch pour afficher ici les contenus qu'il suit";
     STR_CLIP_WEEK = '7j';
     STR_CLIP_MONTH = '30j';
     STR_CLIP_ALL = 'tout';
@@ -119,14 +110,12 @@ function fr_FRLang() {
     STR_JUMP_TIME = 'Saut';
     STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
     STR_JUMP_T0 = 'vers';
-    STR_JUMP_CANCEL = 'Saut annulé';
     STR_JUMP_TIME_BIG = ', temps de saut supérieur à la durée';
     STR_SEC = 's';
     STR_MIN = 'min';
     STR_MS = 'ms';
     STR_HR = 'h';
     STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
-    STR_CLOSE_THIS2 = 'Appuyez sur Retour pour fermer ceci';
     STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
     STR_PLAYER = 'Lecteur :';
     STR_CHAT = 'Chat :';
@@ -167,8 +156,6 @@ function fr_FRLang() {
     STR_CONTROLS_PLAY_10 = 'Changer la luminosité du fond du chat : modifier dans les commandes en bas du lecteur';
     STR_CONTROLS_PLAY_11 =
         "Forcer l'actualisation du chat sur un live (en cas de gel ou de non chargement) : choisissez l'option « Forcer la désactivation du chat » en bas du lecteur (cliquez deux fois)";
-    STR_CONTROLS_PLAY_12 =
-        "Lancer une recherche : ouvrez le panneau d'information, utilisez le pavé directionnel (gauche/droite) pour aller sur « Rechercher » puis appuyez sur OK";
     STR_CONTROLS_PLAY_13 =
         'Toutes les touches média sont supportées (lecture, pause, stop, piste suivante, avance rapide, etc.), certaines servent de raccourcis pour les modes audio et vidéo';
     STR_CONTROLS_PLAY_14 =
@@ -176,9 +163,6 @@ function fr_FRLang() {
     STR_F_DISABLE_CHAT = 'Forcer la désactivation du chat';
     STR_OAUTH_IN =
         "Ajouter une clé permet à l'application d'accéder au chat avec votre compte pour envoyer des messages et récupérer votre liste d'émotes (permet aussi de recevoir les sub offerts dans le chat), suivre/ne plus suivre des chaînes et accéder plus rapidement à certains contenus utilisateur.<br><br>Ajouter une clé n'est pas obligatoire et peut être fait plus tard.<br><br>En cas de doute, lisez le contenu de ce lien :<br><br>%x<br><br>Sur certains appareils, une souris est nécessaire pour terminer l'autorisation, car vous devrez peut-être cliquer manuellement sur un bouton pour confirmer certaines actions.<br><br>Ajouter une clé pour";
-    STR_USER_CODE = "Ajouter une clé d'autorisation";
-    STR_USER_CODE_OK = 'Clé ajoutée avec succès';
-    STR_KEY_BAD = 'Échec du test de la clé, une nouvelle clé doit être ajoutée';
     STR_OAUTH_WRONG = "Vous essayez d'ajouter une clé pour l'utilisateur";
     STR_OAUTH_WRONG2 = "mais cette clé appartient à l'utilisateur";
     STR_FOLLOWING = 'Suivi';
@@ -186,24 +170,17 @@ function fr_FRLang() {
     STR_IS_SUB_NOOAUTH = "et vous n'avez pas ajouté de clé d'autorisation, l'application ne peut donc pas vérifier votre statut d'abonné.";
     STR_IS_SUB_NOT_SUB = "et vous n'êtes pas abonné à cette chaîne";
     STR_IS_SUB_IS_SUB = 'Vous êtes abonné à cette chaîne, mais un problème inconnu empêche la lecture.';
-    STR_OAUTH_FAIL = "Échec de la vérification d'autorisation avec la clé fournie, veuillez vérifier et réessayer";
     STR_OAUTH_FAIL_USER = "La clé ajoutée n'appartient pas à l'utilisateur";
     STR_NOKEY = 'Aucun utilisateur';
     STR_NOKEY_WARN = 'Vous devez définir un utilisateur pour suivre ou ne plus suivre des chaînes.';
-    STR_FOLLOW_ISSUE =
-        "Les applications tierces ne peuvent plus suivre ou ne plus suivre des chaînes. Le bouton n'apparaîtra que si vous suivez déjà une chaîne.";
     STR_NOKUSER_WARN = 'Vous devez définir un utilisateur pour voir les contenus suivis.';
-    STR_RESET = 'Redémarrer le';
     STR_CHANNEL_CONT = 'Contenu de la chaîne';
-    STR_NET_DOWN = "Aucune connexion réseau. L'application nécessite une connexion Internet pour fonctionner.";
-    STR_NET_UP = 'Connexion réseau rétablie';
     STR_CANT_FOLLOW = ', impossible de suivre ou de ne plus suivre';
     STR_GAME_CONT = 'Contenu du jeu';
     STR_YES = 'Oui';
     STR_REMOVE_USER = "Voulez-vous vraiment supprimer l'utilisateur";
     STR_PLACEHOLDER_PRESS_UP = 'Appuyez sur Haut pour';
     STR_FOLLOW_GAMES = 'Jeux en live suivis';
-    STR_USER_GAMES_CHANGE = 'Alterner entre';
     STR_GUIDE = 'Maintenez OK';
     STR_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
     STR_DAYS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
@@ -236,14 +213,6 @@ function fr_FRLang() {
     STR_IS_NOW = 'est maintenant';
     STR_OPEN_HOST = 'Ouvrir le host';
     STR_SETTINGS_PLAYER = 'Lecteur';
-    STR_SETTINGS_BUFFER_SIZE = 'Taille du buffer de démarrage :';
-    STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Contrôle la taille du buffer de démarrage';
-    STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-        "Spécifie la quantité de données à mettre en mémoire tampon avant de démarrer la lecture. Cette valeur est indépendante de la taille maximale du buffer, qui dépend de la RAM disponible sur l'appareil. Une valeur plus faible démarre la lecture plus tôt, ce qui est généralement recommandé. Augmenter cette valeur améliore rarement les performances et peut provoquer des délais.";
-    STR_SETTINGS_BUFFER_LIVE = 'Buffer de démarrage des lives';
-    STR_SETTINGS_BUFFER_VOD = 'Buffer de démarrage des vidéos (replays et temps forts)';
-    STR_SETTINGS_BUFFER_CLIP = 'Buffer de démarrage des clips';
-    STR_SETTINGS_LANG = 'Langue';
     STR_LOADING_CHAT = 'Chat : connexion à';
     STR_LOADING_FAIL = 'Délai de connexion dépassé, échec de connexion...';
     STR_CHAT_CONNECTED = 'Chat : connecté';
@@ -259,7 +228,6 @@ function fr_FRLang() {
     STR_VIWES = ', plus de vues';
     STR_NOKEY_VIDEO_WARN = 'Ajoutez un utilisateur pour accéder aux vidéos suivies.';
     STR_SWITCH_TYPE = 'Changer : plus récent ou vues';
-    STR_ENABLE = 'Activer';
     STR_ENABLED = 'Activé';
     STR_DISABLE = 'Désactiver';
     STR_DISABLED = 'Désactivé';
@@ -293,7 +261,6 @@ function fr_FRLang() {
     STR_LANG_ALL = 'Toutes';
     STR_NO_GAME = 'Impossible de récupérer le jeu pour ceci';
     STR_EMPTY = 'Vide';
-    STR_JUMP_BUFFER_WARNING = 'Impossible de sauter pendant la mise en mémoire tampon';
     STR_CHAT_DISABLE =
         "Le chat est actuellement désactivé. Vous pouvez l'activer avec l'option « Forcer la désactivation du chat » en bas du lecteur.";
     STR_CLIP_FAIL = 'Échec du chargement de ce clip/de cette vidéo. Impossible de relire';
@@ -403,10 +370,10 @@ function fr_FRLang() {
     STR_NOW_LIVE_SHOW = 'Afficher la notification « Le streamer est en live » pour les chaînes suivies';
     STR_TITLE_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de titre » pour les chaînes suivies';
     STR_GAME_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de jeu » pour les chaînes suivies';
-    STR_NOW_LIVE_GAME_SHOW = 'Afficher la notification « Le jeu est en live » pour les jeux suivis';
-    STR_NOTIFICATION_BACKGROUND = "Notifications au-dessus des autres applications quand l'app tourne en arrière-plan";
+    STR_NOTIFICATION_OVERLAY = 'Superposition STTV';
+    STR_NOTIFICATION_BACKGROUND = 'Notifications en arrière-plan';
     STR_NOTIFICATION_BACKGROUND_SUMMARY =
-        "Pour activer cette fonction, assurez-vous que l'application dispose de la permission de notifications dans les paramètres Android. Sur les appareils Android 11 ou plus récents, l'application affichera une notification simple sur une seule ligne lorsqu'elle fonctionne en arrière-plan.";
+        'Autorisez STTV Expressive à apparaître sur les autres applications pour voir les fiches complètes. Sinon, Android affiche une alerte standard.';
     STR_NOTIFICATION_BACKGROUND_WARNING = 'Permission de notifications Android manquante !';
     STR_NOTIFICATION_REPEAT = "Nombre de fois qu'une notification individuelle est affichée";
     STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -433,7 +400,6 @@ function fr_FRLang() {
     STR_USER_TOP_LABEL = 'Cliquez sur un utilisateur pour voir les options';
     STR_USER_EXTRAS = 'Utilisateur : bascule, ajout, clé';
     STR_LOW_LATENCY = 'Faible latence';
-    STR_GAME_SORT = 'Tri des aperçus de jeux';
     STR_LIVE_FEED_SORT = 'Tri du flux live du panneau latéral ou du lecteur';
     STR_LIVE_FEED_SORT_SUMMARY =
         "Trie le flux live du panneau latéral et l'aperçu du lecteur. Sur l'aperçu, cela ne s'applique qu'aux lives de l'utilisateur et à la page d'accueil (tout ce qui n'est pas historique est trié par vues, l'historique est du plus récemment regardé au plus ancien, et les VOD sont les plus récentes).";
@@ -448,8 +414,6 @@ function fr_FRLang() {
     STR_RUNNINGTIME = 'Application en cours depuis :';
     STR_410_ERROR = "Impossible d'obtenir le lien vidéo";
     STR_PRESS_ENTER_TO_CHANGE = 'Appuyez sur OK pour changer en -';
-    STR_CLICK_UNFOLLOW = '(Appuyez sur OK pour ne plus suivre)';
-    STR_CLICK_FOLLOW = '(Appuyez sur OK pour suivre)';
     STR_TODAY = "Aujourd'hui";
     STR_DROOPED_FRAMES = 'Images sautées :';
     STR_BUFFER_HEALT = 'Taille du buffer (s) :';
@@ -460,12 +424,6 @@ function fr_FRLang() {
     STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Basé sur ' + STR_LATENCY_TO_BROADCASTER;
     STR_PING = 'Ping vers Twitch (ms) :';
     STR_WARNINGS = 'Avertissements';
-    STR_WELCOME = 'Bienvenue dans';
-    STR_WELCOME_SUMMARY =
-        "Cette application possède énormément de fonctionnalités. Consultez les paramètres et les commandes pour comprendre comment l'utiliser. En cas de doute, regardez la vidéo de démonstration sur le Play Store, et si ce n'est pas suffisant, utilisez les informations de contact.";
-    STR_WARNING_PHONE = 'Avertissement téléphones';
-    STR_WARNING_PHONE_SUMMARY =
-        "Cette application est principalement conçue pour les téléviseurs, le support des autres appareils est limité et pourrait ne jamais être amélioré. Si vous n'avez pas de clavier ou de manette avec pavé directionnel + OK et Retour (Échap fonctionne comme Retour sur un ordinateur), utilisez les touches virtuelles à l'écran pour naviguer (visibles uniquement sur téléphone/tablette). Dans les paramètres, vous pouvez changer la position et l'opacité du pavé directionnel virtuel ; cliquez n'importe où sur l'écran pour l'afficher. Lorsqu'il est caché, il ne fonctionne pas.";
     STR_DPAD_POSTION = "Position du pavé directionnel à l'écran";
     STR_DPAD_OPACITY = 'Opacité du pavé directionnel';
     STR_DPAD_OPT = 'Options du pavé directionnel';
@@ -473,7 +431,6 @@ function fr_FRLang() {
     STR_MAX_RES = 'Résolution max :';
     STR_MAX_BIT = 'Débit max :';
     STR_MAX_LEVEL = 'Niveau max :';
-    STR_MAX_FPS = 'FPS max par résolution :';
     STR_MAX_INSTANCES = 'Instances max :';
     STR_UNKNOWN = 'Inconnu';
     STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel Gauche depuis le panneau latéral ou touche 3 depuis n'importe où";
@@ -505,8 +462,6 @@ function fr_FRLang() {
     STR_GAME_Z_A = 'Jeu Z - A';
     STR_VIWES_MOST = 'Le plus de vues';
     STR_VIWES_LOWEST = 'Le moins de vues';
-    STR_CHANNELS_MOST = 'Le plus de chaînes';
-    STR_CHANNELS_LOWEST = 'Le moins de chaînes';
     STR_NEWEST = 'Regardé le plus récemment';
     STR_OLDEST = 'Regardé le plus ancien';
     STR_PRESS_ENTER_D = 'Appuyez sur OK pour supprimer';
@@ -611,7 +566,6 @@ function fr_FRLang() {
     STR_PLAYER_LAG = 'Le lecteur lag, la qualité est passée en mode Auto';
     STR_PLAYER_SOURCE = 'Le lecteur lag, la qualité a été réduite';
     STR_TOO_ERRORS = "ou trop d'erreurs";
-    STR_STREAM_ERROR_SMALL = 'Aperçu, stream terminé ' + STR_TOO_ERRORS;
     STR_CONTROLS_MEDIA_FF =
         'Avance/retour rapide (VOD et clips uniquement) : utilisez le pavé directionnel Gauche/Droite ou les touches média avance/retour rapide';
     STR_VOD_MUTED =
@@ -789,15 +743,11 @@ function fr_FRLang() {
 
     STR_PREVIEW = "l'aperçu";
 
-    STR_EMBED = 'Lecteur intégré ';
     STR_CLICK_EXIT = 'Cliquez ici pour quitter le lecteur';
     STR_GO_FULL = 'Plein écran';
     STR_GO_FULL_HELP = 'Cliquez, appuyez sur 9 ou F11';
     STR_NOT_SUPPORT_BROWSER = "Ce n'est pas supporté dans un navigateur";
 
-    STR_WARNING_BROWSER = 'Avertissement navigateur';
-    STR_WARNING_BROWSER_SUMMARY =
-        "Cette application est principalement conçue pour les téléviseurs, le support des autres appareils est limité. Vous pouvez contrôler l'app avec une souris mais elle fonctionne mieux avec les touches de clavier haut, bas, gauche, droite, OK et Retour (Échap fonctionne comme Retour).";
     STR_THUMB_OPTIONS_CLICK =
         "Cliquez deux fois sur une action (pour l'ouvrir ou l'appliquer), cliquez en dehors de la boîte pour sortir sans appliquer";
     STR_CLOSE_THIS_BROWSER = 'Appuyez sur Retour, OK ou cliquez en dehors pour fermer ceci';
@@ -815,11 +765,6 @@ function fr_FRLang() {
     STR_PROXY_TIMEOUT_SUMMARY =
         "Si le serveur proxy est hors ligne, c'est le temps avant d'« abandonner » la connexion et de revenir à l'implémentation Twitch par défaut";
 
-    PROXY_SERVICE = 'Proxy : ';
-    PROXY_SERVICE_STATUS = 'Activé et fonctionnel';
-    PROXY_SERVICE_OFF = 'Désactivé dans les paramètres';
-    PROXY_SERVICE_FAIL = 'Ne fonctionne pas, échec %x fois';
-
     PROXY_SETTINGS = 'Paramètres Proxy (censure Internet et proxy associé)';
     PROXY_SETTINGS_SUMMARY =
         "Un seul proxy peut être activé. Il permet d'obtenir les liens de stream depuis un autre serveur, ce qui peut permettre de voir du contenu interdit dans votre région et d'éviter les pubs. Désactivez-le si vous avez des problèmes de live (trop de buffering, gels ou baisse de qualité).";
@@ -828,7 +773,6 @@ function fr_FRLang() {
         "Permet de contrôler l'image d'aperçu VOD affichée pendant l'avance/retour rapide. Tous les VOD ne disposent pas d'un tel aperçu.";
     SEEK_PREVIEW_SINGLE = 'Image unique';
     SEEK_PREVIEW_CAROUSEL = "Carrousel d'images";
-
 
     STR_CONFIRM = 'Confirmer';
 
@@ -913,13 +857,11 @@ function fr_FRLang() {
     STR_BACKUP_ACCOUNT_REMOVE = 'Supprimer le compte Google Drive';
     STR_BACKUP_ACCOUNT_ADD = 'Ajouter un compte Google Drive pour la sauvegarde';
     STR_BACKUP_ACCOUNT_ADD_SUMMARY = "Pour restaurer une sauvegarde, ajoutez un compte et l'app affichera les options de restauration disponibles.";
-    STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Ajouter un compte Google Drive';
 
     STR_BACKUP_ACCOUNT_DIALOG_BODY = "Récupération des informations d'API, veuillez patienter...";
     STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Accès refusé';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Accès réussi, veuillez patienter pendant la vérification...';
 
-    STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = "L'app restaurera et fermera cette boîte de dialogue dans quelques instants";
     STR_BACKUP_NO_BACKUP_FOUND = 'Aucune sauvegarde précédente trouvée, sauvegarde créée avec succès';
     STR_BACKUP_ACCOUNT_REFRESH_ERROR = "Perte d'accès au compte de sauvegarde et de synchronisation, compte de sauvegarde supprimé !";
 

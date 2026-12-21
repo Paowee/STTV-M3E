@@ -15,9 +15,9 @@ No new third-party runtime library was introduced. The Java namespace and Androi
 
 ## Web build dependencies
 
-The root `package.json` contains the existing deterministic release tooling (`html-minifier`, `jshint`, `prettier`, `uglify-js`, `crass`, and `shelljs`). The unused `firebase` npm dependency was removed. `package-lock.json` is now tracked so a clean build can use `npm ci`.
+The web build uses html-minifier, JSHint, Prettier, UglifyJS and Crass. Gradle packages the local WebView files through apk/prepare-web-assets.js. The retired asset-copy scripts were the only users of ShellJS. The unused `firebase` npm dependency was removed. `package-lock.json` is now tracked so a clean build can use `npm ci`.
 
-The latest `npm ci` reported 9 dependency audit findings. They were not auto-fixed or upgraded as part of this startup-focused change; review them separately before changing these pinned build tools.
+The initial startup audit reported 9 dependency audit findings. They were not auto-fixed or upgraded as part of this startup-focused change; review them separately before changing these pinned build tools.
 
 ## Media3 provenance
 

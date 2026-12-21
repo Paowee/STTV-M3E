@@ -27,6 +27,7 @@ var BodyfontSize;
 var scaleFactor;
 var currentHeight;
 var scaledWidth;
+var waitingForViewport = false;
 
 function calculateFontSize() {
     var offset = 0;
@@ -37,12 +38,25 @@ function calculateFontSize() {
         offset = 0;
     }
 
+    // Android can restore playback before WebView has measured its first frame.
+    // Keep an existing layout, or seed the first layout with the TV screen size.
+    var measured = window.innerWidth > 0 && window.innerHeight > 0;
+    if (!measured) {
+        if (!waitingForViewport) {
+            waitingForViewport = true;
+            calculateFontSizeOnResize();
+        }
+        if (currentHeight) return;
+    } else {
+        waitingForViewport = false;
+    }
+
     // Initial sizes.
     var initialFontSize = 29 + offset,
         initialWidth = 1920,
         initialHeight = 1080,
-        window_innerHeight = window.innerHeight,
-        window_innerWidth = window.innerWidth,
+        window_innerHeight = measured ? window.innerHeight : window.screen.height || initialHeight,
+        window_innerWidth = measured ? window.innerWidth : window.screen.width || initialWidth,
         currentRatio = window_innerWidth / window_innerHeight,
         initialRatio = initialWidth / initialHeight,
         Horizontal_Wide_Mode = currentRatio >= initialRatio,
@@ -125,7 +139,7 @@ function calculateFontSizeOnResize() {
 window.addEventListener('resize', calculateFontSizeOnResize, false);
 
 function calculateFontSizeTizen() {
-    if (!Main_IsOn_OSInterface) calculateFontSize();
+    if ((!Main_IsOn_OSInterface || waitingForViewport) && window.innerWidth > 0 && window.innerHeight > 0) calculateFontSize();
 }
 
 // Observe remote confirmation without intercepting navigation or key repeat.

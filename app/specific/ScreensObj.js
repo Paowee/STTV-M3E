@@ -63,7 +63,7 @@ var AffiliatedTIme = 60 * 120 * 1000;
 
 var userGameQuery = '{"query":"{user(id:\\"%x\\"){followedGames(first:100,type:LIVE){nodes{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
 var featuredQuery =
-    '{"query":"{featuredStreams(first:10,acceptedMature:%m%x){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}"}';
+    '{"query":"{featuredStreams(first:10,acceptedMature:%m%x){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}"}';
 var topClipQuery =
     '{"query":"{games(first: 100) {edges{node{id,name,clips(first:50,criteria:{period:%t%l}){edges{node{title,videoOffsetSeconds,viewCount,slug,language,durationSeconds,createdAt,id,video{id},thumbnailURL(width:480,height: 272),broadcaster{id,displayName,login}}}}}}}}"}';
 var topVodQuery =
@@ -73,10 +73,10 @@ var topVodQuery =
 var gamesQuery = '{"query":"{games(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
 
 var userLiveQuery =
-    '{"operationName":"FollowingLive_CurrentUser","query":"query,FollowingLive_CurrentUser{currentUser{followedLiveUsers(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}}}}"}';
+    '{"operationName":"FollowingLive_CurrentUser","query":"query,FollowingLive_CurrentUser{currentUser{followedLiveUsers(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}}}}"}';
 
 var userLiveByIdsQuery =
-    '{"query":"{users(ids: %a ){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}"}';
+    '{"query":"{users(ids: %a ){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}"}';
 
 var userVodQuery =
     '{"operationName":"FollowedVideos_CurrentUser","query":"query FollowedVideos_CurrentUser{currentUser{followedVideos(%y first:100,types:%x,sort:%t){pageInfo{hasNextPage},edges{cursor,node{game{displayName,id},duration,viewCount,language,title,animatedPreviewURL,createdAt,id,thumbnailURLs(width:640,height:360),creator{id,displayName,login}}}}}}"}';
@@ -89,11 +89,11 @@ var searchCannelQuery =
 var searchGamesQuery =
     '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:GAME,limit:100}){games{cursor,pageInfo{hasNextPage}items{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
 var searchLiveQuery =
-    '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:LIVE,limit:100}){liveChannels{cursor,pageInfo{hasNextPage}items{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}}}"}';
+    '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:LIVE,limit:100}){liveChannels{cursor,pageInfo{hasNextPage}items{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}}}"}';
 var searchVodQuery =
     '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:VOD,limit:100}){videos{cursor,pageInfo{hasNextPage}items{game{displayName,id},duration,viewCount,language,title,animatedPreviewURL,createdAt,id,thumbnailURLs(width:640,height:360),creator{id,displayName,login}}}}}"}';
 var liveQuery =
-    '{"query":"{streams(first: 30, options:{sort:VIEWER_COUNT %l} %c) {pageInfo { hasNextPage },edges{cursor, node{ type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)} }}}}"}';
+    '{"query":"{streams(first: 30, options:{sort:VIEWER_COUNT %l} %c) {pageInfo { hasNextPage },edges{cursor, node{ type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)} }}}}"}';
 var channelVodQuery =
     '{"query":"{user(id: \\"%c\\") { videos(%y first:100,types:%x,sort:%t){pageInfo{hasNextPage},edges{cursor,node{game{id, displayName}, id,duration,viewCount,language,title,animatedPreviewURL,createdAt,id, thumbnailURLs(width: 640, height: 360),creator{id,displayName,login}}}}}}"}';
 var channelClipQuery =
@@ -404,17 +404,14 @@ function ScreensObj_StartAllVars() {
             Screens_SetAutoRefresh(this.screen);
             Main_SaveValuesWithTimeout();
         },
-        screen_view: function () {
-            if (this.ScreenName) Main_EventScreen(this.ScreenName);
-        },
         OpenVodStart: function () {
-            Main_OpenVodStart(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, this.ScreenName);
+            Main_OpenVodStart(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun);
         },
         OpenClip: function () {
-            Main_OpenClip(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, this.ScreenName);
+            Main_OpenClip(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun);
         },
         OpenLiveStream: function (checkHistory) {
-            Main_OpenLiveStream(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, checkHistory, this.ScreenName);
+            Main_OpenLiveStream(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, checkHistory);
         },
         hasBanner: function () {
             return this.showBanner && Settings_Obj_default('show_banner');
@@ -461,9 +458,6 @@ function ScreensObj_StartAllVars() {
             return false;
         },
         banner_click: function (obj_id) {
-            if (this.DataObj[obj_id] && this.DataObj[obj_id].event_name) {
-                Main_EventBanner(this.DataObj[obj_id].event_name + '_click', this.ScreenName, this.DataObj[obj_id].image);
-            }
 
             if (this.DataObj[obj_id] && this.DataObj[obj_id].url) {
                 UserLiveFeed_OpenBannerUrl(this.DataObj[obj_id]);
@@ -778,7 +772,6 @@ function ScreensObj_StartAllVars() {
             Main_values.Main_Go = Main_aGame;
             Main_values.Main_BeforeAgameisSet = true;
 
-            Main_addFocusVideoOffset = 0;
             Main_removeEventListener('keydown', this.key_fun);
             Main_HideElementWithEle(this.ScrollDoc);
 
@@ -1495,6 +1488,121 @@ function ScreensObj_InitUserVod() {
     };
 }
 
+function ScreensObj_FollowedRows(account) {
+    var cache = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos].recommendations;
+    // Screen refresh can be disabled or set to hours. Keep live candidates fresh independently.
+    var lifetime = Math.min(Settings_GetAutoRefreshTimeout() || 120000, 120000);
+    if (account && cache && cache.owner === account && Date.now() - cache.time < lifetime) return cache.rows;
+    return null;
+}
+
+function ScreensObj_RankForYou(discovery, following, history, language, now) {
+    var channels = Object.create(null), games = Object.create(null), seen = Object.create(null);
+    var familiar = [], explore = [], result = [];
+
+    function eligible(channel, game) {
+        return !AddUser_IsUserSet() || (!Screens_getChannelIsBlocked(channel) && !Screens_getGameIsBlocked(game));
+    }
+
+    // One entry per broadcast. Limit the influence of a single category.
+    history.forEach(function (item) {
+        var data = item && item.data;
+        if (!data || !data[14] || !item.date) return;
+        var age = Math.max(0, now - item.date) / 86400000;
+        if (!isFinite(age) || age > 90 || !eligible(data[14], data[18])) return;
+        var weight = 1 / (1 + age / 14);
+        channels[data[14]] = (channels[data[14]] || 0) + weight;
+        if (data[18]) games[data[18]] = (games[data[18]] || 0) + weight;
+    });
+
+    function add(stream, followed, order) {
+        if (!stream || !stream.id || !stream.broadcaster || !ScreensObj_CheckIsMature(stream)) return;
+        var channel = stream.broadcaster.id, game = stream.game && stream.game.id;
+        if (!channel || seen[channel] || !eligible(channel, game)) return;
+        var streamLang = (stream.broadcaster.language || (stream.broadcaster.broadcastSettings && stream.broadcaster.broadcastSettings.language) || '').toLowerCase();
+        if (followed && language && streamLang !== language) return;
+        seen[channel] = true;
+        var score = (followed ? 3 : 0) + Math.min(8, (channels[channel] || 0) * 3) + Math.min(4, games[game] || 0);
+        (followed || channels[channel] ? familiar : explore).push({stream: stream, score: score, order: order});
+    }
+    following.forEach(function (edge, i) { add(edge && edge.stream, true, i); });
+    discovery.forEach(function (edge, i) { add(edge && edge.node, false, following.length + i); });
+
+    function byInterest(a, b) {
+        return b.score - a.score || a.order - b.order;
+    }
+    familiar.sort(byInterest);
+    explore.sort(byInterest);
+    // Reserve every third spot for discovery when both pools have results.
+    var f = 0, e = 0;
+    while (f < familiar.length || e < explore.length) {
+        var pick = e < explore.length && (f === familiar.length || result.length % 3 === 2) ? explore[e++] : familiar[f++];
+        result.push({stream: pick.stream});
+    }
+    return result;
+}
+
+function ScreensObj_InitForYou() {
+    var key = Main_ForYou;
+    ScreenObj[key] = Screens_assign(Base_obj, Base_Live_obj, {
+        screen: key,
+        ScreenName: 'ForYou',
+        ids: Screens_ScreenIds('ForYou', key),
+        table: 'stream_table_for_you',
+        key_pgUp: Main_Clip,
+        key_pgDown: Main_Live,
+        CheckContentLang: 1,
+        isQuery: true,
+        skipSetMax: true,
+        object: 'edges',
+        ItemsLimitMax: 30,
+        ItemsLimit: 15,
+        label_init: function () {
+            var account = AddUser_UserHasToken() ? AddUser_UsernameArray[0].id : '';
+            if (this.account !== account) this.status = false;
+            this.account = account;
+            Sidepannel_SetDefaultLabels();
+            Main_values.Sidepannel_IsUser = false;
+            Sidepannel_SetTopOpacity(this.screen);
+            ScreensObj_SetTopLable(STR_FOR_YOU);
+        },
+        set_url: function () {
+            this.post = liveQuery.replace('%l', Main_ContentLang ? ',languages:' + Languages_Selected : '')
+                .replace('%c', this.cursor ? ', after: \\"' + this.cursor + '\\"' : '');
+            if (this.account && !this.cursor && !ScreensObj_FollowedRows(this.account)) Main_updateUserFeed();
+        },
+        concatenate: function (response) {
+            var screen = this;
+            var feed = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos];
+            var first = !this.data;
+            var timer;
+            function finish() {
+                Main_clearTimeout(timer);
+                feed.onRecommendations = null;
+                screen.rankPage(response, first && ScreensObj_FollowedRows(screen.account));
+            }
+            // Never stall the grid on a slow or failed follows request.
+            if (first && this.account && !ScreensObj_FollowedRows(this.account) && UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
+                feed.onRecommendations = finish;
+                timer = Main_setTimeout(finish, 800);
+            } else finish();
+        },
+        rankPage: function (response, follows) {
+            var page = (response.data && response.data.streams) || {};
+            var edges = page.edges || [];
+            var saved = this.account && Main_values_History_data[this.account];
+            var history = saved && !ScreenObj[Main_HistoryLive].histPosX[1] ? saved.live : [];
+            var next = edges.length && edges[edges.length - 1].cursor;
+            this.dataEnded = !next || next === this.cursor || !page.pageInfo || !page.pageInfo.hasNextPage;
+            this.cursor = next || null;
+            this.concatenateAfter({
+                edges: ScreensObj_RankForYou(edges, follows || [], history || [], Main_ContentLang, Date.now())
+            });
+        }
+    });
+    ScreenObj[key].Set_Scroll();
+}
+
 function ScreensObj_InitLive() {
     var key = Main_Live;
 
@@ -1507,7 +1615,7 @@ function ScreensObj_InitLive() {
             screen: key,
             ScreenName: 'Live',
             key_pgDown: Main_Featured,
-            key_pgUp: Main_Clip,
+            key_pgUp: Main_ForYou,
             CheckContentLang: 1,
             ContentLang: '',
             base_post: liveQuery,
@@ -1847,7 +1955,7 @@ function ScreensObj_InitClip() {
             isQuery: true,
             table: 'stream_table_clip',
             screen: key,
-            key_pgDown: Main_Live,
+            key_pgDown: Main_ForYou,
             key_pgUp: Main_Vod,
             CheckContentLang: 1,
             ContentLang: '',
@@ -2946,12 +3054,10 @@ function ScreensObj_TopLableAgameInit(key) {
     if (Main_values.Main_BeforeAgame === Main_Blocked) {
         Sidepannel_Sidepannel_Pos = 9;
     } else {
-        Sidepannel_Sidepannel_Pos = Main_values.Main_BeforeAgame === Main_usergames ? 4 : 5;
+        Sidepannel_Sidepannel_Pos = Main_values.Sidepannel_IsUser ? 4 : 6;
     }
 
     Sidepannel_SetTopOpacity(Main_values.Main_Go);
-
-    Main_EventAgame(Main_values.Main_gameSelected);
 }
 
 function ScreensObj_gameCheckAndBackup(key) {
@@ -2991,7 +3097,8 @@ function ScreensObj_SetTopLable(text, small_text) {
 
 function ScreensObj_LiveQueryCellArray(cell) {
     var game = cell.stream.game,
-        broadcaster = cell.stream.broadcaster;
+        broadcaster = cell.stream.broadcaster,
+        language = broadcaster ? broadcaster.language || (broadcaster.broadcastSettings && broadcaster.broadcastSettings.language) : '';
 
     return [
         cell.stream.previewImageURL, //0
@@ -2999,7 +3106,7 @@ function ScreensObj_LiveQueryCellArray(cell) {
         cell.stream.title, //2
         game ? game.displayName : '', //3
         Main_formatNumber(cell.stream.viewersCount), //4
-        broadcaster && broadcaster.language ? '[' + broadcaster.language.toUpperCase() + ']' : '', //5
+        language ? '[' + language.toUpperCase() + ']' : '', //5
         broadcaster ? broadcaster.login : '', //6
         cell.stream.id.toString(), //7 broadcast id
         Main_is_rerun(cell.stream.type), //8
@@ -3009,7 +3116,7 @@ function ScreensObj_LiveQueryCellArray(cell) {
         cell.stream.createdAt, //12
         cell.stream.viewersCount, //13
         broadcaster ? broadcaster.id : null, //14
-        broadcaster ? broadcaster.language : '', //15
+        language || '', //15
         null, //16
         null, //17
         game ? game.id : null //18

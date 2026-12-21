@@ -1,4 +1,5 @@
-fs = require('fs');
+/* Modified for STTV Expressive by Paowee on 2026-12-20. */
+const fs = require('fs');
 
 const errorFun = function (e) {
     if (e) {
@@ -45,32 +46,8 @@ function mkdirSync(path) {
     }
 }
 
-function copyFileSync(srcPath, destPath) {
-    fs.copyFileSync(srcPath, destPath);
-}
-
-function runNodeJsSync(path) {
-    require('child_process').execSync('node ' + path);
-}
-
 function runNodeJsASync(path) {
     require('child_process').fork(path);
-}
-
-function deleteFileSync(path) {
-    if (fs.existsSync(path)) {
-        fs.unlinkSync(path);
-    }
-}
-
-function deleteFolderSync(path) {
-    if (fs.existsSync(path)) {
-        fs.rmSync(path, {recursive: true});
-    }
-}
-
-function copySync(source, dest) {
-    fs.cpSync(source, dest, {recursive: true});
 }
 
 module.exports = {
@@ -78,12 +55,6 @@ module.exports = {
     writeFileASync,
     readFileSync,
     getFilesFromArrayByType,
-    getFilesFromPathByType,
-    runNodeJsSync,
     runNodeJsASync,
-    deleteFileSync,
-    mkdirSync,
-    copyFileSync,
-    copySync,
-    deleteFolderSync
+    mkdirSync
 };

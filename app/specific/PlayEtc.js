@@ -111,8 +111,9 @@ function Play_controlsAudioUpdateicons() {
     }
 }
 
-function Play_controlsAudioEnaupdown(pos, adder, obj) {
-    if ((adder > 0 && Play_audio_enable[pos]) || (adder < 0 && !Play_audio_enable[pos])) return;
+function Play_toggleChannelAudio() {
+    var obj = this,
+        pos = obj.audioIndex;
 
     Play_audio_enable[pos] = Play_audio_enable[pos] ^ 1;
     obj.defaultValue = Play_audio_enable[pos];
@@ -215,10 +216,6 @@ function Play_ResetSpeed() {
         STR_SPEED + ' - ' + Play_controls[Play_controlsSpeed].values[Play_controls[Play_controlsSpeed].defaultValue] + 'x'
     );
 }
-
-// function Play_ResetProxy() {
-//     Play_A_Control(Settings_get_enabled_Proxy(), Play_controlsProxy);
-// }
 
 function Play_ResetQualityControls() {
     if (Play_MultiEnable) {
@@ -332,17 +329,15 @@ function Play_SetChatSideBySide() {
         Play_chat_container.style.width = Play_ChatFullScreenSizes[1][3].width;
         Play_chat_container.style.left = Play_ChatFullScreenSizes[1][3].left;
 
-        //Default values
-        Play_chat_container.style.height = '99.6%';
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
-        Play_chat_container.style.top = '0.2%';
+        // Reserve top space for chat_container_name0 so it never overlaps chat_loggedin0.
+        Play_chat_container.style.height = '96.1%';
+        Play_chat_container.style.top = '3.7%';
     } else {
         Play_chat_container.style.width = Play_ChatFullScreenSizes[Play_FullScreenPosition][Play_FullScreenSize].width;
         Play_chat_container.style.left = Play_ChatFullScreenSizes[Play_FullScreenPosition][Play_FullScreenSize].left;
 
         //Default values
         Play_chat_container.style.height = '99.6%';
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
         Play_chat_container.style.top = '0.2%';
 
         if (Main_IsOn_OSInterface) OSInterface_mupdatesize(Play_isFullScreen);
@@ -388,7 +383,6 @@ function Play_StoreChatFullScreen() {
 
     Play_ChatFullScreenObj.WasEnable = Play_ChatEnable;
     Play_ChatFullScreenObj.height = Play_chat_container.style.height;
-    Play_ChatFullScreenObj.marginTop = Main_getElementById('play_chat_dialog').style.marginTop;
     Play_ChatFullScreenObj.top = Play_chat_container.style.top;
     Play_ChatFullScreenObj.left = Play_chat_container.style.left;
 
@@ -411,7 +405,6 @@ function Play_ResStoreChatFullScreen() {
         if (!Play_ChatEnable) Play_hideChat();
         else Play_showChat();
         Play_chat_container.style.height = Play_ChatFullScreenObj.height;
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatFullScreenObj.marginTop;
         Play_chat_container.style.top = Play_ChatFullScreenObj.top;
         Play_chat_container.style.left = Play_ChatFullScreenObj.left;
 
@@ -482,7 +475,7 @@ function Play_partnerIcon(name, partner, live_vod_clip, lang, rerun) {
         div += '<div class="partnericon_text badge_clip">CLIP</div>';
     }
 
-    return div + (lang ? '<div class="lang_text">' + lang + '</div>' : '');
+    return div + (lang ? '<div class="lang_text">' + Main_LanguageBadge(lang) + '</div>' : '');
 }
 
 function Play_IconsResetFocus() {
@@ -716,7 +709,6 @@ function Play_EndDialogPressed(PlayVodClip) {
             } else {
                 PlayVod_replay = true;
                 PlayVod_Start();
-                PlayVod_currentTime = 0;
                 Chat_offset = 0;
                 Chat_Init();
             }
@@ -1618,7 +1610,6 @@ function Play_MultiKeyDown() {
         Play_showChat();
         Play_chat_container.style.width = '32.8%';
         Play_chat_container.style.height = '65.8%';
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
         Play_chat_container.style.top = '0.2%';
         Play_chat_container.style.left = '67%';
 
@@ -1994,7 +1985,6 @@ var Play_controlsChatSettings = temp_controls_pos++;
 var Play_controlsChatSend = temp_controls_pos++;
 
 var Play_controlsPlayerStatus = temp_controls_pos++;
-//var Play_controlsProxy = temp_controls_pos++;
 var Play_controlsPreview = temp_controls_pos++;
 
 var Play_controlsChatForceDis = temp_controls_pos++;
@@ -2245,7 +2235,6 @@ function Play_MakeControls() {
         setLabel: function (string, AddCode_IsFollowing) {
             Main_textContentWithEle(Play_controls[this.position].doc_title, string);
             this.setIcon(AddCode_IsFollowing);
-            //Main_textContent('controls_text_summary_' + this.position, AddCode_IsFollowing ? STR_CLICK_UNFOLLOW : STR_CLICK_FOLLOW);
         },
         setIcon: function (AddCode_IsFollowing) {
             Main_innerHTML(
@@ -2790,13 +2779,6 @@ function Play_MakeControls() {
                 Play_MultiChatBeffore = Play_isChatShown();
                 if (Play_MultiChatBeffore) Play_controls[Play_controlsChat].enterKey();
                 Play_SetAudioIcon();
-
-                Main_EventPlay(
-                    'MultiStream',
-                    Play_MultiArray[0].data[6],
-                    Play_MultiArray[0].data[3],
-                    !Main_A_includes_B(Play_MultiArray[0].data[1], STR_USER_HOSTED_BY) ? Play_MultiArray[0].data[15] : 'HOSTING'
-                );
             } else {
                 OSInterface_DisableMultiStream();
                 Play_Multi_UnSetPanel(shutdown);
@@ -2992,76 +2974,6 @@ function Play_MakeControls() {
             Play_IconsAddFocus();
         }
     };
-
-    // Play_controls[Play_controlsProxy] = {
-    //     ShowInLive: true,
-    //     ShowInVod: false,
-    //     ShowInClip: false,
-    //     ShowInPP: true,
-    //     ShowInMulti: true,
-    //     ShowInChat: false,
-    //     ShowInAudio: false,
-    //     ShowInAudioPP: false,
-    //     ShowInAudioMulti: false,
-    //     ShowInPreview: false,
-    //     ShowInStay: false,
-    //     icons: 'proxy',
-    //     offsetY: -5,
-    //     string: PROXY_SERVICE,
-    //     values: STR_PROXY_CONTROLS_ARRAY,
-    //     defaultValue: Settings_get_enabled_Proxy(),
-    //     enterKey: function () {
-    //         var currentProxyEnabled = Settings_get_enabled_Proxy(),
-    //             i,
-    //             key;
-
-    //         if (this.defaultValue < this.values.length - 1) {
-    //             key = proxyArray[this.defaultValue];
-    //             Settings_value[key].defaultValue = 1;
-    //             Main_setItem(key, 2);
-    //             Settings_set_all_proxy(key);
-    //         } else {
-    //             //reset all proxy to disable
-    //             i = 0;
-    //             var len = proxyArray.length;
-    //             for (i; i < len; i++) {
-    //                 key = proxyArray[i];
-    //                 Settings_value[key].defaultValue = 0;
-    //                 Main_setItem(key, 1);
-    //             }
-    //             use_proxy = false;
-    //         }
-
-    //         if (Main_IsOn_OSInterface && currentProxyEnabled !== Settings_get_enabled_Proxy()) {
-    //             Play_showBufferDialog();
-    //             if (Play_MultiEnable) {
-    //                 i = 0;
-
-    //                 for (i; i < Play_MultiArray_length; i++) {
-    //                     Play_ResumeAfterOnlineMulti(i);
-    //                 }
-    //             } else {
-    //                 if (PlayExtra_PicturePicture) PlayExtra_Resume();
-    //                 Play_loadData();
-    //             }
-    //         }
-
-    //         Play_ResetProxy();
-    //         Settings_proxy_set_Type();
-    //     },
-    //     updown: function (adder) {
-    //         this.defaultValue += adder;
-    //         if (this.defaultValue < 0) this.defaultValue = 0;
-    //         else if (this.defaultValue > this.values.length - 1) this.defaultValue = this.values.length - 1;
-    //         this.bottomArrows();
-    //     },
-    //     bottomArrows: function () {
-    //         Play_BottomArrows(this.position);
-    //     },
-    //     setLabel: function () {
-    //         Main_textContentWithEle(this.doc_title, PROXY_SERVICE + this.values[this.defaultValue]);
-    //     }
-    // };
 
     Play_controls[Play_controlsPlayerStatus] = {
         ShowInLive: true,
@@ -3616,11 +3528,10 @@ function Play_MakeControls() {
         icons: 'volume',
         offsetY: -5,
         string: '',
-        values: [STR_DISABLE, STR_ENABLED],
+        values: [STR_DISABLED, STR_ENABLED],
         defaultValue: Play_audio_enable[0],
-        updown: function (adder) {
-            Play_controlsAudioEnaupdown(0, adder, this);
-        },
+        audioIndex: 0,
+        enterKey: Play_toggleChannelAudio,
         setLabel: function () {
             var name = Play_data.data[1];
 
@@ -3682,11 +3593,10 @@ function Play_MakeControls() {
         icons: 'volume',
         offsetY: -5,
         string: '',
-        values: [STR_DISABLE, STR_ENABLED],
+        values: [STR_DISABLED, STR_ENABLED],
         defaultValue: Play_audio_enable[1],
-        updown: function (adder) {
-            Play_controlsAudioEnaupdown(1, adder, this);
-        },
+        audioIndex: 1,
+        enterKey: Play_toggleChannelAudio,
         setLabel: function () {
             Play_controlsAudioEnasetLabel(1, PlayExtra_PicturePicture ? PlayExtra_data.data[1] : Play_MultiArray[1].data[1], this);
         },
@@ -3738,11 +3648,10 @@ function Play_MakeControls() {
         icons: 'volume',
         offsetY: -5,
         string: '',
-        values: [STR_DISABLE, STR_ENABLED],
+        values: [STR_DISABLED, STR_ENABLED],
         defaultValue: Play_audio_enable[2],
-        updown: function (adder) {
-            Play_controlsAudioEnaupdown(2, adder, this);
-        },
+        audioIndex: 2,
+        enterKey: Play_toggleChannelAudio,
         setLabel: function () {
             Play_controlsAudioEnasetLabel(2, Play_MultiArray[2].data[1], this);
         },
@@ -3794,11 +3703,10 @@ function Play_MakeControls() {
         icons: 'volume',
         offsetY: -5,
         string: '',
-        values: [STR_DISABLE, STR_ENABLED],
+        values: [STR_DISABLED, STR_ENABLED],
         defaultValue: Play_audio_enable[3],
-        updown: function (adder) {
-            Play_controlsAudioEnaupdown(3, adder, this);
-        },
+        audioIndex: 3,
+        enterKey: Play_toggleChannelAudio,
         setLabel: function () {
             Play_controlsAudioEnasetLabel(3, Play_MultiArray[3].data[1], this);
         },
@@ -4065,7 +3973,6 @@ function Play_MakeControls() {
     Play_ResetLowlatency();
     Play_ResetSpeed();
     Play_ChatDelayPosition = Play_ChatDelayValue > 1 ? Play_controls[Play_controlsChatDelay].values[Play_ChatDelayValue] * 1000 : Play_ChatDelayValue;
-    //Play_ResetProxy();
 }
 
 function Play_SetControlsArrows(key) {
@@ -4188,7 +4095,7 @@ function Play_BottomArrows(position, skip_name) {
     var doc_up = Play_controls[position].doc_up,
         doc_down = Play_controls[position].doc_down;
 
-    if (Play_controls[position].values.length === 1) {
+    if (Play_controls[position].values.length === 1 || Play_controls[position].enterKey === Play_toggleChannelAudio) {
         doc_up.classList.add('hide');
         doc_down.classList.add('hide');
     } else if (!Play_controls[position].defaultValue) {
@@ -4611,10 +4518,6 @@ function Play_SetUserHeader() {
     }
 
     Play_base_backup_headers_Array = [[clientIdHeader, Main_Headers_Backup[0][1]]];
-    Play_base_kraken_headers_Array = [
-        [clientIdHeader, Main_Headers_Backup[0][1]],
-        ['Accept', 'application/vnd.twitchtv.v5+json']
-    ];
 
     Play_base_chat_headers_Array = [[clientIdHeader, Chat_token]];
 
@@ -4667,7 +4570,6 @@ function Play_showControlsDialog(removeEventListener) {
     Main_addEventListener('keydown', Play_handleKeyControls);
     Main_ShowElement('dialog_controls_player');
     Main_getElementById('dialog_controls_player').querySelector('.controls_list').scrollTop = 0;
-    Main_EventScreen('Controls_Player');
 }
 
 function Play_HideControlsDialog() {

@@ -37,14 +37,13 @@ function es_ESLang() {
     STR_SETTINGS = 'Configuración';
     STR_CONTROLS = 'Controles';
     STR_ABOUT = 'Acerca de';
-    STR_HIDE = 'Ocultar';
     STR_SEARCH_EMPTY = 'El texto que ingresaste está vacío.';
-    STR_SEARCH_RESULT_EMPTY = 'El resultado de la búsqueda está vacío.';
     STR_SWITCH = 'Cambiar de pantalla';
     STR_SWITCH_USER = 'Cambiar pantalla de usuario';
     STR_SWITCH_VOD = 'Cambiar: Vods o Highlights';
     STR_SWITCH_CLIP = 'Cambiar: Periodo (24 h, 7 días, 30 días, todos)';
     STR_GO_TO = 'Ir a la pantalla';
+    STR_FOR_YOU = 'Para ti';
     STR_USER = 'Usuario';
     STR_LIVE = 'En directo';
     STR_GAMES = 'Juegos';
@@ -55,11 +54,8 @@ function es_ESLang() {
     STR_SINCE = 'Desde';
 
     STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
-    STR_PLACEHOLDER_OAUTH = 'Escriba su clave de autorización...';
-    STR_PLACEHOLDER_USER = 'Escriba su nombre de usuario...';
     STR_PLACEHOLDER_PRESS = 'Presione la tecla Enter o Seleccionar para,';
     STR_CHANNELS = 'Canales';
-    STR_CHANNEL = 'Canal';
     STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
     STR_IS_OFFLINE = 'ha terminado';
     STR_CHECK_HOST = ', comprobación de host';
@@ -68,7 +64,6 @@ function es_ESLang() {
     STR_REFRESH_PROBLEM = 'La conexión falló, no se pudo cargar el contenido. Presiona actualizar para volver a intentarlo';
     STR_NO = 'No';
     STR_FOR_THIS = 'for this';
-    STR_PLAYER_PROBLEM = 'La conexión falló, no se pudo cargar el contenido de video saliendo...';
     STR_VODS = 'Vods';
     STR_HIGHLIGHTS = 'Destacados';
     STR_CLIPS = 'Clips';
@@ -89,18 +84,15 @@ function es_ESLang() {
     STR_CANCEL = 'Cancelar';
 
     STR_LIVE_CHANNELS = 'Canales en directo';
-    STR_LIVE_HOSTS = 'Hosts';
     STR_LIVE_GAMES = 'Juegos en Directo';
     STR_USER_CHANNEL = 'Canales seguidos';
     STR_USER_MY_CHANNEL = 'Mi canal';
     STR_USER_ADD = 'Agregar usuario';
     STR_USER_REMOVE = 'Remover usuario';
-    STR_USER_ERROR = 'El usuario no existe';
     STR_USER_HOSTING = 'hosteando';
     STR_USER_SET = 'ya está configurado';
     STR_USER_MAKE_ONE = 'Cambiar a';
     STR_USER_NUMBER_ONE = 'El primer usuario puede seguir (al proporcionar una clave) y ver los canales en directo fuera de la pantalla del usuario';
-    STR_ADD_USER_SH = 'Añade un usuario de Twitch para mostrar el contenido de los canales seguidos aquí';
     STR_CLIP_DAY = '24h';
     STR_CLIP_WEEK = '7d';
     STR_CLIP_MONTH = '30d';
@@ -109,7 +101,6 @@ function es_ESLang() {
     STR_SEEK_FORWARD = 'Adelante';
     STR_JUMP_TIME = 'Saltar';
     STR_JUMP_T0 = 'a';
-    STR_JUMP_CANCEL = 'Salto cancelado';
     STR_JUMP_TIME_BIG = ', tiempo de salto mayor que la duración';
     STR_SEC = 'Seg';
     STR_MIN = 'Min';
@@ -118,7 +109,6 @@ function es_ESLang() {
     STR_SOURCE = 'Fuente';
     STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
     STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
-    STR_CLOSE_THIS2 = 'Presione regresar para cerrar esto.';
     STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
     STR_PLAYER = 'Relacionado al Reproductor:';
     STR_CHAT = 'Relacionado al Chat:';
@@ -144,9 +134,6 @@ function es_ESLang() {
     STR_F_DISABLE_CHAT = 'Forzar deshabilitar el chat';
     STR_OAUTH_IN =
         'Añadir una clave permite que la aplicación acceda al chat usando tu usuario para enviar mensajes y obtener tu lista de emote (te permite obtener sub dones para el chat), seguir/deshacer canales y acceder a algunos contenidos de los usuarios más rápidamente<br><br>Añadir una clave no es exigente y puede hacerse en cualquier momento posterior<br><br>En caso de duda lee este enlace:<br><br>%x<br><br>Para algunos dispositivos es necesario un ratón para completar la acción de autorización ya que puede ser necesario pulsar manualmente un botón para confirmar.<br><br>Añadir clave para';
-    STR_USER_CODE = 'Añadir clave de autorización';
-    STR_USER_CODE_OK = 'Clave añadida OK';
-    STR_KEY_BAD = 'La prueba de la llave ha fallado, hay que añadir una nueva';
     STR_OAUTH_WRONG = 'Intenta añadir una clave para el usuario';
     STR_OAUTH_WRONG2 = 'pero esta clave es para el usuario';
     STR_FOLLOWING = 'Siguiendo';
@@ -154,12 +141,10 @@ function es_ESLang() {
     STR_IS_SUB_NOOAUTH = 'Y si no has añadido una clave de autorización, la aplicación no puede comprobar el estado de tu sub..';
     STR_IS_SUB_NOT_SUB = 'Y no eres un sub de este canal';
 
-    STR_OAUTH_FAIL = 'Fallo en la comprobación de la autorización con la clave del proveedor, por favor, compruebe y vuelva a intentarlo';
     STR_OAUTH_FAIL_USER = 'La clave añadida no pertenece al usuario';
     STR_NOKEY = 'Ningún usuario';
     STR_NOKEY_WARN = 'Establecer un usuario y una clave de autorización para poder seguir o dejar de seguir';
     STR_NOKUSER_WARN = 'Añade primero un usuario';
-    STR_RESET = 'Reinicie el';
     STR_CLIP = 'Clip';
     STR_CHANNEL_CONT = 'Contenido del canal';
 
@@ -188,14 +173,6 @@ function es_ESLang() {
     STR_STAY_CHECKING = 'Comprobando si la transmisión está en vivo...';
     STR_IS_NOW = 'es ahora';
 
-    STR_SETTINGS_BUFFER_SIZE = 'Tamaño del buffer de inicio:';
-    STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-        'Cuánto se necesita para almacenar en el buffer antes de comenzar la reproducción, esto no está relacionado con el tamaño máximo que puede alcanzar el buffer (el tamaño máximo del buffer se basa en el tamaño de la RAM del dispositivo), un valor más bajo aquí hará que la reproducción comience antes y eso es siempre recomendable. Cambiar este valor a un valor más grande en la mayoría de los casos no causará ninguna mejora pero sí contratiempos';
-    STR_SETTINGS_BUFFER_LIVE = 'Buffer inicial de Streams en directo';
-    STR_SETTINGS_BUFFER_VOD = 'Buffer inicial de Vídeos (Emisiones pasadas y destacados)';
-    STR_SETTINGS_BUFFER_CLIP = 'Buffer inicial de Clips';
-    STR_SETTINGS_LANG = 'Idioma';
-
     STR_CHAT_SEND_DELAY = 'El mensaje se envía, pero el retraso del chat está activado, el mensaje se mostrará en el chat después';
     STR_CHAT_DELAY = 'Chat: retraso';
 
@@ -203,7 +180,6 @@ function es_ESLang() {
 
     STR_NOKEY_VIDEO_WARN = 'Añadir una clave de autorización de usuario para poder ver los vídeos seguidos';
     STR_SWITCH_TYPE = 'Cambiar: Más recientes o vistas';
-    STR_ENABLE = 'Activar';
     STR_ENABLED = 'Activado';
     STR_DISABLE = 'Desactivar';
     STR_DISABLED = 'Desactivado';
@@ -305,10 +281,10 @@ function es_ESLang() {
     STR_NOW_LIVE_SHOW = 'Mostrar la notificación "Streamer está en directo" para los canales seguidos';
     STR_TITLE_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambio de título" para los canales seguidos';
     STR_GAME_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambió de juego" para los canales seguidos';
-    STR_NOW_LIVE_GAME_SHOW = 'Mostrar la notificación "Juego en directo" para los juegos seguidos';
-    STR_NOTIFICATION_BACKGROUND = 'Notificación sobre otras aplicaciones, cuando la aplicación está en segundo plano';
+    STR_NOTIFICATION_OVERLAY = 'Superposición de STTV';
+    STR_NOTIFICATION_BACKGROUND = 'Notificaciones en segundo plano';
     STR_NOTIFICATION_BACKGROUND_SUMMARY =
-        'Para activar esta función, asegúrate de que la aplicación tenga permiso para mostrar notificaciones en la configuración de Android. En dispositivos con Android 11 o versiones posteriores, la app mostrará una notificación simple de una sola línea cuando se ejecute en segundo plano.';
+        'Permite que STTV Expressive se muestre sobre otras apps para ver tarjetas completas. Sin permiso, se usarán los avisos de Android.';
     STR_NOTIFICATION_BACKGROUND_WARNING = '¡Falta el permiso de notificaciones del sistema Android!';
     STR_NOTIFICATION_REPEAT = 'Cuántas veces hay que mostrar la notificación individual';
     STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -346,8 +322,6 @@ function es_ESLang() {
     STR_GENERAL_CUSTOM = 'Personalización de contenidos, ordenación, actualización automática, tiempos de espera y otros';
 
     STR_PRESS_ENTER_TO_CHANGE = 'Pulse Enter para cambiar a -';
-    STR_CLICK_UNFOLLOW = '(Pulsa enter para dejar de seguir)';
-    STR_CLICK_FOLLOW = '(Pulsa enter para seguir)';
     STR_TODAY = 'Hoy';
     STR_DROOPED_FRAMES = 'Fotogramas omitidos:';
     STR_BUFFER_HEALT = 'Tamaño buffer (Seg):';
@@ -368,7 +342,6 @@ function es_ESLang() {
     STR_MAX_RES = 'Resolución máxima:';
     STR_MAX_BIT = 'Tasa de bits máxima:';
     STR_MAX_LEVEL = 'Nivel máximo:';
-    STR_MAX_FPS = 'Max fps per resolution:';
     STR_MAX_INSTANCES = 'Instancias máximas:';
     STR_UNKNOWN = 'Desconocido';
 
@@ -594,12 +567,10 @@ function es_ESLang() {
     STR_BACKUP_ACCOUNT_ADD = 'Añadir cuenta de Google Drive para copia de seguridad';
     STR_BACKUP_ACCOUNT_ADD_SUMMARY = 'Para restaurar una copia de seguridad, agrega una cuenta y la aplicación te mostrará las opciones disponibles.';
 
-    STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Cuenta de Google Drive añadida';
     STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Recuperando información de la API, por favor espera...';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Acceso denegado';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Acceso exitoso, espere mientras la aplicación verifica...';
 
-    STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'La aplicación restaurará y cerrará este diálogo en breve';
     STR_BACKUP_NO_BACKUP_FOUND = 'No se encontró copia de seguridad previa, copia de seguridad creada con éxito';
     STR_BACKUP_ACCOUNT_REFRESH_ERROR =
         '¡Se perdió el acceso a la cuenta de Copia de seguridad y Sincronización, cuenta de copia de seguridad eliminada!';

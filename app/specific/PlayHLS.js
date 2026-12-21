@@ -54,8 +54,6 @@ var proxy_has_token = false;
 //var proxy_ping_url = 'https://api.ttv.lol/ping';
 
 var use_proxy = false;
-var proxy_fail_counter = 0;
-var proxy_fail_counter_checker = 0;
 
 //VOD
 var Play_vod_token_prop = 'videoPlaybackAccessToken';
@@ -71,7 +69,6 @@ function PlayHLS_GetPlayListAsync(isLive, Channel_or_VOD_Id, CheckId_y, CheckId_
     // console.log('callBackSuccess', callBackSuccess.name);
 
     //if at te end of a request the values are different we have a issues
-    proxy_fail_counter_checker = proxy_fail_counter;
 
     if (use_proxy && isLive && !proxy_has_token) {
         PlayHLS_PlayListUrl(isLive, Channel_or_VOD_Id, CheckId_y, CheckId_x, callBackSuccess.name, null, null, true);
@@ -268,10 +265,6 @@ function PlayHLS_PlayListUrlResult(result, checkResult, check_1, check_2, check_
        parseInt(CheckId_x),
        parseInt(CheckId_y)
     );
-
-    if (useProxy) {
-        Main_EventProxy(true);
-    }
 }
 
 function PlayHLS_CheckProxyResultFail(responseText) {
@@ -279,15 +272,11 @@ function PlayHLS_CheckProxyResultFail(responseText) {
         return false;
     }
 
-    proxy_fail_counter++;
-    Main_EventProxy(false);
-
     return true;
 }
 
 function PlayHLS_GetPlayListSync(isLive, Channel_or_VOD_Id) {
     //if at te end of a request the values are different we have a issues
-    proxy_fail_counter_checker = proxy_fail_counter;
 
     try {
         return PlayHLS_GetPlayListSyncToken(isLive, Channel_or_VOD_Id, use_proxy);
@@ -349,9 +338,6 @@ function PlayHLS_GetPlayListSyncUrl(isLive, Channel_or_VOD_Id, useProxy, Token, 
 
         if (response) {
             if (response.status === 200) {
-                if (useProxy) {
-                    Main_EventProxy(true);
-                }
                 return obj;
             } else {
                 //in case we fail using proxy restart the process without using proxy

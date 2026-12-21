@@ -26,7 +26,6 @@
 
     <!--Notification-->
     <string name="notification_service">Служба уведомлений запущена</string>
-    <string name="notification_live_game">Игра в эфире</string>
     <string name="notification_live">%1$s в эфире</string>
     <string name="notification_title">Стример сменил название</string>
     <string name="notification_game">Стример сменил игру</string>
@@ -46,7 +45,6 @@
     <string name="channel_last_refresh">Последнее обновление - %s %s %02d:%02d</string>
     <string name="channel_refreshed">%s канал на главном экране обновлен</string>
     <string name="channel_live_title">%s %s уже %s для %s зрителей\n%s</string>
-    <string name="channel_game_title">%s Канал\nДля %s зрителей</string>
     <string name="playing">Играет</string>
     <string name="streaming">Транслирует</string>
 

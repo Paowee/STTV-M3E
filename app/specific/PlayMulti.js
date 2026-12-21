@@ -52,6 +52,10 @@ function Play_updateStreamInfoMultiValues(response, pos, ID) {
 
         //Prevent save the wrong stream data
         if (Play_MultiArray[pos].data.length > 0 && Main_A_equals_B(tempData[14], Play_MultiArray[pos].data[14])) {
+            if (Play_MultiArray[pos].data[5]) {
+                tempData[5] = Play_MultiArray[pos].data[5];
+                tempData[15] = Play_MultiArray[pos].data[15];
+            }
             Play_MultiArray[pos].data = tempData;
 
             if (!pos) {
@@ -197,7 +201,7 @@ function Play_MultiFirstAvailable() {
 }
 
 function Play_MultiEnd(position, fail_type, errorCode) {
-    var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE;
+    var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
     if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
     if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
 
@@ -290,14 +294,6 @@ function Play_MultiStartPrestart(position) {
         Play_MultiArray[position].data = obj;
 
         Play_MultiStart(position);
-
-        Main_EventPlay(
-            'MultiStream',
-            Play_MultiArray[position].data[6],
-            Play_MultiArray[position].data[3],
-            !Main_A_includes_B(Play_MultiArray[position].data[1], STR_USER_HOSTED_BY) ? Play_MultiArray[position].data[15] : 'HOSTING',
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
-        );
     }
 }
 
@@ -335,7 +331,7 @@ function Play_MultiResult(response, pos) {
 }
 
 function Play_MultiStartFail(pos, display_name, string_fail_reason) {
-    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'warning');
+    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'warning');
     Play_HideBufferDialog();
 
     if (Play_OlddataSet()) {

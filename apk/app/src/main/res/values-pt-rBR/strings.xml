@@ -26,7 +26,6 @@
 
     <!--Notification-->
     <string name="notification_service">Serviço de notificação em execução</string>
-    <string name="notification_live_game">O jogo está ao vivo</string>
     <string name="notification_live">%1$s está ao vivo</string>
     <string name="notification_title">Streamer mudou o título</string>
     <string name="notification_game">Streamer mudou o jogo</string>
@@ -47,7 +46,6 @@
     <string name="channel_last_refresh">Atualizado em - %s %s %02d:%02d</string>
     <string name="channel_refreshed">Canal %s da tela inicial atualizado</string>
     <string name="channel_live_title">%s %s desde %s para %s pessoas\n%s</string>
-    <string name="channel_game_title">%s Canais\nPara %s pessoas</string>
     <string name="playing">Jogando</string>
     <string name="streaming">Transmitindo</string>
 

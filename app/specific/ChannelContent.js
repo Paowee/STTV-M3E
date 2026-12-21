@@ -22,9 +22,6 @@
 //Variable initialization
 var ChannelContent_cursorY = 0;
 var ChannelContent_cursorX = 0;
-var ChannelContent_dataEnded = false;
-var ChannelContent_itemsCount = 0;
-var ChannelContent_itemsCountOffset = 0;
 var ChannelContent_isoffline = false;
 var ChannelContent_UserChannels = false;
 var ChannelContent_TargetId;
@@ -85,7 +82,6 @@ function ChannelContent_init() {
         ChannelContent_removeAllFollowFocus();
         ChannelContent_addFocus();
         Main_SaveValuesWithTimeout();
-        Main_EventScreen('ChannelContent');
     } else ChannelContent_StartLoad();
 }
 
@@ -107,22 +103,18 @@ function ChannelContent_StartLoad() {
     ChannelContent_lastselectedChannel = Main_values.Main_selectedChannel;
     ChannelContent_status = false;
     ChannelContent_isoffline = false;
-    ChannelContent_itemsCountOffset = 0;
 
     ChannelContent_enable_mature = Settings_value.enable_mature.defaultValue;
     //always allow here as ChannelContent_createCellOffline will update
     ChannelContent_allowMature = true;
 
-    ChannelContent_itemsCount = 0;
     ChannelContent_cursorX = 0;
     ChannelContent_cursorY = 0;
     ChannelContent_DataObj = null;
-    ChannelContent_dataEnded = false;
     ChannelContent_TargetId = undefined;
     Main_FirstLoad = true;
     ChannelContent_Lang = Settings_AppLang;
     ChannelContent_loadDataRequest();
-    Main_EventScreen('ChannelContent');
 }
 
 function ChannelContent_loadDataRequest() {
@@ -315,7 +307,7 @@ function ChannelContent_createCell(valuesArray) {
             '</div><div class="stream_info_live" style="width:' +
             (ishosting ? 0 : 33) +
             '%; float: right; text-align: right; display: inline-block;">' +
-            (ishosting ? '' : valuesArray[5]) +
+            (ishosting ? '' : Main_LanguageBadge(valuesArray[5])) +
             '</div></div>' +
             '<div class="stream_info_live_title">' +
             twemoji.parse(valuesArray[2]) +
@@ -473,8 +465,6 @@ function ChannelContent_keyEnter() {
             Main_showScene2Doc();
             Play_hidePanel();
             Play_Start(true);
-
-            Main_EventPlay('offline', Main_values.Main_selectedChannelDisplayname, 'offline', 'offline', 'ChannelContent');
         } else if (ChannelContent_DataObj) {
             Main_values_Play_data = Main_Slice(ChannelContent_DataObj);
 
@@ -488,8 +478,6 @@ function ChannelContent_keyEnter() {
             } else Play_data.data[14] = Main_values.Main_selectedChannel_id;
 
             Main_openStream();
-
-            Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[15], 'ChannelContent');
         }
     }
 }
@@ -727,7 +715,7 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
                 Main_AddClassWithEle(img, 'opacity_zero');
             } else {
                 ChannelContent_LoadPreviewWarn(
-                    StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE + STR_IS_OFFLINE,
+                    StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE_STREAM + STR_IS_OFFLINE,
                     4000
                 );
             }

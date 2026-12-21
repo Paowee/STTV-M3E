@@ -21,7 +21,6 @@
 
 package bms.rifuni.twitch.expressive;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
@@ -56,6 +55,7 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewGroup.LayoutParams;
+import android.view.ViewOutlineProvider;
 import android.view.WindowManager;
 import android.view.animation.LinearInterpolator;
 import android.webkit.CookieManager;
@@ -222,6 +222,8 @@ public class PlayerActivity extends Activity {
     private FrameLayout.LayoutParams[][] PlayerViewSideBySideSize;
     //the default size for the other player when on PP mode, some positions are also used when on side by side for both players
     private FrameLayout.LayoutParams[][] PlayerViewSmallSize;
+    private FrameLayout.LayoutParams PlayerViewPP50Top;
+    private FrameLayout.LayoutParams PlayerViewPP50Bottom;
     //the default size for the extra player used by side panel and live player feed
     private FrameLayout.LayoutParams[][] PlayerViewExtraLayout;
     //the default size for the players of multiStream 4 player two modes
@@ -250,6 +252,7 @@ public class PlayerActivity extends Activity {
     private Handler ToastHandler;
     private Handler ChannelHandler;
     private Handler DeleteHandler;
+    private HandlerThread backGroundThread;
 
     private Process PingProcess;
     private Runtime PingRuntime;
@@ -433,7 +436,7 @@ public class PlayerActivity extends Activity {
             logStartup("native_handlers_initialized");
 
             //BackGroundThread Etc threads that may or may not use delay to start
-            HandlerThread backGroundThread = new HandlerThread("BGT");
+            backGroundThread = new HandlerThread("BGT");
             backGroundThread.start();
             Looper BackGroundThreadLooper = backGroundThread.getLooper();
 
@@ -1036,30 +1039,40 @@ public class PlayerActivity extends Activity {
             );
         }
 
-        //Small player sizes and positions
+        //Small player sizes and positions (capped at 1/3..1/5 for floating PiP, inset from edges)
         int[] SmallPlayerSizesHeight = {
-            (HeightDefault / 2),
-            (int) (HeightDefault / 2.5),
             (HeightDefault / 3),
-            (int) (HeightDefault / 3.5),
-            (HeightDefault / 4)
+            (int) (HeightDefault / 3.4),
+            (int) (HeightDefault / 3.8),
+            (int) (HeightDefault / 4.3),
+            (HeightDefault / 5)
         };
         int[] SmallPlayerSizesWidth = {
-            (WidthDefault / 2),
-            (int) (WidthDefault / 2.5),
             (WidthDefault / 3),
-            (int) (WidthDefault / 3.5),
-            (WidthDefault / 4)
+            (int) (WidthDefault / 3.4),
+            (int) (WidthDefault / 3.8),
+            (int) (WidthDefault / 4.3),
+            (WidthDefault / 5)
         };
+        int pipMargin = Math.round(HeightDefault * 0.022f);
         PlayerViewSmallSize = new FrameLayout.LayoutParams[8][SmallPlayerSizesHeight.length];
         len = PlayerViewSmallSize.length;
         for (i = 0; i < len; i++) {
+            int gravity = positions[i];
             for (j = 0; j < PlayerViewSmallSize[i].length; j++) {
-                PlayerViewSmallSize[i][j] = new FrameLayout.LayoutParams(SmallPlayerSizesWidth[j], SmallPlayerSizesHeight[j], positions[i]);
+                FrameLayout.LayoutParams pipParams = new FrameLayout.LayoutParams(SmallPlayerSizesWidth[j], SmallPlayerSizesHeight[j], gravity);
+                if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT) pipParams.leftMargin = pipMargin;
+                else if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.RIGHT) pipParams.rightMargin = pipMargin;
+                if ((gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.TOP) pipParams.topMargin = pipMargin;
+                else if ((gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.BOTTOM) pipParams.bottomMargin = pipMargin;
+                PlayerViewSmallSize[i][j] = pipParams;
             }
         }
+        PlayerViewPP50Top = new FrameLayout.LayoutParams(WidthDefault / 2, HeightDefault / 2, positions[3]);
+        PlayerViewPP50Bottom = new FrameLayout.LayoutParams(WidthDefault / 2, HeightDefault / 2, positions[7]);
         //The side PP player
         PlayerObj[1].playerView.setLayoutParams(PlayerViewSmallSize[PicturePicturePosition][PicturePictureSize]);
+        setPiPFloatingStyle(PlayerObj[1].playerView, true);
 
         //MultiStream
         MultiStreamPlayerViewLayout = new FrameLayout.LayoutParams[8];
@@ -1093,10 +1106,18 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    private void setPiPFloatingStyle(PlayerView view, boolean floating) {
+        if (view == null) return;
+        view.setOutlineProvider(ViewOutlineProvider.BOUNDS);
+        view.setClipToOutline(false);
+        view.setElevation(floating ? 4f * this.getResources().getDisplayMetrics().density : 0f);
+    }
+
     private void updateVideSizePP(boolean FullScreen) {
         isFullScreen = FullScreen;
         if (FullScreen) {
             PlayerObj[0].playerView.setLayoutParams(PlayerViewDefaultSize);
+            setPiPFloatingStyle(PlayerObj[0].playerView, false);
             UpdateSizePosSmall(1, false);
 
             //reset track selector as SwitchPlayer may have skipped if isFullScreen == false
@@ -1104,8 +1125,10 @@ public class PlayerActivity extends Activity {
                 PlayerObjUpdateTrackSelector(i, i);
             }
         } else {
-            PlayerObj[0].playerView.setLayoutParams(PlayerViewSmallSize[3][0]); //center top 50% width x height
-            PlayerObj[1].playerView.setLayoutParams(PlayerViewSmallSize[7][0]); //center bottom 50% width x height
+            PlayerObj[0].playerView.setLayoutParams(PlayerViewPP50Top); //center top 50% width x height
+            PlayerObj[1].playerView.setLayoutParams(PlayerViewPP50Bottom); //center bottom 50% width x height
+            setPiPFloatingStyle(PlayerObj[0].playerView, false);
+            setPiPFloatingStyle(PlayerObj[1].playerView, false);
         }
     }
 
@@ -1122,6 +1145,8 @@ public class PlayerActivity extends Activity {
         if (isFullScreen) {
             PlayerObj[0].playerView.setLayoutParams(PlayerViewDefaultSize);
             PlayerObj[1].playerView.setLayoutParams(PlayerViewSmallSize[PicturePicturePosition][PicturePictureSize]);
+            setPiPFloatingStyle(PlayerObj[0].playerView, false);
+            setPiPFloatingStyle(PlayerObj[1].playerView, true);
             ResetPPView();
 
             for (int i = 0; i < 2; i++) {
@@ -1176,6 +1201,7 @@ public class PlayerActivity extends Activity {
     }
 
     public void UpdateSizePosSmall(int pos, boolean animate) {
+        setPiPFloatingStyle(PlayerObj[pos].playerView, true);
         PlayerObj[pos].playerView.setLayoutParams(PlayerViewSmallSize[PicturePicturePosition][PicturePictureSize]);
         AnimateSetLayoutParams(PlayerObj[pos].playerView, PlayerViewSmallSize[PicturePicturePosition][PicturePictureSize], animate);
     }
@@ -1597,8 +1623,6 @@ public class PlayerActivity extends Activity {
             String.format(Locale.US, context.getString(R.string.channel_refreshed), Constants.CHANNELS_NAMES[Type]),
             Toast.LENGTH_LONG
         ).show();
-
-        LoadUrlWebView("javascript:sttvExpressive.Main_EventChannelRefresh(" + Type + ")");
     }
 
     private void DoResume(boolean skipResumeJS) {
@@ -1738,8 +1762,41 @@ public class PlayerActivity extends Activity {
 
         Clear_PreviewPlayer();
 
+        if (MainThreadHandler != null) MainThreadHandler.removeCallbacksAndMessages(null);
+        for (Handler h : CurrentPositionHandler) {
+            if (h != null) h.removeCallbacksAndMessages(null);
+        }
+        if (backGroundThread != null) {
+            backGroundThread.quitSafely();
+            backGroundThread = null;
+        }
+        if (DataThreadPool != null) {
+            DataThreadPool.shutdownNow();
+            DataThreadPool = null;
+        }
+
+        destroyWebView(mWebView);
+        mWebView = null;
+        destroyWebView(mWebViewKey);
+        mWebViewKey = null;
+
         if (BuildConfig.DEBUG) {
             Log.i(TAG, "onDestroy");
+        }
+    }
+
+    private void destroyWebView(WebView webView) {
+        if (webView == null) return;
+        try {
+            if (webView.getParent() instanceof ViewGroup) {
+                ((ViewGroup) webView.getParent()).removeView(webView);
+            }
+            webView.stopLoading();
+            webView.removeJavascriptInterface("Android");
+            webView.removeAllViews();
+            webView.destroy();
+        } catch (Exception e) {
+            Tools.recordException(TAG, "destroyWebView Exception ", e);
         }
     }
 
@@ -2641,8 +2698,24 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void upNotificationState(boolean Notify) {
-            appPreferences.put(Constants.PREF_NOTIFICATION_BACKGROUND, Notify);
+        public void upNotificationState(boolean enabled, boolean overlay, boolean requestAccess) {
+            appPreferences.put(Constants.PREF_NOTIFICATION_OVERLAY, overlay);
+            appPreferences.put(Constants.PREF_NOTIFICATION_BACKGROUND, enabled);
+            if (!overlay || !requestAccess || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+
+            runOnUiThread(() -> {
+                if (isFinishing() || !isAppUrlPageUrl || Settings.canDrawOverlays(PlayerActivity.this)) return;
+                Intent access = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
+                try {
+                    startActivity(access);
+                } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+                    } catch (android.content.ActivityNotFoundException | SecurityException ignored) {
+                        Toast.makeText(PlayerActivity.this, R.string.overlay_unavailable, Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
         }
 
         @JavascriptInterface

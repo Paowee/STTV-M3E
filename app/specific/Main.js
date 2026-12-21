@@ -53,6 +53,7 @@ var Main_HistoryClip = 23;
 var Main_Password = 24;
 var Main_Blocked = 25;
 var Main_SearchVod = 26;
+var Main_ForYou = 27;
 
 var Main_History = [Main_HistoryLive, Main_HistoryVod, Main_HistoryClip];
 
@@ -131,7 +132,6 @@ var Main_ChatLiveInput;
 var Main_updateClockId;
 var Main_ContentLang = '';
 var Main_Periods = [];
-var Main_addFocusVideoOffset = 0;
 var Main_FirstRun = true;
 var Main_FirstLoad = false;
 var Main_RunningTime = 0;
@@ -218,7 +218,6 @@ function Main_StartApp() {
                     Play_CheckIfIsLiveResult: Play_CheckIfIsLiveResult,
                     Play_ClipCheckIfIsLiveEnd: Play_ClipCheckIfIsLiveEnd,
                     Main_onNewIntent: Main_onNewIntent,
-                    Main_EventChannelRefresh: Main_EventChannelRefresh,
                     ChatLive_SetLatency: ChatLive_SetLatency,
                     Main_CheckBasexmlHttpGet: Main_CheckBasexmlHttpGet,
                     BaseXmlHttpGetFull_Process: BaseXmlHttpGetFull_Process,
@@ -328,7 +327,7 @@ function Main_initWindowsEnd() {
 
     Screens_InitScreens();
 
-    if (AddUser_UserHasToken()) {
+    if (AddUser_UserHasToken() && !UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
         Main_CheckResumeFeedId = Main_setTimeout(Main_updateUserFeed, 10000, Main_CheckResumeFeedId);
     }
 
@@ -555,7 +554,10 @@ function Main_SetStringsMain() {
 function Main_SetStringsSecondary() {
     Main_textContent('play_dialog_exit_text', STR_EXIT_AGAIN);
 
-    Main_textContent('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU);
+    Main_innerHTML(
+        'side_panel_back_main_menu',
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-right"></i></span>')
+    );
 
     Main_textContent('password_view', STR_VIEW);
     Main_textContent('password_save', STR_CONFIRM);
@@ -575,7 +577,7 @@ function Main_SetStringsSecondary() {
     Main_innerHTML('dialog_controls_text', STR_CONTROLS_MAIN_0);
     Main_innerHTML('dialog_controls_player_text', STR_CONTROLS_PLAYER_0);
     Main_textContent('side_panel_warn_text', STR_NO + STR_LIVE_CHANNELS);
-    Main_textContent('side_panel_movel_top_text', STR_LIVE_FEED);
+    Main_innerHTML('side_panel_movel_top_text', STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>'));
 
     Main_textContent('dialog_period_text', STR_SWITCH_CLIP);
     Main_innerHTML('dialog_period_1', Main_Periods[0]);
@@ -638,7 +640,6 @@ function Main_SetStringsSecondary() {
     Main_textContent('chat_send_button11', STR_CHAT_SEVENTV_STREAM);
     Main_textContent('chat_result', STR_CHAT_RESULT);
     ChatLiveControls_OptionsUpdate_defautls();
-
 
     Main_innerHTML('feed_end_1', STR_FEATURED);
     Main_innerHTML('feed_end_3', STR_LIVE);
@@ -840,12 +841,35 @@ function Main_showAboutDialog(removeEventListener, addEventListener) {
     Main_addEventListener('keydown', addEventListener);
 
     Main_AddClass('dialog_changelod_text', 'hideimp');
+    Main_AddClass('dialog_licenses', 'hideimp');
     Main_RemoveClass('dialog_about_text', 'hideimp');
 
     Main_HideControlsDialog();
     Main_AboutDialogUpdateTime();
     Main_ShowElementWithEle(Main_about_dialog_div);
-    Main_EventScreen('About');
+}
+
+function Main_ShowLicenses() {
+    Main_AddClass('dialog_about_text', 'hideimp');
+    Main_RemoveClass('dialog_licenses', 'hideimp');
+    var list = Main_getElementById('dialog_licenses').querySelector('.controls_list');
+    list.scrollTop = 0;
+    if (list.textContent) return;
+
+    var apk = window.location.hostname === 'appassets.androidplatform.net';
+    var files = ['ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md', apk ? 'githubio/css/fonts/GoogleSansFlex-OFL.txt' : 'app/styles/fonts/GoogleSansFlex-OFL.txt', 'LICENSE'];
+    function next() {
+        var file = files.shift();
+        if (!file) return;
+        var request = new XMLHttpRequest();
+        request.open('GET', (apk ? '' : '../') + file);
+        request.onloadend = function () {
+            list.textContent += (request.status === 200 ? request.responseText : 'Could not load ' + file) + '\n\n';
+            next();
+        };
+        request.send();
+    }
+    next();
 }
 
 function Main_HideAboutDialog() {
@@ -864,7 +888,6 @@ function Main_showSettings() {
     Settings_init();
 }
 
-
 function Main_ScrollControls(id, key) {
     var list = Main_getElementById(id).querySelector('.controls_list');
     if (!list) return;
@@ -878,7 +901,6 @@ function Main_showControlsDialog(removeEventListener, addEventListener) {
     Main_HideAboutDialog();
     Main_ShowElement('dialog_controls');
     Main_getElementById('dialog_controls').querySelector('.controls_list').scrollTop = 0;
-    Main_EventScreen('Controls');
 }
 
 function Main_HideControlsDialog() {
@@ -1057,12 +1079,8 @@ function Main_checkVersion() {
             device +
             ' Sdk: ' +
             Main_AndroidSDK;
-
-        Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
     } else {
         Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
-
-        Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
     }
 
     Main_innerHTML(
@@ -1075,7 +1093,7 @@ function Main_checkVersion() {
             '</div>' +
             STR_BR +
             '<span id="about_runningtime"></span>' +
-            STR_ABOUT_INFO_0
+            STR_ABOUT_INFO_0 + '<div>Press Right for open-source licenses.</div>'
     );
 
     Main_RunningTime = new Date().getTime();
@@ -1165,7 +1183,7 @@ function Main_ThumbOpenIsNull(id, thumbnail) {
     return Main_getElementById(thumbnail + id) === null;
 }
 
-function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHistory, screen) {
+function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHistory) {
     if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
     var isHosting = false;
 
@@ -1187,7 +1205,6 @@ function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHis
                 if (!historyPos.vodid) {
                     Main_CheckBroadcastID(Main_values_Play_data[7], idsArray[2] + id);
                 } else {
-                    Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[15], screen);
 
                     Main_openStream();
                 }
@@ -1210,8 +1227,6 @@ function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHis
     }
 
     Main_openStream();
-
-    Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], !isHosting ? Main_values_Play_data[15] : 'HOSTING', screen);
 
     if (!Main_IsOn_OSInterface && data[0]) {
         Play_SetSceneBackground(data[0].replace('{width}x{height}', '1280x720') + Main_randomImg);
@@ -1368,7 +1383,7 @@ function Main_openStream() {
     });
 }
 
-function Main_OpenClip(data, id, idsArray, handleKeyDownFunction, screen) {
+function Main_OpenClip(data, id, idsArray, handleKeyDownFunction) {
     if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
 
     Main_clearAllPlayerEvents();
@@ -1408,8 +1423,6 @@ function Main_OpenClip(data, id, idsArray, handleKeyDownFunction, screen) {
 
         Main_PlayClipHandleKeyDown();
         PlayClip_Start();
-
-        Main_EventPlay('clip', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[17], screen);
     });
 
     if (!Main_IsOn_OSInterface && data[0]) {
@@ -1417,7 +1430,7 @@ function Main_OpenClip(data, id, idsArray, handleKeyDownFunction, screen) {
     }
 }
 
-function Main_OpenVodStart(data, id, idsArray, handleKeyDownFunction, screen) {
+function Main_OpenVodStart(data, id, idsArray, handleKeyDownFunction) {
     if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
 
     Main_clearAllPlayerEvents();
@@ -1448,8 +1461,6 @@ function Main_OpenVodStart(data, id, idsArray, handleKeyDownFunction, screen) {
     Main_values.Main_selectedChannelLogo = Main_values_Play_data[15];
 
     Main_openVod();
-
-    Main_EventPlay('vod', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[9], screen);
 
     if (!Main_IsOn_OSInterface && data[0]) {
         Play_SetSceneBackground(data[0].replace(Main_VideoSize, '1280x720'));
@@ -2781,7 +2792,6 @@ function Main_CheckResume(skipPlay) {
     Main_PreventClick(false, Main_PreventClickfun);
     Main_isStopped = false;
 
-
     if (Main_isElementShowing('backup_dialog')) {
         Main_HideElement('backup_dialog');
         Main_clearTimeout(GDriveCheckCodeId);
@@ -2806,7 +2816,6 @@ function Main_CheckResume(skipPlay) {
     Main_StartHistoryworkerId = Main_setInterval(Main_StartHistoryworker, 1000 * 60 * 3, Main_StartHistoryworkerId); //Check it 3 min
 
     Main_CheckResumeVodsId = Main_setTimeout(Main_StartHistoryworker, 10000, Main_CheckResumeVodsId);
-
 
     //Tecnicly this are only neede if the app fail to refresh when is on background
     UserLiveFeed_CheckRefreshAfterResume();
@@ -2961,8 +2970,6 @@ function Main_HandleDeeplinkIntent(obj) {
     console.log('objContent', objContent);
 
     //TODO make the handle for the objContent
-
-    Main_EventDEEPLINK(obj);
 }
 
 function Main_GetDeeplinkObj(obj) {
@@ -3002,8 +3009,6 @@ function Main_onNewIntent(mobj) {
         Play_data.data = ScreensObj_LiveCellArray(obj.obj);
 
         Main_openStream();
-
-        Main_EventPlay('live', Play_data.data[6], Play_data.data[3], isLive ? Play_data.data[15] : 'HOSTING', Main_EventGetChannelScreen(obj));
     } else if (Main_A_equals_B(obj.type, 'USER')) {
         Main_CheckResume(true);
 
@@ -3086,8 +3091,6 @@ function Main_onNewIntent(mobj) {
     } else {
         Main_CheckResume();
     }
-
-    if (!isDEEPLINK) Main_EventChannel(obj);
 }
 
 function Main_onNewIntentGetScreen(obj) {
@@ -3119,24 +3122,31 @@ function Main_onNewIntentGetScreen(obj) {
     return goTo;
 }
 
-function Main_Startfirebase() {}
+// Keep the original language code in history, playback data and the accessible label.
+var Main_LanguageFlags = {
+    '[EN]': 'en', '[JP]': 'jp', '[JA]': 'jp', '[ES]': 'es',
+    '[PT]': 'br', '[PT-BR]': 'br', '[PT-PT]': 'pt',
+    '[FR]': 'fr', '[DE]': 'de', '[RU]': 'ru', '[ZH]': 'zh', '[ZH-CN]': 'cn', '[ZH-TW]': 'tw',
+    '[ID]': 'id', '[BG]': 'bg', '[CS]': 'cz', '[DA]': 'dk', '[EL]': 'gr',
+    '[FI]': 'fi', '[IT]': 'it', '[HI]': 'in', '[HU]': 'hu', '[KO]': 'kr',
+    '[MS]': 'my', '[NL]': 'nl', '[NO]': 'no', '[PL]': 'pl', '[RO]': 'ro',
+    '[SK]': 'sk', '[SV]': 'se', '[TH]': 'th', '[TR]': 'tr', '[VI]': 'vn',
+    '[TL]': 'ph', '[UK]': 'ua', '[CA]': 'senyera', '[ASL]': 'asl'
+};
+
+function Main_LanguageBadge(code) {
+    if (!code) return '';
+    var flag = Main_LanguageFlags[code.toUpperCase().replace('_', '-')];
+    var label = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    var base = window.location.hostname === 'appassets.androidplatform.net' ? 'flags/' : '../app/flags/';
+    var image = flag ? '<img class="language_flag" src="' + base + flag + '.svg" alt="' + label +
+        '" onerror="this.parentNode.removeChild(this)">' : '';
+    return '<span class="language_badge">' + image + '<span class="language_code">' + label + '</span></span>';
+}
+
 function Main_GetAppImageUrl(name) {
     return window.location.hostname === 'appassets.androidplatform.net' ? 'githubio/images/' + name : '../apk/app/src/main/res/mipmap-nodpi/' + name;
 }
-function Main_EventScreen() {}
-function Main_EventAgame() {}
-function Main_EventBanner() {}
-function Main_EventBlocked() {}
-function Main_EventProxy() {}
-function Main_EventToken() {}
-function Main_EventPlay() {}
-function Main_EventPreview() {}
-function Main_EventVersion() {}
-function Main_EventChannelRefresh() {}
-function Main_EventChannel() {}
-function Main_EventDEEPLINK() {}
-function Main_EventGetChannelScreen() {}
-function Main_Eventsimple() {}
 
 //obfuscate to avoid key being searchable
 //only for testing the code, real keys aren't stored like this

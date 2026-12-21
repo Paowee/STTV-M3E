@@ -30,6 +30,10 @@ function copyGeneratedResource(source, destination) {
 function verifyHtmlAssets(relativePath) {
     const htmlPath = path.join(outputDirectory, relativePath);
     const html = fs.readFileSync(htmlPath, 'utf8');
+    // Connection hints for Twitch are fine, but the UI must boot from the APK.
+    if (/<(?:script\b|link\b(?=[^>]*\brel=["']stylesheet["']))[^>]*\b(?:src|href)=["'](?:https?:)?\/\//i.test(html)) {
+        throw new Error('Remote startup script or stylesheet in ' + relativePath);
+    }
     const references = html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g);
 
     for (const reference of references) {
@@ -82,6 +86,10 @@ childProcess.execFileSync(
 copyFile('release/index.html', 'index.html');
 copyFile('release/extrapageindex.html', 'extrapageindex.html');
 copyFile('LICENSE', 'LICENSE');
+for (const file of ['ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md']) copyFile(file, file);
+for (const file of fs.readdirSync(path.join(repositoryRoot, 'app/flags'))) {
+    if (/^[a-z]+\.svg$/.test(file)) copyFile('app/flags/' + file, 'flags/' + file);
+}
 copyFile('release/githubio/js/main.js', 'githubio/js/main.js');
 copyFile('release/githubio/js/Extrapage.js', 'githubio/js/Extrapage.js');
 copyFile('release/githubio/css/icons.min.css', 'githubio/css/icons.min.css');
@@ -106,6 +114,21 @@ for (const image of ['404_game.png', '404_logo.png', '404_video.png', 'favicon.p
 copyFile('apk/app/src/main/res/mipmap-nodpi/ic_splash.png', 'githubio/images/ic_splash.png');
 copyGeneratedResource('release/githubio/images/refresh.png', 'sttv_launcher_refresh.png');
 copyGeneratedResource('release/githubio/images/add_user.png', 'sttv_launcher_add_user.png');
+
+// Exercise the generated API wrapper and startup entry point before the DOM is ready.
+let startupRegistered = false;
+require('node:vm').runInNewContext(fs.readFileSync(path.join(outputDirectory, 'githubio/js/main.js'), 'utf8'), {
+    Image: function () {},
+    window: {addEventListener() {}},
+    navigator: {},
+    document: {
+        readyState: 'loading',
+        addEventListener(event, callback) {
+            if (event === 'DOMContentLoaded' && typeof callback === 'function') startupRegistered = true;
+        }
+    }
+}, {filename: 'main.js', timeout: 5000});
+if (!startupRegistered) throw new Error('Bundled WebView did not register startup');
 
 verifyHtmlAssets('index.html');
 verifyHtmlAssets('extrapageindex.html');

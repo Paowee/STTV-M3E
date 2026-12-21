@@ -40,30 +40,26 @@ function en_USLang() {
     STR_SETTINGS = 'Settings';
     STR_CONTROLS = 'Controls';
     STR_ABOUT = 'About';
-    STR_HIDE = 'Hide';
     STR_SEARCH_EMPTY = 'Enter a search term.';
-    STR_SEARCH_RESULT_EMPTY = 'No results found.';
     STR_SWITCH = 'Switch screens';
     STR_SWITCH_USER = 'Switch accounts';
     STR_SWITCH_VOD = 'Switch between VODs and highlights';
     STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
     STR_GO_TO = 'Go to screen';
+    STR_FOR_YOU = 'For You';
     STR_USER = 'User';
     STR_LIVE = 'Live';
+    STR_LIVE_STREAM = 'live stream';
     STR_GAMES = 'Games';
     STR_PLAYING = 'Playing';
     STR_FOR = 'for';
     STR_WATCHING = 'Watch time';
     STR_WAITING = 'Wait time';
     STR_SINCE = 'Since';
-    STR_AGAME = 'A Game';
     STR_PLACEHOLDER_PASS = 'Enter your password…';
     STR_PLACEHOLDER_SEARCH = 'Search…';
-    STR_PLACEHOLDER_OAUTH = 'Enter your authorization key…';
-    STR_PLACEHOLDER_USER = 'Enter your Twitch username and press OK';
     STR_PLACEHOLDER_PRESS = 'Press OK to';
     STR_CHANNELS = 'Channels';
-    STR_CHANNEL = 'Channel';
     STR_GOBACK_START = 'Press Back to return to the previous screen.';
     STR_IS_OFFLINE = 'has ended';
     STR_CHECK_HOST = ', checking host';
@@ -76,7 +72,6 @@ function en_USLang() {
         'No results for this language. Hold Left to change the language or press OK to refresh.';
     STR_NO = 'No';
     STR_FOR_THIS = 'for this';
-    STR_PLAYER_PROBLEM = 'Unable to load the video. Check your connection. Closing player…';
     STR_VODS = 'VODs';
     STR_HIGHLIGHTS = 'Highlights';
     STR_CLIPS = 'Clips';
@@ -99,19 +94,16 @@ function en_USLang() {
     STR_CANCEL = 'Cancel';
     STR_RERUN = 'Rerun';
     STR_LIVE_CHANNELS = 'Live channels';
-    STR_LIVE_HOSTS = 'Hosts';
     STR_LIVE_GAMES = 'Games live';
     STR_USER_CHANNEL = 'Followed Channels';
     STR_USER_MY_CHANNEL = 'My Channel';
     STR_USER_ADD = 'Add User';
     STR_USER_REMOVE = 'Remove User';
-    STR_USER_ERROR = 'User not found.';
     STR_USER_HOSTING = 'hosting';
     STR_USER_HOSTED_BY = 'hosted by';
     STR_USER_SET = 'already set';
     STR_USER_MAKE_ONE = 'Switch to';
     STR_USER_NUMBER_ONE = 'The primary account determines which followed channels appear in the live feed.';
-    STR_ADD_USER_SH = 'Add a Twitch account to see followed channels here.';
     STR_CLIP_DAY = '24h';
     STR_CLIP_WEEK = '7d';
     STR_CLIP_MONTH = '30d';
@@ -121,7 +113,6 @@ function en_USLang() {
     STR_JUMP_TIME = 'Jumping';
     STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
     STR_JUMP_T0 = 'to';
-    STR_JUMP_CANCEL = 'Jump canceled';
     STR_JUMP_TIME_BIG = ', beyond the end of the video';
     STR_SEC = 'Sec';
     STR_MIN = 'Min';
@@ -130,7 +121,6 @@ function en_USLang() {
     STR_SOURCE = 'Source';
     STR_TWITCH_TV = 'STTV Expressive';
     STR_CLOSE_THIS = 'Press Back or OK to close.';
-    STR_CLOSE_THIS2 = 'Press Back to close.';
     STR_CLOSE_THIS3 = 'Press Back or OK to close.';
     STR_PLAYER = 'Playback';
     STR_CHAT = 'Chat';
@@ -166,7 +156,6 @@ function en_USLang() {
     STR_CONTROLS_PLAY_10 = 'Adjust chat background brightness in the player controls.';
     STR_CONTROLS_PLAY_11 =
         'If live chat freezes, toggle Disable chat twice in the player controls.';
-    STR_CONTROLS_PLAY_12 = 'Open the player controls, highlight Search, and press OK.';
     STR_CONTROLS_PLAY_13 =
         'Media keys control playback. Some also switch audio sources or video modes.';
     STR_CONTROLS_PLAY_14 =
@@ -174,9 +163,6 @@ function en_USLang() {
     STR_F_DISABLE_CHAT = 'Disable chat';
     STR_OAUTH_IN =
         'An authorization key lets you chat with your account and use your emotes. You can add a key later.<br><br>Learn more at %x<br><br>Some devices require a mouse to confirm access.<br><br>Add a key for';
-    STR_USER_CODE = 'Add an authorization key';
-    STR_USER_CODE_OK = 'Key added successfully';
-    STR_KEY_BAD = 'This key is no longer valid. Add a new one.';
     STR_OAUTH_WRONG = 'You selected';
     STR_OAUTH_WRONG2 = 'but this key belongs to';
     STR_FOLLOWING = 'Following';
@@ -184,18 +170,12 @@ function en_USLang() {
     STR_IS_SUB_NOOAUTH = 'and the app needs an authorization key to check your subscription.';
     STR_IS_SUB_NOT_SUB = 'and you are not subscribed to this channel.';
     STR_IS_SUB_IS_SUB = 'Your subscription is active, but playback failed. Try again.';
-    STR_OAUTH_FAIL = 'Authorization failed. Check the key and try again.';
     STR_OAUTH_FAIL_USER = 'This key does not belong to';
     STR_NOKEY = 'No user';
     STR_NOKEY_WARN = 'Add a user first to follow or unfollow channels.';
-    STR_FOLLOW_ISSUE =
-        'Third-party apps can no longer follow or unfollow channels. The button only appears for channels you already follow.';
     STR_NOKUSER_WARN = 'Select Add User at the top of the sidebar to see the channels you follow.';
-    STR_RESET = 'Restart the';
     STR_CLIP = 'Clip';
     STR_CHANNEL_CONT = 'Channel content';
-    STR_NET_DOWN = 'No internet connection. Check your network and try again.';
-    STR_NET_UP = 'Network connection restored';
     STR_FOLLOWERS = 'Followers';
     STR_FOLLOWER = 'Follower';
     STR_CANT_FOLLOW = ', unable to change follow status';
@@ -204,7 +184,6 @@ function en_USLang() {
     STR_REMOVE_USER = 'Remove this user';
     STR_PLACEHOLDER_PRESS_UP = 'Press Up to';
     STR_FOLLOW_GAMES = 'Followed Live Games';
-    STR_USER_GAMES_CHANGE = 'Change between';
     STR_GUIDE = 'Hold OK';
     STR_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
     STR_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -237,14 +216,6 @@ function en_USLang() {
     STR_IS_NOW = 'is now';
     STR_OPEN_HOST = 'Open the hosted stream';
     STR_SETTINGS_PLAYER = 'Playback';
-    STR_SETTINGS_BUFFER_SIZE = 'Startup buffer';
-    STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Adjust the startup buffer';
-    STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-        'Choose how much video to buffer before playback starts. Lower values start playback sooner. Increase the buffer if playback stalls. The maximum buffer depends on available memory.';
-    STR_SETTINGS_BUFFER_LIVE = 'Live stream startup buffer';
-    STR_SETTINGS_BUFFER_VOD = 'VOD and highlight startup buffer';
-    STR_SETTINGS_BUFFER_CLIP = 'Clip startup buffer';
-    STR_SETTINGS_LANG = 'Language';
     STR_LOADING_CHAT = 'Chat: Connecting to';
     STR_LOADING_FAIL = 'Chat connection timed out. Try again.';
     STR_CHAT_CONNECTED = 'Chat: Connected';
@@ -260,7 +231,6 @@ function en_USLang() {
     STR_VIWES = ', Most views';
     STR_NOKEY_VIDEO_WARN = 'Add a user to access followed videos.';
     STR_SWITCH_TYPE = 'Sort by date or views';
-    STR_ENABLE = 'Enable';
     STR_ENABLED = 'Enabled';
     STR_DISABLE = 'Disable';
     STR_DISABLED = 'Disabled';
@@ -296,7 +266,6 @@ function en_USLang() {
     STR_LANG_ALL = 'All';
     STR_NO_GAME = 'No game found for this';
     STR_EMPTY = 'Empty';
-    STR_JUMP_BUFFER_WARNING = 'Wait for buffering to finish before seeking.';
     STR_CHAT_DISABLE = 'To show chat again, set Disable chat to No in the player controls.';
     STR_CLIP_FAIL = 'Unable to replay this video. Try again.';
     STR_CHAT_BRIGHTNESS = 'Chat background brightness';
@@ -305,9 +274,12 @@ function en_USLang() {
     STR_PLAY_ALL = 'Play All';
     STR_AUTO_PLAY_NEXT = 'Autoplay the next clip';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Back to main menu';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Press %x or Back to go back to main menu';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Press %x to refresh the feed';
     STR_UP = 'Press up';
     STR_HOLD_UP = 'Hold Up or press 2';
     STR_LIVE_FEED = 'Live Feed';
+    STR_OPEN_FOLLOWING_HINT = 'Press %x to open the Following tab';
     STR_VOD_DIALOG = 'Resume VODs';
     STR_VOD_DIALOG_SUMMARY =
         "Set the default behavior for playing VODs saved in your history. Choosing 'Always from the start' will also apply to VOD previews.";
@@ -408,10 +380,10 @@ function en_USLang() {
     STR_NOW_LIVE_SHOW = 'Notify me when a channel I follow goes live';
     STR_TITLE_CHANGE_SHOW = 'Notify me when a channel I follow changes its title';
     STR_GAME_CHANGE_SHOW = 'Notify me when a channel I follow changes games';
-    STR_NOW_LIVE_GAME_SHOW = 'Notify me when a game I follow goes live';
-    STR_NOTIFICATION_BACKGROUND = 'Show notifications over other apps';
+    STR_NOTIFICATION_OVERLAY = 'STTV overlay';
+    STR_NOTIFICATION_BACKGROUND = 'Background notifications';
     STR_NOTIFICATION_BACKGROUND_SUMMARY =
-        'Allow notifications in Android settings. On Android 11 and later, background notifications appear on a single line.';
+        'Allow STTV Expressive to display over other apps for full cards. Without access, Android shows a standard alert.';
     STR_NOTIFICATION_BACKGROUND_WARNING = 'Allow notifications in Android settings.';
     STR_NOTIFICATION_REPEAT = 'Notification repeat count';
     STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -434,11 +406,10 @@ function en_USLang() {
     STR_SWITCH_POS_SUMMARY =
         'Start farther down the list to find older videos more quickly.';
     STR_USER_OPTION = 'Choose an action for';
-    STR_MAIN_USER = 'Main user';
+    STR_MAIN_USER = 'Active account';
     STR_USER_TOP_LABEL = 'Select an account to see its options.';
     STR_USER_EXTRAS = 'Manage accounts';
     STR_LOW_LATENCY = 'Low latency';
-    STR_GAME_SORT = 'Game preview order';
     STR_LIVE_FEED_SORT = 'Sidebar and preview feed order';
     STR_LIVE_FEED_SORT_SUMMARY =
         'Choose how to sort the sidebar feed and live previews. History shows the last item watched first. VODs show the newest first.';
@@ -453,8 +424,6 @@ function en_USLang() {
     STR_RUNNINGTIME = 'App uptime:';
     STR_410_ERROR = 'Unable to get the video link.';
     STR_PRESS_ENTER_TO_CHANGE = 'Press OK to switch to';
-    STR_CLICK_UNFOLLOW = '(Press OK to unfollow)';
-    STR_CLICK_FOLLOW = '(Press OK to follow)';
     STR_TODAY = 'Today';
     STR_DROOPED_FRAMES = 'Skipped frames:';
     STR_BUFFER_HEALT = 'Buffer size (s):';
@@ -465,12 +434,6 @@ function en_USLang() {
     STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Based on ' + STR_LATENCY_TO_BROADCASTER;
     STR_PING = 'Ping to Twitch (ms):';
     STR_WARNINGS = 'Warnings';
-    STR_WELCOME = 'Welcome to';
-    STR_WELCOME_SUMMARY =
-        'Open Controls to learn the remote shortcuts, or visit Settings to customize the app.';
-    STR_WARNING_PHONE = 'Mobile device support';
-    STR_WARNING_PHONE_SUMMARY =
-        'This app is designed for TVs. For best results, use a remote with a D-pad, OK, and Back, or connect a keyboard.';
     STR_DPAD_POSTION = 'D-pad screen position';
     STR_DPAD_OPACITY = 'D-pad opacity';
     STR_DPAD_OPT = 'D-pad options';
@@ -478,7 +441,6 @@ function en_USLang() {
     STR_MAX_RES = 'Max resolution:';
     STR_MAX_BIT = 'Max bitrate:';
     STR_MAX_LEVEL = 'Max level:';
-    STR_MAX_FPS = 'Max fps per resolution:';
     STR_MAX_INSTANCES = 'Max instances:';
     STR_UNKNOWN = 'Unknown';
     STR_USER_LIVE = 'Press Left from the sidebar or press 3 to open your live feed.';
@@ -510,8 +472,6 @@ function en_USLang() {
     STR_GAME_Z_A = 'Game Z - A';
     STR_VIWES_MOST = 'Most views';
     STR_VIWES_LOWEST = 'Least views';
-    STR_CHANNELS_MOST = 'Most channels';
-    STR_CHANNELS_LOWEST = 'Fewest channels';
     STR_NEWEST = 'Most recently watched';
     STR_OLDEST = 'Least recently watched';
     STR_PRESS_ENTER_D = 'Press OK to delete';
@@ -611,7 +571,6 @@ function en_USLang() {
     STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
     STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
     STR_TOO_ERRORS = 'or too many errors';
-    STR_STREAM_ERROR_SMALL = 'Preview unavailable. The stream ended' + STR_TOO_ERRORS;
     STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
     STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
     STR_GIFT_SUB = 'has gifted you a sub!';
@@ -781,15 +740,11 @@ function en_USLang() {
 
     STR_PREVIEW = 'the preview';
 
-    STR_EMBED = 'Embed player ';
     STR_CLICK_EXIT = 'Exit the player';
     STR_GO_FULL = 'Full screen';
     STR_GO_FULL_HELP = 'Click here or press 9 or F11.';
     STR_NOT_SUPPORT_BROWSER = 'This feature is unavailable in a browser.';
 
-    STR_WARNING_BROWSER = 'Browser warning';
-    STR_WARNING_BROWSER_SUMMARY =
-        'This app is designed for Android TV. Some controls are unavailable in a browser.';
     STR_THUMB_OPTIONS_CLICK = 'Double-click an action to apply it. Click outside the menu to close it.';
     STR_CLOSE_THIS_BROWSER = 'Press Back or OK, or click outside to close.';
 
@@ -810,11 +765,6 @@ function en_USLang() {
     STR_PROXY_TIMEOUT_SUMMARY =
         'Choose how long to wait for the proxy before connecting directly to Twitch.';
 
-    PROXY_SERVICE = 'Proxy: ';
-    PROXY_SERVICE_STATUS = 'Enabled and working';
-    PROXY_SERVICE_OFF = 'Disabled in settings';
-    PROXY_SERVICE_FAIL = 'Failed after %x attempts';
-
     PROXY_SETTINGS = 'Proxy settings';
     PROXY_SETTINGS_SUMMARY =
         'Only one proxy can be active at a time. The selected service handles stream link requests.';
@@ -823,7 +773,6 @@ function en_USLang() {
         'Choose how preview images appear when you seek through a VOD.';
     SEEK_PREVIEW_SINGLE = 'Single image';
     SEEK_PREVIEW_CAROUSEL = 'Carousel of images';
-
 
     STR_CONFIRM = 'Confirm';
 
@@ -908,13 +857,11 @@ function en_USLang() {
     STR_BACKUP_ACCOUNT_REMOVE = 'Remove Google Drive account';
     STR_BACKUP_ACCOUNT_ADD = 'Add Google Drive account for backup';
     STR_BACKUP_ACCOUNT_ADD_SUMMARY = 'Connect your Google Drive account to see available backups.';
-    STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Connect Google Drive';
 
     STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Connecting to Google Drive…';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Access denied';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Access granted. Verifying your account…';
 
-    STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Restoring your backup. This window will close automatically.';
     STR_BACKUP_NO_BACKUP_FOUND = 'No previous backup found. Your first backup is ready.';
     STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Google Drive access was lost. Reconnect your account to resume backups.';
 

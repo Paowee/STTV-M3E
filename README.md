@@ -144,7 +144,7 @@ Debug builds use a different signing key from GitHub releases. Use a separate te
 
 ## AI disclosure
 
-Two AI coding agents contributed code to this fork. JetBrains Junie (`junie-agent`) implemented the initial Material 3 Expressive redesign. OpenAI Codex refined the interface and made changes to startup, playback error handling, and the build process.
+Three AI coding agents contributed code to this fork. JetBrains Junie (`junie-agent`) implemented the initial Material 3 Expressive redesign. OpenAI Codex refined the interface and made changes to startup, playback error handling, and the build process. Gemini Hydrogen (via Google Antigravity) contributed bug fixes for language flags, debug launcher resources, relaunch WebView cleanup, and the drawer navigation hint.
 As to why Codex was used: I got a free offer for ChatGPT Plus. Figured I should make it refine a program I use once in a while for entertainment.
 
 ## Credits and license
@@ -156,6 +156,8 @@ Paowee maintains STTV Expressive. The initial fork changes were made December 17
 Original contributions by Paowee are copyright © 2026 Paowee. Felipe de Leon and other contributors retain their respective copyrights.
 
 The application is licensed under the [GNU General Public License v3.0](LICENSE). Google Sans Flex is bundled under the [SIL Open Font License](app/styles/fonts/GoogleSansFlex-OFL.txt). See the [dependency inventory](docs/DEPENDENCIES.md) for additional components.
+
+See [artwork credits and third-party notices](ATTRIBUTION.md) for Twemoji flags and licenses.
 
 This is an independent community project with no affiliation with or endorsement by Twitch or Google.
 

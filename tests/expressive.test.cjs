@@ -270,7 +270,7 @@ test('Back from Live Feed restores the previous sidebar focus before returning t
         Sidepannel_Sidepannel_Pos: 10, Sidepannel_ThumbDoc: {}, Main_body: {},
         Sidepannel_MovelDiv: {style: {}}, Sidepannel_FixDiv: {style: {}}, Sidepannel_FixdefaultMargin: 0,
         Sidepannel_HideEle: (keep, full) => calls.push(['feed', keep, full]),
-        Sidepannel_Hidecenefeed() {}, Main_AddClassWithEle() {}, Main_EventScreen() {},
+        Sidepannel_Hidecenefeed() {}, Main_AddClassWithEle() {},
         Main_removeEventListener: (type, fn) => calls.push(['remove', fn]),
         Main_addEventListener: (type, fn) => calls.push(['add', fn]),
         Sidepannel_AddFocusMain: () => calls.push(['focus', ctx.Sidepannel_Sidepannel_Pos]),
@@ -443,4 +443,297 @@ test('full transparency overrides the chat opacity floor without losing the save
     assert.equal(opacity(), 0.75);
     settings.ChatBackground = 4; // Older versions allowed 20%.
     assert.equal(opacity(), 0.5);
+});
+
+test('language badges preserve codes and use only local mapped assets', () => {
+    const source = fs.readFileSync(path.join(__dirname, '../app/specific/Main.js'), 'utf8');
+    const context = {window: {location: {hostname: 'appassets.androidplatform.net'}}};
+    vm.runInNewContext(source.slice(source.indexOf('var Main_LanguageFlags'), source.indexOf('function Main_GetAppImageUrl')), context);
+    const badge = context.Main_LanguageBadge;
+    const flags = {EN: 'en', JA: 'jp', JP: 'jp', ES: 'es', PT: 'br', 'PT-BR': 'br', 'PT-PT': 'pt', FR: 'fr', DE: 'de', RU: 'ru', ZH: 'zh', 'ZH-CN': 'cn', 'ZH-TW': 'tw',
+        ID: 'id', BG: 'bg', CS: 'cz', DA: 'dk', EL: 'gr',
+        FI: 'fi', IT: 'it', HI: 'in', HU: 'hu', KO: 'kr',
+        MS: 'my', NL: 'nl', NO: 'no', PL: 'pl', RO: 'ro',
+        SK: 'sk', SV: 'se', TH: 'th', TR: 'tr', VI: 'vn',
+        TL: 'ph', UK: 'ua', CA: 'senyera', ASL: 'asl'
+    };
+    for (const [code, flag] of Object.entries(flags)) {
+        const label = '[' + code + ']';
+        const html = badge(label);
+        assert.ok(html.includes('src="flags/' + flag + '.svg" alt="' + label + '"'));
+        assert.ok(html.includes('>' + label + '</span>'));
+        assert.ok(fs.existsSync(path.join(__dirname, '../app/flags', flag + '.svg')));
+    }
+    for (const code of ['[AR]', '[XYZ]']) {
+        assert.ok(!badge(code).includes('<img'));
+        assert.ok(badge(code).includes('>' + code + '</span>'));
+    }
+    assert.equal(badge(''), '');
+    assert.ok(!badge('[<img>]').includes('<img'));
+});
+
+test('Live Feed preview refreshes the badge when the selected stream changes', () => {
+    const info = ['thumbnail'];
+    const target = {};
+    const noop = () => {};
+    const update = load('Sidepannel.js', 'Sidepannel_UpdateThumbDiv', {
+        Sidepannel_ObjNotNull: () => true, Sidepannel_GetObj: () => info,
+        Sidepannel_UpdateThumbDoc: {}, Main_SidePannelSize: '', Main_randomImg: '',
+        Sidepannel_UpdateThumbDivQuality: target, Sidepannel_UpdateThumbDivName: {},
+        Sidepannel_UpdateThumbDivTitle: {}, Sidepannel_UpdateThumbDivGame: {},
+        Sidepannel_UpdateThumbDivViews: {}, Sidepannel_UpdateThumbDivThumb: {},
+        Main_innerHTMLWithEle: (el, html) => { el.innerHTML = html; },
+        Main_LanguageBadge: code => code ? 'badge ' + code : '',
+        Sidepannel_partnerIcon: noop, Main_ReplaceLargeFont: noop, twemoji: {parse: noop},
+        STR_PLAYING: '', STR_FOR: '', STR_SPACE_HTML: '', Main_GetViewerStrings: noop,
+        Play_LoadLogo: noop, Sidepannel_UpdateSince: noop, Sidepannel_updateThumbInfo: noop
+    });
+    for (const code of ['[EN]', '[AR]', '']) {
+        info[5] = code;
+        update();
+        assert.equal(target.innerHTML, code ? 'badge ' + code : '');
+    }
+});
+
+test('Live Feed fills missing profile language from the matching live stream only', () => {
+    const row = {5: '', 7: 'live', 14: 'channel'};
+    const badge = {};
+    const update = load('Sidepannel.js', 'Sidepannel_ThumbInfoUpdate', {
+        ScreensObj_LiveCellArray: item => item,
+        Sidepannel_ObjNotNullPos: () => true,
+        Sidepannel_GetObjPos: () => ({...row}),
+        UserLiveFeed_DataObj: [[row, row]], UserLiveFeedobj_UserLivePos: 0,
+        Sidepannel_PosFeed: 0, Sidepannel_UpdateThumbDivQuality: badge,
+        Main_innerHTMLWithEle: (el, html) => { el.html = html; },
+        Main_LanguageBadge: code => 'badge ' + code
+    });
+    const live = {...row, 5: '[EN]', 15: 'en'};
+    update({data: [{...live, 7: 'stale'}]}, '0');
+    assert.equal(row[5], '');
+    update({data: [live]}, '0');
+    assert.equal(badge.html, 'badge [EN]');
+    assert.equal(row[15], 'en');
+    update({data: [{...live, 5: ''}]}, '0');
+    assert.equal(row[5], '[EN]');
+    update({data: [{...live, 5: '[JA]', 15: 'ja'}]}, '0');
+    assert.equal(row[5], '[EN]');
+    assert.equal(row[15], 'en');
+    assert.equal(badge.html, 'badge [EN]');
+});
+
+test('default home follows Twitch authorization', () => {
+    for (const signedIn of [true, false]) {
+        const home = load('Screens.js', 'Screens_DefaultHome', {AddUser_UserHasToken: () => signedIn, Main_ForYou: 27, Main_Live: 1});
+        assert.equal(home(), signedIn ? 27 : 1);
+    }
+});
+
+test('For You blends follows with discovery, respects blocks, and leaves guest ordering intact', () => {
+    const rank = load('ScreensObj.js', 'ScreensObj_RankForYou', {
+        AddUser_IsUserSet: () => true, Screens_getChannelIsBlocked: id => id === 'blocked',
+        Screens_getGameIsBlocked: id => id === 'hidden', ScreensObj_CheckIsMature: value => !value.isMature
+    });
+    const stream = (id, game, language = 'en') => ({id, broadcaster: {id, language}, game: {id: game}});
+    const discovery = [stream('top', 'art'), stream('new', 'games'), stream('favorite', 'games'), stream('blocked'), stream('skip', 'hidden')].map(node => ({node}));
+    const following = [stream('friend'), stream('favorite', 'games'), stream('wrong', 'art', 'ja'), {...stream('adult'), isMature: true}].map(s => ({stream: s}));
+    const history = [{date: 12345, data: {14: 'favorite', 18: 'games'}}];
+    const ids = rows => Array.from(rows, row => row.stream.id);
+    assert.deepEqual(ids(rank(discovery, following, history, 'en', 12345)), ['favorite', 'friend', 'new', 'top']);
+    assert.deepEqual(ids(rank(discovery, [], [], '', 12345)), ['top', 'new', 'favorite']);
+    assert.deepEqual(ids(rank([], [], [], '', 12345)), []);
+});
+
+test('For You never uses another account’s follows or an expired list', () => {
+    const cache = {owner: 'a', time: 1000, rows: [{stream: {id: '1'}}]};
+    const rows = load('ScreensObj.js', 'ScreensObj_FollowedRows', {
+        UserLiveFeed_obj: [{recommendations: cache}], UserLiveFeedobj_UserLivePos: 0,
+        Settings_GetAutoRefreshTimeout: () => 500, Date: {now: () => 1100}
+    });
+    assert.equal(rows('a'), cache.rows);
+    assert.equal(rows('b'), null);
+    assert.equal(rows(''), null);
+    cache.time = 0;
+    assert.equal(rows('a'), null);
+});
+
+test('ordinary launches choose the account home while explicit screen choices still win', () => {
+    for (const authorized of [false, true]) {
+        let opened;
+        const ctx = {
+            Main_Live: 1, Main_ForYou: 27, Main_Users: 2, Main_UserLive: 7, Main_usergames: 8,
+            Main_UserVod: 9, Main_UserChannels: 10, Main_HistoryLive: 21, Main_HistoryVod: 22,
+            Main_HistoryClip: 23, Main_Blocked: 25, Main_GoBefore: 1, Main_values: {},
+            Settings_value: {start_user_screen: {defaultValue: 0}, restor_playback: {defaultValue: 0}},
+            Play_data: {data: []}, Play_data_base: {data: []}, OSInterface_GetLastIntentObj: () => null,
+            Main_ShowElement: () => {}, AddUser_UserIsSet: () => authorized, AddUser_UserHasToken: () => authorized,
+            ScreenObj: {}, Users_beforeUser: 0
+        };
+        for (const key of [1, 2, 27]) ctx.ScreenObj[key] = {init_fun: () => { opened = key; }};
+        ctx.Screens_DefaultHome = load('Screens.js', 'Screens_DefaultHome', ctx);
+        const init = load('Screens.js', 'Screens_first_init', ctx);
+        init();
+        assert.equal(opened, authorized ? 27 : 1);
+        ctx.Settings_value.start_user_screen.defaultValue = 1;
+        init();
+        assert.equal(opened, 2);
+    }
+});
+
+test('live queries fall back to broadcastSettings.language when broadcaster.language is missing', () => {
+    const noop = () => {};
+    const cellArray = load('ScreensObj.js', 'ScreensObj_LiveQueryCellArray', {
+        Main_formatNumber: n => String(n),
+        Main_is_rerun: () => false,
+        Play_streamLiveAt: noop
+    });
+    const henya = cellArray({stream: {id: '1', viewersCount: 100, broadcaster: {language: 'JA', broadcastSettings: {language: 'EN'}}}});
+    assert.equal(henya[5], '[JA]');
+    assert.equal(henya[15], 'JA');
+    const amalee = cellArray({stream: {id: '2', viewersCount: 100, broadcaster: {language: null, broadcastSettings: {language: 'EN'}}}});
+    assert.equal(amalee[5], '[EN]');
+    assert.equal(amalee[15], 'EN');
+});
+
+test('player stream info refresh preserves an existing language badge', () => {
+    const noop = () => {};
+    const Play_data = {data: {length: 16, 5: '[JA]', 14: '42', 15: 'JA'}};
+    const update = load('Play.js', 'Play_updateStreamInfoEnd', {
+        Play_data,
+        ScreensObj_LiveCellArray: response => Object.assign([], {length: 16, 5: '[' + response.language.toUpperCase() + ']', 14: response.user_id, 15: response.language}),
+        Main_A_equals_B: (a, b) => a === b,
+        Play_UpdateMainStreamDiv: noop,
+        Main_Set_history: noop,
+        Play_isPlaying: () => true
+    });
+    update({user_id: '42', language: 'en'});
+    assert.equal(Play_data.data[5], '[JA]');
+    assert.equal(Play_data.data[15], 'JA');
+    Play_data.data[5] = '';
+    Play_data.data[15] = '';
+    update({user_id: '42', language: 'en'});
+    assert.equal(Play_data.data[5], '[EN]');
+    assert.equal(Play_data.data[15], 'en');
+});
+
+test('live stream ended error uses single spacing and lowercase live stream wording', () => {
+    const getError = load('Play.js', 'Play_CheckIfIsLiveGetError', {
+        STR_LIVE: 'Live',
+        STR_LIVE_STREAM: 'live stream',
+        STR_SPACE_HTML: ' ',
+        STR_BR: '<br>',
+        STR_IS_SUB_ONLY_ERROR: ' is sub-only content.',
+        STR_FORBIDDEN: 'Forbidden',
+        STR_PREVIEW_ERROR_LOAD: 'Load failed',
+        STR_PREVIEW_ERROR_LINK: ' link ',
+        STR_PREVIEW_VOD_DELETED: 'deleted',
+        STR_IS_OFFLINE: ' has ended'
+    });
+    assert.equal(getError({status: 0}, false), 'live stream has ended');
+    assert.equal(getError({status: 1}, false), 'live stream is sub-only content.');
+});
+
+test('Following tab refresh hint includes inline left arrow icon', () => {
+    const target = {};
+    const setRefresh = load('Sidepannel.js', 'Sidepannel_SetLastRefreshUpDiv', {
+        Sidepannel_LastRefreshDiv: target,
+        Sidepannel_PosCounter: {setAttribute(key, value) { target[key] = value; }},
+        Main_innerHTMLWithEle: (el, html) => { el.innerHTML = html; },
+        STR_SIDE_PANEL_REFRESH_HINT: 'Press %x to refresh the feed',
+        STR_SPACE_HTML: ' ',
+        STR_LAST_REFRESH: 'Last refreshed: ',
+        Play_timeDay: () => '7m'
+    });
+    setRefresh(420000);
+    assert.equal(target.innerHTML, 'Press <span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span> to refresh the feed');
+    assert.equal(target['data-refresh'], 'Last refreshed: 7m');
+});
+
+test('chat resize badge starts hidden and leaves no text after timeout', () => {
+    const html = fs.readFileSync(path.join(__dirname, '../app/index.html'), 'utf8');
+    assert.match(html, /id="play_chat_dialog" class="hide"/);
+    let visible = false, label, expire;
+    const ctx = {
+        Main_ShowElement: () => { visible = true; },
+        Main_HideElement: () => { visible = false; },
+        Main_textContent: (_, text) => { label = text; },
+        Play_ChatBackgroundID: 0,
+        Main_setTimeout(callback, ms) {
+            assert.equal(ms, 1000);
+            expire = callback;
+        }
+    };
+    ctx.Play_hideChatBackgroundDialog = load('Play.js', 'Play_hideChatBackgroundDialog', ctx);
+    load('Play.js', 'Play_showChatBackgroundDialog', ctx)('Size 25%');
+    assert.equal(visible, true);
+    assert.equal(label, 'Size 25%');
+    expire();
+    assert.equal(visible, false);
+    assert.equal(label, '');
+});
+
+test('Android fullscreen restore survives a zero-sized WebView and measures once ready', () => {
+    const style = {}, frames = [], listeners = {};
+    const window = {
+        innerWidth: 0, innerHeight: 0, screen: {width: 1920, height: 1080},
+        requestAnimationFrame: fn => frames.push(fn),
+        addEventListener: (event, fn) => { listeners[event] = fn; }
+    };
+    const ctx = {
+        window, document: {body: {style}}, Main_IsOn_OSInterface: true,
+        BrowserTestSetVideoSize() {}, Main_getElementById() {}, Main_innerHTML() {}
+    };
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../app/general/resize.js'), 'utf8'), ctx);
+    ctx.calculateFontSize();
+    assert.equal(style.width, '1920px');
+    assert.equal(style.fontSize, '29px');
+    frames.shift()();
+    assert.equal(frames.length, 0);
+    window.innerWidth = 1280;
+    window.innerHeight = 720;
+    listeners.resize();
+    listeners.resize();
+    assert.equal(frames.length, 1);
+    frames.shift()();
+    assert.equal(style.height, '720px');
+    assert.equal(style.width, '1280px');
+    assert.equal(ctx.waitingForViewport, false);
+});
+
+test('OK toggles only the selected audio channel and applies it once', () => {
+    const enabled = [1, 0, 1, 0];
+    let applies = 0;
+    const toggle = load('PlayEtc.js', 'Play_toggleChannelAudio', {
+        Play_audio_enable: enabled, OSInterface_SetAudioEnabled() {}, Play_SetAudioIcon() {},
+        OSInterface_ApplyAudio() { applies++; }
+    });
+    const channel = {audioIndex: 1, enterKey: toggle, bottomArrows() {}, setLabel() {}};
+    const press = load('PlayEtc.js', 'Play_BottomOptionsPressed', {Play_controls: [channel], Play_PanelCounter: 0});
+    press(1);
+    assert.deepEqual(enabled, [1, 1, 1, 0]);
+    press(1);
+    assert.deepEqual(enabled, [1, 0, 1, 0]);
+    assert.equal(applies, 2);
+});
+
+test('background alerts preserve legacy choices and only prompt for explicit overlay selection', () => {
+    const calls = [];
+    let mode = 0, active = true;
+    const update = load('Settings.js', 'Settings_notification_background', {
+        Settings_Obj_default: () => mode,
+        Settings_notification_check_any_enable: () => active,
+        OSInterface_upNotificationState: (...args) => calls.push(args),
+        OSInterface_hasNotificationPermission: () => true
+    });
+    update();
+    mode = 1;
+    update(true);
+    mode = 2;
+    update();
+    update(true);
+    active = false;
+    update();
+    assert.deepEqual(calls, [
+        [false, false, false], [true, false, false], [true, true, false],
+        [true, true, true], [false, true, false]
+    ]);
 });

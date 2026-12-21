@@ -21,7 +21,6 @@
 
 //Variable initialization
 var AddCode_IsFollowing = false;
-var AddCode_IsSub = false;
 var AddCode_PlayRequest = false;
 var AddCode_Channel_id = '';
 //var AddCode_Expires_in_offset = 100;
@@ -63,8 +62,6 @@ function AddCode_AppTokenCheckReady(obj) {
         );
     } else {
         AddCode_AppToken(0, Main_initWindowsEnd, Main_initWindowsEnd, 0, true);
-
-        Main_EventToken(obj.status, obj.responseText);
     }
 }
 
@@ -367,7 +364,6 @@ function AddCode_UnFollowSucess(obj) {
 }
 
 function AddCode_CheckSub() {
-    AddCode_IsSub = false;
 
     var theUrl = Main_kraken_api + 'users/' + AddUser_UsernameArray[0].id + '/subscriptions/' + AddCode_Channel_id + Main_TwitchV5Flag_I;
 
@@ -387,7 +383,6 @@ function AddCode_CheckSubSucess(obj) {
     if (obj.status === 200) {
         //success yes user is a SUB
 
-        AddCode_IsSub = true;
         PlayVod_isSub();
     } else if (obj.status === 401 || obj.status === 403) {
         //token expired
@@ -401,7 +396,6 @@ function AddCode_CheckSubSucess(obj) {
 }
 
 function AddCode_CheckSubSucessFail() {
-    AddCode_IsSub = false;
     PlayVod_NotSub();
 }
 

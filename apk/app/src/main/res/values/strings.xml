@@ -27,7 +27,6 @@
 
     <!--Notification-->
     <string name="notification_service">Notification service running</string>
-    <string name="notification_live_game">Game is Live</string>
     <string name="notification_live">%1$s is live</string>
     <string name="notification_title">Stream title changed</string>
     <string name="notification_game">Stream category changed</string>
@@ -48,8 +47,8 @@
     <string name="channel_last_refresh">Last refresh - %s %s %02d:%02d</string> <!--Last refresh - Sunday May 2 12:35-->
     <string name="channel_refreshed">%s home screen channel refreshed</string> <!--Live home screen channel refreshed-->
     <string name="channel_live_title">%s %s since %s for %s viewers\n%s</string> <!--Playing a game, since 10:10:10 for 27.272 viewers-->
-    <string name="channel_game_title">%s channels\n%s viewers</string> <!--27,272 Channel \n (new line) For 272.272 viewers-->
     <string name="playing">Playing</string>
     <string name="streaming">Streaming</string>
 
+    <string name="overlay_unavailable">This TV can’t open overlay settings. STTV will use Android alerts.</string>
 </resources>

@@ -36,9 +36,7 @@
         STR_SETTINGS,
         STR_CONTROLS,
         STR_ABOUT,
-        STR_HIDE,
         STR_SEARCH_EMPTY,
-        STR_SEARCH_RESULT_EMPTY,
         STR_SWITCH,
         STR_SWITCH_USER,
         STR_SWITCH_VOD,
@@ -46,18 +44,15 @@
         STR_GO_TO,
         STR_USER,
         STR_LIVE,
+        STR_LIVE_STREAM,
         STR_GAMES,
         STR_PLAYING,
         STR_FOR,
         STR_WATCHING,
         STR_SINCE,
-        STR_AGAME,
         STR_PLACEHOLDER_SEARCH,
-        STR_PLACEHOLDER_OAUTH,
-        STR_PLACEHOLDER_USER,
         STR_PLACEHOLDER_PRESS,
         STR_CHANNELS,
-        STR_CHANNEL,
         STR_GOBACK,
         STR_IS_OFFLINE,
         STR_IS_SUB_ONLY,
@@ -65,7 +60,6 @@
         STR_REFRESH_PROBLEM_ENTER,
         STR_NO,
         STR_FOR_THIS,
-        STR_PLAYER_PROBLEM,
         STR_VODS,
         STR_HIGHLIGHTS,
         STR_CLIPS,
@@ -84,18 +78,15 @@
         STR_CANCEL,
         STR_RERUN,
         STR_LIVE_CHANNELS,
-        STR_LIVE_HOSTS,
         STR_LIVE_GAMES,
         STR_USER_CHANNEL,
         STR_USER_ADD,
         STR_USER_REMOVE,
-        STR_USER_ERROR,
         STR_USER_HOSTING,
         STR_USER_HOSTED_BY,
         STR_USER_SET,
         STR_USER_MAKE_ONE,
         STR_USER_NUMBER_ONE,
-        STR_ADD_USER_SH,
         STR_CLIP_DAY,
         STR_CLIP_WEEK,
         STR_CLIP_MONTH,
@@ -104,7 +95,6 @@
         STR_SEEK_FORWARD,
         STR_JUMP_TIME,
         STR_JUMP_T0,
-        STR_JUMP_CANCEL,
         STR_JUMP_TIME_BIG,
         STR_SEC,
         STR_MIN,
@@ -113,7 +103,6 @@
         STR_SOURCE,
         STR_TWITCH_TV,
         STR_CLOSE_THIS,
-        STR_CLOSE_THIS2,
         STR_CLOSE_THIS3,
         STR_PLAYER,
         STR_CHAT,
@@ -140,12 +129,8 @@
         STR_CONTROLS_PLAY_9,
         STR_CONTROLS_PLAY_10,
         STR_CONTROLS_PLAY_11,
-        STR_CONTROLS_PLAY_12,
         STR_CONTROLS_PLAY_14,
         STR_OAUTH_IN,
-        STR_USER_CODE,
-        STR_USER_CODE_OK,
-        STR_KEY_BAD,
         STR_OAUTH_WRONG,
         STR_OAUTH_WRONG2,
         STR_FOLLOWING,
@@ -153,15 +138,10 @@
         STR_IS_SUB_NOOAUTH,
         STR_IS_SUB_NOT_SUB,
         STR_IS_SUB_IS_SUB,
-        STR_OAUTH_FAIL,
         STR_NOKEY,
         STR_NOKEY_WARN,
-        STR_FOLLOW_ISSUE,
-        STR_RESET,
         STR_CLIP,
         STR_CHANNEL_CONT,
-        STR_NET_DOWN,
-        STR_NET_UP,
         STR_FOLLOWERS,
         STR_FOLLOWER,
         STR_CANT_FOLLOW,
@@ -170,7 +150,6 @@
         STR_REMOVE_USER,
         STR_PLACEHOLDER_PRESS_UP,
         STR_FOLLOW_GAMES,
-        STR_USER_GAMES_CHANGE,
         STR_GUIDE,
         STR_MONTHS,
         STR_DAYS,
@@ -180,6 +159,7 @@
         STR_REPLAY,
         STR_STREAM_END,
         STR_STREAM_END_EXIT,
+        STR_FOR_YOU,
         STR_FEATURED,
         STR_CREATED_AT,
         STR_OPEN_BROADCAST,
@@ -190,13 +170,6 @@
         STR_IS_NOW,
         STR_OPEN_HOST,
         STR_SETTINGS_PLAYER,
-        STR_SETTINGS_BUFFER_SIZE,
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY,
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY,
-        STR_SETTINGS_BUFFER_LIVE,
-        STR_SETTINGS_BUFFER_VOD,
-        STR_SETTINGS_BUFFER_CLIP,
-        STR_SETTINGS_LANG,
         STR_LOADING_CHAT,
         STR_VOD_HISTORY,
         STR_FROM,
@@ -232,7 +205,6 @@
         STR_LANG_ALL,
         STR_NO_GAME,
         STR_ABOUT_INFO_2_SOURCE,
-        STR_JUMP_BUFFER_WARNING,
         STR_CHAT_DISABLE,
         STR_CLIP_FAIL,
         STR_F_DISABLE_CHAT,
@@ -244,8 +216,11 @@
         STR_AUTO_PLAY_NEXT,
         STR_CONTROLS_MAIN_5,
         STR_SIDE_PANEL_BACK_MAIN_MENU,
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT,
+        STR_SIDE_PANEL_REFRESH_HINT,
         STR_UP,
         STR_LIVE_FEED,
+        STR_OPEN_FOLLOWING_HINT,
         STR_NOKUSER_WARN,
         STR_END_DIALOG_SETTINGS,
         STR_END_DIALOG_SETTINGS_SUMMARY,
@@ -326,8 +301,6 @@
         STR_CONTROLS_PLAY_13,
         STR_RUNNINGTIME,
         STR_410_ERROR,
-        STR_CLICK_UNFOLLOW,
-        STR_CLICK_FOLLOW,
         STR_HOLD_UP,
         STR_TODAY,
         STR_DROOPED_FRAMES,
@@ -335,10 +308,6 @@
         STR_NET_SPEED,
         STR_NET_ACT,
         STR_LATENCY,
-        STR_WELCOME,
-        STR_WELCOME_SUMMARY,
-        STR_WARNING_PHONE,
-        STR_WARNING_PHONE_SUMMARY,
         STR_CHAT_SHOW,
         STR_DPAD_POSTION,
         STR_DPAD_OPACITY,
@@ -350,7 +319,6 @@
         STR_MAX_RES,
         STR_MAX_BIT,
         STR_MAX_LEVEL,
-        STR_MAX_FPS,
         STR_USER_LIVE,
         STR_PP_WORKAROUND,
         STR_PP_WORKAROUND_SUMMARY,
@@ -425,12 +393,12 @@
         STR_CHAT_CONNECTED,
         STR_MULTI_MAIN_WINDOW,
         STR_PLAYER_LAG,
-        STR_STREAM_ERROR_SMALL,
         STR_TOO_ERRORS,
         STR_PING,
         STR_PLAYER_SOURCE,
         STR_CONTROLS_MEDIA_FF,
         STR_VOD_MUTED,
+        STR_NOTIFICATION_OVERLAY,
         STR_NOTIFICATION_BACKGROUND,
         STR_GIFT_SUB,
         STR_CHAT_BANNED,
@@ -620,18 +588,13 @@
         STR_CHAPTERS,
         STR_FROM_SIMPLE,
         STR_GENERAL_CUSTOM,
-        STR_CHANNELS_MOST,
-        STR_CHANNELS_LOWEST,
-        STR_GAME_SORT,
         STR_CLOCK_OFFSET_SUMMARY,
         STR_SHOW_IN_CHAT_SUMMARY,
-        STR_NOW_LIVE_GAME_SHOW,
         STR_TITLE_CHANGE_SHOW,
         STR_GAME_CHANGE_SHOW,
         STR_CHANGELOG,
         STR_CHANGELOG_SUMMARY,
         STR_DISABLE,
-        STR_ENABLE,
         STR_LOWLATENCY_ENABLE_ARRAY,
         STR_QUALITY_MULTI,
         STR_QUALITY_MULTI_BIG,
@@ -701,11 +664,8 @@
         STR_HISTORY_EMPTY_CONTENT,
         STR_PREVIEW,
         STR_CLICK_EXIT,
-        STR_EMBED,
         STR_GO_FULL,
         STR_NOT_SUPPORT_BROWSER,
-        STR_WARNING_BROWSER,
-        STR_WARNING_BROWSER_SUMMARY,
         STR_GO_FULL_HELP,
         STR_THUMB_OPTIONS_CLICK,
         STR_CLOSE_THIS_BROWSER,
@@ -717,10 +677,6 @@
         STR_NOKEY_GENERAL_WARN,
         STR_TTV_LOL,
         STR_TTV_LOL_SUMMARY,
-        PROXY_SERVICE,
-        PROXY_SERVICE_STATUS,
-        PROXY_SERVICE_FAIL,
-        PROXY_SERVICE_OFF,
         PROXY_SETTINGS,
         PROXY_SETTINGS_SUMMARY,
         STR_K_TWITCH,
@@ -730,7 +686,6 @@
         STR_PROXY_TIMEOUT,
         STR_PROXY_TIMEOUT_SUMMARY,
         STR_PROXY_DONATE_SUMMARY,
-        STR_PROXY_CONTROLS_ARRAY,
         STR_PREVIEW_VOLUME_SCREEN,
         STR_PREVIEW_VOLUME_SCREEN_SUMMARY,
         SEEK_PREVIEW,
@@ -821,12 +776,10 @@
         STR_BACKUP_ACCOUNT_ADD_SUMMARY,
         STR_BACKUP_SYNC_ENABLE,
         STR_BACKUP_SYNC_ENABLE_SUMMARY,
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE,
         STR_BACKUP_ACCOUNT_DIALOG_BODY,
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL,
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS,
         STR_BACKUP_ACCOUNT_REFRESH_ERROR,
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END,
         STR_BACKUP_NAME,
         STR_BACKUP_SIZE,
         STR_BACKUP_SYNC_RESTORE_SUCCESS,
@@ -863,10 +816,6 @@
     var STR_DIV_LINK = '<div style="text-align: center; width: 100%; display: inline-block; color: ' + LINK_COLOR + ';">';
     var STR_SPAN_LINK = '<span style="color: ' + LINK_COLOR + ';">';
     var STR_RED_DIV = '<div class="class_bold" style="text-align: center; width: 100%; display: inline-block; color: #FF0000; font-size: 110%;">';
-    var STR_CONTROL_KEY = '';
-    var STR_SEARCH_KEY = '';
-    var STR_ABOUT_KEY = '';
-    var STR_SETTINGS_KEY = '';
     var STR_BACKUP_ACCOUNT_MAIN_0 = '';
     var STR_CONTROLS_MAIN_0 = '';
     var STR_CONTROLS_PLAYER_0 = '';
@@ -945,6 +894,7 @@
         STR_KEY_UP_DOWN = STR_SPACE + STR_KEY_UP_DOWN;
         STR_KEY_MEDIA_FF = STR_SPACE + STR_KEY_MEDIA_FF;
         STR_GUIDE_EXTRA2 = STR_SPACE + STR_GUIDE_EXTRA2;
+        if (!STR_LIVE_STREAM) STR_LIVE_STREAM = STR_LIVE.toLowerCase();
         STR_IS_OFFLINE = STR_SPACE + STR_IS_OFFLINE;
         STR_IS_SUB_ONLY_ERROR = STR_SPACE + STR_IS_SUB_ONLY_ERROR;
         STR_VODS = STR_SPACE + STR_VODS;
@@ -1004,10 +954,6 @@
         //Making the finals strings of strings
         STR_GUIDE_EXTRA = STR_SPACE_HTML + STR_GUIDE_EXTRA;
         STR_CONTROLS_PLAY_0 = STR_SPACE_HTML + STR_CONTROLS_PLAY_0;
-        STR_CONTROL_KEY = STR_CONTROLS + ' (C)';
-        STR_SEARCH_KEY = STR_SEARCH + ' (D)';
-        STR_SETTINGS_KEY = STR_SETTINGS + ' (A)';
-        STR_ABOUT_KEY = STR_ABOUT + ' (A)';
         STR_SWITCH = STR_SWITCH + STR_KEY_UP_DOWN;
         STR_SWITCH_USER = STR_SWITCH_USER + STR_KEY_UP_DOWN;
         STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
@@ -1178,8 +1124,6 @@
         STR_TTV_LOL_SUMMARY =
             STR_PROXY_DONATE_SUMMARY + STR_SPACE_HTML + STR_SPACE_HTML + STR_SPAN_LINK + DefaultMakeLink('https://ttv.lol/donate') + '</span>';
 
-        STR_PROXY_CONTROLS_ARRAY = [STR_K_TWITCH, STR_TTV_LOL, STR_T1080, STR_DISABLED];
-
         SEEK_PREVIEW_ARRAY = [STR_DISABLED, SEEK_PREVIEW_SINGLE, SEEK_PREVIEW_CAROUSEL];
 
         STR_PLAYER_EXTRA_CODEC_SUMMARY_EXTRA3 = STR_PLAYER_EXTRA_CODEC_SUMMARY_EXTRA3 + STR_BLOCKED_CODEC;
@@ -1253,30 +1197,26 @@
         STR_SETTINGS = 'Settings';
         STR_CONTROLS = 'Controls';
         STR_ABOUT = 'About';
-        STR_HIDE = 'Hide';
         STR_SEARCH_EMPTY = 'Enter a search term.';
-        STR_SEARCH_RESULT_EMPTY = 'No results found.';
         STR_SWITCH = 'Switch screens';
         STR_SWITCH_USER = 'Switch accounts';
         STR_SWITCH_VOD = 'Switch between VODs and highlights';
         STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
         STR_GO_TO = 'Go to screen';
+        STR_FOR_YOU = 'For You';
         STR_USER = 'User';
         STR_LIVE = 'Live';
+        STR_LIVE_STREAM = 'live stream';
         STR_GAMES = 'Games';
         STR_PLAYING = 'Playing';
         STR_FOR = 'for';
         STR_WATCHING = 'Watch time';
         STR_WAITING = 'Wait time';
         STR_SINCE = 'Since';
-        STR_AGAME = 'A Game';
         STR_PLACEHOLDER_PASS = 'Enter your password…';
         STR_PLACEHOLDER_SEARCH = 'Search…';
-        STR_PLACEHOLDER_OAUTH = 'Enter your authorization key…';
-        STR_PLACEHOLDER_USER = 'Enter your Twitch username and press OK';
         STR_PLACEHOLDER_PRESS = 'Press OK to';
         STR_CHANNELS = 'Channels';
-        STR_CHANNEL = 'Channel';
         STR_GOBACK_START = 'Press Back to return to the previous screen.';
         STR_IS_OFFLINE = 'has ended';
         STR_CHECK_HOST = ', checking host';
@@ -1288,7 +1228,6 @@
         STR_REFRESH_PROBLEM_ENTER_LANG = 'No results for this language. Hold Left to change the language or press OK to refresh.';
         STR_NO = 'No';
         STR_FOR_THIS = 'for this';
-        STR_PLAYER_PROBLEM = 'Unable to load the video. Check your connection. Closing player…';
         STR_VODS = 'VODs';
         STR_HIGHLIGHTS = 'Highlights';
         STR_CLIPS = 'Clips';
@@ -1311,19 +1250,16 @@
         STR_CANCEL = 'Cancel';
         STR_RERUN = 'Rerun';
         STR_LIVE_CHANNELS = 'Live channels';
-        STR_LIVE_HOSTS = 'Hosts';
         STR_LIVE_GAMES = 'Games live';
         STR_USER_CHANNEL = 'Followed Channels';
         STR_USER_MY_CHANNEL = 'My Channel';
         STR_USER_ADD = 'Add User';
         STR_USER_REMOVE = 'Remove User';
-        STR_USER_ERROR = 'User not found.';
         STR_USER_HOSTING = 'hosting';
         STR_USER_HOSTED_BY = 'hosted by';
         STR_USER_SET = 'already set';
         STR_USER_MAKE_ONE = 'Switch to';
         STR_USER_NUMBER_ONE = 'The primary account determines which followed channels appear in the live feed.';
-        STR_ADD_USER_SH = 'Add a Twitch account to see followed channels here.';
         STR_CLIP_DAY = '24h';
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
@@ -1333,7 +1269,6 @@
         STR_JUMP_TIME = 'Jumping';
         STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
         STR_JUMP_T0 = 'to';
-        STR_JUMP_CANCEL = 'Jump canceled';
         STR_JUMP_TIME_BIG = ', beyond the end of the video';
         STR_SEC = 'Sec';
         STR_MIN = 'Min';
@@ -1342,7 +1277,6 @@
         STR_SOURCE = 'Source';
         STR_TWITCH_TV = 'STTV Expressive';
         STR_CLOSE_THIS = 'Press Back or OK to close.';
-        STR_CLOSE_THIS2 = 'Press Back to close.';
         STR_CLOSE_THIS3 = 'Press Back or OK to close.';
         STR_PLAYER = 'Playback';
         STR_CHAT = 'Chat';
@@ -1375,15 +1309,11 @@
         STR_CONTROLS_PLAY_9 = 'Resize chat with Right or Page Down ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_10 = 'Adjust chat background brightness in the player controls.';
         STR_CONTROLS_PLAY_11 = 'If live chat freezes, toggle Disable chat twice in the player controls.';
-        STR_CONTROLS_PLAY_12 = 'Open the player controls, highlight Search, and press OK.';
         STR_CONTROLS_PLAY_13 = 'Media keys control playback. Some also switch audio sources or video modes.';
         STR_CONTROLS_PLAY_14 = 'Press 2 or Fast Forward to put chat beside the video or switch between picture-in-picture and 50/50 mode.';
         STR_F_DISABLE_CHAT = 'Disable chat';
         STR_OAUTH_IN =
             'An authorization key lets you chat with your account and use your emotes. You can add a key later.<br><br>Learn more at %x<br><br>Some devices require a mouse to confirm access.<br><br>Add a key for';
-        STR_USER_CODE = 'Add an authorization key';
-        STR_USER_CODE_OK = 'Key added successfully';
-        STR_KEY_BAD = 'This key is no longer valid. Add a new one.';
         STR_OAUTH_WRONG = 'You selected';
         STR_OAUTH_WRONG2 = 'but this key belongs to';
         STR_FOLLOWING = 'Following';
@@ -1391,17 +1321,12 @@
         STR_IS_SUB_NOOAUTH = 'and the app needs an authorization key to check your subscription.';
         STR_IS_SUB_NOT_SUB = 'and you are not subscribed to this channel.';
         STR_IS_SUB_IS_SUB = 'Your subscription is active, but playback failed. Try again.';
-        STR_OAUTH_FAIL = 'Authorization failed. Check the key and try again.';
         STR_OAUTH_FAIL_USER = 'This key does not belong to';
         STR_NOKEY = 'No user';
         STR_NOKEY_WARN = 'Add a user first to follow or unfollow channels.';
-        STR_FOLLOW_ISSUE = 'Third-party apps can no longer follow or unfollow channels. The button only appears for channels you already follow.';
         STR_NOKUSER_WARN = 'Select Add User at the top of the sidebar to see the channels you follow.';
-        STR_RESET = 'Restart the';
         STR_CLIP = 'Clip';
         STR_CHANNEL_CONT = 'Channel content';
-        STR_NET_DOWN = 'No internet connection. Check your network and try again.';
-        STR_NET_UP = 'Network connection restored';
         STR_FOLLOWERS = 'Followers';
         STR_FOLLOWER = 'Follower';
         STR_CANT_FOLLOW = ', unable to change follow status';
@@ -1410,7 +1335,6 @@
         STR_REMOVE_USER = 'Remove this user';
         STR_PLACEHOLDER_PRESS_UP = 'Press Up to';
         STR_FOLLOW_GAMES = 'Followed Live Games';
-        STR_USER_GAMES_CHANGE = 'Change between';
         STR_GUIDE = 'Hold OK';
         STR_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
         STR_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1443,14 +1367,6 @@
         STR_IS_NOW = 'is now';
         STR_OPEN_HOST = 'Open the hosted stream';
         STR_SETTINGS_PLAYER = 'Playback';
-        STR_SETTINGS_BUFFER_SIZE = 'Startup buffer';
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Adjust the startup buffer';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            'Choose how much video to buffer before playback starts. Lower values start playback sooner. Increase the buffer if playback stalls. The maximum buffer depends on available memory.';
-        STR_SETTINGS_BUFFER_LIVE = 'Live stream startup buffer';
-        STR_SETTINGS_BUFFER_VOD = 'VOD and highlight startup buffer';
-        STR_SETTINGS_BUFFER_CLIP = 'Clip startup buffer';
-        STR_SETTINGS_LANG = 'Language';
         STR_LOADING_CHAT = 'Chat: Connecting to';
         STR_LOADING_FAIL = 'Chat connection timed out. Try again.';
         STR_CHAT_CONNECTED = 'Chat: Connected';
@@ -1466,7 +1382,6 @@
         STR_VIWES = ', Most views';
         STR_NOKEY_VIDEO_WARN = 'Add a user to access followed videos.';
         STR_SWITCH_TYPE = 'Sort by date or views';
-        STR_ENABLE = 'Enable';
         STR_ENABLED = 'Enabled';
         STR_DISABLE = 'Disable';
         STR_DISABLED = 'Disabled';
@@ -1500,7 +1415,6 @@
         STR_LANG_ALL = 'All';
         STR_NO_GAME = 'No game found for this';
         STR_EMPTY = 'Empty';
-        STR_JUMP_BUFFER_WARNING = 'Wait for buffering to finish before seeking.';
         STR_CHAT_DISABLE = 'To show chat again, set Disable chat to No in the player controls.';
         STR_CLIP_FAIL = 'Unable to replay this video. Try again.';
         STR_CHAT_BRIGHTNESS = 'Chat background brightness';
@@ -1509,9 +1423,12 @@
         STR_PLAY_ALL = 'Play All';
         STR_AUTO_PLAY_NEXT = 'Autoplay the next clip';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Back to main menu';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Press %x or Back to go back to main menu';
+        STR_SIDE_PANEL_REFRESH_HINT = 'Press %x to refresh the feed';
         STR_UP = 'Press up';
         STR_HOLD_UP = 'Hold Up or press 2';
         STR_LIVE_FEED = 'Live Feed';
+        STR_OPEN_FOLLOWING_HINT = 'Press %x to open the Following tab';
         STR_VOD_DIALOG = 'Resume VODs';
         STR_VOD_DIALOG_SUMMARY =
             "Set the default behavior for playing VODs saved in your history. Choosing 'Always from the start' will also apply to VOD previews.";
@@ -1605,10 +1522,10 @@
         STR_NOW_LIVE_SHOW = 'Notify me when a channel I follow goes live';
         STR_TITLE_CHANGE_SHOW = 'Notify me when a channel I follow changes its title';
         STR_GAME_CHANGE_SHOW = 'Notify me when a channel I follow changes games';
-        STR_NOW_LIVE_GAME_SHOW = 'Notify me when a game I follow goes live';
-        STR_NOTIFICATION_BACKGROUND = 'Show notifications over other apps';
+        STR_NOTIFICATION_OVERLAY = 'STTV overlay';
+        STR_NOTIFICATION_BACKGROUND = 'Background notifications';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            'Allow notifications in Android settings. On Android 11 and later, background notifications appear on a single line.';
+            'Allow STTV Expressive to display over other apps for full cards. Without access, Android shows a standard alert.';
         STR_NOTIFICATION_BACKGROUND_WARNING = 'Allow notifications in Android settings.';
         STR_NOTIFICATION_REPEAT = 'Notification repeat count';
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -1628,11 +1545,10 @@
         STR_SWITCH_POS = 'Change the starting position';
         STR_SWITCH_POS_SUMMARY = 'Start farther down the list to find older videos more quickly.';
         STR_USER_OPTION = 'Choose an action for';
-        STR_MAIN_USER = 'Main user';
+        STR_MAIN_USER = 'Active account';
         STR_USER_TOP_LABEL = 'Select an account to see its options.';
         STR_USER_EXTRAS = 'Manage accounts';
         STR_LOW_LATENCY = 'Low latency';
-        STR_GAME_SORT = 'Game preview order';
         STR_LIVE_FEED_SORT = 'Sidebar and preview feed order';
         STR_LIVE_FEED_SORT_SUMMARY =
             'Choose how to sort the sidebar feed and live previews. History shows the last item watched first. VODs show the newest first.';
@@ -1647,8 +1563,6 @@
         STR_RUNNINGTIME = 'App uptime:';
         STR_410_ERROR = 'Unable to get the video link.';
         STR_PRESS_ENTER_TO_CHANGE = 'Press OK to switch to';
-        STR_CLICK_UNFOLLOW = '(Press OK to unfollow)';
-        STR_CLICK_FOLLOW = '(Press OK to follow)';
         STR_TODAY = 'Today';
         STR_DROOPED_FRAMES = 'Skipped frames:';
         STR_BUFFER_HEALT = 'Buffer size (s):';
@@ -1659,10 +1573,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Based on ' + STR_LATENCY_TO_BROADCASTER;
         STR_PING = 'Ping to Twitch (ms):';
         STR_WARNINGS = 'Warnings';
-        STR_WELCOME = 'Welcome to';
-        STR_WELCOME_SUMMARY = 'Open Controls to learn the remote shortcuts, or visit Settings to customize the app.';
-        STR_WARNING_PHONE = 'Mobile device support';
-        STR_WARNING_PHONE_SUMMARY = 'This app is designed for TVs. For best results, use a remote with a D-pad, OK, and Back, or connect a keyboard.';
         STR_DPAD_POSTION = 'D-pad screen position';
         STR_DPAD_OPACITY = 'D-pad opacity';
         STR_DPAD_OPT = 'D-pad options';
@@ -1670,7 +1580,6 @@
         STR_MAX_RES = 'Max resolution:';
         STR_MAX_BIT = 'Max bitrate:';
         STR_MAX_LEVEL = 'Max level:';
-        STR_MAX_FPS = 'Max fps per resolution:';
         STR_MAX_INSTANCES = 'Max instances:';
         STR_UNKNOWN = 'Unknown';
         STR_USER_LIVE = 'Press Left from the sidebar or press 3 to open your live feed.';
@@ -1700,8 +1609,6 @@
         STR_GAME_Z_A = 'Game Z - A';
         STR_VIWES_MOST = 'Most views';
         STR_VIWES_LOWEST = 'Least views';
-        STR_CHANNELS_MOST = 'Most channels';
-        STR_CHANNELS_LOWEST = 'Fewest channels';
         STR_NEWEST = 'Most recently watched';
         STR_OLDEST = 'Least recently watched';
         STR_PRESS_ENTER_D = 'Press OK to delete';
@@ -1797,7 +1704,6 @@
         STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
         STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
         STR_TOO_ERRORS = 'or too many errors';
-        STR_STREAM_ERROR_SMALL = 'Preview unavailable. The stream ended' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
         STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
         STR_GIFT_SUB = 'has gifted you a sub!';
@@ -1959,14 +1865,11 @@
 
         STR_PREVIEW = 'the preview';
 
-        STR_EMBED = 'Embed player ';
         STR_CLICK_EXIT = 'Exit the player';
         STR_GO_FULL = 'Full screen';
         STR_GO_FULL_HELP = 'Click here or press 9 or F11.';
         STR_NOT_SUPPORT_BROWSER = 'This feature is unavailable in a browser.';
 
-        STR_WARNING_BROWSER = 'Browser warning';
-        STR_WARNING_BROWSER_SUMMARY = 'This app is designed for Android TV. Some controls are unavailable in a browser.';
         STR_THUMB_OPTIONS_CLICK = 'Double-click an action to apply it. Click outside the menu to close it.';
         STR_CLOSE_THIS_BROWSER = 'Press Back or OK, or click outside to close.';
 
@@ -1984,11 +1887,6 @@
 
         STR_PROXY_TIMEOUT = 'Proxy timeout (seconds)';
         STR_PROXY_TIMEOUT_SUMMARY = 'Choose how long to wait for the proxy before connecting directly to Twitch.';
-
-        PROXY_SERVICE = 'Proxy: ';
-        PROXY_SERVICE_STATUS = 'Enabled and working';
-        PROXY_SERVICE_OFF = 'Disabled in settings';
-        PROXY_SERVICE_FAIL = 'Failed after %x attempts';
 
         PROXY_SETTINGS = 'Proxy settings';
         PROXY_SETTINGS_SUMMARY = 'Only one proxy can be active at a time. The selected service handles stream link requests.';
@@ -2078,13 +1976,11 @@
         STR_BACKUP_ACCOUNT_REMOVE = 'Remove Google Drive account';
         STR_BACKUP_ACCOUNT_ADD = 'Add Google Drive account for backup';
         STR_BACKUP_ACCOUNT_ADD_SUMMARY = 'Connect your Google Drive account to see available backups.';
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Connect Google Drive';
 
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Connecting to Google Drive…';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Access denied';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Access granted. Verifying your account…';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Restoring your backup. This window will close automatically.';
         STR_BACKUP_NO_BACKUP_FOUND = 'No previous backup found. Your first backup is ready.';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Google Drive access was lost. Reconnect your account to resume backups.';
 
@@ -2159,14 +2055,13 @@
         STR_SETTINGS = 'Configuración';
         STR_CONTROLS = 'Controles';
         STR_ABOUT = 'Acerca de';
-        STR_HIDE = 'Ocultar';
         STR_SEARCH_EMPTY = 'El texto que ingresaste está vacío.';
-        STR_SEARCH_RESULT_EMPTY = 'El resultado de la búsqueda está vacío.';
         STR_SWITCH = 'Cambiar de pantalla';
         STR_SWITCH_USER = 'Cambiar pantalla de usuario';
         STR_SWITCH_VOD = 'Cambiar: Vods o Highlights';
         STR_SWITCH_CLIP = 'Cambiar: Periodo (24 h, 7 días, 30 días, todos)';
         STR_GO_TO = 'Ir a la pantalla';
+        STR_FOR_YOU = 'Para ti';
         STR_USER = 'Usuario';
         STR_LIVE = 'En directo';
         STR_GAMES = 'Juegos';
@@ -2177,11 +2072,8 @@
         STR_SINCE = 'Desde';
 
         STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
-        STR_PLACEHOLDER_OAUTH = 'Escriba su clave de autorización...';
-        STR_PLACEHOLDER_USER = 'Escriba su nombre de usuario...';
         STR_PLACEHOLDER_PRESS = 'Presione la tecla Enter o Seleccionar para,';
         STR_CHANNELS = 'Canales';
-        STR_CHANNEL = 'Canal';
         STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
         STR_IS_OFFLINE = 'ha terminado';
         STR_CHECK_HOST = ', comprobación de host';
@@ -2190,7 +2082,6 @@
         STR_REFRESH_PROBLEM = 'La conexión falló, no se pudo cargar el contenido. Presiona actualizar para volver a intentarlo';
         STR_NO = 'No';
         STR_FOR_THIS = 'for this';
-        STR_PLAYER_PROBLEM = 'La conexión falló, no se pudo cargar el contenido de video saliendo...';
         STR_VODS = 'Vods';
         STR_HIGHLIGHTS = 'Destacados';
         STR_CLIPS = 'Clips';
@@ -2211,19 +2102,16 @@
         STR_CANCEL = 'Cancelar';
 
         STR_LIVE_CHANNELS = 'Canales en directo';
-        STR_LIVE_HOSTS = 'Hosts';
         STR_LIVE_GAMES = 'Juegos en Directo';
         STR_USER_CHANNEL = 'Canales seguidos';
         STR_USER_MY_CHANNEL = 'Mi canal';
         STR_USER_ADD = 'Agregar usuario';
         STR_USER_REMOVE = 'Remover usuario';
-        STR_USER_ERROR = 'El usuario no existe';
         STR_USER_HOSTING = 'hosteando';
         STR_USER_SET = 'ya está configurado';
         STR_USER_MAKE_ONE = 'Cambiar a';
         STR_USER_NUMBER_ONE =
             'El primer usuario puede seguir (al proporcionar una clave) y ver los canales en directo fuera de la pantalla del usuario';
-        STR_ADD_USER_SH = 'Añade un usuario de Twitch para mostrar el contenido de los canales seguidos aquí';
         STR_CLIP_DAY = '24h';
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
@@ -2232,7 +2120,6 @@
         STR_SEEK_FORWARD = 'Adelante';
         STR_JUMP_TIME = 'Saltar';
         STR_JUMP_T0 = 'a';
-        STR_JUMP_CANCEL = 'Salto cancelado';
         STR_JUMP_TIME_BIG = ', tiempo de salto mayor que la duración';
         STR_SEC = 'Seg';
         STR_MIN = 'Min';
@@ -2241,7 +2128,6 @@
         STR_SOURCE = 'Fuente';
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
         STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
-        STR_CLOSE_THIS2 = 'Presione regresar para cerrar esto.';
         STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
         STR_PLAYER = 'Relacionado al Reproductor:';
         STR_CHAT = 'Relacionado al Chat:';
@@ -2267,9 +2153,6 @@
         STR_F_DISABLE_CHAT = 'Forzar deshabilitar el chat';
         STR_OAUTH_IN =
             'Añadir una clave permite que la aplicación acceda al chat usando tu usuario para enviar mensajes y obtener tu lista de emote (te permite obtener sub dones para el chat), seguir/deshacer canales y acceder a algunos contenidos de los usuarios más rápidamente<br><br>Añadir una clave no es exigente y puede hacerse en cualquier momento posterior<br><br>En caso de duda lee este enlace:<br><br>%x<br><br>Para algunos dispositivos es necesario un ratón para completar la acción de autorización ya que puede ser necesario pulsar manualmente un botón para confirmar.<br><br>Añadir clave para';
-        STR_USER_CODE = 'Añadir clave de autorización';
-        STR_USER_CODE_OK = 'Clave añadida OK';
-        STR_KEY_BAD = 'La prueba de la llave ha fallado, hay que añadir una nueva';
         STR_OAUTH_WRONG = 'Intenta añadir una clave para el usuario';
         STR_OAUTH_WRONG2 = 'pero esta clave es para el usuario';
         STR_FOLLOWING = 'Siguiendo';
@@ -2277,12 +2160,10 @@
         STR_IS_SUB_NOOAUTH = 'Y si no has añadido una clave de autorización, la aplicación no puede comprobar el estado de tu sub..';
         STR_IS_SUB_NOT_SUB = 'Y no eres un sub de este canal';
 
-        STR_OAUTH_FAIL = 'Fallo en la comprobación de la autorización con la clave del proveedor, por favor, compruebe y vuelva a intentarlo';
         STR_OAUTH_FAIL_USER = 'La clave añadida no pertenece al usuario';
         STR_NOKEY = 'Ningún usuario';
         STR_NOKEY_WARN = 'Establecer un usuario y una clave de autorización para poder seguir o dejar de seguir';
         STR_NOKUSER_WARN = 'Añade primero un usuario';
-        STR_RESET = 'Reinicie el';
         STR_CLIP = 'Clip';
         STR_CHANNEL_CONT = 'Contenido del canal';
 
@@ -2311,14 +2192,6 @@
         STR_STAY_CHECKING = 'Comprobando si la transmisión está en vivo...';
         STR_IS_NOW = 'es ahora';
 
-        STR_SETTINGS_BUFFER_SIZE = 'Tamaño del buffer de inicio:';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            'Cuánto se necesita para almacenar en el buffer antes de comenzar la reproducción, esto no está relacionado con el tamaño máximo que puede alcanzar el buffer (el tamaño máximo del buffer se basa en el tamaño de la RAM del dispositivo), un valor más bajo aquí hará que la reproducción comience antes y eso es siempre recomendable. Cambiar este valor a un valor más grande en la mayoría de los casos no causará ninguna mejora pero sí contratiempos';
-        STR_SETTINGS_BUFFER_LIVE = 'Buffer inicial de Streams en directo';
-        STR_SETTINGS_BUFFER_VOD = 'Buffer inicial de Vídeos (Emisiones pasadas y destacados)';
-        STR_SETTINGS_BUFFER_CLIP = 'Buffer inicial de Clips';
-        STR_SETTINGS_LANG = 'Idioma';
-
         STR_CHAT_SEND_DELAY = 'El mensaje se envía, pero el retraso del chat está activado, el mensaje se mostrará en el chat después';
         STR_CHAT_DELAY = 'Chat: retraso';
 
@@ -2326,7 +2199,6 @@
 
         STR_NOKEY_VIDEO_WARN = 'Añadir una clave de autorización de usuario para poder ver los vídeos seguidos';
         STR_SWITCH_TYPE = 'Cambiar: Más recientes o vistas';
-        STR_ENABLE = 'Activar';
         STR_ENABLED = 'Activado';
         STR_DISABLE = 'Desactivar';
         STR_DISABLED = 'Desactivado';
@@ -2428,10 +2300,10 @@
         STR_NOW_LIVE_SHOW = 'Mostrar la notificación "Streamer está en directo" para los canales seguidos';
         STR_TITLE_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambio de título" para los canales seguidos';
         STR_GAME_CHANGE_SHOW = 'Mostrar la notificación "Streamer cambió de juego" para los canales seguidos';
-        STR_NOW_LIVE_GAME_SHOW = 'Mostrar la notificación "Juego en directo" para los juegos seguidos';
-        STR_NOTIFICATION_BACKGROUND = 'Notificación sobre otras aplicaciones, cuando la aplicación está en segundo plano';
+        STR_NOTIFICATION_OVERLAY = 'Superposición de STTV';
+        STR_NOTIFICATION_BACKGROUND = 'Notificaciones en segundo plano';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            'Para activar esta función, asegúrate de que la aplicación tenga permiso para mostrar notificaciones en la configuración de Android. En dispositivos con Android 11 o versiones posteriores, la app mostrará una notificación simple de una sola línea cuando se ejecute en segundo plano.';
+            'Permite que STTV Expressive se muestre sobre otras apps para ver tarjetas completas. Sin permiso, se usarán los avisos de Android.';
         STR_NOTIFICATION_BACKGROUND_WARNING = '¡Falta el permiso de notificaciones del sistema Android!';
         STR_NOTIFICATION_REPEAT = 'Cuántas veces hay que mostrar la notificación individual';
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -2469,8 +2341,6 @@
         STR_GENERAL_CUSTOM = 'Personalización de contenidos, ordenación, actualización automática, tiempos de espera y otros';
 
         STR_PRESS_ENTER_TO_CHANGE = 'Pulse Enter para cambiar a -';
-        STR_CLICK_UNFOLLOW = '(Pulsa enter para dejar de seguir)';
-        STR_CLICK_FOLLOW = '(Pulsa enter para seguir)';
         STR_TODAY = 'Hoy';
         STR_DROOPED_FRAMES = 'Fotogramas omitidos:';
         STR_BUFFER_HEALT = 'Tamaño buffer (Seg):';
@@ -2491,7 +2361,6 @@
         STR_MAX_RES = 'Resolución máxima:';
         STR_MAX_BIT = 'Tasa de bits máxima:';
         STR_MAX_LEVEL = 'Nivel máximo:';
-        STR_MAX_FPS = 'Max fps per resolution:';
         STR_MAX_INSTANCES = 'Instancias máximas:';
         STR_UNKNOWN = 'Desconocido';
 
@@ -2719,12 +2588,10 @@
         STR_BACKUP_ACCOUNT_ADD_SUMMARY =
             'Para restaurar una copia de seguridad, agrega una cuenta y la aplicación te mostrará las opciones disponibles.';
 
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Cuenta de Google Drive añadida';
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Recuperando información de la API, por favor espera...';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Acceso denegado';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Acceso exitoso, espere mientras la aplicación verifica...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'La aplicación restaurará y cerrará este diálogo en breve';
         STR_BACKUP_NO_BACKUP_FOUND = 'No se encontró copia de seguridad previa, copia de seguridad creada con éxito';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR =
             '¡Se perdió el acceso a la cuenta de Copia de seguridad y Sincronización, cuenta de copia de seguridad eliminada!';
@@ -2808,14 +2675,13 @@
         STR_SETTINGS = 'Paramètres';
         STR_CONTROLS = 'Commandes';
         STR_ABOUT = 'À propos';
-        STR_HIDE = 'Masquer';
         STR_SEARCH_EMPTY = 'Vous avez saisi une recherche vide';
-        STR_SEARCH_RESULT_EMPTY = 'Aucun résultat trouvé';
         STR_SWITCH = "Changer d'écran";
         STR_SWITCH_USER = "Changer d'écran utilisateur";
         STR_SWITCH_VOD = 'Changer : VOD ou temps forts';
         STR_SWITCH_CLIP = 'Changer : Période (24 h, 7 j, 30 j, tout)';
         STR_GO_TO = "Aller à l'écran";
+        STR_FOR_YOU = 'Pour vous';
         STR_USER = 'Utilisateur';
         STR_GAMES = 'Jeux';
         STR_PLAYING = 'Joue à';
@@ -2823,14 +2689,10 @@
         STR_WATCHING = 'Temps de visionnage';
         STR_WAITING = "Temps d'attente";
         STR_SINCE = 'Depuis';
-        STR_AGAME = 'Un jeu';
         STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
         STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
-        STR_PLACEHOLDER_OAUTH = "Entrez votre clé d'autorisation...";
-        STR_PLACEHOLDER_USER = "Entrez votre nom d'utilisateur puis appuyez sur OK...";
         STR_PLACEHOLDER_PRESS = 'Appuyez sur OK ou Sélectionner pour';
         STR_CHANNELS = 'Chaînes';
-        STR_CHANNEL = 'Chaîne';
         STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
         STR_IS_OFFLINE = "s'est terminé";
         STR_CHECK_HOST = ", vérification de l'hôte";
@@ -2844,7 +2706,6 @@
             'Échec de la connexion ou aucun contenu pour cette langue. Changez la langue du contenu (maintenez Gauche) ou appuyez sur OK pour actualiser';
         STR_NO = 'Non';
         STR_FOR_THIS = 'pour ceci';
-        STR_PLAYER_PROBLEM = 'Échec de la connexion, impossible de charger la vidéo, fermeture...';
         STR_VODS = 'VOD';
         STR_HIGHLIGHTS = 'Temps forts';
         STR_CONTENT = 'Contenu';
@@ -2866,19 +2727,16 @@
         STR_CANCEL = 'Annuler';
         STR_RERUN = 'Relancer';
         STR_LIVE_CHANNELS = 'Chaînes en live';
-        STR_LIVE_HOSTS = 'Hôtes';
         STR_LIVE_GAMES = 'Jeux en live';
         STR_USER_CHANNEL = 'Chaînes suivies';
         STR_USER_MY_CHANNEL = 'Ma chaîne';
         STR_USER_ADD = 'Ajouter un utilisateur';
         STR_USER_REMOVE = 'Supprimer un utilisateur';
-        STR_USER_ERROR = "L'utilisateur n'existe pas";
         STR_USER_HOSTING = 'héberge';
         STR_USER_HOSTED_BY = 'hébergé par';
         STR_USER_SET = 'déjà défini';
         STR_USER_MAKE_ONE = 'Basculer sur';
         STR_USER_NUMBER_ONE = 'Le premier utilisateur peut voir le flux des chaînes en live et suivre/ne plus suivre';
-        STR_ADD_USER_SH = "Ajoutez un utilisateur Twitch pour afficher ici les contenus qu'il suit";
         STR_CLIP_WEEK = '7j';
         STR_CLIP_MONTH = '30j';
         STR_CLIP_ALL = 'tout';
@@ -2887,14 +2745,12 @@
         STR_JUMP_TIME = 'Saut';
         STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
         STR_JUMP_T0 = 'vers';
-        STR_JUMP_CANCEL = 'Saut annulé';
         STR_JUMP_TIME_BIG = ', temps de saut supérieur à la durée';
         STR_SEC = 's';
         STR_MIN = 'min';
         STR_MS = 'ms';
         STR_HR = 'h';
         STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
-        STR_CLOSE_THIS2 = 'Appuyez sur Retour pour fermer ceci';
         STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
         STR_PLAYER = 'Lecteur :';
         STR_CHAT = 'Chat :';
@@ -2935,8 +2791,6 @@
         STR_CONTROLS_PLAY_10 = 'Changer la luminosité du fond du chat : modifier dans les commandes en bas du lecteur';
         STR_CONTROLS_PLAY_11 =
             "Forcer l'actualisation du chat sur un live (en cas de gel ou de non chargement) : choisissez l'option « Forcer la désactivation du chat » en bas du lecteur (cliquez deux fois)";
-        STR_CONTROLS_PLAY_12 =
-            "Lancer une recherche : ouvrez le panneau d'information, utilisez le pavé directionnel (gauche/droite) pour aller sur « Rechercher » puis appuyez sur OK";
         STR_CONTROLS_PLAY_13 =
             'Toutes les touches média sont supportées (lecture, pause, stop, piste suivante, avance rapide, etc.), certaines servent de raccourcis pour les modes audio et vidéo';
         STR_CONTROLS_PLAY_14 =
@@ -2944,9 +2798,6 @@
         STR_F_DISABLE_CHAT = 'Forcer la désactivation du chat';
         STR_OAUTH_IN =
             "Ajouter une clé permet à l'application d'accéder au chat avec votre compte pour envoyer des messages et récupérer votre liste d'émotes (permet aussi de recevoir les sub offerts dans le chat), suivre/ne plus suivre des chaînes et accéder plus rapidement à certains contenus utilisateur.<br><br>Ajouter une clé n'est pas obligatoire et peut être fait plus tard.<br><br>En cas de doute, lisez le contenu de ce lien :<br><br>%x<br><br>Sur certains appareils, une souris est nécessaire pour terminer l'autorisation, car vous devrez peut-être cliquer manuellement sur un bouton pour confirmer certaines actions.<br><br>Ajouter une clé pour";
-        STR_USER_CODE = "Ajouter une clé d'autorisation";
-        STR_USER_CODE_OK = 'Clé ajoutée avec succès';
-        STR_KEY_BAD = 'Échec du test de la clé, une nouvelle clé doit être ajoutée';
         STR_OAUTH_WRONG = "Vous essayez d'ajouter une clé pour l'utilisateur";
         STR_OAUTH_WRONG2 = "mais cette clé appartient à l'utilisateur";
         STR_FOLLOWING = 'Suivi';
@@ -2954,24 +2805,17 @@
         STR_IS_SUB_NOOAUTH = "et vous n'avez pas ajouté de clé d'autorisation, l'application ne peut donc pas vérifier votre statut d'abonné.";
         STR_IS_SUB_NOT_SUB = "et vous n'êtes pas abonné à cette chaîne";
         STR_IS_SUB_IS_SUB = 'Vous êtes abonné à cette chaîne, mais un problème inconnu empêche la lecture.';
-        STR_OAUTH_FAIL = "Échec de la vérification d'autorisation avec la clé fournie, veuillez vérifier et réessayer";
         STR_OAUTH_FAIL_USER = "La clé ajoutée n'appartient pas à l'utilisateur";
         STR_NOKEY = 'Aucun utilisateur';
         STR_NOKEY_WARN = 'Vous devez définir un utilisateur pour suivre ou ne plus suivre des chaînes.';
-        STR_FOLLOW_ISSUE =
-            "Les applications tierces ne peuvent plus suivre ou ne plus suivre des chaînes. Le bouton n'apparaîtra que si vous suivez déjà une chaîne.";
         STR_NOKUSER_WARN = 'Vous devez définir un utilisateur pour voir les contenus suivis.';
-        STR_RESET = 'Redémarrer le';
         STR_CHANNEL_CONT = 'Contenu de la chaîne';
-        STR_NET_DOWN = "Aucune connexion réseau. L'application nécessite une connexion Internet pour fonctionner.";
-        STR_NET_UP = 'Connexion réseau rétablie';
         STR_CANT_FOLLOW = ', impossible de suivre ou de ne plus suivre';
         STR_GAME_CONT = 'Contenu du jeu';
         STR_YES = 'Oui';
         STR_REMOVE_USER = "Voulez-vous vraiment supprimer l'utilisateur";
         STR_PLACEHOLDER_PRESS_UP = 'Appuyez sur Haut pour';
         STR_FOLLOW_GAMES = 'Jeux en live suivis';
-        STR_USER_GAMES_CHANGE = 'Alterner entre';
         STR_GUIDE = 'Maintenez OK';
         STR_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
         STR_DAYS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
@@ -3004,14 +2848,6 @@
         STR_IS_NOW = 'est maintenant';
         STR_OPEN_HOST = 'Ouvrir le host';
         STR_SETTINGS_PLAYER = 'Lecteur';
-        STR_SETTINGS_BUFFER_SIZE = 'Taille du buffer de démarrage :';
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Contrôle la taille du buffer de démarrage';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            "Spécifie la quantité de données à mettre en mémoire tampon avant de démarrer la lecture. Cette valeur est indépendante de la taille maximale du buffer, qui dépend de la RAM disponible sur l'appareil. Une valeur plus faible démarre la lecture plus tôt, ce qui est généralement recommandé. Augmenter cette valeur améliore rarement les performances et peut provoquer des délais.";
-        STR_SETTINGS_BUFFER_LIVE = 'Buffer de démarrage des lives';
-        STR_SETTINGS_BUFFER_VOD = 'Buffer de démarrage des vidéos (replays et temps forts)';
-        STR_SETTINGS_BUFFER_CLIP = 'Buffer de démarrage des clips';
-        STR_SETTINGS_LANG = 'Langue';
         STR_LOADING_CHAT = 'Chat : connexion à';
         STR_LOADING_FAIL = 'Délai de connexion dépassé, échec de connexion...';
         STR_CHAT_CONNECTED = 'Chat : connecté';
@@ -3027,7 +2863,6 @@
         STR_VIWES = ', plus de vues';
         STR_NOKEY_VIDEO_WARN = 'Ajoutez un utilisateur pour accéder aux vidéos suivies.';
         STR_SWITCH_TYPE = 'Changer : plus récent ou vues';
-        STR_ENABLE = 'Activer';
         STR_ENABLED = 'Activé';
         STR_DISABLE = 'Désactiver';
         STR_DISABLED = 'Désactivé';
@@ -3061,7 +2896,6 @@
         STR_LANG_ALL = 'Toutes';
         STR_NO_GAME = 'Impossible de récupérer le jeu pour ceci';
         STR_EMPTY = 'Vide';
-        STR_JUMP_BUFFER_WARNING = 'Impossible de sauter pendant la mise en mémoire tampon';
         STR_CHAT_DISABLE =
             "Le chat est actuellement désactivé. Vous pouvez l'activer avec l'option « Forcer la désactivation du chat » en bas du lecteur.";
         STR_CLIP_FAIL = 'Échec du chargement de ce clip/de cette vidéo. Impossible de relire';
@@ -3171,10 +3005,10 @@
         STR_NOW_LIVE_SHOW = 'Afficher la notification « Le streamer est en live » pour les chaînes suivies';
         STR_TITLE_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de titre » pour les chaînes suivies';
         STR_GAME_CHANGE_SHOW = 'Afficher la notification « Le streamer a changé de jeu » pour les chaînes suivies';
-        STR_NOW_LIVE_GAME_SHOW = 'Afficher la notification « Le jeu est en live » pour les jeux suivis';
-        STR_NOTIFICATION_BACKGROUND = "Notifications au-dessus des autres applications quand l'app tourne en arrière-plan";
+        STR_NOTIFICATION_OVERLAY = 'Superposition STTV';
+        STR_NOTIFICATION_BACKGROUND = 'Notifications en arrière-plan';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            "Pour activer cette fonction, assurez-vous que l'application dispose de la permission de notifications dans les paramètres Android. Sur les appareils Android 11 ou plus récents, l'application affichera une notification simple sur une seule ligne lorsqu'elle fonctionne en arrière-plan.";
+            'Autorisez STTV Expressive à apparaître sur les autres applications pour voir les fiches complètes. Sinon, Android affiche une alerte standard.';
         STR_NOTIFICATION_BACKGROUND_WARNING = 'Permission de notifications Android manquante !';
         STR_NOTIFICATION_REPEAT = "Nombre de fois qu'une notification individuelle est affichée";
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -3201,7 +3035,6 @@
         STR_USER_TOP_LABEL = 'Cliquez sur un utilisateur pour voir les options';
         STR_USER_EXTRAS = 'Utilisateur : bascule, ajout, clé';
         STR_LOW_LATENCY = 'Faible latence';
-        STR_GAME_SORT = 'Tri des aperçus de jeux';
         STR_LIVE_FEED_SORT = 'Tri du flux live du panneau latéral ou du lecteur';
         STR_LIVE_FEED_SORT_SUMMARY =
             "Trie le flux live du panneau latéral et l'aperçu du lecteur. Sur l'aperçu, cela ne s'applique qu'aux lives de l'utilisateur et à la page d'accueil (tout ce qui n'est pas historique est trié par vues, l'historique est du plus récemment regardé au plus ancien, et les VOD sont les plus récentes).";
@@ -3216,8 +3049,6 @@
         STR_RUNNINGTIME = 'Application en cours depuis :';
         STR_410_ERROR = "Impossible d'obtenir le lien vidéo";
         STR_PRESS_ENTER_TO_CHANGE = 'Appuyez sur OK pour changer en -';
-        STR_CLICK_UNFOLLOW = '(Appuyez sur OK pour ne plus suivre)';
-        STR_CLICK_FOLLOW = '(Appuyez sur OK pour suivre)';
         STR_TODAY = "Aujourd'hui";
         STR_DROOPED_FRAMES = 'Images sautées :';
         STR_BUFFER_HEALT = 'Taille du buffer (s) :';
@@ -3228,12 +3059,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Basé sur ' + STR_LATENCY_TO_BROADCASTER;
         STR_PING = 'Ping vers Twitch (ms) :';
         STR_WARNINGS = 'Avertissements';
-        STR_WELCOME = 'Bienvenue dans';
-        STR_WELCOME_SUMMARY =
-            "Cette application possède énormément de fonctionnalités. Consultez les paramètres et les commandes pour comprendre comment l'utiliser. En cas de doute, regardez la vidéo de démonstration sur le Play Store, et si ce n'est pas suffisant, utilisez les informations de contact.";
-        STR_WARNING_PHONE = 'Avertissement téléphones';
-        STR_WARNING_PHONE_SUMMARY =
-            "Cette application est principalement conçue pour les téléviseurs, le support des autres appareils est limité et pourrait ne jamais être amélioré. Si vous n'avez pas de clavier ou de manette avec pavé directionnel + OK et Retour (Échap fonctionne comme Retour sur un ordinateur), utilisez les touches virtuelles à l'écran pour naviguer (visibles uniquement sur téléphone/tablette). Dans les paramètres, vous pouvez changer la position et l'opacité du pavé directionnel virtuel ; cliquez n'importe où sur l'écran pour l'afficher. Lorsqu'il est caché, il ne fonctionne pas.";
         STR_DPAD_POSTION = "Position du pavé directionnel à l'écran";
         STR_DPAD_OPACITY = 'Opacité du pavé directionnel';
         STR_DPAD_OPT = 'Options du pavé directionnel';
@@ -3241,7 +3066,6 @@
         STR_MAX_RES = 'Résolution max :';
         STR_MAX_BIT = 'Débit max :';
         STR_MAX_LEVEL = 'Niveau max :';
-        STR_MAX_FPS = 'FPS max par résolution :';
         STR_MAX_INSTANCES = 'Instances max :';
         STR_UNKNOWN = 'Inconnu';
         STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel Gauche depuis le panneau latéral ou touche 3 depuis n'importe où";
@@ -3273,8 +3097,6 @@
         STR_GAME_Z_A = 'Jeu Z - A';
         STR_VIWES_MOST = 'Le plus de vues';
         STR_VIWES_LOWEST = 'Le moins de vues';
-        STR_CHANNELS_MOST = 'Le plus de chaînes';
-        STR_CHANNELS_LOWEST = 'Le moins de chaînes';
         STR_NEWEST = 'Regardé le plus récemment';
         STR_OLDEST = 'Regardé le plus ancien';
         STR_PRESS_ENTER_D = 'Appuyez sur OK pour supprimer';
@@ -3381,7 +3203,6 @@
         STR_PLAYER_LAG = 'Le lecteur lag, la qualité est passée en mode Auto';
         STR_PLAYER_SOURCE = 'Le lecteur lag, la qualité a été réduite';
         STR_TOO_ERRORS = "ou trop d'erreurs";
-        STR_STREAM_ERROR_SMALL = 'Aperçu, stream terminé ' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF =
             'Avance/retour rapide (VOD et clips uniquement) : utilisez le pavé directionnel Gauche/Droite ou les touches média avance/retour rapide';
         STR_VOD_MUTED =
@@ -3568,15 +3389,11 @@
 
         STR_PREVIEW = "l'aperçu";
 
-        STR_EMBED = 'Lecteur intégré ';
         STR_CLICK_EXIT = 'Cliquez ici pour quitter le lecteur';
         STR_GO_FULL = 'Plein écran';
         STR_GO_FULL_HELP = 'Cliquez, appuyez sur 9 ou F11';
         STR_NOT_SUPPORT_BROWSER = "Ce n'est pas supporté dans un navigateur";
 
-        STR_WARNING_BROWSER = 'Avertissement navigateur';
-        STR_WARNING_BROWSER_SUMMARY =
-            "Cette application est principalement conçue pour les téléviseurs, le support des autres appareils est limité. Vous pouvez contrôler l'app avec une souris mais elle fonctionne mieux avec les touches de clavier haut, bas, gauche, droite, OK et Retour (Échap fonctionne comme Retour).";
         STR_THUMB_OPTIONS_CLICK =
             "Cliquez deux fois sur une action (pour l'ouvrir ou l'appliquer), cliquez en dehors de la boîte pour sortir sans appliquer";
         STR_CLOSE_THIS_BROWSER = 'Appuyez sur Retour, OK ou cliquez en dehors pour fermer ceci';
@@ -3593,11 +3410,6 @@
         STR_PROXY_TIMEOUT = 'Délai du proxy (en secondes)';
         STR_PROXY_TIMEOUT_SUMMARY =
             "Si le serveur proxy est hors ligne, c'est le temps avant d'« abandonner » la connexion et de revenir à l'implémentation Twitch par défaut";
-
-        PROXY_SERVICE = 'Proxy : ';
-        PROXY_SERVICE_STATUS = 'Activé et fonctionnel';
-        PROXY_SERVICE_OFF = 'Désactivé dans les paramètres';
-        PROXY_SERVICE_FAIL = 'Ne fonctionne pas, échec %x fois';
 
         PROXY_SETTINGS = 'Paramètres Proxy (censure Internet et proxy associé)';
         PROXY_SETTINGS_SUMMARY =
@@ -3693,13 +3505,11 @@
         STR_BACKUP_ACCOUNT_ADD = 'Ajouter un compte Google Drive pour la sauvegarde';
         STR_BACKUP_ACCOUNT_ADD_SUMMARY =
             "Pour restaurer une sauvegarde, ajoutez un compte et l'app affichera les options de restauration disponibles.";
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Ajouter un compte Google Drive';
 
         STR_BACKUP_ACCOUNT_DIALOG_BODY = "Récupération des informations d'API, veuillez patienter...";
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Accès refusé';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Accès réussi, veuillez patienter pendant la vérification...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = "L'app restaurera et fermera cette boîte de dialogue dans quelques instants";
         STR_BACKUP_NO_BACKUP_FOUND = 'Aucune sauvegarde précédente trouvée, sauvegarde créée avec succès';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = "Perte d'accès au compte de sauvegarde et de synchronisation, compte de sauvegarde supprimé !";
 
@@ -3774,14 +3584,13 @@
         STR_SETTINGS = 'Configurações';
         STR_CONTROLS = 'Controles';
         STR_ABOUT = 'Sobre';
-        STR_HIDE = 'Ocultar';
         STR_SEARCH_EMPTY = 'O texto que você digitou está vazio.';
-        STR_SEARCH_RESULT_EMPTY = 'O resultado da pesquisa está vazio.';
         STR_SWITCH = 'Alterar de tela';
         STR_SWITCH_USER = 'Trocar tela de usuário';
         STR_SWITCH_VOD = 'Trocar: Vídeos ou Destaques';
         STR_SWITCH_CLIP = 'Trocar: Período (24h, 7d, 30d, todos)';
         STR_GO_TO = 'Vá para a tela';
+        STR_FOR_YOU = 'Para você';
         STR_USER = 'Usuário';
         STR_LIVE = 'Ao vivo';
         STR_GAMES = 'Jogos';
@@ -3790,13 +3599,9 @@
         STR_WATCHING = 'Assistindo por ';
         STR_WAITING = 'Tempo de espera';
         STR_SINCE = 'Desde';
-        STR_AGAME = 'Um Jogo';
         STR_PLACEHOLDER_SEARCH = 'Digite sua pesquisa ...';
-        STR_PLACEHOLDER_OAUTH = 'Digite sua chave de autorização ...';
-        STR_PLACEHOLDER_USER = 'Digite seu nome de usuário ...';
         STR_PLACEHOLDER_PRESS = 'Pressione Enter ou de seleção para,';
         STR_CHANNELS = 'Canais';
-        STR_CHANNEL = 'Canal';
         STR_GOBACK_START = 'Voltar para a tela anterior: tecla de retorno';
         STR_IS_OFFLINE = 'terminou';
         STR_CHECK_HOST = ', verificando host';
@@ -3808,7 +3613,6 @@
             'A conexão falhou ou não há conteúdo para este idioma. Altere o idioma do conteúdo (mantenha pressionado à tecla para esquerda) ou pressione Enter para atualizar';
         STR_NO = 'Não';
         STR_FOR_THIS = 'para este';
-        STR_PLAYER_PROBLEM = 'Falha na conexão, não foi possível carregar o conteúdo do vídeo saindo de ...';
         STR_VODS = 'Vídeos';
         STR_HIGHLIGHTS = 'Destaques';
         STR_CLIPS = 'Clipes';
@@ -3830,19 +3634,16 @@
         STR_MINIMIZE = 'Minimizar';
         STR_CANCEL = 'Cancelar';
         STR_LIVE_CHANNELS = 'Canais ao vivo';
-        STR_LIVE_HOSTS = 'Hosts';
         STR_LIVE_GAMES = 'Jogos ao Vivo';
         STR_USER_CHANNEL = 'Canais seguidos';
         STR_USER_MY_CHANNEL = 'Meu canal';
         STR_USER_ADD = 'Adicionar usuário';
         STR_USER_REMOVE = 'Remover usuário';
-        STR_USER_ERROR = 'Usuário não existe';
         STR_USER_HOSTING = 'host';
         STR_USER_HOSTED_BY = 'host por';
         STR_USER_SET = 'já definido';
         STR_USER_MAKE_ONE = 'Mudar para';
         STR_USER_NUMBER_ONE = 'O primeiro usuário pode seguir (ao fornecer uma chave) e ver o feed dos canais ao vivo fora da tela do usuário';
-        STR_ADD_USER_SH = 'Adicionar um usuário Twitch para exibir os seus Canais Seguidos aqui';
         STR_CLIP_DAY = '24h';
         STR_CLIP_WEEK = '7d';
         STR_CLIP_MONTH = '30d';
@@ -3851,7 +3652,6 @@
         STR_SEEK_FORWARD = 'Avançar';
         STR_JUMP_TIME = 'Salto';
         STR_JUMP_T0 = 'para';
-        STR_JUMP_CANCEL = 'Salto cancelado';
         STR_JUMP_TIME_BIG = ', tempo de salto maior que duração';
         STR_SEC = 'Sec';
         STR_MIN = 'Min';
@@ -3860,7 +3660,6 @@
         STR_SOURCE = 'Original';
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
         STR_CLOSE_THIS = 'Pressione Retornar ou Enter para fechar isto.';
-        STR_CLOSE_THIS2 = 'Pressione Retornar para fechar isso.';
         STR_CLOSE_THIS3 = 'Pressione Retornar ou Enter para fechar.';
         STR_PLAYER = 'Relacionado ao player:';
         STR_CHAT = 'Relacionado ao chat:';
@@ -3898,8 +3697,6 @@
         STR_CONTROLS_PLAY_10 = 'Alterar brilho de fundo do chat: alterar os controles da parte inferior do player';
         STR_CONTROLS_PLAY_11 =
             'Forçar atualização do chat nas transmissões ao vivo (caso ele congele ou não carregue): use os controles da parte inferior do player para desativar o chat (clique duas vezes)';
-        STR_CONTROLS_PLAY_12 =
-            'Iniciar uma pesquisa: abra o painel de informações, navegue usando o teclado direcional (esquerda/direita) para " Pesquisar "e pressione Enter';
         STR_CONTROLS_PLAY_13 =
             'Todas as teclas de mídia são suportadas (reproduzir, pausar, parar, próxima faixa, avanço rápido, etc ...) algumas são usadas como atalhos para mudanças de modo de áudio e vídeo';
         STR_CONTROLS_PLAY_14 =
@@ -3907,9 +3704,6 @@
         STR_F_DISABLE_CHAT = 'Chat desabilitado forçado';
         STR_OAUTH_IN =
             'Adicionar uma chave permite que o aplicativo acesse o chat usando seu usuário para enviar mensagens e obter sua lista de emoticons (permite que você receba sub de presente pelo chat), seguir/parar de seguir canais e acessar algum conteúdo do usuário mais rápido <br><br>Adicionar uma chave não é obrigatorio e pode ser feito a qualquer momento mais tarde <br><br> Em caso de dúvida, leia este link: <br><br>%x<br><br> Para alguns dispositivos é necessário um mouse para concluir a ação de autorização, pois pode ser necessário clicar manualmente em um botão para confirmar. <br><br> adicionar chave para';
-        STR_USER_CODE = 'Adicionar chave de autorização';
-        STR_USER_CODE_OK = 'Chave adicionada OK';
-        STR_KEY_BAD = 'Teste de chave falhou, uma nova precisa ser adicionado';
         STR_OAUTH_WRONG = 'Você tentou adicionar uma chave para o usuário';
         STR_OAUTH_WRONG2 = 'mas esta chave é para o usuário';
         STR_FOLLOWING = 'Seguindo';
@@ -3917,17 +3711,12 @@
         STR_IS_SUB_NOOAUTH = 'E você não adicionou uma chave de autorização, o aplicativo não pode verificar o seu status de seguidor.';
         STR_IS_SUB_NOT_SUB = 'E você não é um sub deste canal';
         STR_IS_SUB_IS_SUB = 'Você é um sub deste canal, mas alguns problemas de radônio impediram a reprodução deste canal.';
-        STR_OAUTH_FAIL = 'Falha na verificação de autorização com a chave do provedor, verifique e tente novamente';
         STR_OAUTH_FAIL_USER = 'A chave adicionada não pertence a este usuário';
         STR_NOKEY = 'Nenhum usuário';
         STR_NOKEY_WARN = 'Definir usuário e uma chave de autorização para poder seguir/deixar de seguir';
-        STR_FOLLOW_ISSUE = 'Aplicativos de terceiros não podem mais seguir ou parar de seguir canais (o botão pode apenas mostrar se é seguidor)';
         STR_NOKUSER_WARN = 'Adicionar um usuário primeiro';
-        STR_RESET = 'Reinicie o';
         STR_CLIP = 'Clipe';
         STR_CHANNEL_CONT = 'Conteúdo do canal';
-        STR_NET_DOWN = 'A rede está desconectada, o aplicativo não funciona sem INTERNET';
-        STR_NET_UP = 'Conexão de rede restabelecida';
         STR_FOLLOWERS = 'Seguidores';
         STR_FOLLOWER = 'Seguidor';
         STR_CANT_FOLLOW = ', Não é possível seguir ou deixar de seguir';
@@ -3936,7 +3725,6 @@
         STR_REMOVE_USER = 'Tem certeza que deseja remover o usuário';
         STR_PLACEHOLDER_PRESS_UP = 'Pressione até';
         STR_FOLLOW_GAMES = 'Jogos Seguidos Ao Vivo';
-        STR_USER_GAMES_CHANGE = 'Mudar entre';
         STR_GUIDE = 'Segure enter';
         STR_MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Maio', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
         STR_DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -3968,13 +3756,6 @@
         STR_IS_NOW = 'Esta agora';
         STR_OPEN_HOST = 'Abra o Hosting';
         STR_SETTINGS_PLAYER = 'player relacionado';
-        STR_SETTINGS_BUFFER_SIZE = 'Buffer inicial:';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            'Quanto é necessário armazenar em buffer antes de iniciar a reprodução, isso não está relacionado ao tamanho máximo que o buffer pode atingir (o tamanho máximo do buffer é baseado no tamanho da Memória do dispositivo), um valor menor aqui fará com que a reprodução comece mais rapido e isso é sempre recomendado. Alterar este valor para um valor maior na maioria dos casos não causará nenhuma melhora, mas sim retrocessos';
-        STR_SETTINGS_BUFFER_LIVE = 'Buffer inicial de streams ao vivo';
-        STR_SETTINGS_BUFFER_VOD = 'Buffer inicial de Vídeos (Vídeo e destaque)';
-        STR_SETTINGS_BUFFER_CLIP = 'Buffer inicial de Clipes';
-        STR_SETTINGS_LANG = 'Idioma';
         STR_LOADING_CHAT = 'Chat: Conectando à';
         STR_LOADING_FAIL = 'Tempo limite de conexão, falha ao registrar ...';
         STR_CHAT_CONNECTED = 'Chat: Conectado';
@@ -3990,7 +3771,6 @@
         STR_VIWES = ', Mais visualizações';
         STR_NOKEY_VIDEO_WARN = 'Adicionar uma chave de autorização para poder ver os vídeos de seguidos';
         STR_SWITCH_TYPE = 'Trocar: Recente ou visualização';
-        STR_ENABLE = 'Ativar';
         STR_ENABLED = 'Ativado';
         STR_DISABLE = 'Desativar';
         STR_DISABLED = 'Desativado';
@@ -4026,7 +3806,6 @@
         STR_LANG_ALL = 'Todas';
         STR_NO_GAME = 'Não é possivel obter o jogo deste';
         STR_EMPTY = 'vazio';
-        STR_JUMP_BUFFER_WARNING = 'Não é possível saltar durante o buffer';
         STR_CHAT_DISABLE = 'chat foi desabilitado à força, habilite-o nos controles da parte inferior do player chat desabilitado forçado';
         STR_CLIP_FAIL = 'Este clipe/vídeo falhou ao carregar. Não é possível reproduzir';
         STR_CHAT_BRIGHTNESS = 'Brilho de fundo do chat';
@@ -4135,10 +3914,10 @@
         STR_NOW_LIVE_SHOW = 'Mostrar notificação "Streamer está ao vivo" para canais seguidos';
         STR_TITLE_CHANGE_SHOW = 'Mostrar notificação de "Título alterado do Streamer" para canais seguidos';
         STR_GAME_CHANGE_SHOW = 'Mostrar notificação de "Streamer mudou jogo" para canais seguidos';
-        STR_NOW_LIVE_GAME_SHOW = 'Mostrar notificação de "Jogo ao vivo" para jogos seguidos';
-        STR_NOTIFICATION_BACKGROUND = 'Notificação sobre outros aplicativos, quando o aplicativo está em segundo plano';
+        STR_NOTIFICATION_OVERLAY = 'Sobreposição do STTV';
+        STR_NOTIFICATION_BACKGROUND = 'Notificações em segundo plano';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            'Para ativar este recurso, verifique se o app tem permissão para notificações nas Configurações do Android. Em dispositivos com Android 11 ou superior, o app exibirá uma notificação simples de uma única linha quando estiver em segundo plano.';
+            'Permita que o STTV Expressive apareça sobre outros apps para ver cartões completos. Sem permissão, o Android exibirá um aviso padrão.';
         STR_NOTIFICATION_BACKGROUND_WARNING = 'Permissão de notificações do sistema Android ausente!';
         STR_NOTIFICATION_REPEAT = 'Quantas vezes para mostrar notificação individual';
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -4165,7 +3944,6 @@
         STR_USER_TOP_LABEL = 'Clique em um usuário para ver as opções';
         STR_USER_EXTRAS = 'Usuário: Mudar, adicionar, chave';
         STR_LOW_LATENCY = 'Latência Baixa';
-        STR_GAME_SORT = 'Classificação da prévia dos jogos';
         STR_LIVE_FEED_SORT = 'Ordenar o painel lateral ou preview do player';
         STR_LIVE_FEED_SORT_SUMMARY =
             'Ordena o painel lateral e o preview do player, este se aplica apenas ao usuário ao vivo e em destaque (todos os históricos são ordenados por ultimo visto e os Vídeos é o mais recente)';
@@ -4180,8 +3958,6 @@
         STR_RUNNINGTIME = 'Aplicativo em execução por:';
         STR_410_ERROR = 'Não foi possível obter o link do vídeo';
         STR_PRESS_ENTER_TO_CHANGE = 'Pressione enter para mudar para -';
-        STR_CLICK_UNFOLLOW = '(Pressione enter para deixar de seguir)';
-        STR_CLICK_FOLLOW = '(Pressione enter para seguir)';
         STR_TODAY = 'Hoje';
         STR_DROOPED_FRAMES = 'Quadros pulados :';
         STR_BUFFER_HEALT = 'Tamanho do buffer (Seg):';
@@ -4192,12 +3968,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Base em' + STR_LATENCY_TO_BROADCASTER;
         STR_PING = 'Ping Twitch (Ms):';
         STR_WARNINGS = 'Avisos';
-        STR_WELCOME = 'Bem vindo ao';
-        STR_WELCOME_SUMMARY =
-            'Esta aplicação possui uma série de funcionalidades e foi desenvolvido para dar ao usuario total controle, por isso tem muitas opções, controles e personalizações, olhe as confiurações e os controles do aplicativo para compreender melhor como a utilizalo, em dúvida consulte o vídeo demonstrativo na Play Store, se restar qualquer dúvida use as informações de contato.';
-        STR_WARNING_PHONE = 'Aviso para celulares';
-        STR_WARNING_PHONE_SUMMARY =
-            'Este aplicativo foi projetado para ser usado principalmente em TVs, o suporte para outro dispositivo é limitado e pode nunca receber um suporte melhor, se você não tiver um teclado ou um D-pad + tecla enter e retorno do controlador (ESC funciona para tecla de retorno em um computador) use as teclas virtuais na tela para navegar (visíveis apenas em dispositivos de telefone/tablet), nas configurações você pode alterar a posição e a opacidade do D-pad virtual, clique em qualquer lugar da tela para mostrar o direcional virtual quando está oculto, não funciona.';
         STR_DPAD_POSTION = 'Posição da tela do D-pad';
         STR_DPAD_OPACITY = 'Transparencia do D-pad';
         STR_DPAD_OPT = 'Opções do D-pad';
@@ -4207,7 +3977,6 @@
         STR_MAX_RES = 'Resolução máxima:';
         STR_MAX_BIT = 'Taxa de bits máxima:';
         STR_MAX_LEVEL = 'Nível máximo:';
-        STR_MAX_FPS = 'Max fps por resolução:';
         STR_MAX_INSTANCES = 'Máximo de instâncias:';
         STR_UNKNOWN = 'Desconhecido';
         STR_USER_LIVE = 'Painel lateral ao vivo: do painel lateral direcional esquerdo ou de qualquer lugar, pressione 3';
@@ -4239,8 +4008,6 @@
         STR_GAME_Z_A = 'Jogo Z - A';
         STR_VIWES_MOST = 'Mais Visualizaçõe';
         STR_VIWES_LOWEST = 'Menos Visualizações';
-        STR_CHANNELS_MOST = 'Maior quantidade de canais';
-        STR_CHANNELS_LOWEST = 'Quantidade de canais mais baixa';
         STR_NEWEST = 'Assistido mais recente';
         STR_OLDEST = 'Assistidos mais antigos';
         STR_PRESS_ENTER_D = 'Pressione enter para deletar';
@@ -4347,7 +4114,6 @@
         STR_PLAYER_LAG = 'player está lento, qualidade alterada para "Modo automático"';
         STR_PLAYER_SOURCE = 'player está lento, qualidade diminuiu';
         STR_TOO_ERRORS = 'ou muitos erros';
-        STR_STREAM_ERROR_SMALL = 'Pré-visualização, stream encerrado' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF =
             'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional direita/esquerda ou avançar/retroceder mídia';
         STR_VOD_MUTED =
@@ -4538,9 +4304,6 @@
         STR_GO_FULL = 'Tella cheia';
         STR_GO_FULL_HELP = 'Clique, pressione 9 ou F11';
         STR_NOT_SUPPORT_BROWSER = 'Isto não é suportado em um navegador';
-        STR_WARNING_BROWSER = 'Aviso navegadores';
-        STR_WARNING_BROWSER_SUMMARY =
-            'Este aplicativo foi projetado para ser usado principalmente em TVs, o suporte para outros dispositivos é limitado. Você pode controlar o aplicativo usando um mouse, mas funciona melhor usando as teclas do teclado para cima, para baixo, esquerda, direita, enter e retornar (ESC funciona como um retornar). ';
         STR_THUMB_OPTIONS_CLICK = 'Clique duas vezes sobre uma ação (para abri-la ou aplicá-la), clique fora da caixa para sair sem aplicar';
         STR_CLOSE_THIS_BROWSER = 'Pressione voltar, entrar ou clique fora para fechar';
         STR_DISABLE_EMBED = 'Habilitar Live e Vod Twitch player';
@@ -4550,11 +4313,7 @@
         STR_FAIL_VOD_INFO = 'Falha ao carregar a informação do Video';
         STR_NOKEY_GENERAL_WARN = ', navegue até o painel lateral (opção superior) Usuário: Mudar, adicionar, chave, pressionar enter no usuário';
 
-        PROXY_SERVICE_STATUS = 'Habilitado e funcionando';
-
         STR_PROXY_DONATE_SUMMARY = 'Se você quiser saber mais sobre ou agradecer ao mantenedor do servidor proxy, use o link:';
-        PROXY_SERVICE_OFF = 'Desativado nas configurações';
-        PROXY_SERVICE_FAIL = 'Não funciona, falhou %x vezes';
 
         PROXY_SETTINGS = 'Configurações de Proxy (Proxy contra censura da Internet e afins)';
         PROXY_SETTINGS_SUMMARY =
@@ -4635,12 +4394,10 @@
         STR_BACKUP_ACCOUNT_ADD = 'Adicionar conta do Google Drive para backup';
         STR_BACKUP_ACCOUNT_ADD_SUMMARY = 'Para restaurar um backup, adicione uma conta e o app mostrará as opções disponíveis para restauração.';
 
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Conta do Google Drive adicionada';
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Recuperando informações da API, por favor, aguarde...';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Acesso negado';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Acesso bem-sucedido, aguarde enquanto o aplicativo verifica...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'O aplicativo irá restaurar e fechar este diálogo em breve';
         STR_BACKUP_NO_BACKUP_FOUND = 'Nenhum backup feito anteriormente encontrado, backup criado com sucesso';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Perdeu acesso à conta de Backup e Sincronização, conta de backup removida!';
 
@@ -4717,14 +4474,13 @@
         STR_SETTINGS = 'Настройки';
         STR_CONTROLS = 'Управление';
         STR_ABOUT = 'Описание';
-        STR_HIDE = 'Скрыть';
         STR_SEARCH_EMPTY = 'Введенный вами текст пуст.';
-        STR_SEARCH_RESULT_EMPTY = 'Ничего не найдено.';
         STR_SWITCH = 'Сменить раздел';
         STR_SWITCH_USER = 'Сменить раздел';
         STR_SWITCH_VOD = 'Сменить: Стримы/Хайлайты';
         STR_SWITCH_CLIP = 'Сменить: Период (24ч, 7д, 30д, все)';
         STR_GO_TO = 'Перейти в раздел';
+        STR_FOR_YOU = 'Для вас';
         STR_USER = 'Аккаунт';
         STR_LIVE = 'В эфире';
         STR_GAMES = 'Категории';
@@ -4733,14 +4489,10 @@
         STR_WATCHING = 'Время просмотра';
         STR_WAITING = 'Врмемя ожидания';
         STR_SINCE = 'Уже';
-        STR_AGAME = 'Игра';
         STR_PLACEHOLDER_PASS = 'Введите ваш пароль...';
         STR_PLACEHOLDER_SEARCH = 'Введите ваш запрос...';
-        STR_PLACEHOLDER_OAUTH = 'Введите ключ авторизации...';
-        STR_PLACEHOLDER_USER = 'Введите имя пользователя...';
         STR_PLACEHOLDER_PRESS = 'Нажмите кнопку ОК,';
         STR_CHANNELS = 'Каналы';
-        STR_CHANNEL = 'Канал';
         STR_GOBACK_START = 'На пред. экран: кнопка назад';
         STR_IS_OFFLINE = 'закончился';
         STR_CHECK_HOST = ', проверка хоста';
@@ -4753,7 +4505,6 @@
             'Ошибка подключения или нет контента для этого языка. Смените язык контента (удерживайте влево) или нажмите Enter для обновления';
         STR_NO = 'Нет';
         STR_FOR_THIS = 'для';
-        STR_PLAYER_PROBLEM = 'Ошибка подключения, невозможно загрузить контент, выход...';
         STR_VODS = 'Стримы';
         STR_HIGHLIGHTS = 'Хайлайты';
         STR_CLIPS = 'Клипы';
@@ -4776,20 +4527,17 @@
         STR_CANCEL = 'Отмена';
         STR_RERUN = 'Повтор';
         STR_LIVE_CHANNELS = 'Каналы в эфире';
-        STR_LIVE_HOSTS = 'Ретрансляции';
         STR_LIVE_GAMES = 'Игры в эфире';
         STR_USER_CHANNEL = 'Отслеживаемое';
         STR_USER_MY_CHANNEL = 'Мой канал';
         STR_USER_ADD = 'Аккаунт';
         STR_USER_REMOVE = 'Удалить';
-        STR_USER_ERROR = 'Пользователь не существует';
         STR_USER_HOSTING = 'ретранслирует';
         STR_USER_HOSTED_BY = 'размещено на';
         STR_USER_SET = 'уже установлено';
         STR_USER_MAKE_ONE = 'Сменить';
         STR_USER_NUMBER_ONE =
             'Первый пользователь может отслеживать (при добавлении ключа) и видеть трансляции каналов в реальном времени за пределами экрана пользователя';
-        STR_ADD_USER_SH = 'Добавьте пользователя Twitch, чтобы отображать контент отслеживаемых каналов';
         STR_CLIP_DAY = '24ч';
         STR_CLIP_WEEK = '7д';
         STR_CLIP_MONTH = '30д';
@@ -4799,7 +4547,6 @@
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Нажмите снова, чтобы перейти';
         STR_JUMP_T0 = 'на';
-        STR_JUMP_CANCEL = 'Перемотка отменена';
         STR_JUMP_TIME_BIG = ', время перемотки больше, чем продолжительность';
         STR_SEC = 'Сек';
         STR_MIN = 'Мин';
@@ -4808,7 +4555,6 @@
         STR_SOURCE = 'Источник';
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
         STR_CLOSE_THIS = 'Нажмите ОК или назад, чтобы закрыть это.';
-        STR_CLOSE_THIS2 = 'Нажмите назад, чтобы закрыть это.';
         STR_CLOSE_THIS3 = 'Нажмите Назад или Enter, чтобы закрыть это.';
         STR_PLAYER = 'Плеер:';
         STR_CHAT = 'Чат:';
@@ -4845,15 +4591,11 @@
         STR_CONTROLS_PLAY_10 = 'Изменение яркости фона чата: изменените в нижних элементах управления плеером';
         STR_CONTROLS_PLAY_11 =
             'Принудительно обновить чат в прямых трансляциях (в случае, если он зависает или не загружается): используйте нижние элементы управления плеера.';
-        STR_CONTROLS_PLAY_12 = 'Начать поиск: откройте инф. панель, перейдите с помощью нав. панели (влево/вправо) в Поиск и нажмите ОК.';
         STR_CONTROLS_PLAY_13 = 'Поддерживаются все мультимедийные кнопки (плей,пауза,стоп,перемотка и т.д.).';
         STR_CONTROLS_PLAY_14 = 'Чат и видео: кнопка 2 или кнопка перемотки вперед, переключает между режимом «Картинка в картинке» и режимом 50/50';
         STR_F_DISABLE_CHAT = 'Принудительное отключение чата';
         STR_OAUTH_IN =
             'Добавление ключа позволяет приложению получать доступ к чату, используя ваш аккаунт. Для отправки сообщений и получения вашего списка эмоций (позволяет получать подарочные подписки в чате), подписываться/отменять подписку на каналы/игры и быстрее получать доступ к некоторому контенту.<br><br>Добавление ключа не требует усилий и может быть выполнено в любой момент позже.<br><br>Сомневаетесь, прочтите эту ссылку:<br><br>%x<br><br>Для некоторых устройств необходима мышь для завершения действия авторизации, так как вам может потребоваться вручную нажать кнопку подтверждения.<br><br>для добавления ключа';
-        STR_USER_CODE = 'Добавить ключ';
-        STR_USER_CODE_OK = 'Ключ добавлен успешно';
-        STR_KEY_BAD = 'Ошибка ключа, нужно добавить новый';
         STR_OAUTH_WRONG = 'Вы пытаетесь добавить ключ для пользователя';
         STR_OAUTH_WRONG2 = 'но этот ключ для пользователя';
         STR_FOLLOWING = 'Отслеживается';
@@ -4861,18 +4603,12 @@
         STR_IS_SUB_NOOAUTH = 'И вы не добавили ключ авторизации, приложение не может проверить ваш саб-статус.';
         STR_IS_SUB_NOT_SUB = 'И вы не являетесь подписчиком этого канала';
         STR_IS_SUB_IS_SUB = 'Вы подписчик этого канала, но неизвестная проблема помешала его воспроизведению.';
-        STR_OAUTH_FAIL = 'Ошибка авторизации ключа, пожалуйста, проверьте и попробуйте еще раз';
         STR_OAUTH_FAIL_USER = 'Добавленный ключ не принадлежит пользователю';
         STR_NOKEY = 'Нет аккаунта';
         STR_NOKEY_WARN = 'Установите пользователя и ключ, чтобы иметь возможность подписаться/отписаться';
-        STR_FOLLOW_ISSUE =
-            'Приложения третьих сторон больше не могут подписываться/отписываться от каналов (кнопка будет показываться только если вы подписаны)';
         STR_NOKUSER_WARN = 'Сначала добавьте пользователя';
-        STR_RESET = 'Перезапустить';
         STR_CLIP = 'Клип';
         STR_CHANNEL_CONT = 'Канал';
-        STR_NET_DOWN = 'Сеть отключена, приложение не может работать без интернета';
-        STR_NET_UP = 'Сетевое подключение восстановлено';
         STR_FOLLOWERS = 'Фолловеров';
         STR_FOLLOWER = 'Фолловер';
         STR_CANT_FOLLOW = ', нельзя подписаться или отписаться';
@@ -4881,7 +4617,6 @@
         STR_REMOVE_USER = 'Вы действительно хотите удалить аккаунт';
         STR_PLACEHOLDER_PRESS_UP = 'Нажмите вверх для';
         STR_FOLLOW_GAMES = 'Отслеживаемые игры';
-        STR_USER_GAMES_CHANGE = 'Смена между';
         STR_GUIDE = 'Удерж. ОК';
         STR_MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июнь', 'Июль', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
         STR_DAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
@@ -4914,14 +4649,6 @@
         STR_IS_NOW = 'сейчас';
         STR_OPEN_HOST = 'Открыть рейд';
         STR_SETTINGS_PLAYER = 'Плеер';
-        STR_SETTINGS_BUFFER_SIZE = 'Размер начального буфера:';
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Управляет начальным размером буфера';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            'Сколько необходимо для буферизации перед началом воспроизведения. Это не связано с максимальным размером, которого может достичь буфер (максимальный размер буфера зависит от размера ОЗУ устройства). Более низкое значение приведет к более раннему началу воспроизведения и это рекомендуется. Изменение этого значения на большее значение в большинстве случаев не приведет к улучшению и могут возникнуть проблемы.';
-        STR_SETTINGS_BUFFER_LIVE = 'Начальный буфер стрима';
-        STR_SETTINGS_BUFFER_VOD = 'Начальный буфер видео (Видео и Хайлайты)';
-        STR_SETTINGS_BUFFER_CLIP = 'Начальный буфер клипов';
-        STR_SETTINGS_LANG = 'Язык';
         STR_LOADING_CHAT = 'Чат: подключение к';
         STR_LOADING_FAIL = 'Тайм-аут подключения, ошибка регистрации...';
         STR_CHAT_CONNECTED = 'Чат: подключен';
@@ -4937,7 +4664,6 @@
         STR_VIWES = ', Самые просматриваемые';
         STR_NOKEY_VIDEO_WARN = 'Добавьте ключ пользователя, чтобы видеть отслеживаемые видео';
         STR_SWITCH_TYPE = 'Сменить: последние/популярные';
-        STR_ENABLE = 'Включить';
         STR_ENABLED = 'Включено';
         STR_DISABLE = 'Отключить';
         STR_DISABLED = 'Отключено';
@@ -4973,7 +4699,6 @@
         STR_LANG_ALL = 'Все';
         STR_NO_GAME = 'Не удалось получить игру';
         STR_EMPTY = 'Пусто';
-        STR_JUMP_BUFFER_WARNING = 'Невозможно перейти во время буферизации';
         STR_CHAT_DISABLE = 'Чат принудительно отключен, включите его в нижних элементах управления плеера. Чат принудительно отключен.';
         STR_CLIP_FAIL = 'Не удалось загрузить этот клип/видео. Не могу воспроизвести';
         STR_CHAT_BRIGHTNESS = 'Яркость фона чата';
@@ -5085,10 +4810,10 @@
         STR_NOW_LIVE_SHOW = 'Показать "Стример в прямом эфире" для отслеживаемых каналов';
         STR_TITLE_CHANGE_SHOW = 'Показать "Стример изменил заголовок" для отслеживаемых каналов';
         STR_GAME_CHANGE_SHOW = 'Показать "Стример изменил игру" для отслеживаемых каналов';
-        STR_NOW_LIVE_GAME_SHOW = 'Показать "Игра запущена" для игр, за которые отслеживаются';
-        STR_NOTIFICATION_BACKGROUND = 'Уведомление над другими приложениями, когда приложение работает в фоновом режиме';
+        STR_NOTIFICATION_OVERLAY = 'Оверлей STTV';
+        STR_NOTIFICATION_BACKGROUND = 'Фоновые уведомления';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            'Чтобы включить эту функцию, убедитесь, что у приложения есть разрешение на уведомления в настройках Android. На устройствах с Android 11 или новее приложение будет показывать простое однострочное уведомление при работе в фоновом режиме.';
+            'Разрешите STTV Expressive отображаться поверх других приложений. Без разрешения будут показаны обычные уведомления Android.';
         STR_NOTIFICATION_BACKGROUND_WARNING = 'Отсутствует разрешение на уведомления в системе Android!';
         STR_NOTIFICATION_REPEAT = 'Сколько раз показывать уведомление';
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -5115,7 +4840,6 @@
         STR_USER_TOP_LABEL = 'Нажмите на пользователя, чтобы просмотреть параметры';
         STR_USER_EXTRAS = 'Сменить, добавить, ключ';
         STR_LOW_LATENCY = 'Низкая задержка';
-        STR_GAME_SORT = 'Сортировка превью игр';
         STR_LIVE_FEED_SORT = 'Боковая панель или сортировка превью плеера';
         STR_LIVE_FEED_SORT_SUMMARY =
             'Сортировка прямых трансляций на боковой панели и превью плеера, при предпросмотре это применимо только к пользователям в эфире и избранным (вся история без базы просмотра, история просматривается в первую очередь, а видео - самые последние)';
@@ -5130,8 +4854,6 @@
         STR_RUNNINGTIME = 'Приложение работает:';
         STR_410_ERROR = 'Невозможно получить ссылку на видео';
         STR_PRESS_ENTER_TO_CHANGE = 'Нажмите ОК, чтобы сменить на -';
-        STR_CLICK_UNFOLLOW = '(Нажмите ОК для отписки)';
-        STR_CLICK_FOLLOW = '(Нажмите ОК для подписки)';
         STR_TODAY = 'Сегодня';
         STR_DROOPED_FRAMES = 'Проп. кадры:';
         STR_BUFFER_HEALT = 'Размер буфера (сек): ';
@@ -5142,12 +4864,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'Исходя из ' + STR_LATENCY_TO_BROADCASTER;
         STR_PING = 'Пинг до Twitch (мс): ';
         STR_WARNINGS = 'Предупреждения';
-        STR_WELCOME = 'Добро пожаловать в';
-        STR_WELCOME_SUMMARY =
-            'Это приложение имеет множество функций и было разработано для предоставления полного контроля пользователю, поэтому оно имеет много опций, настроек и кастомизаций. Ознакомьтесь с настройками приложения и управлением, чтобы понять, как его использовать. В случае сомнений посмотрите демонстрационное видео в Play Store, если всё ещё не уверены, воспользуйтесь контактной информацией.';
-        STR_WARNING_PHONE = 'Уведомление для телефонов';
-        STR_WARNING_PHONE_SUMMARY =
-            'Это приложение предназначено для использования в основном на телевизорах, поддержка других устройств не гарантирована. Если у вас нет клавиатуры или D-pad с кнопками ОК и назад (ESC работает для возврата на компьютере) используйте экранные виртуальные экранные кнопки для навигации (видимые только на телефонах/планшетах), в настройках вы можете изменить положение и непрозрачность виртуального D-Pad. Нажмите в любом месте экрана, чтобы отобразить виртуальный D-Pad, когда он скрыт.';
         STR_DPAD_POSTION = 'Позиция D-pad';
         STR_DPAD_OPACITY = 'Прозрачность D-pad';
         STR_DPAD_OPT = 'Настройки D-Pad';
@@ -5155,7 +4871,6 @@
         STR_MAX_RES = 'Макс. разрешение:';
         STR_MAX_BIT = 'Макс. битрейт:';
         STR_MAX_LEVEL = 'Макс. уровень:';
-        STR_MAX_FPS = 'Макс. FPS:';
         STR_MAX_INSTANCES = 'Макс. экземпляры:';
         STR_UNKNOWN = 'Неизвестно';
         STR_USER_LIVE = 'Боковая панель Акт.каналы: на боковой панели D-pad влево или из любого места кнопка 3';
@@ -5188,8 +4903,6 @@
         STR_GAME_Z_A = 'Игра Z - A';
         STR_VIWES_MOST = 'Просмотры самые высокие';
         STR_VIWES_LOWEST = 'Просмотры самые низкие';
-        STR_CHANNELS_MOST = 'Количество каналов наивысшее';
-        STR_CHANNELS_LOWEST = 'Количество каналов наименьшее';
         STR_NEWEST = 'Просмотренные новейшие';
         STR_OLDEST = 'Просмотренные старейшие';
         STR_PRESS_ENTER_D = 'Нажмите ОК, чтобы удалить';
@@ -5294,7 +5007,6 @@
         STR_PLAYER_LAG = 'Плеер тормозит, качество изменено на"Авто режим"';
         STR_PLAYER_SOURCE = 'Плеер тормозит, качество снижено';
         STR_TOO_ERRORS = 'или слишком много ошибок';
-        STR_STREAM_ERROR_SMALL = 'Превью, трансляция завершена' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF = 'Перемотка (только для видео и клипов): используйте D-pad вправо/влево или кнопки для быстрой перемотки вперед/назад';
         STR_VOD_MUTED =
             'Часть звука отключена, поскольку содержит контент, защищенный авторским правом, более темный цвет на панели поиска указывает эти на части';
@@ -5480,14 +5192,10 @@
         STR_AVG = 'ср.';
         STR_OFFSET = 'Смещение';
         STR_PREVIEW = 'превью';
-        STR_EMBED = 'Встроить плеер ';
         STR_CLICK_EXIT = 'Нажмите, чтобы выйти из плеера';
         STR_GO_FULL = 'Полный экран';
         STR_GO_FULL_HELP = 'Кликните, нажмите 9 или F11';
         STR_NOT_SUPPORT_BROWSER = 'Это не поддерживается браузером';
-        STR_WARNING_BROWSER = 'Предупреждение браузера';
-        STR_WARNING_BROWSER_SUMMARY =
-            'Это приложение предназначено для использования на ТВ, поддержка других устройств ограничена. Вы можете управлять приложением с помощью мыши, но лучше использовать клавиши вверх, вниз, влево, вправо, ввод и возврат (ESC работает как возврат).';
         STR_THUMB_OPTIONS_CLICK =
             'Нажмите дважды над действием (чтобы открыть или применить), щелкните за пределами диалогового окна, чтобы выйти без применения';
         STR_CLOSE_THIS_BROWSER = 'Нажмите назад, ОК или щелкните за пределами, чтобы закрыть это';
@@ -5505,11 +5213,6 @@
         STR_PROXY_TIMEOUT = 'Таймаут прокси (время в секундах)';
         STR_PROXY_TIMEOUT_SUMMARY =
             'Если прокси-сервер недоступен, это будет время, которое потребуется для "отказа" от подключения и возврата к стандартной реализации Twitch';
-
-        PROXY_SERVICE = 'Прокси: ';
-        PROXY_SERVICE_STATUS = 'Включено и работает';
-        PROXY_SERVICE_OFF = 'Отключено в настройках';
-        PROXY_SERVICE_FAIL = 'Не работает, ошибка %x раз';
 
         PROXY_SETTINGS = 'Настройки прокси (цензура интернета и связанные прокси)';
         PROXY_SETTINGS_SUMMARY =
@@ -5607,12 +5310,10 @@
         STR_BACKUP_ACCOUNT_ADD_SUMMARY =
             'Чтобы восстановить резервную копию, добавьте аккаунт, и приложение покажет доступные варианты восстановления.';
 
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Аккаунт Google Drive добавлен';
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Получение информации от API, пожалуйста, подождите...';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Доступ запрещен';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Доступ успешно получен, подождите, пока приложение проверяет...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Приложение восстановит и закроет этот диалог в ближайшее время';
         STR_BACKUP_NO_BACKUP_FOUND = 'Ранее созданная резервная копия не найдена, резервная копия успешно создана';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Потерян доступ к аккаунту Резервного копирования и Синхронизации, аккаунт резервного копирования удален!';
 
@@ -5689,14 +5390,13 @@
         STR_SETTINGS = 'Ayarlar';
         STR_CONTROLS = 'Kontroller';
         STR_ABOUT = 'Hakkında';
-        STR_HIDE = 'Gizle';
         STR_SEARCH_EMPTY = 'Boş bir arama terimi girdiniz';
-        STR_SEARCH_RESULT_EMPTY = 'Arama sonucu bulunamadı';
         STR_SWITCH = 'Ekranı değiştir';
         STR_SWITCH_USER = 'Kullanıcı ekranını değiştir';
         STR_SWITCH_VOD = 'Değiştir: VODlar veya öne çıkanlar';
         STR_SWITCH_CLIP = 'Değiştir: Periyot (24s, 7g, 30g, tümü)';
         STR_GO_TO = 'Ekrana git';
+        STR_FOR_YOU = 'Senin için';
         STR_USER = 'Kullanıcı';
         STR_LIVE = 'Canlı';
         STR_GAMES = 'Oyunlar';
@@ -5705,14 +5405,10 @@
         STR_WATCHING = 'İzlenme süresi';
         STR_WAITING = 'Bekleme süresi';
         STR_SINCE = 'Başlangıç';
-        STR_AGAME = 'Bir Oyun';
         STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
         STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
-        STR_PLACEHOLDER_OAUTH = 'Yetkilendirme anahtarınızı girin...';
-        STR_PLACEHOLDER_USER = 'Kullanıcı adınızı girin ve Enter tuşuna basın...';
         STR_PLACEHOLDER_PRESS = 'Şunun için Enter veya Seç tuşuna basın,';
         STR_CHANNELS = 'Kanallar';
-        STR_CHANNEL = 'Kanal';
         STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
         STR_IS_OFFLINE = 'sona erdi';
         STR_CHECK_HOST = ', host kontrol ediliyor';
@@ -5726,7 +5422,6 @@
             "Bağlantı başarısız veya bu dil için içerik yok. İçerik dilini değiştirin (sol tuşa basılı tutun) veya Yenilemek için enter'a basın";
         STR_NO = 'Hayır';
         STR_FOR_THIS = 'bunun için';
-        STR_PLAYER_PROBLEM = 'Bağlantı başarısız, video içeriği yüklenemiyor, çıkılıyor...';
         STR_VODS = 'VODlar';
         STR_HIGHLIGHTS = 'Öne Çıkanlar';
         STR_CLIPS = 'Klipler';
@@ -5749,19 +5444,16 @@
         STR_CANCEL = 'İptal';
         STR_RERUN = 'Yeniden Çalıştır';
         STR_LIVE_CHANNELS = 'Canlı kanallar';
-        STR_LIVE_HOSTS = 'Hostlar';
         STR_LIVE_GAMES = 'Canlı oyunlar';
         STR_USER_CHANNEL = 'Takip Edilen Kanallar';
         STR_USER_MY_CHANNEL = 'Kanalım';
         STR_USER_ADD = 'Kullanıcı Ekle';
         STR_USER_REMOVE = 'Kullanıcıyı Kaldır';
-        STR_USER_ERROR = 'Kullanıcı mevcut değil';
         STR_USER_HOSTING = 'hostluyor';
         STR_USER_HOSTED_BY = 'hostlayan';
         STR_USER_SET = 'zaten ayarlı';
         STR_USER_MAKE_ONE = 'Şuna geç';
         STR_USER_NUMBER_ONE = 'İlk kullanıcı canlı kanal akışını görebilir ve takip edebilir/takipten çıkabilir';
-        STR_ADD_USER_SH = 'Takip ettiği içerikleri burada görüntülemek için bir Twitch kullanıcısı ekleyin';
         STR_CLIP_DAY = '24s';
         STR_CLIP_WEEK = '7g';
         STR_CLIP_MONTH = '30g';
@@ -5771,7 +5463,6 @@
         STR_JUMP_TIME = 'Atlanıyor';
         STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
         STR_JUMP_T0 = 'konumuna';
-        STR_JUMP_CANCEL = 'Atlama İptal Edildi';
         STR_JUMP_TIME_BIG = ', atlama süresi toplam süreden daha büyük';
         STR_SEC = 'Sn';
         STR_MIN = 'Dk';
@@ -5780,7 +5471,6 @@
         STR_SOURCE = 'Kaynak';
         STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
         STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
-        STR_CLOSE_THIS2 = 'Kapatmak için geri tuşuna basın';
         STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
         STR_PLAYER = 'Oynatıcı ile ilgili:';
         STR_CHAT = 'Sohbet ile ilgili:';
@@ -5818,7 +5508,6 @@
         STR_CONTROLS_PLAY_10 = 'Sohbet arka plan parlaklığını değiştir: Oynatıcının altındaki kontrollerden değiştirin';
         STR_CONTROLS_PLAY_11 =
             "Canlı yayında sohbeti yenilemeye zorla (donması veya yüklenmemesi durumunda): Oynatıcının altındaki 'Sohbeti zorla devre dışı bırak' seçeneğini seçin (iki kez tıklayın)";
-        STR_CONTROLS_PLAY_12 = "Arama başlat: Bilgi panelini açın, Yön tuşlarını (sol/sağ) kullanarak 'Ara'ya gidin ve enter'a basın";
         STR_CONTROLS_PLAY_13 =
             'Tüm medya tuşları desteklenir (oynat, duraklat, durdur, sonraki parça, hızlı ileri vb.), bazıları ses ve video modu değişiklikleri için kısayol olarak kullanılır';
         STR_CONTROLS_PLAY_14 =
@@ -5826,9 +5515,6 @@
         STR_F_DISABLE_CHAT = 'Sohbeti zorla devre dışı bırak';
         STR_OAUTH_IN =
             'Bir anahtar eklemek, uygulamanın mesaj göndermek ve ifade listenizi almak için kullanıcınızı kullanarak sohbete erişmesine olanak tanır (sohbette verilen hediye abonelikleri almanızı sağlar), kanalları takip etmenize/takibi bırakmanıza ve bazı kullanıcı içeriklerine daha hızlı erişmenize olanak tanır.<br><br>Anahtar eklemek zorunlu değildir ve daha sonra herhangi bir noktada yapılabilir.<br><br>Şüpheniz varsa bu bağlantının içeriğini okuyun:<br><br>%x<br><br>Bazı cihazlarda, belirli eylemleri onaylamak için bir düğmeye manuel olarak tıklamanız gerekebileceğinden, yetkilendirme işlemini tamamlamak için bir fare gerekebilir.<br><br>Şunun için bir anahtar ekle';
-        STR_USER_CODE = 'Bir yetkilendirme anahtarı ekle';
-        STR_USER_CODE_OK = 'Anahtar başarıyla eklendi';
-        STR_KEY_BAD = 'Anahtar testi başarısız oldu, yenisi eklenmeli';
         STR_OAUTH_WRONG = 'Şu kullanıcı için bir anahtar eklemeye çalışıyorsunuz';
         STR_OAUTH_WRONG2 = 'ancak bu anahtar şu kullanıcıya ait';
         STR_FOLLOWING = 'Takip Ediliyor';
@@ -5836,18 +5522,12 @@
         STR_IS_SUB_NOOAUTH = 've bir yetkilendirme anahtarı eklemediniz, bu yüzden uygulama abonelik durumunuzu kontrol edemiyor.';
         STR_IS_SUB_NOT_SUB = 've bu kanalın abonesi değilsiniz';
         STR_IS_SUB_IS_SUB = 'Bu kanalın bir abonesisiniz, ancak bilinmeyen bir sorun videonun oynatılmasını engelledi.';
-        STR_OAUTH_FAIL = 'Sağlanan anahtarla yetkilendirme kontrolü başarısız oldu, lütfen kontrol edip tekrar deneyin';
         STR_OAUTH_FAIL_USER = 'Eklenen anahtar bu kullanıcıya ait değil';
         STR_NOKEY = 'Kullanıcı yok';
         STR_NOKEY_WARN = 'Kanalları takip etmek veya takibi bırakmak için bir kullanıcı ayarlamalısınız.';
-        STR_FOLLOW_ISSUE =
-            'Üçüncü taraf uygulamalar artık kanalları takip edemez veya takibi bırakamaz. Düğme yalnızca zaten bir kanalı takip ediyorsanız görünecektir.';
         STR_NOKUSER_WARN = 'Takip edilen içeriği görüntülemek için bir kullanıcı ayarlamanız gerekir.';
-        STR_RESET = 'Yeniden başlat';
         STR_CLIP = 'Klip';
         STR_CHANNEL_CONT = 'Kanal içeriği';
-        STR_NET_DOWN = 'Ağ bağlantısı yok. Uygulamanın çalışması için internet bağlantısı gereklidir.';
-        STR_NET_UP = 'Ağ bağlantısı geri yüklendi';
         STR_FOLLOWERS = 'Takipçiler';
         STR_FOLLOWER = 'Takipçi';
         STR_CANT_FOLLOW = ', Takip edilemiyor veya takipten çıkılamıyor';
@@ -5856,7 +5536,6 @@
         STR_REMOVE_USER = 'Kullanıcıyı kaldırmak istediğinizden emin misiniz';
         STR_PLACEHOLDER_PRESS_UP = 'Şunun için Yukarı tuşuna basın';
         STR_FOLLOW_GAMES = 'Takip Edilen Canlı Oyunlar';
-        STR_USER_GAMES_CHANGE = 'Arasında geçiş yap';
         STR_GUIDE = 'Enter tuşuna basılı tut';
         STR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
         STR_DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
@@ -5889,14 +5568,6 @@
         STR_IS_NOW = 'şimdi';
         STR_OPEN_HOST = 'Hostu Aç';
         STR_SETTINGS_PLAYER = 'Oynatıcı ile ilgili';
-        STR_SETTINGS_BUFFER_SIZE = 'Başlangıç arabellek boyutu:';
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Başlangıç arabellek boyutunu kontrol eder';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            "Oynatmaya başlamadan önce arabelleğe alınması gereken veri miktarını belirtir. Bu değer, cihazın kullanılabilir RAM'ine bağlı olan maksimum arabellek boyutuyla ilişkili değildir. Daha düşük bir ayar oynatmayı daha erken başlatır ki bu genellikle tavsiye edilir. Bu değeri artırmak performansı nadiren iyileştirir ve gecikmelere neden olabilir.";
-        STR_SETTINGS_BUFFER_LIVE = 'Canlı yayınlar başlangıç arabelleği';
-        STR_SETTINGS_BUFFER_VOD = 'Videolar (geçmiş yayınlar ve öne çıkanlar) başlangıç arabelleği';
-        STR_SETTINGS_BUFFER_CLIP = 'Klipler başlangıç arabelleği';
-        STR_SETTINGS_LANG = 'Dil';
         STR_LOADING_CHAT = 'Sohbet: Şuraya bağlanılıyor';
         STR_LOADING_FAIL = 'Bağlantı zaman aşımına uğradı, giriş yapılamadı ...';
         STR_CHAT_CONNECTED = 'Sohbet: Bağlandı';
@@ -5912,7 +5583,6 @@
         STR_VIWES = ', En çok izlenenler';
         STR_NOKEY_VIDEO_WARN = 'Takip edilen videolara erişmek için bir kullanıcı ekleyin.';
         STR_SWITCH_TYPE = 'Değiştir: En yeni veya en çok izlenenler';
-        STR_ENABLE = 'Etkinleştir';
         STR_ENABLED = 'Etkin';
         STR_DISABLE = 'Devre Dışı Bırak';
         STR_DISABLED = 'Devre Dışı';
@@ -5948,7 +5618,6 @@
         STR_LANG_ALL = 'Tümü';
         STR_NO_GAME = 'Bundan oyun bilgisi alınamıyor';
         STR_EMPTY = 'Boş';
-        STR_JUMP_BUFFER_WARNING = 'Arabelleğe alma sırasında atlamak mümkün değil';
         STR_CHAT_DISABLE = "Sohbet şu anda devre dışı. Oynatıcının altındaki 'Sohbeti zorla devre dışı bırak' seçeneğiyle etkinleştirebilirsiniz.";
         STR_CLIP_FAIL = 'Bu klip/video yüklenemedi. Tekrar oynatılamıyor';
         STR_CHAT_BRIGHTNESS = 'Sohbet arka plan parlaklığı';
@@ -6059,10 +5728,10 @@
         STR_NOW_LIVE_SHOW = "Takip edilen kanallar için 'Yayıncı canlı yayında' bildirimini göster";
         STR_TITLE_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı başlığı değiştirdi' bildirimini göster";
         STR_GAME_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı oyunu değiştirdi' bildirimini göster";
-        STR_NOW_LIVE_GAME_SHOW = "Takip edilen oyunlar için 'Oyun canlı yayında' bildirimini göster";
-        STR_NOTIFICATION_BACKGROUND = 'Uygulama arka planda çalışırken diğer uygulamaların üzerinde bildirim göster';
+        STR_NOTIFICATION_OVERLAY = 'STTV katmanı';
+        STR_NOTIFICATION_BACKGROUND = 'Arka plan bildirimleri';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            "Bu özelliği etkinleştirmek için, uygulamanın Android Ayarları'nda Bildirim iznine sahip olduğundan emin olun. Android 11 veya daha yeni sürüm çalıştıran cihazlarda, uygulama arka planda çalışırken basit, tek satırlık bir bildirim gösterecektir.";
+            'Tam kartları görmek için STTV Expressive uygulamasının diğer uygulamaların üzerinde gösterilmesine izin verin. Aksi halde Android bildirimleri gösterilir.';
         STR_NOTIFICATION_BACKGROUND_WARNING = 'Android sistem Bildirim izni eksik!';
         STR_NOTIFICATION_REPEAT = 'Bireysel bir bildirimin gösterilme sayısı';
         STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -6089,7 +5758,6 @@
         STR_USER_TOP_LABEL = 'Seçenekleri görmek için bir kullanıcıya tıklayın';
         STR_USER_EXTRAS = 'Kullanıcı: Değiştir, ekle, anahtar';
         STR_LOW_LATENCY = 'Düşük gecikme';
-        STR_GAME_SORT = 'Oyun Önizleme sıralaması';
         STR_LIVE_FEED_SORT = 'Yan panel veya oynatıcı önizleme sıralaması';
         STR_LIVE_FEED_SORT_SUMMARY =
             "Yan paneldeki canlı akışı ve oynatıcı önizlemesini sıralar. Önizlemede bu sadece kullanıcının canlı yayınları ve ana sayfası için geçerlidir (geçmiş dışındaki her şey izlenme sayısına, geçmiş en son izlenene ve VOD'lar en yeniye göre sıralanır).";
@@ -6104,8 +5772,6 @@
         STR_RUNNINGTIME = 'Uygulamanın çalışma süresi:';
         STR_410_ERROR = 'Video bağlantısı alınamadı';
         STR_PRESS_ENTER_TO_CHANGE = "Şuna değiştirmek için enter'a basın -";
-        STR_CLICK_UNFOLLOW = "(Takipten çıkmak için enter'a basın)";
-        STR_CLICK_FOLLOW = "(Takip etmek için enter'a basın)";
         STR_TODAY = 'Bugün';
         STR_DROOPED_FRAMES = 'Atlanan Kareler:';
         STR_BUFFER_HEALT = 'Arabellek Boyutu (Sn):';
@@ -6116,12 +5782,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = STR_LATENCY_TO_BROADCASTER + ' temel alınarak';
         STR_PING = "Twitch'e Ping (Ms):";
         STR_WARNINGS = 'Uyarılar';
-        STR_WELCOME = 'Hoş geldiniz:';
-        STR_WELCOME_SUMMARY =
-            'Bu uygulamanın çok sayıda özelliği var. Nasıl kullanılacağını anlamak için uygulama ayarlarını ve kontrollerini inceleyin. Şüpheniz varsa, Play Store tanıtım videosunu izleyin; hala emin değilseniz iletişim bilgilerini kullanın.';
-        STR_WARNING_PHONE = 'Cep telefonları uyarısı';
-        STR_WARNING_PHONE_SUMMARY =
-            "Bu uygulama temel olarak TV'lerde kullanılmak üzere tasarlanmıştır, diğer cihazlar için destek sınırlıdır ve daha iyi bir destek almayabilir. Bir klavyeniz veya D-pad + enter ve geri tuşu olan bir kontrolcünüz yoksa (bilgisayarda ESC geri tuşu olarak çalışır), gezinmek için ekrandaki sanal tuşları kullanın (yalnızca telefon/tablet cihazlarında görünür). Ayarlarda sanal D-pad'in konumunu ve opaklığını değiştirebilirsiniz, sanal D-pad'i göstermek için ekranın herhangi bir yerine tıklayın. Gizliyken çalışmaz.";
         STR_DPAD_POSTION = 'D-pad ekran konumu';
         STR_DPAD_OPACITY = 'D-pad opaklığı';
         STR_DPAD_OPT = 'D-pad seçenekleri';
@@ -6129,7 +5789,6 @@
         STR_MAX_RES = 'Maks çözünürlük:';
         STR_MAX_BIT = 'Maks bit hızı:';
         STR_MAX_LEVEL = 'Maks seviye:';
-        STR_MAX_FPS = 'Çözünürlük başına maks fps:';
         STR_MAX_INSTANCES = 'Maks örnek sayısı:';
         STR_UNKNOWN = 'Bilinmiyor';
         STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden Sol D-pad veya herhangi bir yerden 3 tuşu';
@@ -6161,8 +5820,6 @@
         STR_GAME_Z_A = 'Oyun Z - A';
         STR_VIWES_MOST = 'En çok izlenenler';
         STR_VIWES_LOWEST = 'En az izlenenler';
-        STR_CHANNELS_MOST = 'En yüksek kanal miktarı';
-        STR_CHANNELS_LOWEST = 'En düşük kanal miktarı';
         STR_NEWEST = 'En son izlenen';
         STR_OLDEST = 'En eski izlenen';
         STR_PRESS_ENTER_D = "Silmek için enter'a basın";
@@ -6270,7 +5927,6 @@
         STR_PLAYER_LAG = "Oynatıcı gecikiyor, kalite 'Otomatik mod' olarak değiştirildi";
         STR_PLAYER_SOURCE = 'Oynatıcı gecikiyor, kalite düşürüldü';
         STR_TOO_ERRORS = 'veya çok fazla hata';
-        STR_STREAM_ERROR_SMALL = 'Önizleme, yayın sona erdi' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF =
             'İleri veya geri sarma (yalnızca VODlar ve klipler için): Sol/sağ D-pad veya hızlı ileri/geri sarma medya tuşlarını kullanın';
         STR_VOD_MUTED =
@@ -6448,15 +6104,11 @@
 
         STR_PREVIEW = 'önizleme';
 
-        STR_EMBED = 'Gömülü oynatıcı ';
         STR_CLICK_EXIT = 'Oynatıcıdan çıkmak için buraya tıklayın';
         STR_GO_FULL = 'Tam ekran';
         STR_GO_FULL_HELP = "Tıklayın, 9 veya F11'e basın";
         STR_NOT_SUPPORT_BROWSER = 'Bu, bir tarayıcıda desteklenmiyor';
 
-        STR_WARNING_BROWSER = 'Tarayıcı uyarısı';
-        STR_WARNING_BROWSER_SUMMARY =
-            "Bu uygulama esas olarak TV'lerde kullanılmak üzere tasarlanmıştır, diğer cihazlar için destek sınırlıdır. Uygulamayı bir fare kullanarak kontrol edebilirsiniz ancak klavye tuşları olan yukarı, aşağı, sol, sağ, enter ve geri tuşu (ESC geri tuşu olarak çalışır) ile daha iyi çalışır.";
         STR_THUMB_OPTIONS_CLICK =
             'Bir eylemin üzerinde iki kez tıklayın (açmak veya uygulamak için), uygulamadan çıkmak için pencerenin dışına tıklayın';
         STR_CLOSE_THIS_BROWSER = 'Bunu kapatmak için geri, enter tuşuna basın veya dışarıya fare ile tıklayın';
@@ -6477,11 +6129,6 @@
         STR_PROXY_TIMEOUT = 'Proxy zaman aşımı (saniye cinsinden)';
         STR_PROXY_TIMEOUT_SUMMARY =
             'Proxy sunucusu kapalıysa, bağlantıdan "vazgeçmek" ve varsayılan Twitch uygulamasına geri dönmek için geçen süre bu olacaktır';
-
-        PROXY_SERVICE = 'Proxy: ';
-        PROXY_SERVICE_STATUS = 'Etkin ve çalışıyor';
-        PROXY_SERVICE_OFF = 'Ayarlarda devre dışı';
-        PROXY_SERVICE_FAIL = 'Çalışmıyor, %x kez başarısız oldu';
 
         PROXY_SETTINGS = 'Proxy Ayarları (İnternet sansürü ve ilgili proxy)';
         PROXY_SETTINGS_SUMMARY =
@@ -6578,13 +6225,11 @@
         STR_BACKUP_ACCOUNT_ADD = 'Yedekleme için Google Drive hesabı ekle';
         STR_BACKUP_ACCOUNT_ADD_SUMMARY =
             'Bir yedeği geri yüklemek için bir hesap ekleyin; uygulama size mevcut geri yükleme seçeneklerini gösterecektir.';
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Google Drive hesabı ekle';
 
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'API bilgileri alınıyor, lütfen bekleyin...';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Erişim reddedildi';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Erişim başarılı, uygulama doğrularken lütfen bekleyin...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Uygulama birkaç saniye içinde geri yükleme yapıp bu pencereyi kapatacak';
         STR_BACKUP_NO_BACKUP_FOUND = 'Daha önce yapılmış yedek bulunamadı, yedek başarıyla oluşturuldu';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Yedekleme ve Senkronizasyon hesabına erişim kaybedildi, yedekleme hesabı kaldırıldı!';
 
@@ -6662,14 +6307,13 @@
         STR_SETTINGS = 'Налаштування';
         STR_CONTROLS = 'Справка';
         STR_ABOUT = 'Про програму';
-        STR_HIDE = 'Приховати';
         STR_SEARCH_EMPTY = 'Ви нічого не ввели';
-        STR_SEARCH_RESULT_EMPTY = 'Результати відсутні';
         STR_SWITCH = 'Перемкнути розділ';
         STR_SWITCH_USER = 'Перемкнути користувача';
         STR_SWITCH_VOD = 'Перемкнути на VOD або хайлайти';
         STR_SWITCH_CLIP = 'Обрати період';
         STR_GO_TO = 'Перейти до розділу ';
+        STR_FOR_YOU = 'Для вас';
         STR_USER = 'Користувач';
         STR_LIVE = 'В ефірі';
         STR_GAMES = 'Ігри';
@@ -6678,14 +6322,10 @@
         STR_WATCHING = 'Дивиться';
         STR_WAITING = 'Чекає';
         STR_SINCE = 'Вже ';
-        STR_AGAME = 'Гра';
         STR_PLACEHOLDER_PASS = 'Потрібен ваш пароль';
         STR_PLACEHOLDER_SEARCH = 'Що будемо шукати?';
-        STR_PLACEHOLDER_OAUTH = 'Потрібен авторизаційний ключ';
-        STR_PLACEHOLDER_USER = 'Введіть ім’я користувача';
         STR_PLACEHOLDER_PRESS = 'Натисніть Ок або клавішу Вибору, щоб ';
         STR_CHANNELS = 'Канали';
-        STR_CHANNEL = 'Канал';
         STR_GOBACK_START = 'Натисніть назад для повернення до пепереднього розділу';
         STR_IS_OFFLINE = 'завершив трансляцію';
         STR_CHECK_HOST = ', перевірка хоста';
@@ -6698,7 +6338,6 @@
             'Помилка підключення або немає контенту цією мовою. Змініть мову контенту (утримуйте вліво) або натисніть ОК для оновлення';
         STR_NO = 'Ні';
         STR_FOR_THIS = 'для цього';
-        STR_PLAYER_PROBLEM = 'Помилка підключення, неможливо завантажити контент, вихід ...';
         STR_VODS = 'VOD-записи';
         STR_HIGHLIGHTS = 'хайлайти';
         STR_CLIPS = 'Кліпи';
@@ -6721,19 +6360,16 @@
         STR_CANCEL = 'Назад';
         STR_RERUN = 'Запустити знову';
         STR_LIVE_CHANNELS = 'Канали в ефірі';
-        STR_LIVE_HOSTS = 'Хости';
         STR_LIVE_GAMES = 'Ігри в ефірі';
         STR_USER_CHANNEL = 'Улюблені канали';
         STR_USER_MY_CHANNEL = 'Мій канал';
         STR_USER_ADD = 'Додати користувача';
         STR_USER_REMOVE = 'Видалити користувача';
-        STR_USER_ERROR = 'Користувача не існує';
         STR_USER_HOSTING = 'хостить';
         STR_USER_HOSTED_BY = 'хоститься у';
         STR_USER_SET = 'вже встановлено';
         STR_USER_MAKE_ONE = 'Заміна';
         STR_USER_NUMBER_ONE = 'Перший користувач може бачити всі ефіри та стежити/відписуватися';
-        STR_ADD_USER_SH = 'Додайте користувача Twitch, щоб тут відображаася контент ваших каналів';
         STR_CLIP_DAY = 'за 24 години';
         STR_CLIP_WEEK = 'за 7 днів';
         STR_CLIP_MONTH = 'за 30 днів';
@@ -6743,7 +6379,6 @@
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Натисніть ще раз для перемотки';
         STR_JUMP_T0 = 'до';
-        STR_JUMP_CANCEL = 'Перемотку скасовано';
         STR_JUMP_TIME_BIG = ', час перемотки перевищує тривалість';
         STR_SEC = 'сек';
         STR_MIN = 'хв';
@@ -6752,7 +6387,6 @@
         STR_SOURCE = 'Джерело';
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
         STR_CLOSE_THIS = 'Натисніть ОК або назад, щоб закрити';
-        STR_CLOSE_THIS2 = 'Натисніть назад, щоб закрити';
         STR_CLOSE_THIS3 = 'Натисніть Назад або Enter, щоб закрити.';
         STR_PLAYER = 'Що стосується плнєру:';
         STR_CHAT = 'Що стосується чату:';
@@ -6785,16 +6419,12 @@
         STR_CONTROLS_PLAY_9 = 'Змінити розмір чату: D-pad вправо, Page Down ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_10 = 'Змінити яскравість фону чату: внизу програвача в елементах керування';
         STR_CONTROLS_PLAY_11 = "Примусово оновити чат у трансляції (якщо не завантажується): двічі натисніть 'Примусово вимкнути чат'";
-        STR_CONTROLS_PLAY_12 = "Почати пошук: відкрийте інформаційну панель, навігація D-pad ліворуч/праворуч до 'Пошуку' і натисніть ОК";
         STR_CONTROLS_PLAY_13 = 'Підтримуються всі медіаклавіші (відтворення, пауза, зупинка, наступний трек тощо), деякі використовуються як ярлики';
         STR_CONTROLS_PLAY_14 =
             'Чат і відео поряд: клавіша 2 або медіаклавіша перемотки вперед. Також перемикає між "картинка в картинці" і режимом 50/50';
         STR_F_DISABLE_CHAT = 'Примусово вимкнути чат';
         STR_OAUTH_IN =
             'Додавання ключа дозволяє додатку отримати доступ до чату, надсилати повідомлення від вашого імені, бачити ваші емодзі, підписуватися/відписуватися від каналів і швидше отримувати деякий контент.<br><br>Додавання ключа не обов’язкове й може бути здійснене пізніше.<br><br>При сумнівах перегляньте вміст за посиланням:<br><br>%x<br><br>Для деяких пристроїв необхідно використовувати мишу, щоб вручну підтвердити певні дії.<br><br>Додати ключ для';
-        STR_USER_CODE = 'Додати авторизаційний ключ';
-        STR_USER_CODE_OK = 'Ключ успішно додано';
-        STR_KEY_BAD = 'Перевірка ключа не вдалася, потрібно додати новий';
         STR_OAUTH_WRONG = 'Ви намагаєтеся додати ключ для ';
         STR_OAUTH_WRONG2 = 'але цей ключ належить ';
         STR_FOLLOWING = 'Стежите';
@@ -6802,18 +6432,12 @@
         STR_IS_SUB_NOOAUTH = 'і ви не додали авторизаційний ключ, тому додаток не може перевірити ваш статус підписки.';
         STR_IS_SUB_NOT_SUB = 'і ви не підписані на цей канал';
         STR_IS_SUB_IS_SUB = 'Ви підписані на цей канал, але сталася невідома помилка, що заважає відтворенню.';
-        STR_OAUTH_FAIL = 'Не вдалося перевірити авторизацію за ключем, перевірте і спробуйте знову';
         STR_OAUTH_FAIL_USER = 'Доданий ключ не належить цьому користувачу';
         STR_NOKEY = 'Немає користувача';
         STR_NOKEY_WARN = 'Необхідно вибрати користувача, щоб стежити або відписуватися від каналів.';
-        STR_FOLLOW_ISSUE =
-            'Сторонні додатки більше не можуть підписуватися або відписуватися. Кнопка зʼявиться тільки якщо ви вже стежите за каналом.';
         STR_NOKUSER_WARN = 'Виберіть користувача, щоб переглядати улюблений контент.';
-        STR_RESET = 'Перезапустити';
         STR_CLIP = 'Кліп';
         STR_CHANNEL_CONT = 'Вміст каналу';
-        STR_NET_DOWN = 'Немає з’єднання з інтернетом. Для роботи додатку потрібен інтернет.';
-        STR_NET_UP = 'З’єднання з мережею відновлено';
         STR_FOLLOWERS = 'Підписники';
         STR_FOLLOWER = 'Підписник';
         STR_CANT_FOLLOW = ', неможливо підписатися або відписатися';
@@ -6822,7 +6446,6 @@
         STR_REMOVE_USER = 'Ви впевнені, що хочете видалити користувача';
         STR_PLACEHOLDER_PRESS_UP = 'Натисніть вгору, щоб';
         STR_FOLLOW_GAMES = 'Улюблені трансляції ігор';
-        STR_USER_GAMES_CHANGE = 'Перемикання між';
         STR_GUIDE = ' утримуйте OK';
         STR_MONTHS = ['Січ', 'Лют', 'Бер', 'Квіт', 'Трав', 'Черв', 'Лип', 'Серп', 'Вер', 'Жовт', 'Лист', 'Груд'];
         STR_DAYS = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
@@ -6852,14 +6475,6 @@
         STR_IS_NOW = 'зараз';
         STR_OPEN_HOST = 'Відкрити хостинг';
         STR_SETTINGS_PLAYER = 'Налаштування плеєра';
-        STR_SETTINGS_BUFFER_SIZE = 'Початковий буфер:';
-        STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Керує розміром стартового буфера';
-        STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-            'Визначає обсяг даних для буферизації перед початком відтворення. Це не стосується максимального буфера, який залежить від оперативної пам’яті. Нижчі значення дають швидший старт, рекомендується. Збільшення рідко покращує якість і може затримувати старт.';
-        STR_SETTINGS_BUFFER_LIVE = 'Початковий буфер трансляцій';
-        STR_SETTINGS_BUFFER_VOD = 'Початковий буфер для відео (архіви та записи)';
-        STR_SETTINGS_BUFFER_CLIP = 'Початковий буфер для кліпів';
-        STR_SETTINGS_LANG = 'Мова';
         STR_LOADING_CHAT = 'Чат: з’єднання з';
         STR_LOADING_FAIL = 'Час очікування з’єднання вичерпано, не вдалося увійти ...';
         STR_CHAT_CONNECTED = 'Чат: з’єднано';
@@ -6875,7 +6490,6 @@
         STR_VIWES = ', Найбільше переглядів';
         STR_NOKEY_VIDEO_WARN = 'Додайте користувача для доступу до улюблених відео.';
         STR_SWITCH_TYPE = 'Перемикач: найновіші або популярні';
-        STR_ENABLE = 'Увімкнути';
         STR_ENABLED = 'Увімкнено';
         STR_DISABLE = 'Вимкнути';
         STR_DISABLED = 'Вимкнено';
@@ -6911,7 +6525,6 @@
         STR_LANG_ALL = 'Усі';
         STR_NO_GAME = 'Неможливо отримати гру з цього';
         STR_EMPTY = 'Порожньо';
-        STR_JUMP_BUFFER_WARNING = 'Перемотка неможлива під час буферизації';
         STR_CHAT_DISABLE = "Чат наразі вимкнено. Ви можете увімкнути його через параметр 'Примусово вимкнути чат' внизу плеєра.";
         STR_CLIP_FAIL = 'Не вдалося завантажити кліп/відео. Повтор не можливий';
         STR_CHAT_BRIGHTNESS = 'Яскравість фону чату';
@@ -7022,10 +6635,10 @@
         STR_NOW_LIVE_SHOW = "Показувати сповіщення 'Стрімер у прямому ефірі' для підписаних каналів";
         STR_TITLE_CHANGE_SHOW = "Показувати сповіщення 'Зміна заголовка' для підписаних каналів";
         STR_GAME_CHANGE_SHOW = "Показувати сповіщення 'Зміна гри' для підписаних каналів";
-        STR_NOW_LIVE_GAME_SHOW = "Показувати сповіщення 'Гра в ефірі' для улюблених ігор";
-        STR_NOTIFICATION_BACKGROUND = 'Показувати сповіщення поверх інших програм у фоні';
+        STR_NOTIFICATION_OVERLAY = 'Накладання STTV';
+        STR_NOTIFICATION_BACKGROUND = 'Фонові сповіщення';
         STR_NOTIFICATION_BACKGROUND_SUMMARY =
-            'Якщо ви вимкнули сповіщення в системних налаштуваннях, ця опція не працюватиме. Якщо сповіщення увімкнено і додаток згорнуто, сповіщення буде видно поверх інших програм навіть при вимкненій цій опції.';
+            'Дозвольте STTV Expressive відображатися поверх інших програм. Без дозволу ви побачите стандартні сповіщення Android.';
         STR_NOTIFICATION_REPEAT = 'Кількість повторів одного сповіщення';
         STR_NOTIFICATION_REPEAT_SUMMARY = 'Тривалість сповіщення — приблизно 3 секунди (не змінюється), але можна встановити кількість повторень.';
         STR_NOTIFICATION_SINCE = "Не показувати 'Стрімер у прямому ефірі' якщо ефір триває більше ніж";
@@ -7049,7 +6662,6 @@
         STR_USER_TOP_LABEL = 'Натисніть на користувача, щоб побачити опції';
         STR_USER_EXTRAS = 'Змінити/додати користувача';
         STR_LOW_LATENCY = 'Низька затримка';
-        STR_GAME_SORT = 'Сортування перегляду ігор';
         STR_LIVE_FEED_SORT = 'Сортування стрічки та попереднього перегляду';
         STR_LIVE_FEED_SORT_SUMMARY =
             'Сортування стрічки у бічній панелі та перегляду у плеєрі. Для попереднього перегляду застосовується лише до ефірів і головної сторінки.';
@@ -7064,8 +6676,6 @@
         STR_RUNNINGTIME = 'Додаток працює:';
         STR_410_ERROR = 'Не вдалося отримати посилання на відео';
         STR_PRESS_ENTER_TO_CHANGE = 'Натисніть ОК, щоб змінити на —';
-        STR_CLICK_UNFOLLOW = '(Натисніть ОК, щоб відписатися)';
-        STR_CLICK_FOLLOW = '(Натисніть ОК, щоб підписатися)';
         STR_TODAY = 'Сьогодні';
         STR_DROOPED_FRAMES = 'Пропущено кадрів:';
         STR_BUFFER_HEALT = 'Буфер (сек):';
@@ -7076,12 +6686,6 @@
         STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = 'На основі ' + STR_LATENCY_TO_BROADCASTER;
         STR_PING = 'Пінг до Twitch (мс):';
         STR_WARNINGS = 'Попередження';
-        STR_WELCOME = 'Ласкаво просимо до';
-        STR_WELCOME_SUMMARY =
-            'Цей додаток має багато функцій і створений з розрахунком на повний контроль користувача. Через це він має безліч налаштувань. Перегляньте налаштування та елементи керування. Якщо виникають питання — перегляньте відео у Play Store або скористайтесь контактами.';
-        STR_WARNING_PHONE = 'Попередження щодо телефонів';
-        STR_WARNING_PHONE_SUMMARY =
-            'Цей додаток створено в першу чергу для ТВ. Підтримка інших пристроїв обмежена. Якщо у вас немає клавіатури або пульта з D-pad і ОК, використовуйте віртуальні кнопки (видимі лише на телефонах/планшетах). У налаштуваннях можна змінити їх положення й прозорість. Приховані кнопки — не працюють.';
         STR_DPAD_POSTION = 'Позиція D-pad на екрані';
         STR_DPAD_OPACITY = 'Прозорість D-pad';
         STR_DPAD_OPT = 'Налаштування D-pad';
@@ -7089,7 +6693,6 @@
         STR_MAX_RES = 'Макс. роздільна здатність:';
         STR_MAX_BIT = 'Макс. бітрейт:';
         STR_MAX_LEVEL = 'Макс. рівень:';
-        STR_MAX_FPS = 'Макс. FPS на роздільну здатність:';
         STR_MAX_INSTANCES = 'Макс. кількість інстансів:';
         STR_UNKNOWN = 'Невідомо';
         STR_USER_LIVE = 'Користувач в ефірі: D-pad вліво з бічної панелі або клавіша 3 з будь-якого місця';
@@ -7120,8 +6723,6 @@
         STR_GAME_Z_A = 'Гра Я - A';
         STR_VIWES_MOST = 'Найбільше переглядів';
         STR_VIWES_LOWEST = 'Найменше переглядів';
-        STR_CHANNELS_MOST = 'Найбільше каналів';
-        STR_CHANNELS_LOWEST = 'Найменше каналів';
         STR_NEWEST = 'нещодавно переглянуті';
         STR_OLDEST = 'Найстаріші перегляди';
         STR_PRESS_ENTER_D = 'Натисніть ОК для очищення';
@@ -7222,7 +6823,6 @@
         STR_PLAYER_LAG = "Плеєр лагає, якість змінено на 'Авто'";
         STR_PLAYER_SOURCE = 'Плеєр лагає, якість знижено';
         STR_TOO_ERRORS = 'або занадто багато помилок';
-        STR_STREAM_ERROR_SMALL = 'Попередній перегляд, трансляція завершена ' + STR_TOO_ERRORS;
         STR_CONTROLS_MEDIA_FF = 'Перемотка (лише для VOD і кліпів): D-pad вліво/вправо або клавіші перемотки';
         STR_VOD_MUTED = 'Частина цього відео приглушена через авторські права, позначено затемненням на прогрес-барі';
         STR_GIFT_SUB = 'подарував(ла) вам підписку!';
@@ -7408,15 +7008,11 @@
 
         STR_PREVIEW = 'попередній перегляд';
 
-        STR_EMBED = 'Вбудований плеєр ';
         STR_CLICK_EXIT = 'Натисніть тут, щоб вийти з плеєра';
         STR_GO_FULL = 'На весь екран';
         STR_GO_FULL_HELP = 'Натисніть, або клавішу 9 чи F11';
         STR_NOT_SUPPORT_BROWSER = 'Це не підтримується у браузері';
 
-        STR_WARNING_BROWSER = 'Попередження для браузера';
-        STR_WARNING_BROWSER_SUMMARY =
-            'Цей додаток створено в першу чергу для ТВ. Підтримка інших пристроїв обмежена. Ви можете керувати мишею, але краще використовувати клавіатуру (вгору, вниз, ліво, право, ОК і назад).';
         STR_THUMB_OPTIONS_CLICK = 'Клацніть двічі, щоб відкрити або застосувати опцію (або клацніть поза вікном для виходу без змін)';
         STR_CLOSE_THIS_BROWSER = 'Натисніть назад, ОК або клацніть поза межами вікна, щоб закрити';
 
@@ -7434,11 +7030,6 @@
 
         STR_PROXY_TIMEOUT = 'Тайм-аут проксі (секунди)';
         STR_PROXY_TIMEOUT_SUMMARY = 'Якщо проксі недоступний — через цей час буде припинено спробу зʼєднання та повернення до стандартного Twitch';
-
-        PROXY_SERVICE = 'Проксі: ';
-        PROXY_SERVICE_STATUS = 'Увімкнено та працює';
-        PROXY_SERVICE_OFF = 'Вимкнено у налаштуваннях';
-        PROXY_SERVICE_FAIL = 'Не працює, помилок: %x';
 
         PROXY_SETTINGS = 'Налаштування проксі (інтернет-цензура та повʼязані)';
         PROXY_SETTINGS_SUMMARY =
@@ -7531,13 +7122,11 @@
         STR_BACKUP_ACCOUNT_REMOVE = 'Видалити обліковий запис Google Drive';
         STR_BACKUP_ACCOUNT_ADD = 'Додати обліковий запис Google Drive для резервного копіювання';
         STR_BACKUP_ACCOUNT_ADD_SUMMARY = 'Щоб відновити резервну копію, додайте обліковий запис, і застосунок покаже доступні варіанти відновлення.';
-        STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Обліковий запис Google Drive додано';
 
         STR_BACKUP_ACCOUNT_DIALOG_BODY = 'Отримання інформації з API, будь ласка, зачекайте...';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Доступ заборонено';
         STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Доступ надано, зачекайте, поки додаток перевірить...';
 
-        STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Додаток відновить дані та закриє це діалогове вікно за кілька секунд';
         STR_BACKUP_NO_BACKUP_FOUND = 'Попередньої резервної копії не знайдено, резервну копію успішно створено';
         STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Втрачено доступ до облікового запису резервного копіювання та синхронізації, обліковий запис видалено!';
 
@@ -7667,6 +7256,7 @@
     var scaleFactor;
     var currentHeight;
     var scaledWidth;
+    var waitingForViewport = false;
 
     function calculateFontSize() {
         var offset = 0;
@@ -7678,12 +7268,25 @@
             offset = 0;
         }
 
+        // Android can restore playback before WebView has measured its first frame.
+        // Keep an existing layout, or seed the first layout with the TV screen size.
+        var measured = window.innerWidth > 0 && window.innerHeight > 0;
+        if (!measured) {
+            if (!waitingForViewport) {
+                waitingForViewport = true;
+                calculateFontSizeOnResize();
+            }
+            if (currentHeight) return;
+        } else {
+            waitingForViewport = false;
+        }
+
         // Initial sizes.
         var initialFontSize = 29 + offset,
             initialWidth = 1920,
             initialHeight = 1080,
-            window_innerHeight = window.innerHeight,
-            window_innerWidth = window.innerWidth,
+            window_innerHeight = measured ? window.innerHeight : window.screen.height || initialHeight,
+            window_innerWidth = measured ? window.innerWidth : window.screen.width || initialWidth,
             currentRatio = window_innerWidth / window_innerHeight,
             initialRatio = initialWidth / initialHeight,
             Horizontal_Wide_Mode = currentRatio >= initialRatio,
@@ -7766,7 +7369,7 @@
     window.addEventListener('resize', calculateFontSizeOnResize, false);
 
     function calculateFontSizeTizen() {
-        if (!Main_IsOn_OSInterface) calculateFontSize();
+        if ((!Main_IsOn_OSInterface || waitingForViewport) && window.innerWidth > 0 && window.innerHeight > 0) calculateFontSize();
     }
 
     // Observe remote confirmation without intercepting navigation or key repeat.
@@ -7950,7 +7553,6 @@
 
     //Variable initialization
     var AddCode_IsFollowing = false;
-    var AddCode_IsSub = false;
     var AddCode_PlayRequest = false;
     var AddCode_Channel_id = '';
     //var AddCode_Expires_in_offset = 100;
@@ -8000,8 +7602,6 @@
             );
         } else {
             AddCode_AppToken(0, Main_initWindowsEnd, Main_initWindowsEnd, 0, true);
-
-            Main_EventToken(obj.status, obj.responseText);
         }
     }
 
@@ -8304,8 +7904,6 @@
     }
 
     function AddCode_CheckSub() {
-        AddCode_IsSub = false;
-
         var theUrl = Main_kraken_api + 'users/' + AddUser_UsernameArray[0].id + '/subscriptions/' + AddCode_Channel_id + Main_TwitchV5Flag_I;
 
         FullxmlHttpGet(
@@ -8324,7 +7922,6 @@
         if (obj.status === 200) {
             //success yes user is a SUB
 
-            AddCode_IsSub = true;
             PlayVod_isSub();
         } else if (obj.status === 401 || obj.status === 403) {
             //token expired
@@ -8338,7 +7935,6 @@
     }
 
     function AddCode_CheckSubSucessFail() {
-        AddCode_IsSub = false;
         PlayVod_NotSub();
     }
 
@@ -9063,8 +8659,6 @@
                 AddUser_SaveNewUserRefreshTokens(0);
             }
             Main_SwitchScreen();
-
-            Main_Eventsimple('User_Added');
         } else {
             AddUser_getCodeError();
         }
@@ -11825,9 +11419,6 @@
     //Variable initialization
     var ChannelContent_cursorY = 0;
     var ChannelContent_cursorX = 0;
-    var ChannelContent_dataEnded = false;
-    var ChannelContent_itemsCount = 0;
-    var ChannelContent_itemsCountOffset = 0;
     var ChannelContent_isoffline = false;
     var ChannelContent_UserChannels = false;
     var ChannelContent_TargetId;
@@ -11888,7 +11479,6 @@
             ChannelContent_removeAllFollowFocus();
             ChannelContent_addFocus();
             Main_SaveValuesWithTimeout();
-            Main_EventScreen('ChannelContent');
         } else ChannelContent_StartLoad();
     }
 
@@ -11910,22 +11500,18 @@
         ChannelContent_lastselectedChannel = Main_values.Main_selectedChannel;
         ChannelContent_status = false;
         ChannelContent_isoffline = false;
-        ChannelContent_itemsCountOffset = 0;
 
         ChannelContent_enable_mature = Settings_value.enable_mature.defaultValue;
         //always allow here as ChannelContent_createCellOffline will update
         ChannelContent_allowMature = true;
 
-        ChannelContent_itemsCount = 0;
         ChannelContent_cursorX = 0;
         ChannelContent_cursorY = 0;
         ChannelContent_DataObj = null;
-        ChannelContent_dataEnded = false;
         ChannelContent_TargetId = undefined;
         Main_FirstLoad = true;
         ChannelContent_Lang = Settings_AppLang;
         ChannelContent_loadDataRequest();
-        Main_EventScreen('ChannelContent');
     }
 
     function ChannelContent_loadDataRequest() {
@@ -12121,7 +11707,7 @@
                 '</div><div class="stream_info_live" style="width:' +
                 (ishosting ? 0 : 33) +
                 '%; float: right; text-align: right; display: inline-block;">' +
-                (ishosting ? '' : valuesArray[5]) +
+                (ishosting ? '' : Main_LanguageBadge(valuesArray[5])) +
                 '</div></div>' +
                 '<div class="stream_info_live_title">' +
                 twemoji.parse(valuesArray[2]) +
@@ -12279,8 +11865,6 @@
                 Main_showScene2Doc();
                 Play_hidePanel();
                 Play_Start(true);
-
-                Main_EventPlay('offline', Main_values.Main_selectedChannelDisplayname, 'offline', 'offline', 'ChannelContent');
             } else if (ChannelContent_DataObj) {
                 Main_values_Play_data = Main_Slice(ChannelContent_DataObj);
 
@@ -12294,8 +11878,6 @@
                 } else Play_data.data[14] = Main_values.Main_selectedChannel_id;
 
                 Main_openStream();
-
-                Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[15], 'ChannelContent');
             }
         }
     }
@@ -12533,7 +12115,7 @@
                     Main_AddClassWithEle(img, 'opacity_zero');
                 } else {
                     ChannelContent_LoadPreviewWarn(
-                        StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE + STR_IS_OFFLINE,
+                        StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE_STREAM + STR_IS_OFFLINE,
                         4000
                     );
                 }
@@ -13080,7 +12662,7 @@
             Main_getElementById('chat_box_holder' + chat_number).style.height = 'calc(100% - 2.9vh)';
 
             if (!chat_number) {
-                Main_getElementById('chat_container_name' + chat_number).style.top = '3vh';
+                // Keep chat_container_name0 at top: 0.2% above chat_container0 in 50/50 mode.
             }
 
             ChatLive_loadChattersCheckType(chat_number, id);
@@ -14849,7 +14431,6 @@
     /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
     var ChatLiveControls_inputFocusId;
-    var ChatLiveControls_keyBoardOn = false;
     var ChatLiveControls_cursor_default = 6;
     var ChatLiveControls_cursor_size = 11;
     var ChatLiveControls_cursor_half_size = parseInt((ChatLiveControls_cursor_size + 1) / 2);
@@ -14988,7 +14569,6 @@
                         if (OptionsShowObj.keyboard_options.defaultValue === 1) OSInterface_KeyboardCheckAndHIde();
                         else if (OptionsShowObj.keyboard_options.defaultValue === 2) OSInterface_hideKeyboardFrom();
                     }
-                    ChatLiveControls_keyBoardOn = true;
                     Main_addEventListener('keydown', ChatLiveControls_KeyboardEvent);
                     //Set the avoidclicks only after focus
                     Main_AddClass('scene_keys', 'avoidclicks');
@@ -15026,8 +14606,6 @@
         if (EnaKeydown) {
             Main_addEventListener('keydown', ChatLiveControls_handleKeyDown);
         }
-
-        ChatLiveControls_keyBoardOn = false;
     }
 
     function ChatLiveControls_KeyboardDismiss() {
@@ -15629,16 +15207,13 @@
     }
 
     var ChatLiveControls_CanSendText = '';
-    var ChatLiveControls_CanSendBool = true;
 
     function ChatLiveControls_CanSend() {
         ChatLiveControls_CanSendText = '';
-        ChatLiveControls_CanSendBool = true;
         var streamer = !ChatLiveControls_Channel ? Play_data.data[1] : PlayExtra_data.data[1];
 
         if (ChatLive_Banned[ChatLiveControls_Channel]) {
             ChatLiveControls_CanSendText = STR_CHAT_BANNED + streamer;
-            ChatLiveControls_CanSendBool = false;
             ChatLiveControls_PreventInput();
 
             return false;
@@ -15651,7 +15226,6 @@
 
             if (tags.hasOwnProperty('subs-only') && tags['subs-only'] && user_issub) {
                 ChatLiveControls_CanSendText = 'Chat Subscribers-only mode ' + STR_IS_SUB_NOT_SUB;
-                ChatLiveControls_CanSendBool = false;
                 ChatLiveControls_PreventInput();
 
                 return false;
@@ -15660,7 +15234,6 @@
             if (tags.hasOwnProperty('followers-only') && tags['followers-only'] !== -1 && user_fallow) {
                 if (tags['followers-only'] > -1 && user_fallow.hasOwnProperty('follows') && !user_fallow.follows) {
                     ChatLiveControls_CanSendText = STR_CHAT_FOLLOWER_ONLY + streamer;
-                    ChatLiveControls_CanSendBool = false;
                     ChatLiveControls_PreventInput();
 
                     return false;
@@ -15681,7 +15254,6 @@
                         (time === 1 ? STR_MINUTE : STR_MINUTES) +
                         '.';
 
-                    ChatLiveControls_CanSendBool = false;
                     ChatLiveControls_PreventInput();
 
                     return false;
@@ -16843,6 +16415,7 @@
     var Main_Password = 24;
     var Main_Blocked = 25;
     var Main_SearchVod = 26;
+    var Main_ForYou = 27;
 
     var Main_History = [Main_HistoryLive, Main_HistoryVod, Main_HistoryClip];
 
@@ -16921,7 +16494,6 @@
     var Main_updateClockId;
     var Main_ContentLang = '';
     var Main_Periods = [];
-    var Main_addFocusVideoOffset = 0;
     var Main_FirstRun = true;
     var Main_FirstLoad = false;
     var Main_RunningTime = 0;
@@ -17007,7 +16579,6 @@
                         Play_CheckIfIsLiveResult: Play_CheckIfIsLiveResult,
                         Play_ClipCheckIfIsLiveEnd: Play_ClipCheckIfIsLiveEnd,
                         Main_onNewIntent: Main_onNewIntent,
-                        Main_EventChannelRefresh: Main_EventChannelRefresh,
                         ChatLive_SetLatency: ChatLive_SetLatency,
                         Main_CheckBasexmlHttpGet: Main_CheckBasexmlHttpGet,
                         BaseXmlHttpGetFull_Process: BaseXmlHttpGetFull_Process,
@@ -17117,7 +16688,7 @@
 
         Screens_InitScreens();
 
-        if (AddUser_UserHasToken()) {
+        if (AddUser_UserHasToken() && !UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
             Main_CheckResumeFeedId = Main_setTimeout(Main_updateUserFeed, 10000, Main_CheckResumeFeedId);
         }
 
@@ -17344,7 +16915,10 @@
     function Main_SetStringsSecondary() {
         Main_textContent('play_dialog_exit_text', STR_EXIT_AGAIN);
 
-        Main_textContent('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU);
+        Main_innerHTML(
+            'side_panel_back_main_menu',
+            STR_SIDE_PANEL_BACK_MAIN_MENU_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-right"></i></span>')
+        );
 
         Main_textContent('password_view', STR_VIEW);
         Main_textContent('password_save', STR_CONFIRM);
@@ -17364,7 +16938,10 @@
         Main_innerHTML('dialog_controls_text', STR_CONTROLS_MAIN_0);
         Main_innerHTML('dialog_controls_player_text', STR_CONTROLS_PLAYER_0);
         Main_textContent('side_panel_warn_text', STR_NO + STR_LIVE_CHANNELS);
-        Main_textContent('side_panel_movel_top_text', STR_LIVE_FEED);
+        Main_innerHTML(
+            'side_panel_movel_top_text',
+            STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>')
+        );
 
         Main_textContent('dialog_period_text', STR_SWITCH_CLIP);
         Main_innerHTML('dialog_period_1', Main_Periods[0]);
@@ -17631,12 +17208,40 @@
         Main_addEventListener('keydown', addEventListener);
 
         Main_AddClass('dialog_changelod_text', 'hideimp');
+        Main_AddClass('dialog_licenses', 'hideimp');
         Main_RemoveClass('dialog_about_text', 'hideimp');
 
         Main_HideControlsDialog();
         Main_AboutDialogUpdateTime();
         Main_ShowElementWithEle(Main_about_dialog_div);
-        Main_EventScreen('About');
+    }
+
+    function Main_ShowLicenses() {
+        Main_AddClass('dialog_about_text', 'hideimp');
+        Main_RemoveClass('dialog_licenses', 'hideimp');
+        var list = Main_getElementById('dialog_licenses').querySelector('.controls_list');
+        list.scrollTop = 0;
+        if (list.textContent) return;
+
+        var apk = window.location.hostname === 'appassets.androidplatform.net';
+        var files = [
+            'ATTRIBUTION.md',
+            'THIRD_PARTY_NOTICES.md',
+            apk ? 'githubio/css/fonts/GoogleSansFlex-OFL.txt' : 'app/styles/fonts/GoogleSansFlex-OFL.txt',
+            'LICENSE'
+        ];
+        function next() {
+            var file = files.shift();
+            if (!file) return;
+            var request = new XMLHttpRequest();
+            request.open('GET', (apk ? '' : '../') + file);
+            request.onloadend = function () {
+                list.textContent += (request.status === 200 ? request.responseText : 'Could not load ' + file) + '\n\n';
+                next();
+            };
+            request.send();
+        }
+        next();
     }
 
     function Main_HideAboutDialog() {
@@ -17668,7 +17273,6 @@
         Main_HideAboutDialog();
         Main_ShowElement('dialog_controls');
         Main_getElementById('dialog_controls').querySelector('.controls_list').scrollTop = 0;
-        Main_EventScreen('Controls');
     }
 
     function Main_HideControlsDialog() {
@@ -17847,12 +17451,8 @@
                 device +
                 ' Sdk: ' +
                 Main_AndroidSDK;
-
-            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, Webviewversion, device, Main_AndroidSDK, Manufacturer);
         } else {
             Main_versionTag = version.VersionBase + '.' + version.publishVersionCode + ' - ' + version.WebVersion;
-
-            Main_EventVersion(Main_IsOn_OSInterfaceVersion, version.WebVersion, navigator.appVersion, navigator.platform, 'Browser', 'Browser');
         }
 
         Main_innerHTML(
@@ -17865,7 +17465,8 @@
                 '</div>' +
                 STR_BR +
                 '<span id="about_runningtime"></span>' +
-                STR_ABOUT_INFO_0
+                STR_ABOUT_INFO_0 +
+                '<div>Press Right for open-source licenses.</div>'
         );
 
         Main_RunningTime = new Date().getTime();
@@ -17955,7 +17556,7 @@
         return Main_getElementById(thumbnail + id) === null;
     }
 
-    function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHistory, screen) {
+    function Main_OpenLiveStream(data, id, idsArray, handleKeyDownFunction, checkHistory) {
         if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
         var isHosting = false;
 
@@ -17977,8 +17578,6 @@
                     if (!historyPos.vodid) {
                         Main_CheckBroadcastID(Main_values_Play_data[7], idsArray[2] + id);
                     } else {
-                        Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[15], screen);
-
                         Main_openStream();
                     }
 
@@ -18000,8 +17599,6 @@
         }
 
         Main_openStream();
-
-        Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], !isHosting ? Main_values_Play_data[15] : 'HOSTING', screen);
 
         if (!Main_IsOn_OSInterface && data[0]) {
             Play_SetSceneBackground(data[0].replace('{width}x{height}', '1280x720') + Main_randomImg);
@@ -18158,7 +17755,7 @@
         });
     }
 
-    function Main_OpenClip(data, id, idsArray, handleKeyDownFunction, screen) {
+    function Main_OpenClip(data, id, idsArray, handleKeyDownFunction) {
         if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
 
         Main_clearAllPlayerEvents();
@@ -18198,8 +17795,6 @@
 
             Main_PlayClipHandleKeyDown();
             PlayClip_Start();
-
-            Main_EventPlay('clip', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[17], screen);
         });
 
         if (!Main_IsOn_OSInterface && data[0]) {
@@ -18207,7 +17802,7 @@
         }
     }
 
-    function Main_OpenVodStart(data, id, idsArray, handleKeyDownFunction, screen) {
+    function Main_OpenVodStart(data, id, idsArray, handleKeyDownFunction) {
         if (Main_ThumbOpenIsNull(id, idsArray[0])) return;
 
         Main_clearAllPlayerEvents();
@@ -18238,8 +17833,6 @@
         Main_values.Main_selectedChannelLogo = Main_values_Play_data[15];
 
         Main_openVod();
-
-        Main_EventPlay('vod', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[9], screen);
 
         if (!Main_IsOn_OSInterface && data[0]) {
             Play_SetSceneBackground(data[0].replace(Main_VideoSize, '1280x720'));
@@ -19760,8 +19353,6 @@
         console.log('objContent', objContent);
 
         //TODO make the handle for the objContent
-
-        Main_EventDEEPLINK(obj);
     }
 
     function Main_GetDeeplinkObj(obj) {
@@ -19801,8 +19392,6 @@
             Play_data.data = ScreensObj_LiveCellArray(obj.obj);
 
             Main_openStream();
-
-            Main_EventPlay('live', Play_data.data[6], Play_data.data[3], isLive ? Play_data.data[15] : 'HOSTING', Main_EventGetChannelScreen(obj));
         } else if (Main_A_equals_B(obj.type, 'USER')) {
             Main_CheckResume(true);
 
@@ -19885,8 +19474,6 @@
         } else {
             Main_CheckResume();
         }
-
-        if (!isDEEPLINK) Main_EventChannel(obj);
     }
 
     function Main_onNewIntentGetScreen(obj) {
@@ -19918,26 +19505,63 @@
         return goTo;
     }
 
-    function Main_Startfirebase() {}
+    // Keep the original language code in history, playback data and the accessible label.
+    var Main_LanguageFlags = {
+        '[EN]': 'en',
+        '[JP]': 'jp',
+        '[JA]': 'jp',
+        '[ES]': 'es',
+        '[PT]': 'br',
+        '[PT-BR]': 'br',
+        '[PT-PT]': 'pt',
+        '[FR]': 'fr',
+        '[DE]': 'de',
+        '[RU]': 'ru',
+        '[ZH]': 'zh',
+        '[ZH-CN]': 'cn',
+        '[ZH-TW]': 'tw',
+        '[ID]': 'id',
+        '[BG]': 'bg',
+        '[CS]': 'cz',
+        '[DA]': 'dk',
+        '[EL]': 'gr',
+        '[FI]': 'fi',
+        '[IT]': 'it',
+        '[HI]': 'in',
+        '[HU]': 'hu',
+        '[KO]': 'kr',
+        '[MS]': 'my',
+        '[NL]': 'nl',
+        '[NO]': 'no',
+        '[PL]': 'pl',
+        '[RO]': 'ro',
+        '[SK]': 'sk',
+        '[SV]': 'se',
+        '[TH]': 'th',
+        '[TR]': 'tr',
+        '[VI]': 'vn',
+        '[TL]': 'ph',
+        '[UK]': 'ua',
+        '[CA]': 'senyera',
+        '[ASL]': 'asl'
+    };
+
+    function Main_LanguageBadge(code) {
+        if (!code) return '';
+        var flag = Main_LanguageFlags[code.toUpperCase().replace('_', '-')];
+        var label = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var base = window.location.hostname === 'appassets.androidplatform.net' ? 'flags/' : '../app/flags/';
+        var image = flag
+            ? '<img class="language_flag" src="' + base + flag + '.svg" alt="' + label + '" onerror="this.parentNode.removeChild(this)">'
+            : '';
+        return '<span class="language_badge">' + image + '<span class="language_code">' + label + '</span></span>';
+    }
+
     function Main_GetAppImageUrl(name) {
         return window.location.hostname === 'appassets.androidplatform.net'
             ? 'githubio/images/' + name
             : '../apk/app/src/main/res/mipmap-nodpi/' + name;
     }
-    function Main_EventScreen() {}
-    function Main_EventAgame() {}
-    function Main_EventBanner() {}
-    function Main_EventBlocked() {}
-    function Main_EventProxy() {}
-    function Main_EventToken() {}
-    function Main_EventPlay() {}
-    function Main_EventPreview() {}
-    function Main_EventVersion() {}
-    function Main_EventChannelRefresh() {}
-    function Main_EventChannel() {}
-    function Main_EventDEEPLINK() {}
-    function Main_EventGetChannelScreen() {}
-    function Main_Eventsimple() {}
 
     //obfuscate to avoid key being searchable
     //only for testing the code, real keys aren't stored like this
@@ -20059,18 +19683,10 @@
         if (Main_IsOn_OSInterface) Android.RunNotificationService();
     }
 
-    //public void upNotificationState(boolean Notify)
-    //Notify  background notification are enable
-    //Android specific: true
-    //Allows to stop the notification service from js side
-    function OSInterface_upNotificationState(Notify) {
-        if (Main_IsOn_OSInterface) Android.upNotificationState(Notify);
+    function OSInterface_upNotificationState(enabled, overlay, requestAccess) {
+        if (Main_IsOn_OSInterface) Android.upNotificationState(enabled, overlay, requestAccess);
     }
 
-    //public void upNotificationState(boolean Notify)
-    //Notify  background notification are enable
-    //Android specific: true
-    //Allows to stop the notification service from js side
     function OSInterface_hasNotificationPermission() {
         try {
             if (Main_IsOn_OSInterface) {
@@ -21453,7 +21069,6 @@
     var Play_ResumeAfterOnlineId;
     var Play_isOn = false;
     var Play_ChatBackgroundID = null;
-    var Play_Playing = false;
     var Play_IsWarning = false;
     var Play_EndCounter = 0;
     var Play_EndTextCounter = 3;
@@ -21472,7 +21087,6 @@
 
     var Play_base_backup_headers_Array = [];
     var Play_base_chat_headers_Array = [];
-    var Play_base_kraken_headers_Array = [];
 
     //counterclockwise movement, Vertical/horizontal Play_ChatPositions
     //sizeOffset in relation to the size
@@ -21531,28 +21145,23 @@
     var Play_ChatSizeVal = [
         {
             containerHeight: 17, // 12.5%
-            percentage: '12.5%',
-            dialogTop: -25
+            percentage: '12.5%'
         },
         {
             containerHeight: 32, // 25%
-            percentage: '25%',
-            dialogTop: -40
+            percentage: '25%'
         },
         {
             containerHeight: 48, // 50%
-            percentage: '50%',
-            dialogTop: -60
+            percentage: '50%'
         },
         {
             containerHeight: 73, // 75%
-            percentage: '75%',
-            dialogTop: -80
+            percentage: '75%'
         },
         {
             containerHeight: 99.6, // 100%
-            percentage: '100%',
-            dialogTop: -120
+            percentage: '100%'
         }
     ];
 
@@ -21621,7 +21230,6 @@
         Main_textContentWithEle(Play_infoLiveTime, Play_timeMs(0));
 
         Play_isOn = true;
-        Play_Playing = false;
         var skipTest = false;
 
         if (offline_chat) {
@@ -21708,14 +21316,14 @@
         var error;
 
         if (response.status === 1) {
-            error = (isVod ? 'VOD' : STR_LIVE) + STR_SPACE_HTML + STR_IS_SUB_ONLY_ERROR;
+            error = (isVod ? 'VOD' + STR_SPACE_HTML : STR_LIVE_STREAM) + STR_IS_SUB_ONLY_ERROR;
         } else if (response.status === 403) {
             error = (isVod ? 'VOD' : STR_LIVE) + STR_BR + STR_FORBIDDEN;
         } else {
             if (isVod) {
                 error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
             } else {
-                error = STR_LIVE + STR_SPACE_HTML + STR_IS_OFFLINE;
+                error = STR_LIVE_STREAM + STR_IS_OFFLINE;
             }
         }
 
@@ -21975,6 +21583,10 @@
 
         //Prevent save the wrong stream data this can happen when switching right after enable PP mode
         if (Play_data.data.length > 0 && Main_A_equals_B(tempData[14], Play_data.data[14])) {
+            if (Play_data.data[5]) {
+                tempData[5] = Play_data.data[5];
+                tempData[15] = Play_data.data[15];
+            }
             Play_data.data = tempData;
 
             Play_UpdateMainStreamDiv();
@@ -22154,6 +21766,10 @@
 
                 //if ... Player is playing ... else... was closed by Play_CloseSmall just Main_history_UpdateLive
                 if (PlayExtra_data.data.length > 0 && Main_A_equals_B(tempData[14], PlayExtra_data.data[14])) {
+                    if (PlayExtra_data.data[5]) {
+                        tempData[5] = PlayExtra_data.data[5];
+                        tempData[15] = PlayExtra_data.data[15];
+                    }
                     PlayExtra_data.data = tempData;
 
                     PlayExtra_UpdatePanel();
@@ -22271,7 +21887,12 @@
             Main_removeEventListener('keydown', Play_handleKeyDown);
             Main_addEventListener('keydown', Play_EndUpclearCalback);
 
-            Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'error');
+            Play_showWarningMiddleDialog(
+                error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE,
+                2000,
+                false,
+                'error'
+            );
 
             Play_RestorePlayDataValues();
             Main_values.Play_WasPlaying = 0;
@@ -22594,7 +22215,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
 
         Play_SetFullScreen(Play_isFullScreen);
-        Play_Playing = true;
         Play_SkipStartAuto = false;
 
         Play_SetControlsVisibilityPlayer(1);
@@ -22823,7 +22443,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Play_ClearPlay(clearChat) {
         //Main_Log('Play_ClearPlay');
 
-        Play_Playing = false;
         Main_removeEventListener('keydown', Play_handleKeyDown);
         if (clearChat) ChatLive_Clear(0);
 
@@ -23123,23 +22742,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         );
     }
 
-    // function Play_UpdateVideoStatusGetProxy() {
-    //     if (!Play_isOn) {
-    //         return '';
-    //     }
-    //     var proxyString = STR_BR + PROXY_SERVICE;
-
-    //     if (!use_proxy) {
-    //         return proxyString + PROXY_SERVICE_OFF;
-    //     }
-
-    //     if (proxy_fail_counter > proxy_fail_counter_checker) {
-    //         return proxyString + PROXY_SERVICE_FAIL.replace('%x', proxy_fail_counter);
-    //     }
-
-    //     return proxyString + PROXY_SERVICE_STATUS;
-    // }
-
     var Play_BufferSize = 0;
     function Play_ShowVideoStatus(showLatency, Who_Called, valueString) {
         if (!valueString) return;
@@ -23257,7 +22859,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Play_ChatSize(showDialog) {
         if (Play_ChatSizeValue > Play_MaxChatSizeValue) Play_ChatSizeValue = Play_MaxChatSizeValue;
         Play_chat_container.style.height = Play_ChatSizeVal[Play_ChatSizeValue].containerHeight + '%';
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[Play_ChatSizeValue].dialogTop + '%';
         Play_ChatPosition();
 
         if (showDialog) Play_showChatBackgroundDialog(STR_SIZE + Play_ChatSizeVal[Play_ChatSizeValue].percentage);
@@ -23315,6 +22916,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Play_hideChatBackgroundDialog() {
         Main_HideElement('play_chat_dialog');
+        Main_textContent('play_chat_dialog_text', '');
     }
 
     function Play_qualityDisplay(getQualitiesCount, qualityIndex, callback, obj) {
@@ -23450,7 +23052,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Play_CloseBigAndSwich(error_410) {
         Play_HideBufferDialog();
 
-        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2500, false, 'error');
+        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2500, false, 'error');
 
         if (PlayExtra_data.data.length > 0) {
             if (Main_IsOn_OSInterface) OSInterface_mSwitchPlayer();
@@ -23537,8 +23139,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 UserLiveFeed_GetObj(UserLiveFeed_FeedPosX),
                 UserLiveFeed_FeedPosX + '_' + UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX],
                 UserLiveFeed_ids,
-                keyfun,
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
+                keyfun
             );
         } else {
             if (Play_PreviewId && Main_IsOn_OSInterface) {
@@ -23558,8 +23159,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             UserLiveFeed_FeedPosX + '_' + UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX],
             UserLiveFeed_ids,
             keyfun,
-            !UserLiveFeed_CheckVod(),
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
+            !UserLiveFeed_CheckVod()
         );
     }
 
@@ -23618,7 +23218,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Play_StoreChatPos() {
         Play_StoreChatPosValue.height = Play_chat_container.style.height;
-        Play_StoreChatPosValue.marginTop = Main_getElementById('play_chat_dialog').style.marginTop;
         Play_StoreChatPosValue.top = Play_chat_container.style.top;
         Play_StoreChatPosValue.left = Play_chat_container.style.left;
     }
@@ -23628,7 +23227,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         if (!Play_ChatEnable) Play_hideChat();
         else Play_showChat();
         Play_chat_container.style.height = Play_StoreChatPosValue.height;
-        Main_getElementById('play_chat_dialog').style.marginTop = Play_StoreChatPosValue.marginTop;
         Play_chat_container.style.top = Play_StoreChatPosValue.top;
         Play_chat_container.style.left = Play_StoreChatPosValue.left;
     }
@@ -24223,8 +23821,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Screens_GetObj(Main_values.Main_Go),
                 ScreenObj[Main_values.Main_Go].posY + '_' + ScreenObj[Main_values.Main_Go].posX,
                 ScreenObj[Main_values.Main_Go].ids,
-                ScreenObj[Main_values.Main_Go].key_fun,
-                ScreenObj[Main_values.Main_Go].ScreenName
+                ScreenObj[Main_values.Main_Go].key_fun
             );
         });
     }
@@ -24745,8 +24342,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_removeEventListener('keydown', keyfun);
         Main_openStream();
 
-        Main_EventPlay('live', Main_values_Play_data[6], Main_values_Play_data[3], Main_values_Play_data[15], screen);
-
         //if playing a clip in a browser the clip player will not close in PlayClip_PreshutdownStream
         if (!Main_IsOn_OSInterface) {
             BrowserTestStopClip();
@@ -24865,8 +24460,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    function Play_controlsAudioEnaupdown(pos, adder, obj) {
-        if ((adder > 0 && Play_audio_enable[pos]) || (adder < 0 && !Play_audio_enable[pos])) return;
+    function Play_toggleChannelAudio() {
+        var obj = this,
+            pos = obj.audioIndex;
 
         Play_audio_enable[pos] = Play_audio_enable[pos] ^ 1;
         obj.defaultValue = Play_audio_enable[pos];
@@ -24885,7 +24481,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_textContentWithEle(obj.doc_title, STR_AUDIO + data);
 
-        Main_textContentWithEle(obj.doc_name, obj.values[obj.defaultValue]);
+        Main_textContentWithEle(obj.doc_name, obj.values[obj.defaultValue] + ' · OK');
 
         Main_innerHTML(
             'controls_button_icon_holder_' + obj.position,
@@ -24977,10 +24573,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             STR_SPEED + ' - ' + Play_controls[Play_controlsSpeed].values[Play_controls[Play_controlsSpeed].defaultValue] + 'x'
         );
     }
-
-    // function Play_ResetProxy() {
-    //     Play_A_Control(Settings_get_enabled_Proxy(), Play_controlsProxy);
-    // }
 
     function Play_ResetQualityControls() {
         if (Play_MultiEnable) {
@@ -25094,17 +24686,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Play_chat_container.style.width = Play_ChatFullScreenSizes[1][3].width;
             Play_chat_container.style.left = Play_ChatFullScreenSizes[1][3].left;
 
-            //Default values
-            Play_chat_container.style.height = '99.6%';
-            Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
-            Play_chat_container.style.top = '0.2%';
+            // Reserve top space for chat_container_name0 so it never overlaps chat_loggedin0.
+            Play_chat_container.style.height = '96.1%';
+            Play_chat_container.style.top = '3.7%';
         } else {
             Play_chat_container.style.width = Play_ChatFullScreenSizes[Play_FullScreenPosition][Play_FullScreenSize].width;
             Play_chat_container.style.left = Play_ChatFullScreenSizes[Play_FullScreenPosition][Play_FullScreenSize].left;
 
             //Default values
             Play_chat_container.style.height = '99.6%';
-            Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
             Play_chat_container.style.top = '0.2%';
 
             if (Main_IsOn_OSInterface) OSInterface_mupdatesize(Play_isFullScreen);
@@ -25150,7 +24740,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Play_ChatFullScreenObj.WasEnable = Play_ChatEnable;
         Play_ChatFullScreenObj.height = Play_chat_container.style.height;
-        Play_ChatFullScreenObj.marginTop = Main_getElementById('play_chat_dialog').style.marginTop;
         Play_ChatFullScreenObj.top = Play_chat_container.style.top;
         Play_ChatFullScreenObj.left = Play_chat_container.style.left;
 
@@ -25173,7 +24762,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (!Play_ChatEnable) Play_hideChat();
             else Play_showChat();
             Play_chat_container.style.height = Play_ChatFullScreenObj.height;
-            Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatFullScreenObj.marginTop;
             Play_chat_container.style.top = Play_ChatFullScreenObj.top;
             Play_chat_container.style.left = Play_ChatFullScreenObj.left;
 
@@ -25244,7 +24832,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             div += '<div class="partnericon_text badge_clip">CLIP</div>';
         }
 
-        return div + (lang ? '<div class="lang_text">' + lang + '</div>' : '');
+        return div + (lang ? '<div class="lang_text">' + Main_LanguageBadge(lang) + '</div>' : '');
     }
 
     function Play_IconsResetFocus() {
@@ -25478,7 +25066,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 } else {
                     PlayVod_replay = true;
                     PlayVod_Start();
-                    PlayVod_currentTime = 0;
                     Chat_offset = 0;
                     Chat_Init();
                 }
@@ -26380,7 +25967,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Play_showChat();
             Play_chat_container.style.width = '32.8%';
             Play_chat_container.style.height = '65.8%';
-            Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[3].dialogTop + '%';
             Play_chat_container.style.top = '0.2%';
             Play_chat_container.style.left = '67%';
 
@@ -26756,7 +26342,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Play_controlsChatSend = temp_controls_pos++;
 
     var Play_controlsPlayerStatus = temp_controls_pos++;
-    //var Play_controlsProxy = temp_controls_pos++;
     var Play_controlsPreview = temp_controls_pos++;
 
     var Play_controlsChatForceDis = temp_controls_pos++;
@@ -27007,7 +26592,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             setLabel: function (string, AddCode_IsFollowing) {
                 Main_textContentWithEle(Play_controls[this.position].doc_title, string);
                 this.setIcon(AddCode_IsFollowing);
-                //Main_textContent('controls_text_summary_' + this.position, AddCode_IsFollowing ? STR_CLICK_UNFOLLOW : STR_CLICK_FOLLOW);
             },
             setIcon: function (AddCode_IsFollowing) {
                 Main_innerHTML(
@@ -27557,13 +27141,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     Play_MultiChatBeffore = Play_isChatShown();
                     if (Play_MultiChatBeffore) Play_controls[Play_controlsChat].enterKey();
                     Play_SetAudioIcon();
-
-                    Main_EventPlay(
-                        'MultiStream',
-                        Play_MultiArray[0].data[6],
-                        Play_MultiArray[0].data[3],
-                        !Main_A_includes_B(Play_MultiArray[0].data[1], STR_USER_HOSTED_BY) ? Play_MultiArray[0].data[15] : 'HOSTING'
-                    );
                 } else {
                     OSInterface_DisableMultiStream();
                     Play_Multi_UnSetPanel(shutdown);
@@ -27759,76 +27336,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Play_IconsAddFocus();
             }
         };
-
-        // Play_controls[Play_controlsProxy] = {
-        //     ShowInLive: true,
-        //     ShowInVod: false,
-        //     ShowInClip: false,
-        //     ShowInPP: true,
-        //     ShowInMulti: true,
-        //     ShowInChat: false,
-        //     ShowInAudio: false,
-        //     ShowInAudioPP: false,
-        //     ShowInAudioMulti: false,
-        //     ShowInPreview: false,
-        //     ShowInStay: false,
-        //     icons: 'proxy',
-        //     offsetY: -5,
-        //     string: PROXY_SERVICE,
-        //     values: STR_PROXY_CONTROLS_ARRAY,
-        //     defaultValue: Settings_get_enabled_Proxy(),
-        //     enterKey: function () {
-        //         var currentProxyEnabled = Settings_get_enabled_Proxy(),
-        //             i,
-        //             key;
-
-        //         if (this.defaultValue < this.values.length - 1) {
-        //             key = proxyArray[this.defaultValue];
-        //             Settings_value[key].defaultValue = 1;
-        //             Main_setItem(key, 2);
-        //             Settings_set_all_proxy(key);
-        //         } else {
-        //             //reset all proxy to disable
-        //             i = 0;
-        //             var len = proxyArray.length;
-        //             for (i; i < len; i++) {
-        //                 key = proxyArray[i];
-        //                 Settings_value[key].defaultValue = 0;
-        //                 Main_setItem(key, 1);
-        //             }
-        //             use_proxy = false;
-        //         }
-
-        //         if (Main_IsOn_OSInterface && currentProxyEnabled !== Settings_get_enabled_Proxy()) {
-        //             Play_showBufferDialog();
-        //             if (Play_MultiEnable) {
-        //                 i = 0;
-
-        //                 for (i; i < Play_MultiArray_length; i++) {
-        //                     Play_ResumeAfterOnlineMulti(i);
-        //                 }
-        //             } else {
-        //                 if (PlayExtra_PicturePicture) PlayExtra_Resume();
-        //                 Play_loadData();
-        //             }
-        //         }
-
-        //         Play_ResetProxy();
-        //         Settings_proxy_set_Type();
-        //     },
-        //     updown: function (adder) {
-        //         this.defaultValue += adder;
-        //         if (this.defaultValue < 0) this.defaultValue = 0;
-        //         else if (this.defaultValue > this.values.length - 1) this.defaultValue = this.values.length - 1;
-        //         this.bottomArrows();
-        //     },
-        //     bottomArrows: function () {
-        //         Play_BottomArrows(this.position);
-        //     },
-        //     setLabel: function () {
-        //         Main_textContentWithEle(this.doc_title, PROXY_SERVICE + this.values[this.defaultValue]);
-        //     }
-        // };
 
         Play_controls[Play_controlsPlayerStatus] = {
             ShowInLive: true,
@@ -28380,11 +27887,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icons: 'volume',
             offsetY: -5,
             string: '',
-            values: [STR_DISABLE, STR_ENABLED],
+            values: [STR_DISABLED, STR_ENABLED],
             defaultValue: Play_audio_enable[0],
-            updown: function (adder) {
-                Play_controlsAudioEnaupdown(0, adder, this);
-            },
+            audioIndex: 0,
+            enterKey: Play_toggleChannelAudio,
             setLabel: function () {
                 var name = Play_data.data[1];
 
@@ -28446,11 +27952,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icons: 'volume',
             offsetY: -5,
             string: '',
-            values: [STR_DISABLE, STR_ENABLED],
+            values: [STR_DISABLED, STR_ENABLED],
             defaultValue: Play_audio_enable[1],
-            updown: function (adder) {
-                Play_controlsAudioEnaupdown(1, adder, this);
-            },
+            audioIndex: 1,
+            enterKey: Play_toggleChannelAudio,
             setLabel: function () {
                 Play_controlsAudioEnasetLabel(1, PlayExtra_PicturePicture ? PlayExtra_data.data[1] : Play_MultiArray[1].data[1], this);
             },
@@ -28502,11 +28007,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icons: 'volume',
             offsetY: -5,
             string: '',
-            values: [STR_DISABLE, STR_ENABLED],
+            values: [STR_DISABLED, STR_ENABLED],
             defaultValue: Play_audio_enable[2],
-            updown: function (adder) {
-                Play_controlsAudioEnaupdown(2, adder, this);
-            },
+            audioIndex: 2,
+            enterKey: Play_toggleChannelAudio,
             setLabel: function () {
                 Play_controlsAudioEnasetLabel(2, Play_MultiArray[2].data[1], this);
             },
@@ -28558,11 +28062,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             icons: 'volume',
             offsetY: -5,
             string: '',
-            values: [STR_DISABLE, STR_ENABLED],
+            values: [STR_DISABLED, STR_ENABLED],
             defaultValue: Play_audio_enable[3],
-            updown: function (adder) {
-                Play_controlsAudioEnaupdown(3, adder, this);
-            },
+            audioIndex: 3,
+            enterKey: Play_toggleChannelAudio,
             setLabel: function () {
                 Play_controlsAudioEnasetLabel(3, Play_MultiArray[3].data[1], this);
             },
@@ -28830,7 +28333,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_ResetSpeed();
         Play_ChatDelayPosition =
             Play_ChatDelayValue > 1 ? Play_controls[Play_controlsChatDelay].values[Play_ChatDelayValue] * 1000 : Play_ChatDelayValue;
-        //Play_ResetProxy();
     }
 
     function Play_SetControlsArrows(key) {
@@ -28953,7 +28455,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         var doc_up = Play_controls[position].doc_up,
             doc_down = Play_controls[position].doc_down;
 
-        if (Play_controls[position].values.length === 1) {
+        if (Play_controls[position].values.length === 1 || Play_controls[position].enterKey === Play_toggleChannelAudio) {
             doc_up.classList.add('hide');
             doc_down.classList.add('hide');
         } else if (!Play_controls[position].defaultValue) {
@@ -29376,10 +28878,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
 
         Play_base_backup_headers_Array = [[clientIdHeader, Main_Headers_Backup[0][1]]];
-        Play_base_kraken_headers_Array = [
-            [clientIdHeader, Main_Headers_Backup[0][1]],
-            ['Accept', 'application/vnd.twitchtv.v5+json']
-        ];
 
         Play_base_chat_headers_Array = [[clientIdHeader, Chat_token]];
 
@@ -29432,7 +28930,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_addEventListener('keydown', Play_handleKeyControls);
         Main_ShowElement('dialog_controls_player');
         Main_getElementById('dialog_controls_player').querySelector('.controls_list').scrollTop = 0;
-        Main_EventScreen('Controls_Player');
     }
 
     function Play_HideControlsDialog() {
@@ -29546,14 +29043,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                 Play_CheckIfIsLiveCleanEnd();
             }
-
-            Main_EventPlay(
-                'PictureInPicture',
-                PlayExtra_data.data[6],
-                PlayExtra_data.data[3],
-                !PlayExtra_data.isHost ? PlayExtra_data.data[15] : 'HOSTING',
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
-            );
         }
     }
 
@@ -29598,7 +29087,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             PlayExtra_loadDataFail(STR_FORBIDDEN);
             return;
         } else if (responseObj.status === 404) {
-            PlayExtra_loadDataFail(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE);
+            PlayExtra_loadDataFail(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE);
             return;
         }
 
@@ -29645,7 +29134,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function PlayExtra_RestorePlayData() {
-        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'warning');
+        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'warning');
 
         PlayExtra_data = JSON.parse(JSON.stringify(PlayExtra_Save_data));
         PlayExtra_Save_data = JSON.parse(JSON.stringify(Play_data_base));
@@ -29703,14 +29192,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         // Called only by JAVA
 
         if (!fail_type && Settings_value.open_host.defaultValue) {
-            Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE + STR_CHECK_HOST, 2000, false, 'warning');
+            Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE + STR_CHECK_HOST, 2000, false, 'warning');
 
             PlayExtra_End_success(doSwitch ? 1 : 0);
         } else PlayExtra_End_success(doSwitch, fail_type);
     }
 
     function PlayExtra_End_success(doSwitch, fail_type, errorCode) {
-        var reason = (doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]) + ' ' + STR_LIVE + STR_IS_OFFLINE;
+        var reason = (doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]) + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
 
         if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
         if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
@@ -29982,8 +29471,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     //var proxy_ping_url = 'https://api.ttv.lol/ping';
 
     var use_proxy = false;
-    var proxy_fail_counter = 0;
-    var proxy_fail_counter_checker = 0;
 
     //VOD
     var Play_vod_token_prop = 'videoPlaybackAccessToken';
@@ -30000,7 +29487,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         // console.log('callBackSuccess', callBackSuccess.name);
 
         //if at te end of a request the values are different we have a issues
-        proxy_fail_counter_checker = proxy_fail_counter;
 
         if (use_proxy && isLive && !proxy_has_token) {
             PlayHLS_PlayListUrl(isLive, Channel_or_VOD_Id, CheckId_y, CheckId_x, callBackSuccess.name, null, null, true);
@@ -30198,10 +29684,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
        parseInt(CheckId_x),
        parseInt(CheckId_y)
     );
-
-        if (useProxy) {
-            Main_EventProxy(true);
-        }
     }
 
     function PlayHLS_CheckProxyResultFail(responseText) {
@@ -30209,15 +29691,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             return false;
         }
 
-        proxy_fail_counter++;
-        Main_EventProxy(false);
-
         return true;
     }
 
     function PlayHLS_GetPlayListSync(isLive, Channel_or_VOD_Id) {
         //if at te end of a request the values are different we have a issues
-        proxy_fail_counter_checker = proxy_fail_counter;
 
         try {
             return PlayHLS_GetPlayListSyncToken(isLive, Channel_or_VOD_Id, use_proxy);
@@ -30279,9 +29757,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
             if (response) {
                 if (response.status === 200) {
-                    if (useProxy) {
-                        Main_EventProxy(true);
-                    }
                     return obj;
                 } else {
                     //in case we fail using proxy restart the process without using proxy
@@ -30354,6 +29829,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
             //Prevent save the wrong stream data
             if (Play_MultiArray[pos].data.length > 0 && Main_A_equals_B(tempData[14], Play_MultiArray[pos].data[14])) {
+                if (Play_MultiArray[pos].data[5]) {
+                    tempData[5] = Play_MultiArray[pos].data[5];
+                    tempData[15] = Play_MultiArray[pos].data[15];
+                }
                 Play_MultiArray[pos].data = tempData;
 
                 if (!pos) {
@@ -30499,7 +29978,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_MultiEnd(position, fail_type, errorCode) {
-        var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE;
+        var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
         if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
         if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
 
@@ -30592,14 +30071,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Play_MultiArray[position].data = obj;
 
             Play_MultiStart(position);
-
-            Main_EventPlay(
-                'MultiStream',
-                Play_MultiArray[position].data[6],
-                Play_MultiArray[position].data[3],
-                !Main_A_includes_B(Play_MultiArray[position].data[1], STR_USER_HOSTED_BY) ? Play_MultiArray[position].data[15] : 'HOSTING',
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
-            );
         }
     }
 
@@ -30638,7 +30109,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Play_MultiStartFail(pos, display_name, string_fail_reason) {
         Play_showWarningMiddleDialog(
-            string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE + STR_IS_OFFLINE,
+            string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE,
             2000,
             false,
             'warning'
@@ -31217,13 +30688,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var PlayVod_isOn = false;
 
-    var Play_jumping = false;
     var PlayVod_SizeClearID;
     var PlayVod_addToJump = 0;
     var PlayVod_IsJumping = false;
     var PlayVod_jumpCount = 0;
     var PlayVod_jump_max_step = 10;
-    var PlayVod_currentTime = 0;
     var PlayVod_VodPositions = 0;
     var PlayVod_PanelY = 0;
     var PlayVod_ProgressBaroffset = 0;
@@ -31232,7 +30701,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var PlayVod_replay = false;
     var PlayVod_PreviewType;
 
-    var PlayVod_updateChaptersId;
     var PlayVod_RefreshProgressBarrID;
     var PlayVod_SaveOffsetId;
     var PlayVod_VodOffset;
@@ -31245,9 +30713,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Play_HideEndDialog();
         //Play_SupportsSource = true;
-        PlayVod_currentTime = 0;
         PlayVod_previewsId = 0;
-        PlayVod_updateChaptersId = 0;
         PlayVod_ChaptersArray = [];
         PlayVod_ProgressBarrUpdateNoAnimation(0, 1, true);
 
@@ -31397,7 +30863,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_IsWarning = false;
         PlayVod_jumpCount = Settings_value.vod_seek_min.defaultValue;
         PlayVod_IsJumping = false;
-        Play_jumping = false;
         PlayVod_isOn = true;
 
         if (!Play_PreviewId) {
@@ -32188,7 +31653,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function PlayVod_DialogPressedClick(time) {
         Main_vodOffset = time;
-        PlayVod_currentTime = Main_vodOffset * 1000;
         PlayVod_ProgressBarrUpdate(Main_vodOffset, Play_DurationSeconds, true);
         PlayVod_PosStart();
     }
@@ -32711,7 +32175,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_textContentWithEle(Play_BottonIcons_Progress_Duration, Play_timeS(Play_DurationSeconds));
 
-        PlayVod_currentTime = Main_vodOffset * 1000;
         PlayVod_ProgressBarrUpdate(Main_vodOffset, Play_DurationSeconds, true);
 
         Play_CheckFollow(Main_values.Main_selectedChannel_id);
@@ -32804,7 +32267,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function PlayVod_previews_clear() {
         PlayVod_previews_obj.images = [];
-        PlayVod_previews_images_pos = -1;
         PlayVod_previews_clear_img();
     }
 
@@ -32889,7 +32351,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var PlayVod_previews_obj = {};
     PlayVod_previews_obj.images = [];
 
-    var PlayVod_previews_images_pos = -1;
     var PlayVod_previews_tmp_images = [];
 
     var PlayVod_previews_scale = 1.55;
@@ -33171,6 +32632,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         //Live screens
         ScreensObj_InitLive();
+        ScreensObj_InitForYou();
         ScreensObj_InitFeatured();
         ScreensObj_InitAGame();
         //Live user screens
@@ -33243,7 +32705,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_dialog_thumb_div = Main_getElementById('dialog_thumb_opt');
         Screens_dialog_thumb_delete_div = Main_getElementById('yes_no_dialog');
 
-        Main_setTimeout(Main_Startfirebase);
         Screens_first_init();
     }
 
@@ -33286,6 +32747,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     //Variable initialization end
 
+    function Screens_DefaultHome() {
+        return AddUser_UserHasToken() ? Main_ForYou : Main_Live;
+    }
+
     function Screens_first_init() {
         var Last_obj = OSInterface_GetLastIntentObj(),
             obj,
@@ -33309,8 +32774,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     if (!screen_channel_call && !Main_A_equals_B(obj.type, 'DEEPLINK')) OSInterface_mCheckRefreshToast(parseInt(obj));
                 }
             }
-
-            if (obj.type && obj.screen) Main_EventChannel(obj);
         }
 
         var StartUser = Settings_value.start_user_screen.defaultValue;
@@ -33388,12 +32851,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Play_DurationSeconds = 0;
                 Main_openVod();
             }
-        } else if (
-            Main_GoBefore !== Main_Live &&
-            Main_GoBefore !== Main_addUser &&
-            Main_GoBefore !== Main_Search &&
-            Main_GoBefore !== Main_Password
-        ) {
+        } else if (game_channel_call || screen_channel_call) {
             if (Main_newUsercode) Main_HideLoadDialog();
 
             ScreenObj[Main_GoBefore].init_fun();
@@ -33403,7 +32861,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_values.Main_BeforeChannelisSet = false;
             Main_values.Main_BeforeAgameisSet = false;
 
-            ScreenObj[Main_Live].init_fun();
+            ScreenObj[Screens_DefaultHome()].init_fun();
         }
 
         Main_ShowElement('topbar');
@@ -33413,7 +32871,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Screens_init(key, preventRefresh) {
         //Main_Log('Screens_init ' + ScreenObj[key].screen);
-        Main_addFocusVideoOffset = -1;
         Main_values.Main_Go = key; //Sidepannel, playclip, Main_updateClock Screens_Isfocused Main_CheckStop use this var
         ScreenObj[key].label_init();
 
@@ -33441,7 +32898,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Screens_SetLastRefresh(key);
             Main_HideLoadDialog();
             Main_SaveValuesWithTimeout();
-            ScreenObj[key].screen_view();
         }
     }
 
@@ -33463,7 +32919,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Screens_exit(key) {
         //Main_Log('Screens_exit ' + ScreenObj[key].screen);
 
-        Main_addFocusVideoOffset = 0;
         if (ScreenObj[key].label_exit) ScreenObj[key].label_exit();
         Main_removeEventListener('keydown', ScreenObj[key].key_fun);
         Main_HideElementWithEle(ScreenObj[key].ScrollDoc);
@@ -33475,7 +32930,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         if (key === Main_values.Main_Go && Main_isScene1DocVisible()) {
             Screens_RemoveFocus(key);
             Main_showLoadDialog();
-            if (!Main_FirstRun) ScreenObj[key].screen_view();
         }
 
         Main_date_Ms = new Date().getTime();
@@ -33898,7 +33352,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '</span>' +
             STR_SPACE_HTML +
             '<span>' +
-            valuesArray[11] +
+            Main_LanguageBadge(valuesArray[11]) +
             '</span></div></div><div class="' +
             (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
             '">' +
@@ -33973,7 +33427,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '</span>' +
             STR_SPACE_HTML +
             '<span>' +
-            valuesArray[5] +
+            Main_LanguageBadge(valuesArray[5]) +
             '</span></div></div><div class="' +
             (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
             '">' +
@@ -34051,7 +33505,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '</div><div class="stream_info_live" style="width:' +
             (ishosting ? 0 : 33) +
             '%; float: right; text-align: right; display: inline-block;">' +
-            valuesArray[5] +
+            Main_LanguageBadge(valuesArray[5]) +
             '</div></div><div class="' +
             (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
             '" id="' +
@@ -34289,14 +33743,27 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_handleKeyControls(key, event) {
-        //Main_Log('Screens_handleKeyControls ' + event.keyCode);
+        var about = Main_isAboutDialogVisible();
+        var licenses = about && !Main_getElementById('dialog_licenses').classList.contains('hideimp');
+        if (about && event.keyCode === KEY_RIGHT && !Main_getElementById('dialog_about_text').classList.contains('hideimp')) {
+            Main_ShowLicenses();
+            return;
+        }
+        if (
+            licenses &&
+            (event.keyCode === KEY_LEFT || event.keyCode === KEY_RETURN || event.keyCode === KEY_KEYBOARD_BACKSPACE || event.keyCode === KEY_ENTER)
+        ) {
+            Main_AddClass('dialog_licenses', 'hideimp');
+            Main_RemoveClass('dialog_about_text', 'hideimp');
+            return;
+        }
 
         switch (event.keyCode) {
             case KEY_UP:
             case KEY_DOWN:
             case KEY_PG_UP:
             case KEY_PG_DOWN:
-                Main_ScrollControls('dialog_controls', event.keyCode);
+                Main_ScrollControls(licenses ? 'dialog_licenses' : 'dialog_controls', event.keyCode);
                 break;
             case KEY_ENTER:
             case KEY_KEYBOARD_BACKSPACE:
@@ -34566,7 +34033,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     var offset = 0,
                         PreviewResponseText = Play_PreviewResponseText,
-                        lang,
                         who_called,
                         isVod = ScreenObj[x].screenType === 1;
 
@@ -34582,7 +34048,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             PlayClip_qualityPlaying = PlayClip_quality;
 
                             Play_PreviewURL = Play_PreviewResponseText[clipID].url;
-                            lang = StreamInfo[17];
                             who_called = 3;
                         } else {
                             Screens_LoadPreviewResultError(UserIsSet, StreamInfo, StreamDataObj, x);
@@ -34610,7 +34075,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             }
                         }
 
-                        lang = StreamInfo[9];
                         who_called = 2;
                     } else {
                         //live
@@ -34639,8 +34103,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                         } else {
                             Play_PreviewId = StreamInfo[14];
                         }
-
-                        lang = StreamInfo[16] ? 'HOSTING' : StreamInfo[15];
                     }
 
                     var img = Main_getElementById(ScreenObj[x].ids[1] + ScreenObj[x].posY + '_' + ScreenObj[x].posX);
@@ -34671,8 +34133,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             !ScreenObj[x].Cells[ScreenObj[x].posY + 1]
                         );
                     }
-
-                    Main_EventPreview('Preview_screen', StreamInfo[6], StreamInfo[3], lang, ScreenObj[x].ScreenName);
                 } else {
                     Screens_LoadPreviewResultError(UserIsSet, StreamInfo, StreamDataObj, x);
                 }
@@ -34691,7 +34151,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (index > -1 && Main_values_History_data[AddUser_UsernameArray[0].id].live[index].forceVod) {
                 error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
             } else {
-                error += STR_LIVE + STR_SPACE_HTML + STR_IS_OFFLINE;
+                error += STR_LIVE_STREAM + STR_IS_OFFLINE;
             }
         } else {
             error += Play_CheckIfIsLiveGetError(StreamDataObj, ScreenObj[x].screenType === 1);
@@ -34994,10 +34454,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         if (key === Main_values.Main_Go && !Settings_isVisible())
             Main_CounterDialog(ScreenObj[key].posX, ScreenObj[key].posY, ScreenObj[key].ColumnsCount, ScreenObj[key].itemsCount);
-
-        if (ScreenObj[key].DataObj[id].event_name) {
-            Main_EventBanner(ScreenObj[key].DataObj[id].event_name + '_viewed', ScreenObj[key].ScreenName, ScreenObj[key].DataObj[id].image);
-        }
     }
 
     var Screens_UpdateSinceId;
@@ -36571,10 +36027,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (ScreenObj[key].screen === Main_Blocked) {
                 Screens_deleteUpdateRows(key);
             }
-
-            if (channelName) {
-                Main_EventBlocked('unblocked_channel', channelName);
-            }
         } else {
             if (!Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId]) {
                 Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId] = {};
@@ -36587,7 +36039,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
             if (channelName) {
                 Main_values_History_data[AddUser_UsernameArray[0].id].blocked.channel[channelId].data[3] = channelName;
-                Main_EventBlocked('blocked_channel', channelName);
             }
 
             Screens_BlockChannelUpdateInfo(channelId);
@@ -36749,10 +36200,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (ScreenObj[key].screen === Main_Blocked) {
                 Screens_deleteUpdateRows(key);
             }
-
-            if (gameName) {
-                Main_EventBlocked('unblocked_game', gameName);
-            }
         } else {
             if (!Main_values_History_data[AddUser_UsernameArray[0].id].blocked.game[gameId]) {
                 Main_values_History_data[AddUser_UsernameArray[0].id].blocked.game[gameId] = {};
@@ -36766,7 +36213,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
             if (gameName) {
                 Main_values_History_data[AddUser_UsernameArray[0].id].blocked.game[gameId].data[1] = gameName;
-                Main_EventBlocked('blocked_game', gameName);
             }
 
             Screens_BlockGameUpdateInfo(gameId);
@@ -37119,7 +36565,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Screens_ThumbOptionArrays = [];
     var Screens_ThumbOptionPosXArrays = [];
     var Screens_ThumbOptionGOTO = [];
-    var Screens_ThumbOptionLanguages = [];
     var Screens_ThumbOptionLanguagesTitles = [];
 
     function Screens_ThumbOptionSetArrowArray(key) {
@@ -37137,7 +36582,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_YesNo = [STR_YES, STR_NO];
         Screens_NoYes = [STR_NO, STR_YES];
 
-        Screens_ThumbOptionLanguages = Settings_value.content_lang.apply_values;
         Screens_ThumbOptionLanguagesTitles = Settings_value.content_lang.values;
 
         Screens_ThumbOptionArrays = [
@@ -37505,7 +36949,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var userGameQuery =
         '{"query":"{user(id:\\"%x\\"){followedGames(first:100,type:LIVE){nodes{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
     var featuredQuery =
-        '{"query":"{featuredStreams(first:10,acceptedMature:%m%x){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}"}';
+        '{"query":"{featuredStreams(first:10,acceptedMature:%m%x){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}"}';
     var topClipQuery =
         '{"query":"{games(first: 100) {edges{node{id,name,clips(first:50,criteria:{period:%t%l}){edges{node{title,videoOffsetSeconds,viewCount,slug,language,durationSeconds,createdAt,id,video{id},thumbnailURL(width:480,height: 272),broadcaster{id,displayName,login}}}}}}}}"}';
     var topVodQuery =
@@ -37516,10 +36960,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         '{"query":"{games(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
 
     var userLiveQuery =
-        '{"operationName":"FollowingLive_CurrentUser","query":"query,FollowingLive_CurrentUser{currentUser{followedLiveUsers(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}}}}"}';
+        '{"operationName":"FollowingLive_CurrentUser","query":"query,FollowingLive_CurrentUser{currentUser{followedLiveUsers(first:100 %y){pageInfo{hasNextPage},edges{cursor,node{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}}}}"}';
 
     var userLiveByIdsQuery =
-        '{"query":"{users(ids: %a ){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}"}';
+        '{"query":"{users(ids: %a ){stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}"}';
 
     var userVodQuery =
         '{"operationName":"FollowedVideos_CurrentUser","query":"query FollowedVideos_CurrentUser{currentUser{followedVideos(%y first:100,types:%x,sort:%t){pageInfo{hasNextPage},edges{cursor,node{game{displayName,id},duration,viewCount,language,title,animatedPreviewURL,createdAt,id,thumbnailURLs(width:640,height:360),creator{id,displayName,login}}}}}}"}';
@@ -37532,11 +36976,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var searchGamesQuery =
         '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:GAME,limit:100}){games{cursor,pageInfo{hasNextPage}items{id,displayName,boxArtURL,viewersCount,channelsCount}}}}"}';
     var searchLiveQuery =
-        '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:LIVE,limit:100}){liveChannels{cursor,pageInfo{hasNextPage}items{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)}}}}}}"}';
+        '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:LIVE,limit:100}){liveChannels{cursor,pageInfo{hasNextPage}items{stream{type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)}}}}}}"}';
     var searchVodQuery =
         '{"query":"{searchFor(userQuery:\\"%x\\",platform:\\"web\\",target:{%y index:VOD,limit:100}){videos{cursor,pageInfo{hasNextPage}items{game{displayName,id},duration,viewCount,language,title,animatedPreviewURL,createdAt,id,thumbnailURLs(width:640,height:360),creator{id,displayName,login}}}}}"}';
     var liveQuery =
-        '{"query":"{streams(first: 30, options:{sort:VIEWER_COUNT %l} %c) {pageInfo { hasNextPage },edges{cursor, node{ type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,profileImageURL(width:300)} }}}}"}';
+        '{"query":"{streams(first: 30, options:{sort:VIEWER_COUNT %l} %c) {pageInfo { hasNextPage },edges{cursor, node{ type,game{displayName,id},isMature,title,id,previewImageURL,viewersCount,createdAt,broadcaster{roles{isPartner},id,login,displayName,language,broadcastSettings{language},profileImageURL(width:300)} }}}}"}';
     var channelVodQuery =
         '{"query":"{user(id: \\"%c\\") { videos(%y first:100,types:%x,sort:%t){pageInfo{hasNextPage},edges{cursor,node{game{id, displayName}, id,duration,viewCount,language,title,animatedPreviewURL,createdAt,id, thumbnailURLs(width: 640, height: 360),creator{id,displayName,login}}}}}}"}';
     var channelClipQuery =
@@ -37849,17 +37293,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Screens_SetAutoRefresh(this.screen);
                 Main_SaveValuesWithTimeout();
             },
-            screen_view: function () {
-                if (this.ScreenName) Main_EventScreen(this.ScreenName);
-            },
             OpenVodStart: function () {
-                Main_OpenVodStart(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, this.ScreenName);
+                Main_OpenVodStart(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun);
             },
             OpenClip: function () {
-                Main_OpenClip(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, this.ScreenName);
+                Main_OpenClip(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun);
             },
             OpenLiveStream: function (checkHistory) {
-                Main_OpenLiveStream(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, checkHistory, this.ScreenName);
+                Main_OpenLiveStream(Screens_GetObj(this.screen), this.posY + '_' + this.posX, this.ids, this.key_fun, checkHistory);
             },
             hasBanner: function () {
                 return this.showBanner && Settings_Obj_default('show_banner');
@@ -37906,10 +37347,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 return false;
             },
             banner_click: function (obj_id) {
-                if (this.DataObj[obj_id] && this.DataObj[obj_id].event_name) {
-                    Main_EventBanner(this.DataObj[obj_id].event_name + '_click', this.ScreenName, this.DataObj[obj_id].image);
-                }
-
                 if (this.DataObj[obj_id] && this.DataObj[obj_id].url) {
                     UserLiveFeed_OpenBannerUrl(this.DataObj[obj_id]);
                 } else {
@@ -38228,7 +37665,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Main_values.Main_Go = Main_aGame;
                 Main_values.Main_BeforeAgameisSet = true;
 
-                Main_addFocusVideoOffset = 0;
                 Main_removeEventListener('keydown', this.key_fun);
                 Main_HideElementWithEle(this.ScrollDoc);
 
@@ -38946,6 +38382,136 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         };
     }
 
+    function ScreensObj_FollowedRows(account) {
+        var cache = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos].recommendations;
+        // Screen refresh can be disabled or set to hours. Keep live candidates fresh independently.
+        var lifetime = Math.min(Settings_GetAutoRefreshTimeout() || 120000, 120000);
+        if (account && cache && cache.owner === account && Date.now() - cache.time < lifetime) return cache.rows;
+        return null;
+    }
+
+    function ScreensObj_RankForYou(discovery, following, history, language, now) {
+        var channels = Object.create(null),
+            games = Object.create(null),
+            seen = Object.create(null);
+        var familiar = [],
+            explore = [],
+            result = [];
+
+        function eligible(channel, game) {
+            return !AddUser_IsUserSet() || (!Screens_getChannelIsBlocked(channel) && !Screens_getGameIsBlocked(game));
+        }
+
+        // One entry per broadcast. Limit the influence of a single category.
+        history.forEach(function (item) {
+            var data = item && item.data;
+            if (!data || !data[14] || !item.date) return;
+            var age = Math.max(0, now - item.date) / 86400000;
+            if (!isFinite(age) || age > 90 || !eligible(data[14], data[18])) return;
+            var weight = 1 / (1 + age / 14);
+            channels[data[14]] = (channels[data[14]] || 0) + weight;
+            if (data[18]) games[data[18]] = (games[data[18]] || 0) + weight;
+        });
+
+        function add(stream, followed, order) {
+            if (!stream || !stream.id || !stream.broadcaster || !ScreensObj_CheckIsMature(stream)) return;
+            var channel = stream.broadcaster.id,
+                game = stream.game && stream.game.id;
+            if (!channel || seen[channel] || !eligible(channel, game)) return;
+            var streamLang = (
+                stream.broadcaster.language ||
+                (stream.broadcaster.broadcastSettings && stream.broadcaster.broadcastSettings.language) ||
+                ''
+            ).toLowerCase();
+            if (followed && language && streamLang !== language) return;
+            seen[channel] = true;
+            var score = (followed ? 3 : 0) + Math.min(8, (channels[channel] || 0) * 3) + Math.min(4, games[game] || 0);
+            (followed || channels[channel] ? familiar : explore).push({stream: stream, score: score, order: order});
+        }
+        following.forEach(function (edge, i) {
+            add(edge && edge.stream, true, i);
+        });
+        discovery.forEach(function (edge, i) {
+            add(edge && edge.node, false, following.length + i);
+        });
+
+        function byInterest(a, b) {
+            return b.score - a.score || a.order - b.order;
+        }
+        familiar.sort(byInterest);
+        explore.sort(byInterest);
+        // Reserve every third spot for discovery when both pools have results.
+        var f = 0,
+            e = 0;
+        while (f < familiar.length || e < explore.length) {
+            var pick = e < explore.length && (f === familiar.length || result.length % 3 === 2) ? explore[e++] : familiar[f++];
+            result.push({stream: pick.stream});
+        }
+        return result;
+    }
+
+    function ScreensObj_InitForYou() {
+        var key = Main_ForYou;
+        ScreenObj[key] = Screens_assign(Base_obj, Base_Live_obj, {
+            screen: key,
+            ScreenName: 'ForYou',
+            ids: Screens_ScreenIds('ForYou', key),
+            table: 'stream_table_for_you',
+            key_pgUp: Main_Clip,
+            key_pgDown: Main_Live,
+            CheckContentLang: 1,
+            isQuery: true,
+            skipSetMax: true,
+            object: 'edges',
+            ItemsLimitMax: 30,
+            ItemsLimit: 15,
+            label_init: function () {
+                var account = AddUser_UserHasToken() ? AddUser_UsernameArray[0].id : '';
+                if (this.account !== account) this.status = false;
+                this.account = account;
+                Sidepannel_SetDefaultLabels();
+                Main_values.Sidepannel_IsUser = false;
+                Sidepannel_SetTopOpacity(this.screen);
+                ScreensObj_SetTopLable(STR_FOR_YOU);
+            },
+            set_url: function () {
+                this.post = liveQuery
+                    .replace('%l', Main_ContentLang ? ',languages:' + Languages_Selected : '')
+                    .replace('%c', this.cursor ? ', after: \\"' + this.cursor + '\\"' : '');
+                if (this.account && !this.cursor && !ScreensObj_FollowedRows(this.account)) Main_updateUserFeed();
+            },
+            concatenate: function (response) {
+                var screen = this;
+                var feed = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos];
+                var first = !this.data;
+                var timer;
+                function finish() {
+                    Main_clearTimeout(timer);
+                    feed.onRecommendations = null;
+                    screen.rankPage(response, first && ScreensObj_FollowedRows(screen.account));
+                }
+                // Never stall the grid on a slow or failed follows request.
+                if (first && this.account && !ScreensObj_FollowedRows(this.account) && UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
+                    feed.onRecommendations = finish;
+                    timer = Main_setTimeout(finish, 800);
+                } else finish();
+            },
+            rankPage: function (response, follows) {
+                var page = (response.data && response.data.streams) || {};
+                var edges = page.edges || [];
+                var saved = this.account && Main_values_History_data[this.account];
+                var history = saved && !ScreenObj[Main_HistoryLive].histPosX[1] ? saved.live : [];
+                var next = edges.length && edges[edges.length - 1].cursor;
+                this.dataEnded = !next || next === this.cursor || !page.pageInfo || !page.pageInfo.hasNextPage;
+                this.cursor = next || null;
+                this.concatenateAfter({
+                    edges: ScreensObj_RankForYou(edges, follows || [], history || [], Main_ContentLang, Date.now())
+                });
+            }
+        });
+        ScreenObj[key].Set_Scroll();
+    }
+
     function ScreensObj_InitLive() {
         var key = Main_Live;
 
@@ -38958,7 +38524,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 screen: key,
                 ScreenName: 'Live',
                 key_pgDown: Main_Featured,
-                key_pgUp: Main_Clip,
+                key_pgUp: Main_ForYou,
                 CheckContentLang: 1,
                 ContentLang: '',
                 base_post: liveQuery,
@@ -39298,7 +38864,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 isQuery: true,
                 table: 'stream_table_clip',
                 screen: key,
-                key_pgDown: Main_Live,
+                key_pgDown: Main_ForYou,
                 key_pgUp: Main_Vod,
                 CheckContentLang: 1,
                 ContentLang: '',
@@ -40415,12 +39981,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         if (Main_values.Main_BeforeAgame === Main_Blocked) {
             Sidepannel_Sidepannel_Pos = 9;
         } else {
-            Sidepannel_Sidepannel_Pos = Main_values.Main_BeforeAgame === Main_usergames ? 4 : 5;
+            Sidepannel_Sidepannel_Pos = Main_values.Sidepannel_IsUser ? 4 : 6;
         }
 
         Sidepannel_SetTopOpacity(Main_values.Main_Go);
-
-        Main_EventAgame(Main_values.Main_gameSelected);
     }
 
     function ScreensObj_gameCheckAndBackup(key) {
@@ -40460,7 +40024,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function ScreensObj_LiveQueryCellArray(cell) {
         var game = cell.stream.game,
-            broadcaster = cell.stream.broadcaster;
+            broadcaster = cell.stream.broadcaster,
+            language = broadcaster ? broadcaster.language || (broadcaster.broadcastSettings && broadcaster.broadcastSettings.language) : '';
 
         return [
             cell.stream.previewImageURL, //0
@@ -40468,7 +40033,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             cell.stream.title, //2
             game ? game.displayName : '', //3
             Main_formatNumber(cell.stream.viewersCount), //4
-            broadcaster && broadcaster.language ? '[' + broadcaster.language.toUpperCase() + ']' : '', //5
+            language ? '[' + language.toUpperCase() + ']' : '', //5
             broadcaster ? broadcaster.login : '', //6
             cell.stream.id.toString(), //7 broadcast id
             Main_is_rerun(cell.stream.type), //8
@@ -40478,7 +40043,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             cell.stream.createdAt, //12
             cell.stream.viewersCount, //13
             broadcaster ? broadcaster.id : null, //14
-            broadcaster ? broadcaster.language : '', //15
+            language || '', //15
             null, //16
             null, //17
             game ? game.id : null //18
@@ -41409,6 +40974,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             values: ['no', 'yes'],
             defaultValue: 1
         },
+        language_flags: {
+            values: ['no', 'yes'],
+            defaultValue: 2
+        },
         large_prompt_text: {
             values: ['no', 'yes'],
             defaultValue: 1
@@ -41550,8 +41119,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             defaultValue: 1
         },
         live_notification_background: {
-            //Migrated to dialog
-            values: ['no', 'yes'],
+            // Keep the old No and Yes preference indices for Off and Android.
+            values: ['off', 'android', 'overlay'],
             defaultValue: 1
         },
         live_notification_position: {
@@ -42104,7 +41673,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_HideElement('label_refresh');
         Settings_cursorY = 0;
         Settings_inputFocus(Settings_cursorY);
-        Main_EventScreen('Settings');
     }
 
     function Settings_exit() {
@@ -42337,6 +41905,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Settings_SetAutoMinimizeTimeout();
         Settings_HideEtcHelp();
         Main_SetThumb();
+        Settings_SetLanguageFlags();
         Settings_SetLargePromptText();
         if (!Settings_Obj_default('app_animations')) Settings_SetAnimations();
         Settings_notification_background();
@@ -42361,7 +41930,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Settings_SetPingWarning();
         Settings_SetPingMonitoring();
         SettingsColor_SetAnimationStyleRestore();
-        //Settings_proxy_set_start();
         Settings_set_proxy_timeout();
         Settings_set_all_notification();
         Settings_SetLang();
@@ -42591,13 +42159,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         else if (position === 'live_notification') Settings_notification();
         else if (position === 'title_notification') Settings_notification_title();
         else if (position === 'game_notification') Settings_notification_game();
-        else if (position === 'live_notification_background') Settings_notification_background();
+        else if (position === 'live_notification_background') Settings_notification_background(true);
         else if (position === 'live_notification_position') Settings_notification_position();
         else if (position === 'live_notification_duration') Settings_notification_live_duration();
         else if (position === 'repeat_notification') Settings_notification_repeat();
         else if (position === 'since_notification') Settings_notification_sicetime();
         else if (position === 'ping_warn') Settings_SetPingWarning();
         else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
+        else if (position === 'language_flags') Settings_SetLanguageFlags();
         else if (position === 'large_prompt_text') Settings_SetLargePromptText();
         else if (position === 'app_animations') Settings_SetAnimations();
         else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
@@ -42721,8 +42290,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     var proxyArray = ['k_twitch', 'ttv_lolProxy', 'T1080'];
-    var proxyArrayFull = ['k_twitch', 'ttv_lolProxy', 'T1080', 'disabled'];
-    var proxyType = 'disabled';
 
     function Settings_set_all_proxy(current) {
         var currentEnable = Settings_Obj_default(current) === 1;
@@ -42740,24 +42307,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 }
             }
         }
-        Settings_proxy_set_Type();
-    }
-
-    // function Settings_proxy_set_start() {
-    //     var i = 0,
-    //         len = proxyArray.length;
-    //     for (i; i < len; i++) {
-    //         if (Settings_Obj_default(proxyArray[i]) === 1) {
-    //             use_proxy = true;
-    //             Settings_proxy_set_current(proxyArray[i]);
-    //             break;
-    //         }
-    //     }
-    //     Settings_proxy_set_Type();
-    // }
-
-    function Settings_proxy_set_Type() {
-        proxyType = proxyArrayFull[Settings_get_enabled_Proxy()];
     }
 
     function Settings_proxy_set_current(current) {
@@ -42781,20 +42330,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Settings_set_proxy_timeout() {
         proxy_timeout = Settings_Obj_values('proxy_timeout') * 1000;
-    }
-
-    function Settings_get_enabled_Proxy() {
-        if (Settings_Obj_default('k_twitch') === 1) {
-            return 0;
-        }
-        if (Settings_Obj_default('ttv_lolProxy') === 1) {
-            return 1;
-        }
-        if (Settings_Obj_default('T1080') === 1) {
-            return 2;
-        }
-
-        return 3;
     }
 
     function Settings_check_min_seek() {
@@ -42850,10 +42385,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Settings_notification_background();
     }
 
-    function Settings_notification_background() {
-        var enabled = Settings_Obj_default('live_notification_background') === 1 && Settings_notification_check_any_enable();
+    function Settings_notification_background(requestAccess) {
+        var mode = Settings_Obj_default('live_notification_background'),
+            enabled = mode > 0 && Settings_notification_check_any_enable();
 
-        OSInterface_upNotificationState(enabled);
+        OSInterface_upNotificationState(enabled, mode === 2, mode === 2 && requestAccess === true);
 
         if (enabled && !OSInterface_hasNotificationPermission()) {
             OSInterface_showToast(STR_NOTIFICATION_BACKGROUND_WARNING);
@@ -42971,6 +42507,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         window.removeEventListener('keydown', Settings_MinimizePreventClickfun, true);
         window.removeEventListener('keyup', Settings_MinimizePreventClickfun, true);
         window.removeEventListener('keypress', Settings_MinimizePreventClickfun, true);
+    }
+
+    function Settings_SetLanguageFlags() {
+        document.documentElement.classList.toggle('language_text_only', Settings_Obj_default('language_flags') === 0);
     }
 
     function Settings_SetLargePromptText() {
@@ -44014,7 +43554,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Settings_DialogShowNotification(click) {
         Settings_value.live_notification.values = [STR_NO, STR_YES];
-        Settings_value.live_notification_background.values = [STR_NO, STR_YES];
+        Settings_value.live_notification_background.values = [STR_DISABLED, 'Android', STR_NOTIFICATION_OVERLAY];
         Settings_value.title_notification.values = [STR_NO, STR_YES];
         Settings_value.game_notification.values = [STR_NO, STR_YES];
         Settings_value.live_notification_position.values = STR_NOTIFICATION_POS_ARRAY;
@@ -44133,6 +43673,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 values: Settings_value.videos_animation.values,
                 title: STR_VIDEOS_ANIMATION,
                 summary: STR_VIDEOS_ANIMATION_SUMMARY
+            },
+            language_flags: {
+                defaultValue: Settings_value.language_flags.defaultValue,
+                values: [STR_NO, STR_YES],
+                title: 'Language flags',
+                summary: 'Show flags for stream languages. Turn this off to show language codes instead.'
             },
             large_prompt_text: {
                 defaultValue: Settings_value.large_prompt_text.defaultValue,
@@ -45771,7 +45317,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Sidepannel_ScroolDoc;
     var Sidepannel_Html;
 
-    var Sidepannel_Opt_holder;
     var Sidepannel_scenefeed;
     var Sidepannel_SidepannelDoc;
     var Sidepannel_SidepannelInnerDoc;
@@ -45813,12 +45358,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Sidepannel_UpdateThumb();
             Main_values.UserSidePannel_LastPositionId = UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos][Sidepannel_PosFeed][14];
 
-            var pos = Sidepannel_PosFeed + 1;
-
-            if (pos < 10) pos = STR_SPACE_HTML + STR_SPACE_HTML + STR_SPACE_HTML + STR_SPACE_HTML + pos;
-            else if (pos < 100) pos = STR_SPACE_HTML + STR_SPACE_HTML + pos;
-
-            Main_innerHTMLWithEle(Sidepannel_PosCounter, pos + '/' + size);
+            Main_textContentWithEle(Sidepannel_PosCounter, Sidepannel_PosFeed + 1 + '/' + size);
         } else {
             if (!UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
                 Main_getElementById('side_panel_warn').style.display = 'inline-block';
@@ -45902,7 +45442,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Sidepannel_UpdateThumbDoc.src = info[0].replace('{width}x{height}', Main_SidePannelSize) + Main_randomImg;
 
             Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivName, Sidepannel_partnerIcon(Main_ReplaceLargeFont(info[1]), info[10], info[8]));
-            Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, info[5]);
+            Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, Main_LanguageBadge(info[5]));
             Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivTitle, Main_ReplaceLargeFont(twemoji.parse(info[2])));
             Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivGame, info[3] !== '' ? STR_PLAYING + info[3] : '');
             Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, STR_FOR + info[4] + STR_SPACE_HTML + Main_GetViewerStrings(info[13]));
@@ -45943,6 +45483,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
 
         var data = Sidepannel_GetObjPos(pos);
+        if (data[7] !== tempData[7] || data[14] !== tempData[14]) return;
+
+        // The broadcaster profile can omit the language supplied by the live stream.
+        if (!data[5] && tempData[5]) {
+            var stream = UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos][pos];
+            stream[5] = tempData[5];
+            stream[15] = tempData[15];
+            if (pos === Sidepannel_PosFeed) Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, Main_LanguageBadge(stream[5]));
+        }
 
         if (data[3] !== tempData[3]) {
             Main_innerHTML(UserLiveFeed_side_ids[8] + pos, tempData[3] !== '' ? tempData[3] : '');
@@ -46047,8 +45596,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     OSInterface_StartSidePanelPlayer(Play_PreviewURL, Play_PreviewResponseText);
 
                     Sidepannel_UpdateThumbDoc.src = IMG_404_BANNER;
-
-                    Main_EventPreview('Preview_sidepanel', StreamInfo[6], StreamInfo[3], StreamInfo[15], 'sidepanel');
                 } else {
                     Sidepannel_CheckIfIsLiveWarn(
                         StreamInfo[1] +
@@ -46219,11 +45766,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             } else {
                 Sidepannel_ShowNoUserWarning();
             }
-        } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_Live);
-        else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Featured);
-        else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_games);
-        else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_Vod);
-        else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Clip);
+        } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_ForYou);
+        else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
+        else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_Featured);
+        else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_games);
+        else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Vod);
+        else if (Sidepannel_Sidepannel_Pos === 8) Sidepannel_Go(Main_Clip);
         else Sidepannel_KeyEnterBase();
     }
 
@@ -46294,8 +45842,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Sidepannel_AddFocusLiveFeed(true);
             Sidepannel_SetLastRefresh();
         }
-
-        Main_EventScreen('Side_panel_user_live');
     }
 
     function Sidepannel_Showscenefeed() {
@@ -46315,7 +45861,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_SetLastRefreshUpDiv(date) {
-        Main_innerHTMLWithEle(Sidepannel_LastRefreshDiv, STR_REFRESH + STR_SPACE_HTML + '(' + STR_LAST_REFRESH + Play_timeDay(date) + ')');
+        Main_innerHTMLWithEle(
+            Sidepannel_LastRefreshDiv,
+            STR_SIDE_PANEL_REFRESH_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>')
+        );
+        Sidepannel_PosCounter.setAttribute('data-refresh', STR_LAST_REFRESH + Play_timeDay(date));
     }
 
     function Sidepannel_StartMain() {
@@ -46326,7 +45876,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Sidepannel_FixDiv.style.marginLeft = '';
         Main_addEventListener('keydown', Sidepannel_handleKeyDownMain);
         Sidepannel_AddFocusMain();
-        Main_EventScreen('Side_panel_main');
     }
 
     function Sidepannel_isShowingMenus() {
@@ -46385,12 +45934,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var Sidepannel_Pos_Screens = [
         1, //Main_Search 0
-        3, //Main_Live 1
+        4, //Main_Live 1
         0, //Main_Users 2
-        4, //Main_Featured 3
-        5, //Main_games 4
-        6, //Main_Vod 5
-        7, //Main_Clip 6
+        5, //Main_Featured 3
+        6, //Main_games 4
+        7, //Main_Vod 5
+        8, //Main_Clip 6
         3, //Main_UserLive 7
         4, //Main_usergames 8
         5, //Main_UserVod 9
@@ -46410,7 +45959,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         8, //Main_AGameClip 23
         3, //Main_AGameClip 24
         9, //Main_AGameClip 25
-        1 // Main_SearchVod 26
+        1, // Main_SearchVod 26
+        3 // Main_ForYou 27
     ];
 
     function Sidepannel_UnSetTopOpacity() {
@@ -46435,6 +45985,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_ShowElement('side_panel_movel_new_7');
         Main_ShowElement('side_panel_new_7');
 
+        Main_innerHTML('side_panel_movel_new_3', STR_LIVE);
+        Sidepannel_SetIcons('side_panel_new_3', 'play');
+        Sidepannel_SetIcons('side_panel_new_8', 'history');
         Main_innerHTML('side_panel_movel_new_2', STR_MAIN_MENU);
         Main_innerHTML('side_panel_movel_new_4', STR_GAMES);
         Main_innerHTML('side_panel_movel_new_5', STR_VIDEOS);
@@ -46454,8 +46007,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         if (AddUser_UsernameArray[0]) Sidepannel_SetUserLabel(AddUser_UsernameArray[0].display_name);
         else Sidepannel_SetUserLabel(STR_USER_ADD);
 
-        Main_HideElement('side_panel_movel_new_8');
-        Main_HideElement('side_panel_new_8');
+        Main_ShowElement('side_panel_movel_new_8');
+        Main_ShowElement('side_panel_new_8');
         Main_HideElement('side_panel_movel_new_9');
         Main_HideElement('side_panel_new_9');
         Main_ShowElement('side_panel_movel_new_5');
@@ -46466,11 +46019,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_innerHTML('side_panel_movel_new_1', STR_SEARCH);
 
         Main_innerHTML('side_panel_movel_new_2', STR_USER_MENU);
-        Main_innerHTML('side_panel_movel_new_3', STR_LIVE);
-        Main_innerHTML('side_panel_movel_new_4', STR_FEATURED);
-        Main_innerHTML('side_panel_movel_new_5', STR_GAMES);
-        Main_innerHTML('side_panel_movel_new_6', STR_VIDEOS);
-        Main_innerHTML('side_panel_movel_new_7', STR_CLIPS);
+        Main_innerHTML('side_panel_movel_new_3', STR_FOR_YOU);
+        Main_innerHTML('side_panel_movel_new_4', STR_LIVE);
+        Main_innerHTML('side_panel_movel_new_5', STR_FEATURED);
+        Main_innerHTML('side_panel_movel_new_6', STR_GAMES);
+        Main_innerHTML('side_panel_movel_new_7', STR_VIDEOS);
+        Main_innerHTML('side_panel_movel_new_8', STR_CLIPS);
 
         Main_innerHTML('side_panel_movel_new_10', STR_SPACE_HTML + STR_SETTINGS);
         Main_innerHTML('side_panel_movel_new_11', STR_SPACE_HTML + STR_ABOUT);
@@ -46479,17 +46033,20 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Sidepannel_SetIcons('side_panel_new_1', 'search');
         Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
-        Sidepannel_SetIcons('side_panel_new_4', 'star', 'font-size: 115%; position: relative; top: 2%;');
-        Sidepannel_SetIcons('side_panel_new_5', 'gamepad', 'font-size: 115%;');
-        Sidepannel_SetIcons('side_panel_new_6', 'movie-play');
-        Sidepannel_SetIcons('side_panel_new_7', 'movie');
+        Main_innerHTML(
+            'side_panel_new_3',
+            '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
+                '<path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>'
+        );
+        Sidepannel_SetIcons('side_panel_new_4', 'play');
+        Sidepannel_SetIcons('side_panel_new_5', 'star', 'font-size: 115%; position: relative; top: 2%;');
+        Sidepannel_SetIcons('side_panel_new_6', 'gamepad', 'font-size: 115%;');
+        Sidepannel_SetIcons('side_panel_new_7', 'movie-play');
+        Sidepannel_SetIcons('side_panel_new_8', 'movie');
     }
 
     function Sidepannel_SetUserLabel(text) {
-        Main_innerHTML(
-            'side_panel_movel_new_0',
-            text + STR_BR + '<div style="font-size: 45%;display: inline-block; transform: translateY(-80%);">' + STR_USER_EXTRAS + '</div>'
-        );
+        Main_innerHTML('side_panel_movel_new_0', '<span>' + text + '</span><span class="drawer_account_hint">' + STR_USER_EXTRAS + '</span>');
     }
 
     function Sidepannel_SetIcons(div, icon, extra_style) {
@@ -46667,9 +46224,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 if (Sidepannel_Sidepannel_Pos) {
                     Sidepannel_RemoveFocusMain();
                     Sidepannel_Sidepannel_Pos--;
-                    if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 9) {
-                        Sidepannel_Sidepannel_Pos -= 2;
-                    }
 
                     Sidepannel_handleMainKey(false);
                     Sidepannel_AddFocusMain();
@@ -46680,9 +46234,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 if (Sidepannel_Sidepannel_Pos < 13) {
                     Sidepannel_RemoveFocusMain();
                     Sidepannel_Sidepannel_Pos++;
-                    if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 8) {
-                        Sidepannel_Sidepannel_Pos++;
-                    }
                     Sidepannel_handleMainKey(true);
                     Sidepannel_AddFocusMain();
                 }
@@ -46741,8 +46292,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     //Spacing for release maker not trow errors from jshint
     var UserLiveFeed_loadingData = [];
-    var UserLiveFeed_loadChannelOffsset = 0;
-    var UserLiveFeed_followerChannels = [];
     var UserLiveFeed_idObject = [];
     var UserLiveFeed_status = [];
     var UserLiveFeed_token = null;
@@ -46974,7 +46523,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         if (!AddUser_UserIsSet()) UserLiveFeed_FeedPosX = UserLiveFeedobj_LivePos;
 
-        Sidepannel_Opt_holder = Main_getElementById('side_panel_new_holder');
         Sidepannel_scenefeed = Main_getElementById('scenefeed');
         Sidepannel_ScroolDoc = Main_getElementById('side_panel_holder');
         Sidepannel_SidepannelDoc = Main_getElementById('side_panel');
@@ -47217,10 +46765,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function UserLiveFeed_OpenBanner() {
         var obj = UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]];
 
-        if (obj && obj.event_name) {
-            Main_EventBanner(obj.event_name + '_click', UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen, obj.image);
-        }
-
         if (obj && obj.url) {
             UserLiveFeed_OpenBannerUrl(obj);
         }
@@ -47286,14 +46830,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         UserLiveFeed_ResetFeedId();
         Main_SaveValuesWithTimeout();
-
-        if (isBanner && UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].event_name) {
-            Main_EventBanner(
-                UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].event_name + '_viewed',
-                UserLiveFeed_obj[pos].Screen,
-                UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].image
-            );
-        }
     }
 
     function UserLiveFeed_CheckVod() {
@@ -47513,14 +47049,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             2000
                         );
                     }
-
-                    Main_EventPreview(
-                        'Preview_player',
-                        StreamInfo[6],
-                        StreamInfo[3],
-                        isVod ? StreamInfo[9] : StreamInfo[16] ? 'HOSTING' : StreamInfo[15],
-                        UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
-                    );
 
                     return;
                 } else {
@@ -47948,9 +47476,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Sidepannel_Html = '';
         Main_getElementById('side_panel_warn').style.display = 'none';
 
-        UserLiveFeed_loadChannelOffsset = 0;
-        UserLiveFeed_followerChannels = [];
-
         UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserLivePos);
 
         UserLiveFeed_token = AddUser_UsernameArray[0].access_token;
@@ -48053,10 +47578,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
 
         UserLiveFeedobj_SetLastRefresh(pos);
-
-        if (UserLiveFeed_obj[pos].Screen) {
-            Main_EventScreen(UserLiveFeed_obj[pos].Screen);
-        }
     }
 
     function UserLiveFeedobj_SetLastRefresh(pos) {
@@ -48561,7 +48082,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserAGamesPos, UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed);
         Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_USER + STR_SPACE_HTML + STR_GAMES);
         if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-        Main_EventAgame(UserLiveFeedobj_CurrentUserAGameName);
     }
 
     function UserLiveFeedobj_HideCurrentUserAGame() {
@@ -48733,7 +48253,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeedobj_CurrentAGameName = UserLiveFeedobj_CurrentAGameNameEnter;
         Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_GAMES);
         if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-        Main_EventAgame(UserLiveFeedobj_CurrentAGameName);
     }
 
     function UserLiveFeedobj_HideCurrentAGame() {
@@ -48886,7 +48405,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 : '<div style="display: none;"></div>') + //empty div to prevent error when childNodes[2].classList.remove
             data[1] +
             '</div><div class="stream_info_live" style="width: 36%; float: right; text-align: right; display: inline-block; font-size: 70%;">' +
-            data[5] +
+            Main_LanguageBadge(data[5]) +
             '</div></div><div class="' +
             (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
             '" id="' +
@@ -48982,7 +48501,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '<i class="icon-circle live_icon strokedeline" style="color: #00a94b;"></i> ' +
             data[1] +
             '</div><div class="stream_info_live" style="width:36%; float: right; text-align: right; display: inline-block; font-size: 70%;">' +
-            data[5] +
+            Main_LanguageBadge(data[5]) +
             '</div></div><div class="' +
             (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
             '">' +
@@ -49040,6 +48559,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_loadChannelUserLive() {
+        UserLiveFeed_obj[UserLiveFeedobj_UserLivePos].feedOwner = AddUser_UsernameArray[0].id;
         FullxmlHttpGet(
             PlayClip_BaseUrl,
             Main_OAuth_User_Headers,
@@ -49100,7 +48620,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             UserLiveFeed_obj[pos].cursor = null;
         }
 
+        // Retain references to this account's live streams, without copying the card DOM.
+        var feed = UserLiveFeed_obj[pos];
+        feed.recommendations = {owner: feed.feedOwner, time: Date.now(), rows: response.slice()};
         UserLiveFeed_loadDataSuccessEnd(response);
+        if (feed.onRecommendations) feed.onRecommendations();
     }
 
     function UserLiveFeed_loadDataSuccessEnd(response) {
@@ -49802,7 +49326,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var Users_ids;
     var Users_status = false;
-    var Users_loadingData = true;
     var Users_Lang = '';
     //Variable initialization end
 
@@ -49837,7 +49360,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_values.Main_Go = Main_Users;
         Main_HideWarningDialog();
-        ScreensObj_SetTopLable(STR_USER, STR_MAIN_USER + ' ' + AddUser_UsernameArray[0].display_name);
+        ScreensObj_SetTopLable(STR_MAIN_USER, '&middot; ' + AddUser_UsernameArray[0].display_name);
         Main_addEventListener('keydown', Users_handleKeyDown);
 
         if (Main_CheckAccessibilityVisible()) Main_CheckAccessibilitySet();
@@ -49847,8 +49370,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Users_addFocus();
             Main_SaveValues();
         } else Users_StartLoad();
-
-        Main_EventScreen('Users');
     }
 
     function Users_exit() {
@@ -49871,10 +49392,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Users_Lang = Settings_AppLang;
         Users_cursorX = 0;
         Users_cursorY = 0;
-        Users_loadingData = true;
         Main_CounterDialogRst();
         Main_ready(Users_loadData);
-        Main_EventScreen('Users');
     }
 
     function Users_loadData() {
@@ -49979,7 +49498,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             }
             Main_ShowElement(Users_ids[5]);
             Main_FirstLoad = false;
-            Users_loadingData = false;
             if (Users_ShowAuthentication) {
                 Users_ShowAuthentication = false;
                 Users_showUserDialogPos = AddUser_UserFindPos(Users_Userlastadded);
@@ -50040,7 +49558,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Users_showUserDialogPos = parseInt(Main_getElementById(Users_ids[4] + Users_cursorY + '_' + Users_cursorX).getAttribute(Main_DataAttribute));
 
         Main_innerHTML('main_dialog_user_text', STR_USER_OPTION + ' ' + AddUser_UsernameArray[Users_showUserDialogPos].display_name);
-        // Main_innerHTML('main_dialog_user_key', AddUser_UsernameArray[Users_showUserDialogPos].access_token ? STR_USER_CODE_OK : STR_USER_CODE);
 
         Main_ShowElement('main_dialog_user');
     }
@@ -51383,7 +50900,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_CheckIfIsLiveResult: Play_CheckIfIsLiveResult,
         Play_ClipCheckIfIsLiveEnd: Play_ClipCheckIfIsLiveEnd,
         Main_onNewIntent: Main_onNewIntent,
-        Main_EventChannelRefresh: Main_EventChannelRefresh,
         ChatLive_SetLatency: ChatLive_SetLatency,
         Main_CheckBasexmlHttpGet: Main_CheckBasexmlHttpGet,
         BaseXmlHttpGetFull_Process: BaseXmlHttpGetFull_Process,

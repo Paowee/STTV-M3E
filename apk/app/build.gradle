@@ -15,6 +15,8 @@ tasks.register('prepareSttvWebAssets', Exec) {
     inputs.file(new File(repositoryRoot, 'release/api.js'))
     inputs.file(new File(repositoryRoot, '.prettierrc'))
     inputs.file(new File(repositoryRoot, 'LICENSE'))
+    inputs.file(new File(repositoryRoot, 'ATTRIBUTION.md'))
+    inputs.file(new File(repositoryRoot, 'THIRD_PARTY_NOTICES.md'))
     inputs.file(new File(repositoryRoot, 'release/githubio/css/icons.css'))
     inputs.files(
         new File(repositoryRoot, 'release/githubio/images/404_game.png'),
@@ -136,7 +138,6 @@ dependencies {
     implementation project(':media3-lib-exoplayer')
     implementation project(':media3-lib-ui')
     implementation project(':media3-lib-exoplayer-hls')
-    //implementation project(':media-lib-decoder-av1')
 
     implementation 'androidx.leanback:leanback:1.2.0'
     implementation 'androidx.webkit:webkit:1.14.0'

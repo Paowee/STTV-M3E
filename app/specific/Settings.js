@@ -212,6 +212,10 @@ var Settings_value = {
         values: ['no', 'yes'],
         defaultValue: 1
     },
+    language_flags: {
+        values: ['no', 'yes'],
+        defaultValue: 2
+    },
     large_prompt_text: {
         values: ['no', 'yes'],
         defaultValue: 1
@@ -353,8 +357,8 @@ var Settings_value = {
         defaultValue: 1
     },
     live_notification_background: {
-        //Migrated to dialog
-        values: ['no', 'yes'],
+        // Keep the old No and Yes preference indices for Off and Android.
+        values: ['off', 'android', 'overlay'],
         defaultValue: 1
     },
     live_notification_position: {
@@ -907,7 +911,6 @@ function Settings_init() {
     Main_HideElement('label_refresh');
     Settings_cursorY = 0;
     Settings_inputFocus(Settings_cursorY);
-    Main_EventScreen('Settings');
 }
 
 function Settings_exit() {
@@ -1135,6 +1138,7 @@ function Settings_SetDefaults() {
     Settings_SetAutoMinimizeTimeout();
     Settings_HideEtcHelp();
     Main_SetThumb();
+    Settings_SetLanguageFlags();
     Settings_SetLargePromptText();
     if (!Settings_Obj_default('app_animations')) Settings_SetAnimations();
     Settings_notification_background();
@@ -1159,7 +1163,6 @@ function Settings_SetDefaults() {
     Settings_SetPingWarning();
     Settings_SetPingMonitoring();
     SettingsColor_SetAnimationStyleRestore();
-    //Settings_proxy_set_start();
     Settings_set_proxy_timeout();
     Settings_set_all_notification();
     Settings_SetLang();
@@ -1389,13 +1392,14 @@ function Settings_SetDefault(position) {
     else if (position === 'live_notification') Settings_notification();
     else if (position === 'title_notification') Settings_notification_title();
     else if (position === 'game_notification') Settings_notification_game();
-    else if (position === 'live_notification_background') Settings_notification_background();
+    else if (position === 'live_notification_background') Settings_notification_background(true);
     else if (position === 'live_notification_position') Settings_notification_position();
     else if (position === 'live_notification_duration') Settings_notification_live_duration();
     else if (position === 'repeat_notification') Settings_notification_repeat();
     else if (position === 'since_notification') Settings_notification_sicetime();
     else if (position === 'ping_warn') Settings_SetPingWarning();
     else if (position === 'ping_monitoring') Settings_SetPingMonitoring();
+    else if (position === 'language_flags') Settings_SetLanguageFlags();
     else if (position === 'large_prompt_text') Settings_SetLargePromptText();
     else if (position === 'app_animations') Settings_SetAnimations();
     else if (position === 'key_up_timeout') Screens_KeyUptimeout = Settings_Obj_values('key_up_timeout');
@@ -1519,8 +1523,6 @@ function Settings_checkMatureKeyEnter() {
 }
 
 var proxyArray = ['k_twitch', 'ttv_lolProxy', 'T1080'];
-var proxyArrayFull = ['k_twitch', 'ttv_lolProxy', 'T1080', 'disabled'];
-var proxyType = 'disabled';
 
 function Settings_set_all_proxy(current) {
     var currentEnable = Settings_Obj_default(current) === 1;
@@ -1538,24 +1540,6 @@ function Settings_set_all_proxy(current) {
             }
         }
     }
-    Settings_proxy_set_Type();
-}
-
-// function Settings_proxy_set_start() {
-//     var i = 0,
-//         len = proxyArray.length;
-//     for (i; i < len; i++) {
-//         if (Settings_Obj_default(proxyArray[i]) === 1) {
-//             use_proxy = true;
-//             Settings_proxy_set_current(proxyArray[i]);
-//             break;
-//         }
-//     }
-//     Settings_proxy_set_Type();
-// }
-
-function Settings_proxy_set_Type() {
-    proxyType = proxyArrayFull[Settings_get_enabled_Proxy()];
 }
 
 function Settings_proxy_set_current(current) {
@@ -1579,20 +1563,6 @@ function Settings_proxy_set_current(current) {
 
 function Settings_set_proxy_timeout() {
     proxy_timeout = Settings_Obj_values('proxy_timeout') * 1000;
-}
-
-function Settings_get_enabled_Proxy() {
-    if (Settings_Obj_default('k_twitch') === 1) {
-        return 0;
-    }
-    if (Settings_Obj_default('ttv_lolProxy') === 1) {
-        return 1;
-    }
-    if (Settings_Obj_default('T1080') === 1) {
-        return 2;
-    }
-
-    return 3;
 }
 
 function Settings_check_min_seek() {
@@ -1648,10 +1618,11 @@ function Settings_notification_game() {
     Settings_notification_background();
 }
 
-function Settings_notification_background() {
-    var enabled = Settings_Obj_default('live_notification_background') === 1 && Settings_notification_check_any_enable();
+function Settings_notification_background(requestAccess) {
+    var mode = Settings_Obj_default('live_notification_background'),
+        enabled = mode > 0 && Settings_notification_check_any_enable();
 
-    OSInterface_upNotificationState(enabled);
+    OSInterface_upNotificationState(enabled, mode === 2, mode === 2 && requestAccess === true);
 
     if (enabled && !OSInterface_hasNotificationPermission()) {
         OSInterface_showToast(STR_NOTIFICATION_BACKGROUND_WARNING);
@@ -1769,6 +1740,10 @@ function Settings_DisableAutoMinimizeTimeout() {
     window.removeEventListener('keydown', Settings_MinimizePreventClickfun, true);
     window.removeEventListener('keyup', Settings_MinimizePreventClickfun, true);
     window.removeEventListener('keypress', Settings_MinimizePreventClickfun, true);
+}
+
+function Settings_SetLanguageFlags() {
+    document.documentElement.classList.toggle('language_text_only', Settings_Obj_default('language_flags') === 0);
 }
 
 function Settings_SetLargePromptText() {
@@ -2803,7 +2778,7 @@ function Settings_DialogShowSmallPayer(click) {
 
 function Settings_DialogShowNotification(click) {
     Settings_value.live_notification.values = [STR_NO, STR_YES];
-    Settings_value.live_notification_background.values = [STR_NO, STR_YES];
+    Settings_value.live_notification_background.values = [STR_DISABLED, 'Android', STR_NOTIFICATION_OVERLAY];
     Settings_value.title_notification.values = [STR_NO, STR_YES];
     Settings_value.game_notification.values = [STR_NO, STR_YES];
     Settings_value.live_notification_position.values = STR_NOTIFICATION_POS_ARRAY;
@@ -2922,6 +2897,12 @@ function Settings_DialogShowUIOpt(click) {
             values: Settings_value.videos_animation.values,
             title: STR_VIDEOS_ANIMATION,
             summary: STR_VIDEOS_ANIMATION_SUMMARY
+        },
+        language_flags: {
+            defaultValue: Settings_value.language_flags.defaultValue,
+            values: [STR_NO, STR_YES],
+            title: 'Language flags',
+            summary: 'Show flags for stream languages. Turn this off to show language codes instead.'
         },
         large_prompt_text: {
             defaultValue: Settings_value.large_prompt_text.defaultValue,
@@ -3081,7 +3062,6 @@ function Settings_DialogShowWarnings(click) {
 
     Settings_DialogShow(obj, STR_WARNINGS, click);
 }
-
 
 function Settings_PlayerEnd(click) {
     var yes_no = [STR_NO, STR_YES];

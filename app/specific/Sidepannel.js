@@ -35,7 +35,6 @@ var Sidepannel_MovelDiv;
 var Sidepannel_ScroolDoc;
 var Sidepannel_Html;
 
-var Sidepannel_Opt_holder;
 var Sidepannel_scenefeed;
 var Sidepannel_SidepannelDoc;
 var Sidepannel_SidepannelInnerDoc;
@@ -77,12 +76,7 @@ function Sidepannel_AddFocusLiveFeed(skipAnimation) {
         Sidepannel_UpdateThumb();
         Main_values.UserSidePannel_LastPositionId = UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos][Sidepannel_PosFeed][14];
 
-        var pos = Sidepannel_PosFeed + 1;
-
-        if (pos < 10) pos = STR_SPACE_HTML + STR_SPACE_HTML + STR_SPACE_HTML + STR_SPACE_HTML + pos;
-        else if (pos < 100) pos = STR_SPACE_HTML + STR_SPACE_HTML + pos;
-
-        Main_innerHTMLWithEle(Sidepannel_PosCounter, pos + '/' + size);
+        Main_textContentWithEle(Sidepannel_PosCounter, Sidepannel_PosFeed + 1 + '/' + size);
     } else {
         if (!UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
             Main_getElementById('side_panel_warn').style.display = 'inline-block';
@@ -166,7 +160,7 @@ function Sidepannel_UpdateThumbDiv() {
         Sidepannel_UpdateThumbDoc.src = info[0].replace('{width}x{height}', Main_SidePannelSize) + Main_randomImg;
 
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivName, Sidepannel_partnerIcon(Main_ReplaceLargeFont(info[1]), info[10], info[8]));
-        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, info[5]);
+        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, Main_LanguageBadge(info[5]));
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivTitle, Main_ReplaceLargeFont(twemoji.parse(info[2])));
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivGame, info[3] !== '' ? STR_PLAYING + info[3] : '');
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, STR_FOR + info[4] + STR_SPACE_HTML + Main_GetViewerStrings(info[13]));
@@ -207,6 +201,15 @@ function Sidepannel_ThumbInfoUpdate(obj, checkResult) {
     }
 
     var data = Sidepannel_GetObjPos(pos);
+    if (data[7] !== tempData[7] || data[14] !== tempData[14]) return;
+
+    // The broadcaster profile can omit the language supplied by the live stream.
+    if (!data[5] && tempData[5]) {
+        var stream = UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos][pos];
+        stream[5] = tempData[5];
+        stream[15] = tempData[15];
+        if (pos === Sidepannel_PosFeed) Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, Main_LanguageBadge(stream[5]));
+    }
 
     if (data[3] !== tempData[3]) {
         Main_innerHTML(UserLiveFeed_side_ids[8] + pos, tempData[3] !== '' ? tempData[3] : '');
@@ -317,8 +320,6 @@ function Sidepannel_CheckIfIsLiveResult(StreamData, x, y) {
                 OSInterface_StartSidePanelPlayer(Play_PreviewURL, Play_PreviewResponseText);
 
                 Sidepannel_UpdateThumbDoc.src = IMG_404_BANNER;
-
-                Main_EventPreview('Preview_sidepanel', StreamInfo[6], StreamInfo[3], StreamInfo[15], 'sidepanel');
             } else {
                 Sidepannel_CheckIfIsLiveWarn(
                     StreamInfo[1] +
@@ -487,11 +488,12 @@ function Sidepannel_KeyEnter() {
         } else {
             Sidepannel_ShowNoUserWarning();
         }
-    } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_Live);
-    else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Featured);
-    else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_games);
-    else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_Vod);
-    else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Clip);
+    } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_ForYou);
+    else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
+    else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_Featured);
+    else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_games);
+    else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Vod);
+    else if (Sidepannel_Sidepannel_Pos === 8) Sidepannel_Go(Main_Clip);
     else Sidepannel_KeyEnterBase();
 }
 
@@ -562,8 +564,6 @@ function Sidepannel_ShowFeed() {
         Sidepannel_AddFocusLiveFeed(true);
         Sidepannel_SetLastRefresh();
     }
-
-    Main_EventScreen('Side_panel_user_live');
 }
 
 function Sidepannel_Showscenefeed() {
@@ -583,7 +583,11 @@ function Sidepannel_SetLastRefresh() {
 }
 
 function Sidepannel_SetLastRefreshUpDiv(date) {
-    Main_innerHTMLWithEle(Sidepannel_LastRefreshDiv, STR_REFRESH + STR_SPACE_HTML + '(' + STR_LAST_REFRESH + Play_timeDay(date) + ')');
+    Main_innerHTMLWithEle(
+        Sidepannel_LastRefreshDiv,
+        STR_SIDE_PANEL_REFRESH_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>')
+    );
+    Sidepannel_PosCounter.setAttribute('data-refresh', STR_LAST_REFRESH + Play_timeDay(date));
 }
 
 function Sidepannel_StartMain() {
@@ -594,7 +598,6 @@ function Sidepannel_StartMain() {
     Sidepannel_FixDiv.style.marginLeft = '';
     Main_addEventListener('keydown', Sidepannel_handleKeyDownMain);
     Sidepannel_AddFocusMain();
-    Main_EventScreen('Side_panel_main');
 }
 
 function Sidepannel_isShowingMenus() {
@@ -653,12 +656,12 @@ function Sidepannel_SetTopOpacity(Main_Go) {
 
 var Sidepannel_Pos_Screens = [
     1, //Main_Search 0
-    3, //Main_Live 1
+    4, //Main_Live 1
     0, //Main_Users 2
-    4, //Main_Featured 3
-    5, //Main_games 4
-    6, //Main_Vod 5
-    7, //Main_Clip 6
+    5, //Main_Featured 3
+    6, //Main_games 4
+    7, //Main_Vod 5
+    8, //Main_Clip 6
     3, //Main_UserLive 7
     4, //Main_usergames 8
     5, //Main_UserVod 9
@@ -678,7 +681,8 @@ var Sidepannel_Pos_Screens = [
     8, //Main_AGameClip 23
     3, //Main_AGameClip 24
     9, //Main_AGameClip 25
-    1 // Main_SearchVod 26
+    1, // Main_SearchVod 26
+    3 // Main_ForYou 27
 ];
 
 function Sidepannel_UnSetTopOpacity() {
@@ -703,6 +707,9 @@ function Sidepannel_SetUserLabels() {
     Main_ShowElement('side_panel_movel_new_7');
     Main_ShowElement('side_panel_new_7');
 
+    Main_innerHTML('side_panel_movel_new_3', STR_LIVE);
+    Sidepannel_SetIcons('side_panel_new_3', 'play');
+    Sidepannel_SetIcons('side_panel_new_8', 'history');
     Main_innerHTML('side_panel_movel_new_2', STR_MAIN_MENU);
     Main_innerHTML('side_panel_movel_new_4', STR_GAMES);
     Main_innerHTML('side_panel_movel_new_5', STR_VIDEOS);
@@ -722,8 +729,8 @@ function Sidepannel_SetDefaultLabels() {
     if (AddUser_UsernameArray[0]) Sidepannel_SetUserLabel(AddUser_UsernameArray[0].display_name);
     else Sidepannel_SetUserLabel(STR_USER_ADD);
 
-    Main_HideElement('side_panel_movel_new_8');
-    Main_HideElement('side_panel_new_8');
+    Main_ShowElement('side_panel_movel_new_8');
+    Main_ShowElement('side_panel_new_8');
     Main_HideElement('side_panel_movel_new_9');
     Main_HideElement('side_panel_new_9');
     Main_ShowElement('side_panel_movel_new_5');
@@ -734,11 +741,12 @@ function Sidepannel_SetDefaultLabels() {
     Main_innerHTML('side_panel_movel_new_1', STR_SEARCH);
 
     Main_innerHTML('side_panel_movel_new_2', STR_USER_MENU);
-    Main_innerHTML('side_panel_movel_new_3', STR_LIVE);
-    Main_innerHTML('side_panel_movel_new_4', STR_FEATURED);
-    Main_innerHTML('side_panel_movel_new_5', STR_GAMES);
-    Main_innerHTML('side_panel_movel_new_6', STR_VIDEOS);
-    Main_innerHTML('side_panel_movel_new_7', STR_CLIPS);
+    Main_innerHTML('side_panel_movel_new_3', STR_FOR_YOU);
+    Main_innerHTML('side_panel_movel_new_4', STR_LIVE);
+    Main_innerHTML('side_panel_movel_new_5', STR_FEATURED);
+    Main_innerHTML('side_panel_movel_new_6', STR_GAMES);
+    Main_innerHTML('side_panel_movel_new_7', STR_VIDEOS);
+    Main_innerHTML('side_panel_movel_new_8', STR_CLIPS);
 
     Main_innerHTML('side_panel_movel_new_10', STR_SPACE_HTML + STR_SETTINGS);
     Main_innerHTML('side_panel_movel_new_11', STR_SPACE_HTML + STR_ABOUT);
@@ -747,16 +755,19 @@ function Sidepannel_SetDefaultLabels() {
 
     Sidepannel_SetIcons('side_panel_new_1', 'search');
     Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
-    Sidepannel_SetIcons('side_panel_new_4', 'star', 'font-size: 115%; position: relative; top: 2%;');
-    Sidepannel_SetIcons('side_panel_new_5', 'gamepad', 'font-size: 115%;');
-    Sidepannel_SetIcons('side_panel_new_6', 'movie-play');
-    Sidepannel_SetIcons('side_panel_new_7', 'movie');
+    Main_innerHTML('side_panel_new_3', '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
+        '<path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>');
+    Sidepannel_SetIcons('side_panel_new_4', 'play');
+    Sidepannel_SetIcons('side_panel_new_5', 'star', 'font-size: 115%; position: relative; top: 2%;');
+    Sidepannel_SetIcons('side_panel_new_6', 'gamepad', 'font-size: 115%;');
+    Sidepannel_SetIcons('side_panel_new_7', 'movie-play');
+    Sidepannel_SetIcons('side_panel_new_8', 'movie');
 }
 
 function Sidepannel_SetUserLabel(text) {
     Main_innerHTML(
         'side_panel_movel_new_0',
-        text + STR_BR + '<div style="font-size: 45%;display: inline-block; transform: translateY(-80%);">' + STR_USER_EXTRAS + '</div>'
+        '<span>' + text + '</span><span class="drawer_account_hint">' + STR_USER_EXTRAS + '</span>'
     );
 }
 
@@ -935,9 +946,6 @@ function Sidepannel_handleKeyDownMain(event) {
             if (Sidepannel_Sidepannel_Pos) {
                 Sidepannel_RemoveFocusMain();
                 Sidepannel_Sidepannel_Pos--;
-                if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 9) {
-                    Sidepannel_Sidepannel_Pos -= 2;
-                }
 
                 Sidepannel_handleMainKey(false);
                 Sidepannel_AddFocusMain();
@@ -948,9 +956,6 @@ function Sidepannel_handleKeyDownMain(event) {
             if (Sidepannel_Sidepannel_Pos < 13) {
                 Sidepannel_RemoveFocusMain();
                 Sidepannel_Sidepannel_Pos++;
-                if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 8) {
-                    Sidepannel_Sidepannel_Pos++;
-                }
                 Sidepannel_handleMainKey(true);
                 Sidepannel_AddFocusMain();
             }

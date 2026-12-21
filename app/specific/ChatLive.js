@@ -481,7 +481,7 @@ function ChatLive_loadChatters(chat_number, id) {
         Main_getElementById('chat_box_holder' + chat_number).style.height = 'calc(100% - 2.9vh)';
 
         if (!chat_number) {
-            Main_getElementById('chat_container_name' + chat_number).style.top = '3vh';
+            // Keep chat_container_name0 at top: 0.2% above chat_container0 in 50/50 mode.
         }
 
         ChatLive_loadChattersCheckType(chat_number, id);

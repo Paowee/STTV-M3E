@@ -57,7 +57,6 @@ var Play_ResumeAfterOnlineCounter = 0;
 var Play_ResumeAfterOnlineId;
 var Play_isOn = false;
 var Play_ChatBackgroundID = null;
-var Play_Playing = false;
 var Play_IsWarning = false;
 var Play_EndCounter = 0;
 var Play_EndTextCounter = 3;
@@ -76,7 +75,6 @@ var Play_DefaultjumpTimers = [];
 
 var Play_base_backup_headers_Array = [];
 var Play_base_chat_headers_Array = [];
-var Play_base_kraken_headers_Array = [];
 
 //counterclockwise movement, Vertical/horizontal Play_ChatPositions
 //sizeOffset in relation to the size
@@ -135,28 +133,23 @@ var Play_ChatPositionsAfter = [
 var Play_ChatSizeVal = [
     {
         containerHeight: 17, // 12.5%
-        percentage: '12.5%',
-        dialogTop: -25
+        percentage: '12.5%'
     },
     {
         containerHeight: 32, // 25%
-        percentage: '25%',
-        dialogTop: -40
+        percentage: '25%'
     },
     {
         containerHeight: 48, // 50%
-        percentage: '50%',
-        dialogTop: -60
+        percentage: '50%'
     },
     {
         containerHeight: 73, // 75%
-        percentage: '75%',
-        dialogTop: -80
+        percentage: '75%'
     },
     {
         containerHeight: 99.6, // 100%
-        percentage: '100%',
-        dialogTop: -120
+        percentage: '100%'
     }
 ];
 
@@ -225,7 +218,6 @@ function Play_Start(offline_chat) {
     Main_textContentWithEle(Play_infoLiveTime, Play_timeMs(0));
 
     Play_isOn = true;
-    Play_Playing = false;
     var skipTest = false;
 
     if (offline_chat) {
@@ -312,14 +304,14 @@ function Play_CheckIfIsLiveGetError(response, isVod) {
     var error;
 
     if (response.status === 1) {
-        error = (isVod ? 'VOD' : STR_LIVE) + STR_SPACE_HTML + STR_IS_SUB_ONLY_ERROR;
+        error = (isVod ? 'VOD' + STR_SPACE_HTML : STR_LIVE_STREAM) + STR_IS_SUB_ONLY_ERROR;
     } else if (response.status === 403) {
         error = (isVod ? 'VOD' : STR_LIVE) + STR_BR + STR_FORBIDDEN;
     } else {
         if (isVod) {
             error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
         } else {
-            error = STR_LIVE + STR_SPACE_HTML + STR_IS_OFFLINE;
+            error = STR_LIVE_STREAM + STR_IS_OFFLINE;
         }
     }
 
@@ -579,6 +571,10 @@ function Play_updateStreamInfoEnd(response) {
 
     //Prevent save the wrong stream data this can happen when switching right after enable PP mode
     if (Play_data.data.length > 0 && Main_A_equals_B(tempData[14], Play_data.data[14])) {
+        if (Play_data.data[5]) {
+            tempData[5] = Play_data.data[5];
+            tempData[15] = Play_data.data[15];
+        }
         Play_data.data = tempData;
 
         Play_UpdateMainStreamDiv();
@@ -756,6 +752,10 @@ function Play_updateStreamInfoValues(response, Is_play, ID) {
 
             //if ... Player is playing ... else... was closed by Play_CloseSmall just Main_history_UpdateLive
             if (PlayExtra_data.data.length > 0 && Main_A_equals_B(tempData[14], PlayExtra_data.data[14])) {
+                if (PlayExtra_data.data[5]) {
+                    tempData[5] = PlayExtra_data.data[5];
+                    tempData[15] = PlayExtra_data.data[15];
+                }
                 PlayExtra_data.data = tempData;
 
                 PlayExtra_UpdatePanel();
@@ -873,7 +873,7 @@ function Play_loadDataErrorFinish(error_410, Isforbiden) {
         Main_removeEventListener('keydown', Play_handleKeyDown);
         Main_addEventListener('keydown', Play_EndUpclearCalback);
 
-        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2000, false, 'error');
+        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'error');
 
         Play_RestorePlayDataValues();
         Main_values.Play_WasPlaying = 0;
@@ -1196,7 +1196,6 @@ function Play_onPlayer() {
     }
 
     Play_SetFullScreen(Play_isFullScreen);
-    Play_Playing = true;
     Play_SkipStartAuto = false;
 
     Play_SetControlsVisibilityPlayer(1);
@@ -1424,7 +1423,6 @@ function Play_ClearPlayer() {
 function Play_ClearPlay(clearChat) {
     //Main_Log('Play_ClearPlay');
 
-    Play_Playing = false;
     Main_removeEventListener('keydown', Play_handleKeyDown);
     if (clearChat) ChatLive_Clear(0);
 
@@ -1724,23 +1722,6 @@ function Play_UpdateVideoStatus(net_speed, net_act, dropped_frames, buffer_size,
     );
 }
 
-// function Play_UpdateVideoStatusGetProxy() {
-//     if (!Play_isOn) {
-//         return '';
-//     }
-//     var proxyString = STR_BR + PROXY_SERVICE;
-
-//     if (!use_proxy) {
-//         return proxyString + PROXY_SERVICE_OFF;
-//     }
-
-//     if (proxy_fail_counter > proxy_fail_counter_checker) {
-//         return proxyString + PROXY_SERVICE_FAIL.replace('%x', proxy_fail_counter);
-//     }
-
-//     return proxyString + PROXY_SERVICE_STATUS;
-// }
-
 var Play_BufferSize = 0;
 function Play_ShowVideoStatus(showLatency, Who_Called, valueString) {
     if (!valueString) return;
@@ -1858,7 +1839,6 @@ function Play_getQualitiesCount() {
 function Play_ChatSize(showDialog) {
     if (Play_ChatSizeValue > Play_MaxChatSizeValue) Play_ChatSizeValue = Play_MaxChatSizeValue;
     Play_chat_container.style.height = Play_ChatSizeVal[Play_ChatSizeValue].containerHeight + '%';
-    Main_getElementById('play_chat_dialog').style.marginTop = Play_ChatSizeVal[Play_ChatSizeValue].dialogTop + '%';
     Play_ChatPosition();
 
     if (showDialog) Play_showChatBackgroundDialog(STR_SIZE + Play_ChatSizeVal[Play_ChatSizeValue].percentage);
@@ -1915,6 +1895,7 @@ function Play_showChatBackgroundDialog(DialogText) {
 
 function Play_hideChatBackgroundDialog() {
     Main_HideElement('play_chat_dialog');
+    Main_textContent('play_chat_dialog_text', '');
 }
 
 function Play_qualityDisplay(getQualitiesCount, qualityIndex, callback, obj) {
@@ -2050,7 +2031,7 @@ function Play_UpdateDurationDiv(duration) {
 function Play_CloseBigAndSwich(error_410) {
     Play_HideBufferDialog();
 
-    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_IS_OFFLINE, 2500, false, 'error');
+    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2500, false, 'error');
 
     if (PlayExtra_data.data.length > 0) {
         if (Main_IsOn_OSInterface) OSInterface_mSwitchPlayer();
@@ -2137,8 +2118,7 @@ function Play_OpenFeed(keyfun) {
             UserLiveFeed_GetObj(UserLiveFeed_FeedPosX),
             UserLiveFeed_FeedPosX + '_' + UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX],
             UserLiveFeed_ids,
-            keyfun,
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
+            keyfun
         );
     } else {
         if (Play_PreviewId && Main_IsOn_OSInterface) {
@@ -2158,8 +2138,7 @@ function Play_OpenLiveStream(keyfun) {
         UserLiveFeed_FeedPosX + '_' + UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX],
         UserLiveFeed_ids,
         keyfun,
-        !UserLiveFeed_CheckVod(),
-        UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
+        !UserLiveFeed_CheckVod()
     );
 }
 
@@ -2218,7 +2197,6 @@ var Play_StoreChatPosValue = {
 
 function Play_StoreChatPos() {
     Play_StoreChatPosValue.height = Play_chat_container.style.height;
-    Play_StoreChatPosValue.marginTop = Main_getElementById('play_chat_dialog').style.marginTop;
     Play_StoreChatPosValue.top = Play_chat_container.style.top;
     Play_StoreChatPosValue.left = Play_chat_container.style.left;
 }
@@ -2228,7 +2206,6 @@ function Play_ResStoreChatPos() {
     if (!Play_ChatEnable) Play_hideChat();
     else Play_showChat();
     Play_chat_container.style.height = Play_StoreChatPosValue.height;
-    Main_getElementById('play_chat_dialog').style.marginTop = Play_StoreChatPosValue.marginTop;
     Play_chat_container.style.top = Play_StoreChatPosValue.top;
     Play_chat_container.style.left = Play_StoreChatPosValue.left;
 }

@@ -27,23 +27,27 @@ import static com.google.gson.JsonParser.parseString;
 
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
+import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Point;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RoundRectShape;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -52,7 +56,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 import bms.rifuni.twitch.expressive.Constants;
-import bms.rifuni.twitch.expressive.PlayerActivity;
 import bms.rifuni.twitch.expressive.R;
 import bms.rifuni.twitch.expressive.Tools;
 import com.google.gson.Gson;
@@ -80,7 +83,6 @@ public final class NotificationUtils {
 
     private static final String TAG = "STTV_NotificationUtils";
     private static final int DEFAULT_LIVE_TOAST_DURATION_SECONDS = 7;
-    private static final long LONG_TOAST_DURATION_MS = 3_500L;
 
     private static final Type MapStringType = new TypeToken<Map<String, StreamObj>>() {}.getType();
 
@@ -642,7 +644,6 @@ public final class NotificationUtils {
                         NotifyListResult,
                         durationMs,
                         context,
-                        ToastHandler,
                         ToastPosition,
                         LayoutWidth,
                         ImageSize,
@@ -664,7 +665,6 @@ public final class NotificationUtils {
         NotifyList result,
         long durationMs,
         Context context,
-        Handler ToastHandler,
         int ToastPosition,
         int LayoutWidth,
         int ImageSize,
@@ -679,15 +679,12 @@ public final class NotificationUtils {
         String heading = started ? context.getString(result.notificationTitle, result.name) : context.getString(result.notificationTitle);
 
         //https://developer.android.com/about/versions/11/behavior-changes-11#toasts
-        if (isAppInBackGround && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Toast toast = Toast.makeText(
-                context,
-                context.getString(R.string.short_app_name) + " - " + (started ? heading : heading + ": " + result.name),
-                Toast.LENGTH_LONG
-            );
-
-            ShowToast(toast, ToastHandler, durationMs);
-
+        NotificationService service = context instanceof NotificationService ? (NotificationService) context : null;
+        if (service != null && !isAppInBackGround) return;
+        String message = context.getString(R.string.short_app_name) + " - " + (started ? heading : heading + ": " + result.name);
+        Runnable nativeAlert = () -> Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        if (isAppInBackGround && (service == null || !service.canShowCard())) {
+            nativeAlert.run();
             return;
         }
 
@@ -711,7 +708,23 @@ public final class NotificationUtils {
         float inset = gravity == (Gravity.TOP | Gravity.RIGHT) ? 0.04f : 0.05f;
         int insetX = Math.round(display.widthPixels * inset);
         int insetY = Math.round(display.heightPixels * inset);
-        int available = display.widthPixels - 2 * insetX - layout.getPaddingLeft() - layout.getPaddingRight() - ImageSize;
+        // Keep the soft edge inside the toast window. Only the small toast uses software blur.
+        int pad = Math.round(9 * display.density);
+        int offset = Math.round(2 * display.density);
+        float radius = context.getResources().getDimension(R.dimen.live_card_radius);
+        float[] corners = {radius, radius, radius, radius, radius, radius, radius, radius};
+        ShapeDrawable shadow = new ShapeDrawable(new RoundRectShape(corners, null, null));
+        shadow.getPaint().setColor(0x45000000);
+        shadow.getPaint().setMaskFilter(new BlurMaskFilter(5 * display.density, BlurMaskFilter.Blur.OUTER));
+        FrameLayout window = new FrameLayout(context);
+        window.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        // OUTER leaves the shape interior clear. Match its bounds to the card so
+        // bright video cannot show through a gap between the card and its shadow.
+        window.setPadding(pad, pad - offset, pad, pad + offset);
+        window.setBackground(new InsetDrawable(shadow, pad, window.getPaddingTop(), pad, window.getPaddingBottom()));
+        window.addView(layout, FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+
+        int available = display.widthPixels - 2 * (insetX + pad) - layout.getPaddingLeft() - layout.getPaddingRight() - ImageSize;
         int maxWidth = LayoutWidth > 0 ? Math.min(LayoutWidth, available) : available;
         int maxTextWidth = Math.max(1, maxWidth - layout_text.getPaddingLeft() - layout_text.getPaddingRight());
 
@@ -768,47 +781,43 @@ public final class NotificationUtils {
             }
         } else image.setImageResource(android.R.color.transparent);
 
-        Toast toast = new Toast(context);
         boolean centered = (gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL;
+        if (service != null) {
+            service.showCard(window, gravity, centered ? 0 : insetX, insetY, durationMs > 0 ? durationMs : 3500L, nativeAlert);
+            return;
+        }
+
+        // System toasts expire before the selected duration. Keep a single foreground
+        // card attached for the full interval without stealing focus from the WebView.
+        if (started && durationMs > 0 && context instanceof Activity && !isAppInBackGround) {
+            Activity activity = (Activity) context;
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed() ||
+                    !Tools.getBoolean(Constants.PREF_APP_RUNNING, false, appPreferences)) return;
+                FrameLayout content = activity.findViewById(android.R.id.content);
+                FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, gravity
+                );
+                params.setMargins(insetX, insetY, insetX, insetY);
+                window.setAlpha(0f);
+                content.addView(window, params);
+                animateCard(window, durationMs, () -> content.removeView(window));
+            });
+            return;
+        }
+
+        Toast toast = new Toast(context);
         toast.setGravity(gravity, centered ? 0 : insetX, insetY);
         toast.setDuration(Toast.LENGTH_LONG);
         //TODO check deprecation
-        toast.setView(layout);
-        ShowToast(toast, ToastHandler, durationMs);
+        toast.setView(window);
+        toast.show();
     }
 
-    private static void ShowToast(Toast toast, Handler handler, long liveToastDurationMs) {
-        if (liveToastDurationMs == 0) {
-            toast.show();
-            return;
-        }
-
-        long startTime = SystemClock.elapsedRealtime();
-        handler.postDelayed(toast::cancel, liveToastDurationMs);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            toast.addCallback(new Toast.Callback() {
-                @Override
-                public void onToastHidden() {
-                    if (SystemClock.elapsedRealtime() - startTime < liveToastDurationMs) toast.show();
-                }
-            });
-            toast.show();
-            return;
-        }
-
-        Runnable showAgain = new Runnable() {
-            @Override
-            public void run() {
-                if (SystemClock.elapsedRealtime() - startTime < liveToastDurationMs) {
-                    toast.show();
-                    handler.postDelayed(this, LONG_TOAST_DURATION_MS);
-                }
-            }
-        };
-
-        toast.show();
-        handler.postDelayed(showAgain, LONG_TOAST_DURATION_MS);
+    static void animateCard(View card, long durationMs, Runnable remove) {
+        card.animate().alpha(1f).setDuration(180).start();
+        card.postDelayed(() -> card.animate().alpha(0f).setDuration(150).start(), durationMs - 150);
+        card.postDelayed(remove, durationMs);
     }
 
     public static boolean isLiveDurationValid(int seconds) {

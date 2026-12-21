@@ -20,7 +20,6 @@
 /* Modified for STTV Expressive by Paowee on 2026-12-20. */
 
 var ChatLiveControls_inputFocusId;
-var ChatLiveControls_keyBoardOn = false;
 var ChatLiveControls_cursor_default = 6;
 var ChatLiveControls_cursor_size = 11;
 var ChatLiveControls_cursor_half_size = parseInt((ChatLiveControls_cursor_size + 1) / 2);
@@ -159,7 +158,6 @@ function ChatLiveControls_inputFocus() {
                     if (OptionsShowObj.keyboard_options.defaultValue === 1) OSInterface_KeyboardCheckAndHIde();
                     else if (OptionsShowObj.keyboard_options.defaultValue === 2) OSInterface_hideKeyboardFrom();
                 }
-                ChatLiveControls_keyBoardOn = true;
                 Main_addEventListener('keydown', ChatLiveControls_KeyboardEvent);
                 //Set the avoidclicks only after focus
                 Main_AddClass('scene_keys', 'avoidclicks');
@@ -198,7 +196,6 @@ function ChatLiveControls_RemoveinputFocus(EnaKeydown) {
         Main_addEventListener('keydown', ChatLiveControls_handleKeyDown);
     }
 
-    ChatLiveControls_keyBoardOn = false;
 }
 
 function ChatLiveControls_KeyboardDismiss() {
@@ -792,16 +789,13 @@ function ChatLiveControls_CantSend() {
 }
 
 var ChatLiveControls_CanSendText = '';
-var ChatLiveControls_CanSendBool = true;
 
 function ChatLiveControls_CanSend() {
     ChatLiveControls_CanSendText = '';
-    ChatLiveControls_CanSendBool = true;
     var streamer = !ChatLiveControls_Channel ? Play_data.data[1] : PlayExtra_data.data[1];
 
     if (ChatLive_Banned[ChatLiveControls_Channel]) {
         ChatLiveControls_CanSendText = STR_CHAT_BANNED + streamer;
-        ChatLiveControls_CanSendBool = false;
         ChatLiveControls_PreventInput();
 
         return false;
@@ -814,7 +808,6 @@ function ChatLiveControls_CanSend() {
 
         if (tags.hasOwnProperty('subs-only') && tags['subs-only'] && user_issub) {
             ChatLiveControls_CanSendText = 'Chat Subscribers-only mode ' + STR_IS_SUB_NOT_SUB;
-            ChatLiveControls_CanSendBool = false;
             ChatLiveControls_PreventInput();
 
             return false;
@@ -823,7 +816,6 @@ function ChatLiveControls_CanSend() {
         if (tags.hasOwnProperty('followers-only') && tags['followers-only'] !== -1 && user_fallow) {
             if (tags['followers-only'] > -1 && user_fallow.hasOwnProperty('follows') && !user_fallow.follows) {
                 ChatLiveControls_CanSendText = STR_CHAT_FOLLOWER_ONLY + streamer;
-                ChatLiveControls_CanSendBool = false;
                 ChatLiveControls_PreventInput();
 
                 return false;
@@ -843,7 +835,6 @@ function ChatLiveControls_CanSend() {
                     time +
                     (time === 1 ? STR_MINUTE : STR_MINUTES) + '.';
 
-                ChatLiveControls_CanSendBool = false;
                 ChatLiveControls_PreventInput();
 
                 return false;

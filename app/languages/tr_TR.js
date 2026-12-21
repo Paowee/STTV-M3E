@@ -38,14 +38,13 @@ function tr_TRLang() {
     STR_SETTINGS = 'Ayarlar';
     STR_CONTROLS = 'Kontroller';
     STR_ABOUT = 'Hakkında';
-    STR_HIDE = 'Gizle';
     STR_SEARCH_EMPTY = 'Boş bir arama terimi girdiniz';
-    STR_SEARCH_RESULT_EMPTY = 'Arama sonucu bulunamadı';
     STR_SWITCH = 'Ekranı değiştir';
     STR_SWITCH_USER = 'Kullanıcı ekranını değiştir';
     STR_SWITCH_VOD = 'Değiştir: VODlar veya öne çıkanlar';
     STR_SWITCH_CLIP = 'Değiştir: Periyot (24s, 7g, 30g, tümü)';
     STR_GO_TO = 'Ekrana git';
+    STR_FOR_YOU = 'Senin için';
     STR_USER = 'Kullanıcı';
     STR_LIVE = 'Canlı';
     STR_GAMES = 'Oyunlar';
@@ -54,14 +53,10 @@ function tr_TRLang() {
     STR_WATCHING = 'İzlenme süresi';
     STR_WAITING = 'Bekleme süresi';
     STR_SINCE = 'Başlangıç';
-    STR_AGAME = 'Bir Oyun';
     STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
     STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
-    STR_PLACEHOLDER_OAUTH = 'Yetkilendirme anahtarınızı girin...';
-    STR_PLACEHOLDER_USER = 'Kullanıcı adınızı girin ve Enter tuşuna basın...';
     STR_PLACEHOLDER_PRESS = 'Şunun için Enter veya Seç tuşuna basın,';
     STR_CHANNELS = 'Kanallar';
-    STR_CHANNEL = 'Kanal';
     STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
     STR_IS_OFFLINE = 'sona erdi';
     STR_CHECK_HOST = ', host kontrol ediliyor';
@@ -75,7 +70,6 @@ function tr_TRLang() {
         "Bağlantı başarısız veya bu dil için içerik yok. İçerik dilini değiştirin (sol tuşa basılı tutun) veya Yenilemek için enter'a basın";
     STR_NO = 'Hayır';
     STR_FOR_THIS = 'bunun için';
-    STR_PLAYER_PROBLEM = 'Bağlantı başarısız, video içeriği yüklenemiyor, çıkılıyor...';
     STR_VODS = 'VODlar';
     STR_HIGHLIGHTS = 'Öne Çıkanlar';
     STR_CLIPS = 'Klipler';
@@ -98,19 +92,16 @@ function tr_TRLang() {
     STR_CANCEL = 'İptal';
     STR_RERUN = 'Yeniden Çalıştır';
     STR_LIVE_CHANNELS = 'Canlı kanallar';
-    STR_LIVE_HOSTS = 'Hostlar';
     STR_LIVE_GAMES = 'Canlı oyunlar';
     STR_USER_CHANNEL = 'Takip Edilen Kanallar';
     STR_USER_MY_CHANNEL = 'Kanalım';
     STR_USER_ADD = 'Kullanıcı Ekle';
     STR_USER_REMOVE = 'Kullanıcıyı Kaldır';
-    STR_USER_ERROR = 'Kullanıcı mevcut değil';
     STR_USER_HOSTING = 'hostluyor';
     STR_USER_HOSTED_BY = 'hostlayan';
     STR_USER_SET = 'zaten ayarlı';
     STR_USER_MAKE_ONE = 'Şuna geç';
     STR_USER_NUMBER_ONE = 'İlk kullanıcı canlı kanal akışını görebilir ve takip edebilir/takipten çıkabilir';
-    STR_ADD_USER_SH = 'Takip ettiği içerikleri burada görüntülemek için bir Twitch kullanıcısı ekleyin';
     STR_CLIP_DAY = '24s';
     STR_CLIP_WEEK = '7g';
     STR_CLIP_MONTH = '30g';
@@ -120,7 +111,6 @@ function tr_TRLang() {
     STR_JUMP_TIME = 'Atlanıyor';
     STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
     STR_JUMP_T0 = 'konumuna';
-    STR_JUMP_CANCEL = 'Atlama İptal Edildi';
     STR_JUMP_TIME_BIG = ', atlama süresi toplam süreden daha büyük';
     STR_SEC = 'Sn';
     STR_MIN = 'Dk';
@@ -129,7 +119,6 @@ function tr_TRLang() {
     STR_SOURCE = 'Kaynak';
     STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
     STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
-    STR_CLOSE_THIS2 = 'Kapatmak için geri tuşuna basın';
     STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
     STR_PLAYER = 'Oynatıcı ile ilgili:';
     STR_CHAT = 'Sohbet ile ilgili:';
@@ -167,7 +156,6 @@ function tr_TRLang() {
     STR_CONTROLS_PLAY_10 = 'Sohbet arka plan parlaklığını değiştir: Oynatıcının altındaki kontrollerden değiştirin';
     STR_CONTROLS_PLAY_11 =
         "Canlı yayında sohbeti yenilemeye zorla (donması veya yüklenmemesi durumunda): Oynatıcının altındaki 'Sohbeti zorla devre dışı bırak' seçeneğini seçin (iki kez tıklayın)";
-    STR_CONTROLS_PLAY_12 = "Arama başlat: Bilgi panelini açın, Yön tuşlarını (sol/sağ) kullanarak 'Ara'ya gidin ve enter'a basın";
     STR_CONTROLS_PLAY_13 =
         'Tüm medya tuşları desteklenir (oynat, duraklat, durdur, sonraki parça, hızlı ileri vb.), bazıları ses ve video modu değişiklikleri için kısayol olarak kullanılır';
     STR_CONTROLS_PLAY_14 =
@@ -175,9 +163,6 @@ function tr_TRLang() {
     STR_F_DISABLE_CHAT = 'Sohbeti zorla devre dışı bırak';
     STR_OAUTH_IN =
         'Bir anahtar eklemek, uygulamanın mesaj göndermek ve ifade listenizi almak için kullanıcınızı kullanarak sohbete erişmesine olanak tanır (sohbette verilen hediye abonelikleri almanızı sağlar), kanalları takip etmenize/takibi bırakmanıza ve bazı kullanıcı içeriklerine daha hızlı erişmenize olanak tanır.<br><br>Anahtar eklemek zorunlu değildir ve daha sonra herhangi bir noktada yapılabilir.<br><br>Şüpheniz varsa bu bağlantının içeriğini okuyun:<br><br>%x<br><br>Bazı cihazlarda, belirli eylemleri onaylamak için bir düğmeye manuel olarak tıklamanız gerekebileceğinden, yetkilendirme işlemini tamamlamak için bir fare gerekebilir.<br><br>Şunun için bir anahtar ekle';
-    STR_USER_CODE = 'Bir yetkilendirme anahtarı ekle';
-    STR_USER_CODE_OK = 'Anahtar başarıyla eklendi';
-    STR_KEY_BAD = 'Anahtar testi başarısız oldu, yenisi eklenmeli';
     STR_OAUTH_WRONG = 'Şu kullanıcı için bir anahtar eklemeye çalışıyorsunuz';
     STR_OAUTH_WRONG2 = 'ancak bu anahtar şu kullanıcıya ait';
     STR_FOLLOWING = 'Takip Ediliyor';
@@ -185,18 +170,12 @@ function tr_TRLang() {
     STR_IS_SUB_NOOAUTH = 've bir yetkilendirme anahtarı eklemediniz, bu yüzden uygulama abonelik durumunuzu kontrol edemiyor.';
     STR_IS_SUB_NOT_SUB = 've bu kanalın abonesi değilsiniz';
     STR_IS_SUB_IS_SUB = 'Bu kanalın bir abonesisiniz, ancak bilinmeyen bir sorun videonun oynatılmasını engelledi.';
-    STR_OAUTH_FAIL = 'Sağlanan anahtarla yetkilendirme kontrolü başarısız oldu, lütfen kontrol edip tekrar deneyin';
     STR_OAUTH_FAIL_USER = 'Eklenen anahtar bu kullanıcıya ait değil';
     STR_NOKEY = 'Kullanıcı yok';
     STR_NOKEY_WARN = 'Kanalları takip etmek veya takibi bırakmak için bir kullanıcı ayarlamalısınız.';
-    STR_FOLLOW_ISSUE =
-        'Üçüncü taraf uygulamalar artık kanalları takip edemez veya takibi bırakamaz. Düğme yalnızca zaten bir kanalı takip ediyorsanız görünecektir.';
     STR_NOKUSER_WARN = 'Takip edilen içeriği görüntülemek için bir kullanıcı ayarlamanız gerekir.';
-    STR_RESET = 'Yeniden başlat';
     STR_CLIP = 'Klip';
     STR_CHANNEL_CONT = 'Kanal içeriği';
-    STR_NET_DOWN = 'Ağ bağlantısı yok. Uygulamanın çalışması için internet bağlantısı gereklidir.';
-    STR_NET_UP = 'Ağ bağlantısı geri yüklendi';
     STR_FOLLOWERS = 'Takipçiler';
     STR_FOLLOWER = 'Takipçi';
     STR_CANT_FOLLOW = ', Takip edilemiyor veya takipten çıkılamıyor';
@@ -205,7 +184,6 @@ function tr_TRLang() {
     STR_REMOVE_USER = 'Kullanıcıyı kaldırmak istediğinizden emin misiniz';
     STR_PLACEHOLDER_PRESS_UP = 'Şunun için Yukarı tuşuna basın';
     STR_FOLLOW_GAMES = 'Takip Edilen Canlı Oyunlar';
-    STR_USER_GAMES_CHANGE = 'Arasında geçiş yap';
     STR_GUIDE = 'Enter tuşuna basılı tut';
     STR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
     STR_DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
@@ -238,14 +216,6 @@ function tr_TRLang() {
     STR_IS_NOW = 'şimdi';
     STR_OPEN_HOST = 'Hostu Aç';
     STR_SETTINGS_PLAYER = 'Oynatıcı ile ilgili';
-    STR_SETTINGS_BUFFER_SIZE = 'Başlangıç arabellek boyutu:';
-    STR_SETTINGS_BUFFER_SIZE_SHORT_SUMMARY = 'Başlangıç arabellek boyutunu kontrol eder';
-    STR_SETTINGS_BUFFER_SIZE_SUMMARY =
-        "Oynatmaya başlamadan önce arabelleğe alınması gereken veri miktarını belirtir. Bu değer, cihazın kullanılabilir RAM'ine bağlı olan maksimum arabellek boyutuyla ilişkili değildir. Daha düşük bir ayar oynatmayı daha erken başlatır ki bu genellikle tavsiye edilir. Bu değeri artırmak performansı nadiren iyileştirir ve gecikmelere neden olabilir.";
-    STR_SETTINGS_BUFFER_LIVE = 'Canlı yayınlar başlangıç arabelleği';
-    STR_SETTINGS_BUFFER_VOD = 'Videolar (geçmiş yayınlar ve öne çıkanlar) başlangıç arabelleği';
-    STR_SETTINGS_BUFFER_CLIP = 'Klipler başlangıç arabelleği';
-    STR_SETTINGS_LANG = 'Dil';
     STR_LOADING_CHAT = 'Sohbet: Şuraya bağlanılıyor';
     STR_LOADING_FAIL = 'Bağlantı zaman aşımına uğradı, giriş yapılamadı ...';
     STR_CHAT_CONNECTED = 'Sohbet: Bağlandı';
@@ -261,7 +231,6 @@ function tr_TRLang() {
     STR_VIWES = ', En çok izlenenler';
     STR_NOKEY_VIDEO_WARN = 'Takip edilen videolara erişmek için bir kullanıcı ekleyin.';
     STR_SWITCH_TYPE = 'Değiştir: En yeni veya en çok izlenenler';
-    STR_ENABLE = 'Etkinleştir';
     STR_ENABLED = 'Etkin';
     STR_DISABLE = 'Devre Dışı Bırak';
     STR_DISABLED = 'Devre Dışı';
@@ -297,7 +266,6 @@ function tr_TRLang() {
     STR_LANG_ALL = 'Tümü';
     STR_NO_GAME = 'Bundan oyun bilgisi alınamıyor';
     STR_EMPTY = 'Boş';
-    STR_JUMP_BUFFER_WARNING = 'Arabelleğe alma sırasında atlamak mümkün değil';
     STR_CHAT_DISABLE = "Sohbet şu anda devre dışı. Oynatıcının altındaki 'Sohbeti zorla devre dışı bırak' seçeneğiyle etkinleştirebilirsiniz.";
     STR_CLIP_FAIL = 'Bu klip/video yüklenemedi. Tekrar oynatılamıyor';
     STR_CHAT_BRIGHTNESS = 'Sohbet arka plan parlaklığı';
@@ -408,10 +376,10 @@ function tr_TRLang() {
     STR_NOW_LIVE_SHOW = "Takip edilen kanallar için 'Yayıncı canlı yayında' bildirimini göster";
     STR_TITLE_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı başlığı değiştirdi' bildirimini göster";
     STR_GAME_CHANGE_SHOW = "Takip edilen kanallar için 'Yayıncı oyunu değiştirdi' bildirimini göster";
-    STR_NOW_LIVE_GAME_SHOW = "Takip edilen oyunlar için 'Oyun canlı yayında' bildirimini göster";
-    STR_NOTIFICATION_BACKGROUND = 'Uygulama arka planda çalışırken diğer uygulamaların üzerinde bildirim göster';
+    STR_NOTIFICATION_OVERLAY = 'STTV katmanı';
+    STR_NOTIFICATION_BACKGROUND = 'Arka plan bildirimleri';
     STR_NOTIFICATION_BACKGROUND_SUMMARY =
-        "Bu özelliği etkinleştirmek için, uygulamanın Android Ayarları'nda Bildirim iznine sahip olduğundan emin olun. Android 11 veya daha yeni sürüm çalıştıran cihazlarda, uygulama arka planda çalışırken basit, tek satırlık bir bildirim gösterecektir.";
+        'Tam kartları görmek için STTV Expressive uygulamasının diğer uygulamaların üzerinde gösterilmesine izin verin. Aksi halde Android bildirimleri gösterilir.';
     STR_NOTIFICATION_BACKGROUND_WARNING = 'Android sistem Bildirim izni eksik!';
     STR_NOTIFICATION_REPEAT = 'Bireysel bir bildirimin gösterilme sayısı';
     STR_NOTIFICATION_REPEAT_SUMMARY =
@@ -438,7 +406,6 @@ function tr_TRLang() {
     STR_USER_TOP_LABEL = 'Seçenekleri görmek için bir kullanıcıya tıklayın';
     STR_USER_EXTRAS = 'Kullanıcı: Değiştir, ekle, anahtar';
     STR_LOW_LATENCY = 'Düşük gecikme';
-    STR_GAME_SORT = 'Oyun Önizleme sıralaması';
     STR_LIVE_FEED_SORT = 'Yan panel veya oynatıcı önizleme sıralaması';
     STR_LIVE_FEED_SORT_SUMMARY =
         "Yan paneldeki canlı akışı ve oynatıcı önizlemesini sıralar. Önizlemede bu sadece kullanıcının canlı yayınları ve ana sayfası için geçerlidir (geçmiş dışındaki her şey izlenme sayısına, geçmiş en son izlenene ve VOD'lar en yeniye göre sıralanır).";
@@ -453,8 +420,6 @@ function tr_TRLang() {
     STR_RUNNINGTIME = 'Uygulamanın çalışma süresi:';
     STR_410_ERROR = 'Video bağlantısı alınamadı';
     STR_PRESS_ENTER_TO_CHANGE = "Şuna değiştirmek için enter'a basın -";
-    STR_CLICK_UNFOLLOW = "(Takipten çıkmak için enter'a basın)";
-    STR_CLICK_FOLLOW = "(Takip etmek için enter'a basın)";
     STR_TODAY = 'Bugün';
     STR_DROOPED_FRAMES = 'Atlanan Kareler:';
     STR_BUFFER_HEALT = 'Arabellek Boyutu (Sn):';
@@ -465,12 +430,6 @@ function tr_TRLang() {
     STR_CHAT_DELAY_LATENCY_TO_BROADCASTER = STR_LATENCY_TO_BROADCASTER + ' temel alınarak';
     STR_PING = "Twitch'e Ping (Ms):";
     STR_WARNINGS = 'Uyarılar';
-    STR_WELCOME = 'Hoş geldiniz:';
-    STR_WELCOME_SUMMARY =
-        'Bu uygulamanın çok sayıda özelliği var. Nasıl kullanılacağını anlamak için uygulama ayarlarını ve kontrollerini inceleyin. Şüpheniz varsa, Play Store tanıtım videosunu izleyin; hala emin değilseniz iletişim bilgilerini kullanın.';
-    STR_WARNING_PHONE = 'Cep telefonları uyarısı';
-    STR_WARNING_PHONE_SUMMARY =
-        "Bu uygulama temel olarak TV'lerde kullanılmak üzere tasarlanmıştır, diğer cihazlar için destek sınırlıdır ve daha iyi bir destek almayabilir. Bir klavyeniz veya D-pad + enter ve geri tuşu olan bir kontrolcünüz yoksa (bilgisayarda ESC geri tuşu olarak çalışır), gezinmek için ekrandaki sanal tuşları kullanın (yalnızca telefon/tablet cihazlarında görünür). Ayarlarda sanal D-pad'in konumunu ve opaklığını değiştirebilirsiniz, sanal D-pad'i göstermek için ekranın herhangi bir yerine tıklayın. Gizliyken çalışmaz.";
     STR_DPAD_POSTION = 'D-pad ekran konumu';
     STR_DPAD_OPACITY = 'D-pad opaklığı';
     STR_DPAD_OPT = 'D-pad seçenekleri';
@@ -478,7 +437,6 @@ function tr_TRLang() {
     STR_MAX_RES = 'Maks çözünürlük:';
     STR_MAX_BIT = 'Maks bit hızı:';
     STR_MAX_LEVEL = 'Maks seviye:';
-    STR_MAX_FPS = 'Çözünürlük başına maks fps:';
     STR_MAX_INSTANCES = 'Maks örnek sayısı:';
     STR_UNKNOWN = 'Bilinmiyor';
     STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden Sol D-pad veya herhangi bir yerden 3 tuşu';
@@ -510,8 +468,6 @@ function tr_TRLang() {
     STR_GAME_Z_A = 'Oyun Z - A';
     STR_VIWES_MOST = 'En çok izlenenler';
     STR_VIWES_LOWEST = 'En az izlenenler';
-    STR_CHANNELS_MOST = 'En yüksek kanal miktarı';
-    STR_CHANNELS_LOWEST = 'En düşük kanal miktarı';
     STR_NEWEST = 'En son izlenen';
     STR_OLDEST = 'En eski izlenen';
     STR_PRESS_ENTER_D = "Silmek için enter'a basın";
@@ -618,7 +574,6 @@ function tr_TRLang() {
     STR_PLAYER_LAG = "Oynatıcı gecikiyor, kalite 'Otomatik mod' olarak değiştirildi";
     STR_PLAYER_SOURCE = 'Oynatıcı gecikiyor, kalite düşürüldü';
     STR_TOO_ERRORS = 'veya çok fazla hata';
-    STR_STREAM_ERROR_SMALL = 'Önizleme, yayın sona erdi' + STR_TOO_ERRORS;
     STR_CONTROLS_MEDIA_FF =
         'İleri veya geri sarma (yalnızca VODlar ve klipler için): Sol/sağ D-pad veya hızlı ileri/geri sarma medya tuşlarını kullanın';
     STR_VOD_MUTED =
@@ -793,15 +748,11 @@ function tr_TRLang() {
 
     STR_PREVIEW = 'önizleme';
 
-    STR_EMBED = 'Gömülü oynatıcı ';
     STR_CLICK_EXIT = 'Oynatıcıdan çıkmak için buraya tıklayın';
     STR_GO_FULL = 'Tam ekran';
     STR_GO_FULL_HELP = "Tıklayın, 9 veya F11'e basın";
     STR_NOT_SUPPORT_BROWSER = 'Bu, bir tarayıcıda desteklenmiyor';
 
-    STR_WARNING_BROWSER = 'Tarayıcı uyarısı';
-    STR_WARNING_BROWSER_SUMMARY =
-        "Bu uygulama esas olarak TV'lerde kullanılmak üzere tasarlanmıştır, diğer cihazlar için destek sınırlıdır. Uygulamayı bir fare kullanarak kontrol edebilirsiniz ancak klavye tuşları olan yukarı, aşağı, sol, sağ, enter ve geri tuşu (ESC geri tuşu olarak çalışır) ile daha iyi çalışır.";
     STR_THUMB_OPTIONS_CLICK = 'Bir eylemin üzerinde iki kez tıklayın (açmak veya uygulamak için), uygulamadan çıkmak için pencerenin dışına tıklayın';
     STR_CLOSE_THIS_BROWSER = 'Bunu kapatmak için geri, enter tuşuna basın veya dışarıya fare ile tıklayın';
 
@@ -822,11 +773,6 @@ function tr_TRLang() {
     STR_PROXY_TIMEOUT_SUMMARY =
         'Proxy sunucusu kapalıysa, bağlantıdan "vazgeçmek" ve varsayılan Twitch uygulamasına geri dönmek için geçen süre bu olacaktır';
 
-    PROXY_SERVICE = 'Proxy: ';
-    PROXY_SERVICE_STATUS = 'Etkin ve çalışıyor';
-    PROXY_SERVICE_OFF = 'Ayarlarda devre dışı';
-    PROXY_SERVICE_FAIL = 'Çalışmıyor, %x kez başarısız oldu';
-
     PROXY_SETTINGS = 'Proxy Ayarları (İnternet sansürü ve ilgili proxy)';
     PROXY_SETTINGS_SUMMARY =
         'Yalnızca bir proxy etkinleştirilebilir. Yayın bağlantılarını farklı bir sunucudan almak için proxy sunucusunu etkinleştirir, bu da bölgenizde yasaklanmış içeriği görmenizi ve reklamları önlemenizi sağlayabilir. Çok fazla veya uzun süren arabelleğe alma, donma veya yayın kalitesinin düşmesine neden olabilecek yavaş bağlantı gibi herhangi bir canlı yayın sorununuz varsa bunu devre dışı bırakın.';
@@ -835,7 +781,6 @@ function tr_TRLang() {
         "Geri veya hızlı ileri sarma sırasında gösterilen VOD atlama önizleme resmini kontrol etmenizi sağlar. Atlama önizlemesi tüm VOD'lar için mevcut değildir.";
     SEEK_PREVIEW_SINGLE = 'Tek resim';
     SEEK_PREVIEW_CAROUSEL = 'Resim döngüsü';
-
 
     STR_CONFIRM = 'Onayla';
 
@@ -923,13 +868,11 @@ function tr_TRLang() {
     STR_BACKUP_ACCOUNT_ADD = 'Yedekleme için Google Drive hesabı ekle';
     STR_BACKUP_ACCOUNT_ADD_SUMMARY =
         'Bir yedeği geri yüklemek için bir hesap ekleyin; uygulama size mevcut geri yükleme seçeneklerini gösterecektir.';
-    STR_BACKUP_ACCOUNT_DIALOG_TITLE = 'Google Drive hesabı ekle';
 
     STR_BACKUP_ACCOUNT_DIALOG_BODY = 'API bilgileri alınıyor, lütfen bekleyin...';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL = 'Erişim reddedildi';
     STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS = 'Erişim başarılı, uygulama doğrularken lütfen bekleyin...';
 
-    STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS_END = 'Uygulama birkaç saniye içinde geri yükleme yapıp bu pencereyi kapatacak';
     STR_BACKUP_NO_BACKUP_FOUND = 'Daha önce yapılmış yedek bulunamadı, yedek başarıyla oluşturuldu';
     STR_BACKUP_ACCOUNT_REFRESH_ERROR = 'Yedekleme ve Senkronizasyon hesabına erişim kaybedildi, yedekleme hesabı kaldırıldı!';
 

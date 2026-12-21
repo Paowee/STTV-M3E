@@ -7,7 +7,6 @@
     <!-- Bildirimler -->
     <string name="notification_service">Bildirim servisi çalışıyor</string>
     <string name="notification_live">%1$s canlı yayında</string>
-    <string name="notification_live_game">Oyun Canlı</string>
     <string name="notification_game">Yayıncı oyunu değiştirdi</string>
     <string name="notification_title">Yayıncı başlığı değiştirdi</string>
     <string name="notification_title_game">Yayıncı oyun ve başlığı değiştirdi</string>
@@ -27,7 +26,6 @@
     <string name="channel_last_refresh">Son yenileme - %s %s %02d:%02d</string>
     <string name="channel_refreshed">%s ana ekran kanalı yenilendi</string>
     <string name="channel_live_title">%s %s beri %s için %s izleyici\n%s</string>
-    <string name="channel_game_title">%s Kanal\n%s izleyici için</string>
     <string name="playing">Oynuyor</string>
     <string name="streaming">Yayında</string>
 </resources>

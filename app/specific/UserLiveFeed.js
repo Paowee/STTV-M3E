@@ -21,8 +21,6 @@
 
 //Spacing for release maker not trow errors from jshint
 var UserLiveFeed_loadingData = [];
-var UserLiveFeed_loadChannelOffsset = 0;
-var UserLiveFeed_followerChannels = [];
 var UserLiveFeed_idObject = [];
 var UserLiveFeed_status = [];
 var UserLiveFeed_token = null;
@@ -41,7 +39,6 @@ var UserLiveFeed_lastRefresh = [];
 var UserLiveFeed_RefreshId = [];
 var UserLiveFeed_DataObj = [];
 var UserLiveFeed_Headers = [];
-
 
 var UserLiveFeed_ids = [
     'ulf_thumbdiv_', //0
@@ -255,7 +252,6 @@ function UserLiveFeed_Prepare() {
 
     if (!AddUser_UserIsSet()) UserLiveFeed_FeedPosX = UserLiveFeedobj_LivePos;
 
-    Sidepannel_Opt_holder = Main_getElementById('side_panel_new_holder');
     Sidepannel_scenefeed = Main_getElementById('scenefeed');
     Sidepannel_ScroolDoc = Main_getElementById('side_panel_holder');
     Sidepannel_SidepannelDoc = Main_getElementById('side_panel');
@@ -494,10 +490,6 @@ function UserLiveFeed_OpenBannerUrl(obj) {
 function UserLiveFeed_OpenBanner() {
     var obj = UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]];
 
-    if (obj && obj.event_name) {
-        Main_EventBanner(obj.event_name + '_click', UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen, obj.image);
-    }
-
     if (obj && obj.url) {
         UserLiveFeed_OpenBannerUrl(obj);
     }
@@ -563,14 +555,6 @@ function UserLiveFeed_FeedAddFocus(skipAnimation, pos) {
 
     UserLiveFeed_ResetFeedId();
     Main_SaveValuesWithTimeout();
-
-    if (isBanner && UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].event_name) {
-        Main_EventBanner(
-            UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].event_name + '_viewed',
-            UserLiveFeed_obj[pos].Screen,
-            UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]].image
-        );
-    }
 }
 
 function UserLiveFeed_CheckVod() {
@@ -781,14 +765,6 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
                     Play_showWarningMiddleDialog(STR_SHOW_VOD_PLAYER_WARNING + STR_SPACE_HTML + Play_timeMs(UserLiveFeed_PreviewOffset * 1000), 2000);
                 }
 
-                Main_EventPreview(
-                    'Preview_player',
-                    StreamInfo[6],
-                    StreamInfo[3],
-                    isVod ? StreamInfo[9] : StreamInfo[16] ? 'HOSTING' : StreamInfo[15],
-                    UserLiveFeed_obj[UserLiveFeed_FeedPosX].Screen
-                );
-
                 return;
             } else {
                 error = StreamInfo[6] + STR_SPACE_HTML + Play_CheckIfIsLiveGetError(StreamDataObj, isVod);
@@ -847,7 +823,6 @@ function UserLiveFeed_KeyRightLeft(Adder) {
         UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
         UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX] = NextPos;
         UserLiveFeed_FeedAddFocus(false, UserLiveFeed_FeedPosX);
-
 
         Main_values.UserLiveFeed_LastPositionId[UserLiveFeed_FeedPosX] =
             UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]][14];
