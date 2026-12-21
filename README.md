@@ -17,96 +17,21 @@
   <a href="#build-from-source">Build from source</a>
 </p>
 
-![Games on Android TV with a lavender focus ring around Just Chatting and two rows of category art](docs/screenshots/games.png)
+## Features
 
-## Made for the remote
-
-STTV Expressive is [Paowee’s](https://github.com/Paowee) Android TV fork of [SmartTwitchTV](https://github.com/fgl27/SmartTwitchTV). Its Material 3 Expressive interface uses rounded Google Sans Flex lettering, dark surfaces, and a bright focus ring you can follow from the couch.
-
-| Browse live streams | Move through the sidebar |
-| --- | --- |
-| [![Live grid with the wavy loading indicator on the focused preview](docs/screenshots/live.png)](docs/screenshots/live.png) | [![Sidebar with Games selected and Live focused](docs/screenshots/nav.png)](docs/screenshots/nav.png) |
-| The wavy indicator shows which preview is loading. The rest of the grid stays visible. | Dark purple marks the page you’re on. Light lilac shows where pressing **OK** will take you. |
-
-<sub>Captured on Android TV with STTV Expressive 3.0.381. Select a screenshot to view it at full size.</sub>
-
-## Inside the player
-
-![robcdee live with stream details, playback statistics, the clock, and the pause button in focus](docs/screenshots/player.png)
-
-Press **OK** while watching to bring up the timeline and controls. The highlighted button shows what **OK** will do next. Press **Down** with the controls closed to toggle chat.
-
-| Seek through the stream | Keep chat open |
-| --- | --- |
-| [![Focused seek bar with a one-second jump and target timestamp](docs/screenshots/seek.png)](docs/screenshots/seek.png) | [![Live Twitch chat along the right edge of the screen](docs/screenshots/chat.png)](docs/screenshots/chat.png) |
-| Press **Up** from Pause, then **Left** or **Right** to preview a seek. | Press **2** or **Fast Forward** to put chat beside the video. |
-
-<sub>Captured on Android TV during a live stream by robcdee. The TV captures the controls and public chat, but the video appears black (sorry, widevine is a PITA).</sub>
-
-## Watching and browsing
-
-- **Find a channel.** Open Search or browse Games, Live, Videos, and Clips. [Connect your Twitch account](#authorization) to see the channels you follow.
-- **Watch together.** Use picture-in-picture or multistream to follow more than one live channel. Playback capacity depends on the TV’s hardware.
-- **Follow chat.** Adjust chat size and position, or use the emote picker. Live notifications show the streamer’s avatar, channel, title, and game.
-- **Check playback.** See quality, buffering, latency, and network activity over a transparent background. Resume a VOD from your previous position or start over.
-
-| Remote action | What it does |
-| --- | --- |
-| Press **Left** at the first column | Open the sidebar |
-| Press **Left** again from the sidebar | Open your live feed |
-| Hold **Left** on a thumbnail | Show options for that item |
-| Hold **OK** on the browsing grid | Refresh the current page |
-| Press **OK** during playback | Show the player controls |
-| Open **Controls** in the sidebar | Read the full shortcut guide with **Up** and **Down** |
+Browse live channels, categories, VODs and clips; watch with remote-friendly playback and chat. Explore the illustrated guides for [browsing and discovery](https://github.com/Paowee/STTV-M3E/wiki/Browsing-and-Discovery), [player and playback](https://github.com/Paowee/STTV-M3E/wiki/Player-and-Playback), [remote controls](https://github.com/Paowee/STTV-M3E/wiki/Remote-Controls), and [chat and emotes](https://github.com/Paowee/STTV-M3E/wiki/Chat-and-Emotes).
 
 ## Install or update
 
-1. Download **STTV-M3E.apk** from the [latest stable release](https://github.com/Paowee/STTV-M3E/releases/latest).
-2. Transfer the APK to your TV and open it with a file manager. If Android asks, allow that file manager to install unknown apps. You can turn this permission off after installation.
-3. Choose **Install** or **Update**, then open **STTV Expressive** from your apps.
-
-**Already using 3.0.380 or later?** Install the signed release over the existing app to keep your local settings. Updates are manual.
-
-**Moving from the experimental build?** The new package, `bms.rifuni.twitch.expressive`, installs alongside `com.rifuni.tv.experimental`. Android keeps their data separate. Keep the old app while you restore your settings through **Settings → Sync, Backup and Restore** and check your accounts and history.
-
-<details>
-<summary>Install from a computer with ADB</summary>
-
-With Android SDK Platform Tools installed and your TV connected and authorized, run these commands from the folder containing the APK. Replace `DEVICE_SERIAL` with the identifier shown by the first command.
-
-```sh
-adb devices
-adb -s DEVICE_SERIAL install -r STTV-M3E.apk
-```
-
-</details>
+Download the [latest release](https://github.com/Paowee/STTV-M3E/releases/latest) and install the signed APK on your TV. For detailed installation, ADB and migration steps, see [Installation and Updates](https://github.com/Paowee/STTV-M3E/wiki/Installation-and-Updates). You can also check for updates in Settings > App updates.
 
 ## Authorization
 
-You can browse and watch public streams without signing in. Connect your Twitch account to see followed channels, use subscriber emotes, and send chat messages.
-
-1. **On your TV**, press **Left** from the first column to open the sidebar. Select **Add User** at the top. If you see a profile instead, select it and choose **Add User**.
-2. Leave the code visible on the TV. **On your phone or computer**, open the Twitch activation address shown on the TV and enter the code. Only use a code you requested on your own TV.
-3. Sign in on Twitch if prompted. Check the username before continuing. If it’s the wrong account, switch accounts first.
-4. Review the requested permissions and choose **Authorize** if you agree. The app requests access to your profile, follows, subscription status, and chat, including permission to send messages.
-5. **Back on the TV**, wait for the app to confirm access. Your profile should replace **Add User** in the sidebar. If the code expires, reopen **Add User** to get a new one.
-
-<details>
-<summary>See an example of the Twitch authorization screen</summary>
-
-The [original SmartTwitchTV example](https://fgl27.github.io/SmartTwitchTV/screenshot/logging.png) shows **SmartTV Android TV by fgl27**. The name, layout, and permissions on your screen may differ. Review the live prompt before approving access.
-
-<p align="center">
-  <img src="docs/screenshots/authorization.png" width="400" alt="Twitch authorization example showing the account, requested permissions, and Authorize and Cancel buttons">
-</p>
-
-</details>
-
-For technical details, see [Twitch’s device code flow](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#device-code-grant-flow).
+You can browse and watch public streams without signing in. To connect Twitch for follows, subscriber emotes and chat, see [Account and Authorization](https://github.com/Paowee/STTV-M3E/wiki/Account-and-Authorization).
 
 ## Settings, performance, and privacy
 
-![Settings on Android TV showing language, backup, chat, interface and notification options](docs/screenshots/settings.png)
+See [Settings and Personalization](https://github.com/Paowee/STTV-M3E/wiki/Settings-and-Personalization) for an illustrated guide, and [Architecture and Privacy](https://github.com/Paowee/STTV-M3E/wiki/Architecture-and-Privacy) for implementation details.
 
 The APK bundles the HTML, CSS, JavaScript, and fonts. Android WebView loads the interface locally, and a [pinned Media3 build](apk/media.commit) handles playback. The interface groups repeated resize events and uses short focus transitions to limit layout work on older TVs.
 
