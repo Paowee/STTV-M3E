@@ -38,7 +38,6 @@
         STR_ABOUT,
         STR_SEARCH_EMPTY,
         STR_SWITCH,
-        STR_SWITCH_USER,
         STR_SWITCH_VOD,
         STR_SWITCH_CLIP,
         STR_GO_TO,
@@ -51,7 +50,6 @@
         STR_WATCHING,
         STR_SINCE,
         STR_PLACEHOLDER_SEARCH,
-        STR_PLACEHOLDER_PRESS,
         STR_CHANNELS,
         STR_GOBACK,
         STR_IS_OFFLINE,
@@ -65,7 +63,6 @@
         STR_CLIPS,
         STR_CONTENT,
         STR_STREAM_ON,
-        STR_DURATION,
         STR_VIEW,
         STR_VIEWS,
         STR_VIEWER,
@@ -84,7 +81,6 @@
         STR_USER_REMOVE,
         STR_USER_HOSTING,
         STR_USER_HOSTED_BY,
-        STR_USER_SET,
         STR_USER_MAKE_ONE,
         STR_USER_NUMBER_ONE,
         STR_CLIP_DAY,
@@ -95,7 +91,6 @@
         STR_SEEK_FORWARD,
         STR_JUMP_TIME,
         STR_JUMP_T0,
-        STR_JUMP_TIME_BIG,
         STR_SEC,
         STR_MIN,
         STR_MS,
@@ -106,8 +101,6 @@
         STR_CLOSE_THIS3,
         STR_PLAYER,
         STR_CHAT,
-        STR_CURRENT_VERSION,
-        STR_LATEST_VERSION,
         STR_CONTROLS_MAIN_2,
         STR_CONTROLS_MAIN_3,
         STR_CONTROLS_MAIN_4,
@@ -132,7 +125,6 @@
         STR_CONTROLS_PLAY_14,
         STR_OAUTH_IN,
         STR_OAUTH_WRONG,
-        STR_OAUTH_WRONG2,
         STR_FOLLOWING,
         STR_FOLLOW,
         STR_IS_SUB_NOOAUTH,
@@ -148,7 +140,6 @@
         STR_GAME_CONT,
         STR_YES,
         STR_REMOVE_USER,
-        STR_PLACEHOLDER_PRESS_UP,
         STR_FOLLOW_GAMES,
         STR_GUIDE,
         STR_MONTHS,
@@ -185,7 +176,6 @@
         STR_RESTORE_PLAYBACK_SUMMARY,
         STR_CHAT_FONT,
         STR_CHAT_LINE_ANIMATION,
-        STR_OAUTH_FAIL_USER,
         STR_VIDEOS_ANIMATION,
         STR_SIDE_PANEL,
         STR_SIZE,
@@ -393,7 +383,6 @@
         STR_CHAT_CONNECTED,
         STR_MULTI_MAIN_WINDOW,
         STR_PLAYER_LAG,
-        STR_TOO_ERRORS,
         STR_PING,
         STR_PLAYER_SOURCE,
         STR_CONTROLS_MEDIA_FF,
@@ -834,8 +823,6 @@
         STR_USER_HOSTING = STR_SPACE + STR_USER_HOSTING + STR_SPACE;
         STR_USER_HOSTED_BY = STR_SPACE + STR_USER_HOSTED_BY + STR_SPACE;
         STR_JUMP_T0 = STR_SPACE + STR_JUMP_T0 + STR_SPACE;
-        STR_LATEST_VERSION = STR_SPACE + STR_LATEST_VERSION + STR_SPACE;
-        STR_OAUTH_WRONG2 = STR_SPACE + STR_OAUTH_WRONG2 + STR_SPACE;
         STR_IS_SUB_IS_SUB = STR_SPACE + STR_IS_SUB_IS_SUB;
         STR_BACK_USER_GAMES = STR_SPACE + STR_BACK_USER_GAMES + STR_SPACE;
         STR_OFFSET = STR_SPACE + STR_OFFSET + STR_SPACE;
@@ -847,16 +834,11 @@
         STR_WATCHING += STR_SPACE;
         STR_WAITING += STR_SPACE;
         STR_SINCE += STR_SPACE;
-        STR_PLACEHOLDER_PRESS += STR_SPACE;
         STR_STREAM_ON += STR_SPACE;
-        STR_DURATION += STR_SPACE;
-        STR_CURRENT_VERSION += STR_SPACE;
         STR_CONTROLS_MAIN_3 += STR_SPACE;
         STR_OAUTH_WRONG += STR_SPACE;
-        STR_OAUTH_FAIL_USER += STR_SPACE;
         STR_CANT_FOLLOW += STR_SPACE;
         STR_REMOVE_USER += STR_SPACE;
-        STR_PLACEHOLDER_PRESS_UP += STR_SPACE;
         STR_STARTED += STR_SPACE;
         STR_STREAM_END += STR_SPACE;
         STR_CREATED_AT += STR_SPACE;
@@ -906,8 +888,6 @@
         STR_LIVE_GAMES = STR_SPACE + STR_LIVE_GAMES;
         STR_USER_CHANNEL = STR_SPACE + STR_USER_CHANNEL;
         STR_USER_REMOVE = STR_SPACE + STR_USER_REMOVE;
-        STR_USER_SET = STR_SPACE + STR_USER_SET;
-        STR_JUMP_TIME_BIG = STR_SPACE + STR_JUMP_TIME_BIG;
         STR_SEC = STR_SPACE + STR_SEC;
         STR_MIN = STR_SPACE + STR_MIN;
         STR_MS = STR_SPACE + STR_MS;
@@ -931,7 +911,6 @@
         STR_TODAY = STR_SPACE + STR_TODAY;
         STR_PREVIEW_ERROR_LINK = STR_SPACE + STR_PREVIEW_ERROR_LINK;
         STR_PREVIEW_VOD_DELETED = STR_SPACE + STR_PREVIEW_VOD_DELETED;
-        STR_TOO_ERRORS = STR_SPACE + STR_TOO_ERRORS;
         STR_GIFT_SUB = STR_SPACE + STR_GIFT_SUB;
         STR_IN_CHAT = STR_SPACE + STR_IN_CHAT;
         STR_IN_SHARED_CHAT = STR_SPACE + STR_IN_SHARED_CHAT;
@@ -955,7 +934,6 @@
         STR_GUIDE_EXTRA = STR_SPACE_HTML + STR_GUIDE_EXTRA;
         STR_CONTROLS_PLAY_0 = STR_SPACE_HTML + STR_CONTROLS_PLAY_0;
         STR_SWITCH = STR_SWITCH + STR_KEY_UP_DOWN;
-        STR_SWITCH_USER = STR_SWITCH_USER + STR_KEY_UP_DOWN;
         STR_CONTROLS_MAIN_3 = STR_CONTROLS_MAIN_3 + STR_GUIDE + STR_GUIDE_EXTRA + STR_GUIDE_EXTRA2;
         STR_GOBACK = STR_GOBACK_START;
         STR_CONTROLS_PLAY_0 =
@@ -1199,7 +1177,6 @@
         STR_ABOUT = 'About';
         STR_SEARCH_EMPTY = 'Enter a search term.';
         STR_SWITCH = 'Switch screens';
-        STR_SWITCH_USER = 'Switch accounts';
         STR_SWITCH_VOD = 'Switch between VODs and highlights';
         STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
         STR_GO_TO = 'Go to screen';
@@ -1215,7 +1192,6 @@
         STR_SINCE = 'Since';
         STR_PLACEHOLDER_PASS = 'Enter your password…';
         STR_PLACEHOLDER_SEARCH = 'Search…';
-        STR_PLACEHOLDER_PRESS = 'Press OK to';
         STR_CHANNELS = 'Channels';
         STR_GOBACK_START = 'Press Back to return to the previous screen.';
         STR_IS_OFFLINE = 'has ended';
@@ -1233,7 +1209,6 @@
         STR_CLIPS = 'Clips';
         STR_CONTENT = 'Content';
         STR_STREAM_ON = 'Streamed';
-        STR_DURATION = 'Duration';
         STR_VIEW = 'View';
         STR_VIEWS = 'Views';
         STR_VIEWER = 'Viewer';
@@ -1257,7 +1232,6 @@
         STR_USER_REMOVE = 'Remove User';
         STR_USER_HOSTING = 'hosting';
         STR_USER_HOSTED_BY = 'hosted by';
-        STR_USER_SET = 'already set';
         STR_USER_MAKE_ONE = 'Switch to';
         STR_USER_NUMBER_ONE = 'The primary account determines which followed channels appear in the live feed.';
         STR_CLIP_DAY = '24h';
@@ -1269,7 +1243,6 @@
         STR_JUMP_TIME = 'Jumping';
         STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
         STR_JUMP_T0 = 'to';
-        STR_JUMP_TIME_BIG = ', beyond the end of the video';
         STR_SEC = 'Sec';
         STR_MIN = 'Min';
         STR_MS = 'Ms';
@@ -1281,8 +1254,6 @@
         STR_PLAYER = 'Playback';
         STR_CHAT = 'Chat';
         STR_CHAT_SHOW = 'Show chat';
-        STR_CURRENT_VERSION = 'Currently installed version';
-        STR_LATEST_VERSION = 'latest available version';
         STR_CONTROLS_MAIN_2 = 'Select a video with the D-pad and press OK, Play/Pause, Previous Track, or 1.';
         STR_CONTROLS_MAIN_3 = 'Refresh the page.';
         STR_CONTROLS_MAIN_4 = 'Select Exit in the sidebar to close the app.';
@@ -1315,13 +1286,11 @@
         STR_OAUTH_IN =
             'An authorization key lets you chat with your account and use your emotes. You can add a key later.<br><br>Learn more at %x<br><br>Some devices require a mouse to confirm access.<br><br>Add a key for';
         STR_OAUTH_WRONG = 'You selected';
-        STR_OAUTH_WRONG2 = 'but this key belongs to';
         STR_FOLLOWING = 'Following';
         STR_FOLLOW = 'Not Following';
         STR_IS_SUB_NOOAUTH = 'and the app needs an authorization key to check your subscription.';
         STR_IS_SUB_NOT_SUB = 'and you are not subscribed to this channel.';
         STR_IS_SUB_IS_SUB = 'Your subscription is active, but playback failed. Try again.';
-        STR_OAUTH_FAIL_USER = 'This key does not belong to';
         STR_NOKEY = 'No user';
         STR_NOKEY_WARN = 'Add a user first to follow or unfollow channels.';
         STR_NOKUSER_WARN = 'Select Add User at the top of the sidebar to see the channels you follow.';
@@ -1333,7 +1302,6 @@
         STR_GAME_CONT = 'Game content';
         STR_YES = 'Yes';
         STR_REMOVE_USER = 'Remove this user';
-        STR_PLACEHOLDER_PRESS_UP = 'Press Up to';
         STR_FOLLOW_GAMES = 'Followed Live Games';
         STR_GUIDE = 'Hold OK';
         STR_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
@@ -1703,7 +1671,6 @@
         STR_SOURCE_CHECK_SUMMARY = 'If playback stalls at a fixed quality, the player switches to Auto and shows a notification.';
         STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
         STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
-        STR_TOO_ERRORS = 'or too many errors';
         STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
         STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
         STR_GIFT_SUB = 'has gifted you a sub!';
@@ -2057,7 +2024,6 @@
         STR_ABOUT = 'Acerca de';
         STR_SEARCH_EMPTY = 'El texto que ingresaste está vacío.';
         STR_SWITCH = 'Cambiar de pantalla';
-        STR_SWITCH_USER = 'Cambiar pantalla de usuario';
         STR_SWITCH_VOD = 'Cambiar: Vods o Highlights';
         STR_SWITCH_CLIP = 'Cambiar: Periodo (24 h, 7 días, 30 días, todos)';
         STR_GO_TO = 'Ir a la pantalla';
@@ -2072,7 +2038,6 @@
         STR_SINCE = 'Desde';
 
         STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
-        STR_PLACEHOLDER_PRESS = 'Presione la tecla Enter o Seleccionar para,';
         STR_CHANNELS = 'Canales';
         STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
         STR_IS_OFFLINE = 'ha terminado';
@@ -2087,7 +2052,6 @@
         STR_CLIPS = 'Clips';
         STR_CONTENT = 'Contenido';
         STR_STREAM_ON = 'Transmitido';
-        STR_DURATION = 'Duración';
         STR_VIEWS = 'Vistas';
         STR_VIEWER = 'Espectadores';
         STR_EXIT_AGAIN = 'Haga clic de nuevo para salir!';
@@ -2108,7 +2072,6 @@
         STR_USER_ADD = 'Agregar usuario';
         STR_USER_REMOVE = 'Remover usuario';
         STR_USER_HOSTING = 'hosteando';
-        STR_USER_SET = 'ya está configurado';
         STR_USER_MAKE_ONE = 'Cambiar a';
         STR_USER_NUMBER_ONE =
             'El primer usuario puede seguir (al proporcionar una clave) y ver los canales en directo fuera de la pantalla del usuario';
@@ -2120,7 +2083,6 @@
         STR_SEEK_FORWARD = 'Adelante';
         STR_JUMP_TIME = 'Saltar';
         STR_JUMP_T0 = 'a';
-        STR_JUMP_TIME_BIG = ', tiempo de salto mayor que la duración';
         STR_SEC = 'Seg';
         STR_MIN = 'Min';
         STR_MS = 'Ms';
@@ -2132,8 +2094,6 @@
         STR_PLAYER = 'Relacionado al Reproductor:';
         STR_CHAT = 'Relacionado al Chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
-        STR_CURRENT_VERSION = 'Versión actual instalada';
-        STR_LATEST_VERSION = 'última versión disponible';
         STR_CONTROLS_MAIN_2 =
             'Reproduce un vídeo: Navega con el pad direccional (arriba/abajo/izquierda/derecha), pulsa enter o las teclas multimedia de reproducir/pausa o ver pista o 1 tecla';
         STR_CONTROLS_MAIN_3 = 'Actualizar el contenido de la pantalla:';
@@ -2154,13 +2114,11 @@
         STR_OAUTH_IN =
             'Añadir una clave permite que la aplicación acceda al chat usando tu usuario para enviar mensajes y obtener tu lista de emote (te permite obtener sub dones para el chat), seguir/deshacer canales y acceder a algunos contenidos de los usuarios más rápidamente<br><br>Añadir una clave no es exigente y puede hacerse en cualquier momento posterior<br><br>En caso de duda lee este enlace:<br><br>%x<br><br>Para algunos dispositivos es necesario un ratón para completar la acción de autorización ya que puede ser necesario pulsar manualmente un botón para confirmar.<br><br>Añadir clave para';
         STR_OAUTH_WRONG = 'Intenta añadir una clave para el usuario';
-        STR_OAUTH_WRONG2 = 'pero esta clave es para el usuario';
         STR_FOLLOWING = 'Siguiendo';
         STR_FOLLOW = 'Seguir';
         STR_IS_SUB_NOOAUTH = 'Y si no has añadido una clave de autorización, la aplicación no puede comprobar el estado de tu sub..';
         STR_IS_SUB_NOT_SUB = 'Y no eres un sub de este canal';
 
-        STR_OAUTH_FAIL_USER = 'La clave añadida no pertenece al usuario';
         STR_NOKEY = 'Ningún usuario';
         STR_NOKEY_WARN = 'Establecer un usuario y una clave de autorización para poder seguir o dejar de seguir';
         STR_NOKUSER_WARN = 'Añade primero un usuario';
@@ -2677,7 +2635,6 @@
         STR_ABOUT = 'À propos';
         STR_SEARCH_EMPTY = 'Vous avez saisi une recherche vide';
         STR_SWITCH = "Changer d'écran";
-        STR_SWITCH_USER = "Changer d'écran utilisateur";
         STR_SWITCH_VOD = 'Changer : VOD ou temps forts';
         STR_SWITCH_CLIP = 'Changer : Période (24 h, 7 j, 30 j, tout)';
         STR_GO_TO = "Aller à l'écran";
@@ -2691,7 +2648,6 @@
         STR_SINCE = 'Depuis';
         STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
         STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
-        STR_PLACEHOLDER_PRESS = 'Appuyez sur OK ou Sélectionner pour';
         STR_CHANNELS = 'Chaînes';
         STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
         STR_IS_OFFLINE = "s'est terminé";
@@ -2710,7 +2666,6 @@
         STR_HIGHLIGHTS = 'Temps forts';
         STR_CONTENT = 'Contenu';
         STR_STREAM_ON = 'En live le';
-        STR_DURATION = 'Durée';
         STR_VIEW = 'Vue';
         STR_VIEWS = 'Vues';
         STR_VIEWER = 'Spectateur';
@@ -2734,7 +2689,6 @@
         STR_USER_REMOVE = 'Supprimer un utilisateur';
         STR_USER_HOSTING = 'héberge';
         STR_USER_HOSTED_BY = 'hébergé par';
-        STR_USER_SET = 'déjà défini';
         STR_USER_MAKE_ONE = 'Basculer sur';
         STR_USER_NUMBER_ONE = 'Le premier utilisateur peut voir le flux des chaînes en live et suivre/ne plus suivre';
         STR_CLIP_WEEK = '7j';
@@ -2745,7 +2699,6 @@
         STR_JUMP_TIME = 'Saut';
         STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
         STR_JUMP_T0 = 'vers';
-        STR_JUMP_TIME_BIG = ', temps de saut supérieur à la durée';
         STR_SEC = 's';
         STR_MIN = 'min';
         STR_MS = 'ms';
@@ -2755,8 +2708,6 @@
         STR_PLAYER = 'Lecteur :';
         STR_CHAT = 'Chat :';
         STR_CHAT_SHOW = 'Afficher le chat';
-        STR_CURRENT_VERSION = 'Version actuellement installée';
-        STR_LATEST_VERSION = 'dernière version disponible';
         STR_CONTROLS_MAIN_2 =
             'Lire une vidéo : naviguez avec le pavé directionnel (haut/bas/gauche/droite), appuyez sur OK, lecture/pause, touches média de prévisualisation ou touche 1';
         STR_CONTROLS_MAIN_3 = "Actualiser le contenu de l'écran :";
@@ -2799,13 +2750,11 @@
         STR_OAUTH_IN =
             "Ajouter une clé permet à l'application d'accéder au chat avec votre compte pour envoyer des messages et récupérer votre liste d'émotes (permet aussi de recevoir les sub offerts dans le chat), suivre/ne plus suivre des chaînes et accéder plus rapidement à certains contenus utilisateur.<br><br>Ajouter une clé n'est pas obligatoire et peut être fait plus tard.<br><br>En cas de doute, lisez le contenu de ce lien :<br><br>%x<br><br>Sur certains appareils, une souris est nécessaire pour terminer l'autorisation, car vous devrez peut-être cliquer manuellement sur un bouton pour confirmer certaines actions.<br><br>Ajouter une clé pour";
         STR_OAUTH_WRONG = "Vous essayez d'ajouter une clé pour l'utilisateur";
-        STR_OAUTH_WRONG2 = "mais cette clé appartient à l'utilisateur";
         STR_FOLLOWING = 'Suivi';
         STR_FOLLOW = 'Non suivi';
         STR_IS_SUB_NOOAUTH = "et vous n'avez pas ajouté de clé d'autorisation, l'application ne peut donc pas vérifier votre statut d'abonné.";
         STR_IS_SUB_NOT_SUB = "et vous n'êtes pas abonné à cette chaîne";
         STR_IS_SUB_IS_SUB = 'Vous êtes abonné à cette chaîne, mais un problème inconnu empêche la lecture.';
-        STR_OAUTH_FAIL_USER = "La clé ajoutée n'appartient pas à l'utilisateur";
         STR_NOKEY = 'Aucun utilisateur';
         STR_NOKEY_WARN = 'Vous devez définir un utilisateur pour suivre ou ne plus suivre des chaînes.';
         STR_NOKUSER_WARN = 'Vous devez définir un utilisateur pour voir les contenus suivis.';
@@ -2814,7 +2763,6 @@
         STR_GAME_CONT = 'Contenu du jeu';
         STR_YES = 'Oui';
         STR_REMOVE_USER = "Voulez-vous vraiment supprimer l'utilisateur";
-        STR_PLACEHOLDER_PRESS_UP = 'Appuyez sur Haut pour';
         STR_FOLLOW_GAMES = 'Jeux en live suivis';
         STR_GUIDE = 'Maintenez OK';
         STR_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -3202,7 +3150,6 @@
             "Quand c'est activé et que vous n'êtes pas en Auto, le lecteur bascule en qualité Auto et vous avertit si le lecteur lag. Un lag est détecté quand le lecteur ne peut plus lire pendant quelques secondes (l'algorithme est plus complexe que le simple temps). Si vous lancez autre chose, la qualité repasse à l'origine.";
         STR_PLAYER_LAG = 'Le lecteur lag, la qualité est passée en mode Auto';
         STR_PLAYER_SOURCE = 'Le lecteur lag, la qualité a été réduite';
-        STR_TOO_ERRORS = "ou trop d'erreurs";
         STR_CONTROLS_MEDIA_FF =
             'Avance/retour rapide (VOD et clips uniquement) : utilisez le pavé directionnel Gauche/Droite ou les touches média avance/retour rapide';
         STR_VOD_MUTED =
@@ -3586,7 +3533,6 @@
         STR_ABOUT = 'Sobre';
         STR_SEARCH_EMPTY = 'O texto que você digitou está vazio.';
         STR_SWITCH = 'Alterar de tela';
-        STR_SWITCH_USER = 'Trocar tela de usuário';
         STR_SWITCH_VOD = 'Trocar: Vídeos ou Destaques';
         STR_SWITCH_CLIP = 'Trocar: Período (24h, 7d, 30d, todos)';
         STR_GO_TO = 'Vá para a tela';
@@ -3600,7 +3546,6 @@
         STR_WAITING = 'Tempo de espera';
         STR_SINCE = 'Desde';
         STR_PLACEHOLDER_SEARCH = 'Digite sua pesquisa ...';
-        STR_PLACEHOLDER_PRESS = 'Pressione Enter ou de seleção para,';
         STR_CHANNELS = 'Canais';
         STR_GOBACK_START = 'Voltar para a tela anterior: tecla de retorno';
         STR_IS_OFFLINE = 'terminou';
@@ -3618,7 +3563,6 @@
         STR_CLIPS = 'Clipes';
         STR_CONTENT = 'Conteúdo';
         STR_STREAM_ON = 'Em';
-        STR_DURATION = 'Duração';
         STR_VIEW = 'Visualização';
         STR_VIEWS = 'Visualizações';
         STR_VIEWER = 'Pessoa';
@@ -3641,7 +3585,6 @@
         STR_USER_REMOVE = 'Remover usuário';
         STR_USER_HOSTING = 'host';
         STR_USER_HOSTED_BY = 'host por';
-        STR_USER_SET = 'já definido';
         STR_USER_MAKE_ONE = 'Mudar para';
         STR_USER_NUMBER_ONE = 'O primeiro usuário pode seguir (ao fornecer uma chave) e ver o feed dos canais ao vivo fora da tela do usuário';
         STR_CLIP_DAY = '24h';
@@ -3652,7 +3595,6 @@
         STR_SEEK_FORWARD = 'Avançar';
         STR_JUMP_TIME = 'Salto';
         STR_JUMP_T0 = 'para';
-        STR_JUMP_TIME_BIG = ', tempo de salto maior que duração';
         STR_SEC = 'Sec';
         STR_MIN = 'Min';
         STR_MS = 'Ms';
@@ -3664,8 +3606,6 @@
         STR_PLAYER = 'Relacionado ao player:';
         STR_CHAT = 'Relacionado ao chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
-        STR_CURRENT_VERSION = 'Versão atual instalada';
-        STR_LATEST_VERSION = 'última versão disponível';
         STR_CONTROLS_MAIN_2 =
             'Reproduzir um vídeo: Navegue usando o teclado direcional (para cima/para baixo/esquerda/direita), pressione enter ou reproduzir/pausar ou visualizar as teclas de mídia da trilha ou tecla 1';
         STR_CONTROLS_MAIN_3 = 'Atualizar o conteúdo da tela:';
@@ -3705,13 +3645,11 @@
         STR_OAUTH_IN =
             'Adicionar uma chave permite que o aplicativo acesse o chat usando seu usuário para enviar mensagens e obter sua lista de emoticons (permite que você receba sub de presente pelo chat), seguir/parar de seguir canais e acessar algum conteúdo do usuário mais rápido <br><br>Adicionar uma chave não é obrigatorio e pode ser feito a qualquer momento mais tarde <br><br> Em caso de dúvida, leia este link: <br><br>%x<br><br> Para alguns dispositivos é necessário um mouse para concluir a ação de autorização, pois pode ser necessário clicar manualmente em um botão para confirmar. <br><br> adicionar chave para';
         STR_OAUTH_WRONG = 'Você tentou adicionar uma chave para o usuário';
-        STR_OAUTH_WRONG2 = 'mas esta chave é para o usuário';
         STR_FOLLOWING = 'Seguindo';
         STR_FOLLOW = 'Não Seguindo';
         STR_IS_SUB_NOOAUTH = 'E você não adicionou uma chave de autorização, o aplicativo não pode verificar o seu status de seguidor.';
         STR_IS_SUB_NOT_SUB = 'E você não é um sub deste canal';
         STR_IS_SUB_IS_SUB = 'Você é um sub deste canal, mas alguns problemas de radônio impediram a reprodução deste canal.';
-        STR_OAUTH_FAIL_USER = 'A chave adicionada não pertence a este usuário';
         STR_NOKEY = 'Nenhum usuário';
         STR_NOKEY_WARN = 'Definir usuário e uma chave de autorização para poder seguir/deixar de seguir';
         STR_NOKUSER_WARN = 'Adicionar um usuário primeiro';
@@ -3723,7 +3661,6 @@
         STR_GAME_CONT = 'Conteúdo do jogo';
         STR_YES = 'Sim';
         STR_REMOVE_USER = 'Tem certeza que deseja remover o usuário';
-        STR_PLACEHOLDER_PRESS_UP = 'Pressione até';
         STR_FOLLOW_GAMES = 'Jogos Seguidos Ao Vivo';
         STR_GUIDE = 'Segure enter';
         STR_MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Maio', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -4113,7 +4050,6 @@
             'Quando esta opção está habilitada e você não está usando qualidade automática se o player estiver lento, ele mudará para qualidade automática e avisará sobre isso, um atraso do player é, por exemplo, quando o player não conseguiu reproduzir por mais de 15 segundos ( o algoritmo é mais complexo do que apenas o tempo, é claro), após essa mudança, o reprodutor voltará automaticamente à fonte quando você iniciar um novo fluxo de vod';
         STR_PLAYER_LAG = 'player está lento, qualidade alterada para "Modo automático"';
         STR_PLAYER_SOURCE = 'player está lento, qualidade diminuiu';
-        STR_TOO_ERRORS = 'ou muitos erros';
         STR_CONTROLS_MEDIA_FF =
             'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional direita/esquerda ou avançar/retroceder mídia';
         STR_VOD_MUTED =
@@ -4476,7 +4412,6 @@
         STR_ABOUT = 'Описание';
         STR_SEARCH_EMPTY = 'Введенный вами текст пуст.';
         STR_SWITCH = 'Сменить раздел';
-        STR_SWITCH_USER = 'Сменить раздел';
         STR_SWITCH_VOD = 'Сменить: Стримы/Хайлайты';
         STR_SWITCH_CLIP = 'Сменить: Период (24ч, 7д, 30д, все)';
         STR_GO_TO = 'Перейти в раздел';
@@ -4491,7 +4426,6 @@
         STR_SINCE = 'Уже';
         STR_PLACEHOLDER_PASS = 'Введите ваш пароль...';
         STR_PLACEHOLDER_SEARCH = 'Введите ваш запрос...';
-        STR_PLACEHOLDER_PRESS = 'Нажмите кнопку ОК,';
         STR_CHANNELS = 'Каналы';
         STR_GOBACK_START = 'На пред. экран: кнопка назад';
         STR_IS_OFFLINE = 'закончился';
@@ -4510,7 +4444,6 @@
         STR_CLIPS = 'Клипы';
         STR_CONTENT = 'Контент';
         STR_STREAM_ON = 'Транслировал';
-        STR_DURATION = 'Продолжительность';
         STR_VIEW = 'Просмотр';
         STR_VIEWS = 'Просмотров';
         STR_VIEWER = 'Зритель';
@@ -4534,7 +4467,6 @@
         STR_USER_REMOVE = 'Удалить';
         STR_USER_HOSTING = 'ретранслирует';
         STR_USER_HOSTED_BY = 'размещено на';
-        STR_USER_SET = 'уже установлено';
         STR_USER_MAKE_ONE = 'Сменить';
         STR_USER_NUMBER_ONE =
             'Первый пользователь может отслеживать (при добавлении ключа) и видеть трансляции каналов в реальном времени за пределами экрана пользователя';
@@ -4547,7 +4479,6 @@
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Нажмите снова, чтобы перейти';
         STR_JUMP_T0 = 'на';
-        STR_JUMP_TIME_BIG = ', время перемотки больше, чем продолжительность';
         STR_SEC = 'Сек';
         STR_MIN = 'Мин';
         STR_MS = 'Мс';
@@ -4559,8 +4490,6 @@
         STR_PLAYER = 'Плеер:';
         STR_CHAT = 'Чат:';
         STR_CHAT_SHOW = 'Показать чат';
-        STR_CURRENT_VERSION = 'Текущая установленная версия';
-        STR_LATEST_VERSION = 'последняя доступная версия';
         STR_CONTROLS_MAIN_2 =
             'Воспроизведение видео: перемещайтесь с помощью нав. панели (вверх/вниз/влево/вправо), нажмите ОК или плей/пауза/кнопка 1';
         STR_CONTROLS_MAIN_3 = 'Обновить содержимое экрана:';
@@ -4597,13 +4526,11 @@
         STR_OAUTH_IN =
             'Добавление ключа позволяет приложению получать доступ к чату, используя ваш аккаунт. Для отправки сообщений и получения вашего списка эмоций (позволяет получать подарочные подписки в чате), подписываться/отменять подписку на каналы/игры и быстрее получать доступ к некоторому контенту.<br><br>Добавление ключа не требует усилий и может быть выполнено в любой момент позже.<br><br>Сомневаетесь, прочтите эту ссылку:<br><br>%x<br><br>Для некоторых устройств необходима мышь для завершения действия авторизации, так как вам может потребоваться вручную нажать кнопку подтверждения.<br><br>для добавления ключа';
         STR_OAUTH_WRONG = 'Вы пытаетесь добавить ключ для пользователя';
-        STR_OAUTH_WRONG2 = 'но этот ключ для пользователя';
         STR_FOLLOWING = 'Отслеживается';
         STR_FOLLOW = 'Отслеживать';
         STR_IS_SUB_NOOAUTH = 'И вы не добавили ключ авторизации, приложение не может проверить ваш саб-статус.';
         STR_IS_SUB_NOT_SUB = 'И вы не являетесь подписчиком этого канала';
         STR_IS_SUB_IS_SUB = 'Вы подписчик этого канала, но неизвестная проблема помешала его воспроизведению.';
-        STR_OAUTH_FAIL_USER = 'Добавленный ключ не принадлежит пользователю';
         STR_NOKEY = 'Нет аккаунта';
         STR_NOKEY_WARN = 'Установите пользователя и ключ, чтобы иметь возможность подписаться/отписаться';
         STR_NOKUSER_WARN = 'Сначала добавьте пользователя';
@@ -4615,7 +4542,6 @@
         STR_GAME_CONT = 'Игра';
         STR_YES = 'Да';
         STR_REMOVE_USER = 'Вы действительно хотите удалить аккаунт';
-        STR_PLACEHOLDER_PRESS_UP = 'Нажмите вверх для';
         STR_FOLLOW_GAMES = 'Отслеживаемые игры';
         STR_GUIDE = 'Удерж. ОК';
         STR_MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июнь', 'Июль', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
@@ -5006,7 +4932,6 @@
             'Когда эта опция включена, и вы не используете авто качество плеера, если плеер не может воспроизвести более 15 секунд он переключится на авто качество и предупредит об этом. После этого изменения плеер автоматически вернется к источнику, когда вы включите новый стрим или видео';
         STR_PLAYER_LAG = 'Плеер тормозит, качество изменено на"Авто режим"';
         STR_PLAYER_SOURCE = 'Плеер тормозит, качество снижено';
-        STR_TOO_ERRORS = 'или слишком много ошибок';
         STR_CONTROLS_MEDIA_FF = 'Перемотка (только для видео и клипов): используйте D-pad вправо/влево или кнопки для быстрой перемотки вперед/назад';
         STR_VOD_MUTED =
             'Часть звука отключена, поскольку содержит контент, защищенный авторским правом, более темный цвет на панели поиска указывает эти на части';
@@ -5392,7 +5317,6 @@
         STR_ABOUT = 'Hakkında';
         STR_SEARCH_EMPTY = 'Boş bir arama terimi girdiniz';
         STR_SWITCH = 'Ekranı değiştir';
-        STR_SWITCH_USER = 'Kullanıcı ekranını değiştir';
         STR_SWITCH_VOD = 'Değiştir: VODlar veya öne çıkanlar';
         STR_SWITCH_CLIP = 'Değiştir: Periyot (24s, 7g, 30g, tümü)';
         STR_GO_TO = 'Ekrana git';
@@ -5407,7 +5331,6 @@
         STR_SINCE = 'Başlangıç';
         STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
         STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
-        STR_PLACEHOLDER_PRESS = 'Şunun için Enter veya Seç tuşuna basın,';
         STR_CHANNELS = 'Kanallar';
         STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
         STR_IS_OFFLINE = 'sona erdi';
@@ -5427,7 +5350,6 @@
         STR_CLIPS = 'Klipler';
         STR_CONTENT = 'İçerik';
         STR_STREAM_ON = 'Yayınlandı';
-        STR_DURATION = 'Süre';
         STR_VIEW = 'Görüntüleme';
         STR_VIEWS = 'Görüntüleme';
         STR_VIEWER = 'İzleyici';
@@ -5451,7 +5373,6 @@
         STR_USER_REMOVE = 'Kullanıcıyı Kaldır';
         STR_USER_HOSTING = 'hostluyor';
         STR_USER_HOSTED_BY = 'hostlayan';
-        STR_USER_SET = 'zaten ayarlı';
         STR_USER_MAKE_ONE = 'Şuna geç';
         STR_USER_NUMBER_ONE = 'İlk kullanıcı canlı kanal akışını görebilir ve takip edebilir/takipten çıkabilir';
         STR_CLIP_DAY = '24s';
@@ -5463,7 +5384,6 @@
         STR_JUMP_TIME = 'Atlanıyor';
         STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
         STR_JUMP_T0 = 'konumuna';
-        STR_JUMP_TIME_BIG = ', atlama süresi toplam süreden daha büyük';
         STR_SEC = 'Sn';
         STR_MIN = 'Dk';
         STR_MS = 'Ms';
@@ -5475,8 +5395,6 @@
         STR_PLAYER = 'Oynatıcı ile ilgili:';
         STR_CHAT = 'Sohbet ile ilgili:';
         STR_CHAT_SHOW = 'Sohbeti göster';
-        STR_CURRENT_VERSION = 'Mevcut yüklü sürüm';
-        STR_LATEST_VERSION = 'mevcut en son sürüm';
         STR_CONTROLS_MAIN_2 =
             'Bir video oynat: (yukarı/aşağı/sol/sağ) D-pad kullanarak gezinin, enter, oynat/duraklat, önizleme medya tuşları veya 1 tuşuna basın';
         STR_CONTROLS_MAIN_3 = 'Ekran içeriğini yenile:';
@@ -5516,13 +5434,11 @@
         STR_OAUTH_IN =
             'Bir anahtar eklemek, uygulamanın mesaj göndermek ve ifade listenizi almak için kullanıcınızı kullanarak sohbete erişmesine olanak tanır (sohbette verilen hediye abonelikleri almanızı sağlar), kanalları takip etmenize/takibi bırakmanıza ve bazı kullanıcı içeriklerine daha hızlı erişmenize olanak tanır.<br><br>Anahtar eklemek zorunlu değildir ve daha sonra herhangi bir noktada yapılabilir.<br><br>Şüpheniz varsa bu bağlantının içeriğini okuyun:<br><br>%x<br><br>Bazı cihazlarda, belirli eylemleri onaylamak için bir düğmeye manuel olarak tıklamanız gerekebileceğinden, yetkilendirme işlemini tamamlamak için bir fare gerekebilir.<br><br>Şunun için bir anahtar ekle';
         STR_OAUTH_WRONG = 'Şu kullanıcı için bir anahtar eklemeye çalışıyorsunuz';
-        STR_OAUTH_WRONG2 = 'ancak bu anahtar şu kullanıcıya ait';
         STR_FOLLOWING = 'Takip Ediliyor';
         STR_FOLLOW = 'Takip Edilmiyor';
         STR_IS_SUB_NOOAUTH = 've bir yetkilendirme anahtarı eklemediniz, bu yüzden uygulama abonelik durumunuzu kontrol edemiyor.';
         STR_IS_SUB_NOT_SUB = 've bu kanalın abonesi değilsiniz';
         STR_IS_SUB_IS_SUB = 'Bu kanalın bir abonesisiniz, ancak bilinmeyen bir sorun videonun oynatılmasını engelledi.';
-        STR_OAUTH_FAIL_USER = 'Eklenen anahtar bu kullanıcıya ait değil';
         STR_NOKEY = 'Kullanıcı yok';
         STR_NOKEY_WARN = 'Kanalları takip etmek veya takibi bırakmak için bir kullanıcı ayarlamalısınız.';
         STR_NOKUSER_WARN = 'Takip edilen içeriği görüntülemek için bir kullanıcı ayarlamanız gerekir.';
@@ -5534,7 +5450,6 @@
         STR_GAME_CONT = 'Oyun içeriği';
         STR_YES = 'Evet';
         STR_REMOVE_USER = 'Kullanıcıyı kaldırmak istediğinizden emin misiniz';
-        STR_PLACEHOLDER_PRESS_UP = 'Şunun için Yukarı tuşuna basın';
         STR_FOLLOW_GAMES = 'Takip Edilen Canlı Oyunlar';
         STR_GUIDE = 'Enter tuşuna basılı tut';
         STR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
@@ -5926,7 +5841,6 @@
             'Etkinleştirildiğinde ve otomatik kalite kullanılmadığında, oynatıcı gecikiyorsa otomatik kaliteye geçer ve bu konuda uyarır. Oynatıcı gecikmesi, oynatıcının birkaç saniye oynatılamamasıdır (algoritma sadece zamandan daha karmaşıktır), başka bir şey oynatırsanız orijinal kaliteye geri döner.';
         STR_PLAYER_LAG = "Oynatıcı gecikiyor, kalite 'Otomatik mod' olarak değiştirildi";
         STR_PLAYER_SOURCE = 'Oynatıcı gecikiyor, kalite düşürüldü';
-        STR_TOO_ERRORS = 'veya çok fazla hata';
         STR_CONTROLS_MEDIA_FF =
             'İleri veya geri sarma (yalnızca VODlar ve klipler için): Sol/sağ D-pad veya hızlı ileri/geri sarma medya tuşlarını kullanın';
         STR_VOD_MUTED =
@@ -6309,7 +6223,6 @@
         STR_ABOUT = 'Про програму';
         STR_SEARCH_EMPTY = 'Ви нічого не ввели';
         STR_SWITCH = 'Перемкнути розділ';
-        STR_SWITCH_USER = 'Перемкнути користувача';
         STR_SWITCH_VOD = 'Перемкнути на VOD або хайлайти';
         STR_SWITCH_CLIP = 'Обрати період';
         STR_GO_TO = 'Перейти до розділу ';
@@ -6324,7 +6237,6 @@
         STR_SINCE = 'Вже ';
         STR_PLACEHOLDER_PASS = 'Потрібен ваш пароль';
         STR_PLACEHOLDER_SEARCH = 'Що будемо шукати?';
-        STR_PLACEHOLDER_PRESS = 'Натисніть Ок або клавішу Вибору, щоб ';
         STR_CHANNELS = 'Канали';
         STR_GOBACK_START = 'Натисніть назад для повернення до пепереднього розділу';
         STR_IS_OFFLINE = 'завершив трансляцію';
@@ -6343,7 +6255,6 @@
         STR_CLIPS = 'Кліпи';
         STR_CONTENT = 'Контент';
         STR_STREAM_ON = 'Трансляція';
-        STR_DURATION = 'Тривалість';
         STR_VIEW = 'Перегляд';
         STR_VIEWS = 'Перегляди';
         STR_VIEWER = 'глядач';
@@ -6367,7 +6278,6 @@
         STR_USER_REMOVE = 'Видалити користувача';
         STR_USER_HOSTING = 'хостить';
         STR_USER_HOSTED_BY = 'хоститься у';
-        STR_USER_SET = 'вже встановлено';
         STR_USER_MAKE_ONE = 'Заміна';
         STR_USER_NUMBER_ONE = 'Перший користувач може бачити всі ефіри та стежити/відписуватися';
         STR_CLIP_DAY = 'за 24 години';
@@ -6379,7 +6289,6 @@
         STR_JUMP_TIME = 'Перемотка';
         STR_JUMP_TIME_CLICK_AGAIN = 'Натисніть ще раз для перемотки';
         STR_JUMP_T0 = 'до';
-        STR_JUMP_TIME_BIG = ', час перемотки перевищує тривалість';
         STR_SEC = 'сек';
         STR_MIN = 'хв';
         STR_MS = 'мс';
@@ -6391,8 +6300,6 @@
         STR_PLAYER = 'Що стосується плнєру:';
         STR_CHAT = 'Що стосується чату:';
         STR_CHAT_SHOW = 'Показати чат';
-        STR_CURRENT_VERSION = 'Поточна версія';
-        STR_LATEST_VERSION = 'остання доступна версія';
         STR_CONTROLS_MAIN_2 = 'Програвання відео: навігація D-pad (вгору/вниз/вліво/вправо), ОК, плей/пауза, медіаклавіші або клавіша 1';
         STR_CONTROLS_MAIN_3 = 'Оновлення вмісту екрана:';
         STR_CONTROLS_MAIN_4 = 'Вихід з програми: натисніть "Вихід" у бічній панелі';
@@ -6426,13 +6333,11 @@
         STR_OAUTH_IN =
             'Додавання ключа дозволяє додатку отримати доступ до чату, надсилати повідомлення від вашого імені, бачити ваші емодзі, підписуватися/відписуватися від каналів і швидше отримувати деякий контент.<br><br>Додавання ключа не обов’язкове й може бути здійснене пізніше.<br><br>При сумнівах перегляньте вміст за посиланням:<br><br>%x<br><br>Для деяких пристроїв необхідно використовувати мишу, щоб вручну підтвердити певні дії.<br><br>Додати ключ для';
         STR_OAUTH_WRONG = 'Ви намагаєтеся додати ключ для ';
-        STR_OAUTH_WRONG2 = 'але цей ключ належить ';
         STR_FOLLOWING = 'Стежите';
         STR_FOLLOW = 'Не стежите';
         STR_IS_SUB_NOOAUTH = 'і ви не додали авторизаційний ключ, тому додаток не може перевірити ваш статус підписки.';
         STR_IS_SUB_NOT_SUB = 'і ви не підписані на цей канал';
         STR_IS_SUB_IS_SUB = 'Ви підписані на цей канал, але сталася невідома помилка, що заважає відтворенню.';
-        STR_OAUTH_FAIL_USER = 'Доданий ключ не належить цьому користувачу';
         STR_NOKEY = 'Немає користувача';
         STR_NOKEY_WARN = 'Необхідно вибрати користувача, щоб стежити або відписуватися від каналів.';
         STR_NOKUSER_WARN = 'Виберіть користувача, щоб переглядати улюблений контент.';
@@ -6444,7 +6349,6 @@
         STR_GAME_CONT = 'Вміст гри';
         STR_YES = 'Так';
         STR_REMOVE_USER = 'Ви впевнені, що хочете видалити користувача';
-        STR_PLACEHOLDER_PRESS_UP = 'Натисніть вгору, щоб';
         STR_FOLLOW_GAMES = 'Улюблені трансляції ігор';
         STR_GUIDE = ' утримуйте OK';
         STR_MONTHS = ['Січ', 'Лют', 'Бер', 'Квіт', 'Трав', 'Черв', 'Лип', 'Серп', 'Вер', 'Жовт', 'Лист', 'Груд'];
@@ -6822,7 +6726,6 @@
             'При увімкненні, якщо не використовується авто-якість і плеєр лагає — якість перемикається на Auto. Лаг — це коли плеєр не відтворює кілька секунд. При запуску іншого відео — повертається до попередньої якості.';
         STR_PLAYER_LAG = "Плеєр лагає, якість змінено на 'Авто'";
         STR_PLAYER_SOURCE = 'Плеєр лагає, якість знижено';
-        STR_TOO_ERRORS = 'або занадто багато помилок';
         STR_CONTROLS_MEDIA_FF = 'Перемотка (лише для VOD і кліпів): D-pad вліво/вправо або клавіші перемотки';
         STR_VOD_MUTED = 'Частина цього відео приглушена через авторські права, позначено затемненням на прогрес-барі';
         STR_GIFT_SUB = 'подарував(ла) вам підписку!';
@@ -10161,12 +10064,6 @@
         Main_getElementById('dialog_OffSet').onclick = function (event) {
             var id = event.target.id;
 
-            //if (Main_A_includes_B(id, 'dialog_OffSet_left')) {
-            //    Screens_OffSethandleKeyLeft(Main_values.Main_Go);
-            //} else
-            //if (Main_A_includes_B(id, 'dialog_OffSet_right')) {
-            //    Screens_OffSethandleKeyRight(Main_values.Main_Go);
-            //} else
             if (
                 Main_A_includes_B(id, 'dialog_OffSet_val') ||
                 Main_A_includes_B(id, 'dialog_OffSet_text') ||
@@ -12114,10 +12011,7 @@
 
                     Main_AddClassWithEle(img, 'opacity_zero');
                 } else {
-                    ChannelContent_LoadPreviewWarn(
-                        StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE_STREAM + STR_IS_OFFLINE,
-                        4000
-                    );
+                    ChannelContent_LoadPreviewWarn(StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : Play_LiveEnded(), 4000);
                 }
             }
         }
@@ -13816,7 +13710,19 @@
     //     ChatLive_loadChatSuccess(message, chat_number);
     // }
 
+    function ChatLive_IsBlocked(message) {
+        var tags = message.tags;
+        if (!tags) return false;
+        var prefix = message.prefix || '';
+        return Screens_ChatBlocked(tags['user-id'], tags.login || (prefix.indexOf('!') > 0 ? prefix.split('!')[0] : tags['display-name']));
+    }
+
     function ChatLive_CheckIfSub(message, chat_number) {
+        if (
+            ChatLive_IsBlocked(message) ||
+            (message.tags && Screens_ChatBlocked(message.tags['msg-param-recipient-id'], message.tags['msg-param-recipient-user-name']))
+        )
+            return;
         //Main_Log(JSON.stringify(message));
 
         if (!ChatLive_Show_SUB) return;
@@ -13926,7 +13832,7 @@
 
         if (
             !tags ||
-            TwitchBlocks_Has(tags['user-id']) ||
+            ChatLive_IsBlocked(message) ||
             !tags.hasOwnProperty('display-name') ||
             (ChatLive_HideBots && KnowBots[tags['display-name']]) ||
             (Settings_value.disabled_shared.defaultValue &&
@@ -14027,6 +13933,7 @@
             '</span>';
 
         var messageObj = {
+            senderId: tags['user-id'],
             chat_number: chat_number,
             message: div,
             atstreamer: atstreamer,
@@ -14162,6 +14069,7 @@
     }
 
     function ChatLive_LineAdd(messageObj) {
+        if (messageObj.senderId && Screens_ChatBlocked(messageObj.senderId)) return;
         if (ChatLive_Playing) {
             ChatLive_ElementAdd(messageObj);
 
@@ -15983,7 +15891,7 @@
             Chat_comment_ids[comments[i].id] = true;
 
             //some comments have no commenter I assume those have ben deleted during live chat but not fully from chat history
-            if (!comments[i].commenter || TwitchBlocks_Has(comments[i].commenter.id)) continue;
+            if (!comments[i].commenter || Screens_ChatBlocked(comments[i].commenter.id, comments[i].commenter.login)) continue;
 
             atstreamer = false;
             atuser = false;
@@ -21273,11 +21181,6 @@
         //Play_ResetProxy();
     }
 
-    // To Force a warn, not used regularly so keep commented out
-    //function Play_Warn(text) {
-    //    Play_showWarningMiddleDialog(text);
-    //}
-
     //When update this check PlayClip_CheckIfIsLiveResult
     function Play_CheckIfIsLiveResult(response) {
         Play_CheckIfIsLiveResultEnd(response, Play_isOn, Play_OpenLiveFeed);
@@ -21290,29 +21193,34 @@
             if (UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX) && responseObj.checkResult > 0 && responseObj.checkResult === Play_PreviewCheckId) {
                 var StreamInfo = UserLiveFeed_GetObj(UserLiveFeed_FeedPosX),
                     isVod = UserLiveFeed_FeedPosX >= UserLiveFeedobj_UserVodPos,
-                    error = StreamInfo[6] + STR_SPACE_HTML;
+                    error = StreamInfo[6];
 
                 Play_PreviewId = StreamInfo[7];
 
-                Play_CheckIfIsLiveResultCheck(response, responseObj, error, isVod, callback, callbackError);
+                Play_CheckIfIsLiveResultCheck(responseObj, error, isVod, callback, callbackError);
             }
         }
     }
 
-    function Play_CheckIfIsLiveResultCheck(response, responseObj, error, isVod, callback, callbackError) {
+    function Play_CheckIfIsLiveResultCheck(responseObj, error, isVod, callback, callbackError) {
         if (responseObj.status === 200) {
             Play_PreviewURL = responseObj.url;
             Play_PreviewResponseText = responseObj.responseText;
             callback();
             return;
         } else {
-            error += Play_CheckIfIsLiveGetError(response, isVod);
+            error = Play_CheckIfIsLiveGetError(responseObj, isVod, error);
         }
 
         Play_CheckIfIsLiveStartFail(error, 2000, callbackError);
     }
 
-    function Play_CheckIfIsLiveGetError(response, isVod) {
+    function Play_LiveEnded(channel) {
+        if (Settings_AppLang === 'en_US') return (channel ? channel + "'s " + STR_LIVE_STREAM : 'The ' + STR_LIVE_STREAM) + STR_IS_OFFLINE;
+        return (channel ? channel + ' ' : '') + STR_LIVE + STR_IS_OFFLINE;
+    }
+
+    function Play_CheckIfIsLiveGetError(response, isVod, channel) {
         var error;
 
         if (response.status === 1) {
@@ -21323,11 +21231,11 @@
             if (isVod) {
                 error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
             } else {
-                error = STR_LIVE_STREAM + STR_IS_OFFLINE;
+                return Play_LiveEnded(channel);
             }
         }
 
-        return error;
+        return (channel ? channel + STR_SPACE_HTML : '') + error;
     }
 
     var Play_PreviewURL = '';
@@ -21483,11 +21391,6 @@
             } else {
                 Play_data.watching_time = new Date().getTime();
                 Play_SetControlsVisibility('ShowInStay');
-                // TO test a if a stream has ended during a resume process force change this
-                //PlayExtra_data.data[6] = 'testtt';
-                //PlayExtra_data.data[14] = 1234;
-                //Play_data.data[6] = 'testtt';
-                //Play_data.data[14] = 1234;
                 if (PlayExtra_PicturePicture) {
                     PlayExtra_Resume(true);
                 }
@@ -21887,12 +21790,7 @@
             Main_removeEventListener('keydown', Play_handleKeyDown);
             Main_addEventListener('keydown', Play_EndUpclearCalback);
 
-            Play_showWarningMiddleDialog(
-                error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE,
-                2000,
-                false,
-                'error'
-            );
+            Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_LiveEnded(Play_data.data[1]), 2000, false, 'error');
 
             Play_RestorePlayDataValues();
             Main_values.Play_WasPlaying = 0;
@@ -23052,7 +22950,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Play_CloseBigAndSwich(error_410) {
         Play_HideBufferDialog();
 
-        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2500, false, 'error');
+        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_LiveEnded(Play_data.data[1]), 2500, false, 'error');
 
         if (PlayExtra_data.data.length > 0) {
             if (Main_IsOn_OSInterface) OSInterface_mSwitchPlayer();
@@ -23167,7 +23065,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_HideBufferDialog();
 
         Play_showWarningMiddleDialog(
-            error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_BR + (Isforbiden ? STR_FORBIDDEN : STR_IS_OFFLINE),
+            error_410 ? STR_410_ERROR : Isforbiden ? Play_data.data[1] + ' ' + STR_LIVE + STR_BR + STR_FORBIDDEN : Play_LiveEnded(Play_data.data[1]),
             2000
         );
 
@@ -24315,9 +24213,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             var responseObj = JSON.parse(response);
 
             if (responseObj.checkResult > 0 && responseObj.checkResult === Play_PreviewCheckId) {
-                var error = PlayClip_SetOpenLiveData[6] + STR_SPACE_HTML;
+                var error = PlayClip_SetOpenLiveData[6];
 
-                Play_CheckIfIsLiveResultCheck(response, responseObj, error, false, PlayClip_ClipCheckIfIsLiveOpen, PlayClip_SetOpenLiveError);
+                Play_CheckIfIsLiveResultCheck(responseObj, error, false, PlayClip_ClipCheckIfIsLiveOpen, PlayClip_SetOpenLiveError);
             }
         }
     }
@@ -24481,7 +24379,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_textContentWithEle(obj.doc_title, STR_AUDIO + data);
 
-        Main_textContentWithEle(obj.doc_name, obj.values[obj.defaultValue] + ' · OK');
+        Main_textContentWithEle(obj.doc_name, obj.values[obj.defaultValue]);
 
         Main_innerHTML(
             'controls_button_icon_holder_' + obj.position,
@@ -24984,9 +24882,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_EndText(PlayVodClip) {
-        if (PlayVodClip === 1) Play_DialogEndText = Play_data.data[1] + ' ' + STR_LIVE;
-        else if (PlayVodClip === 2) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + ' VOD';
-        else if (PlayVodClip === 3) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + STR_CLIP;
+        if (PlayVodClip === 1) Play_DialogEndText = Play_LiveEnded(Play_data.data[1]);
+        else if (PlayVodClip === 2) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + ' VOD' + STR_IS_OFFLINE;
+        else if (PlayVodClip === 3) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + STR_CLIP + STR_IS_OFFLINE;
 
         Play_DialogEndText = Main_ReplaceLargeFont(Play_DialogEndText);
 
@@ -24999,7 +24897,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_innerHTML(
             'dialog_end_stream_text',
             Play_DialogEndText +
-                STR_IS_OFFLINE +
                 STR_BR +
                 (PlayVodClip === 3 && PlayClip_HasNext && (PlayClip_All || Settings_Obj_default('clip_autoPlayNext'))
                     ? STR_PLAY_NEXT_IN
@@ -25012,7 +24909,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Play_EndTextCounter--;
 
             if (Play_EndTextCounter === -1) {
-                Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_IS_OFFLINE + STR_BR + STR_STREAM_END + '0...');
+                Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END + '0...');
                 Play_CleanHideExit();
                 Play_hideChat();
                 //The content may have refreshed so re-check
@@ -25050,7 +24947,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Play_EndTextClear() {
         Main_clearTimeout(Play_EndTextID);
-        Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_IS_OFFLINE + STR_BR + STR_STREAM_END_EXIT);
+        Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END_EXIT);
     }
 
     function Play_EndDialogPressed(PlayVodClip) {
@@ -29087,7 +28984,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             PlayExtra_loadDataFail(STR_FORBIDDEN);
             return;
         } else if (responseObj.status === 404) {
-            PlayExtra_loadDataFail(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE);
+            PlayExtra_loadDataFail(Play_LiveEnded(PlayExtra_data.data[1]));
             return;
         }
 
@@ -29134,7 +29031,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function PlayExtra_RestorePlayData() {
-        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'warning');
+        Play_showWarningMiddleDialog(Play_LiveEnded(PlayExtra_data.data[1]), 2000, false, 'warning');
 
         PlayExtra_data = JSON.parse(JSON.stringify(PlayExtra_Save_data));
         PlayExtra_Save_data = JSON.parse(JSON.stringify(Play_data_base));
@@ -29192,14 +29089,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         // Called only by JAVA
 
         if (!fail_type && Settings_value.open_host.defaultValue) {
-            Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE + STR_CHECK_HOST, 2000, false, 'warning');
+            Play_showWarningMiddleDialog(Play_LiveEnded(PlayExtra_data.data[1]) + STR_CHECK_HOST, 2000, false, 'warning');
 
             PlayExtra_End_success(doSwitch ? 1 : 0);
         } else PlayExtra_End_success(doSwitch, fail_type);
     }
 
     function PlayExtra_End_success(doSwitch, fail_type, errorCode) {
-        var reason = (doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]) + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
+        var reason = Play_LiveEnded(doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]);
 
         if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
         if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
@@ -29978,7 +29875,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_MultiEnd(position, fail_type, errorCode) {
-        var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
+        var reason = Play_LiveEnded(Play_MultiArray[position].data[1]);
         if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
         if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
 
@@ -30108,12 +30005,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_MultiStartFail(pos, display_name, string_fail_reason) {
-        Play_showWarningMiddleDialog(
-            string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE,
-            2000,
-            false,
-            'warning'
-        );
+        Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : Play_LiveEnded(display_name), 2000, false, 'warning');
         Play_HideBufferDialog();
 
         if (Play_OlddataSet()) {
@@ -34151,10 +34043,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (index > -1 && Main_values_History_data[AddUser_UsernameArray[0].id].live[index].forceVod) {
                 error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
             } else {
-                error += STR_LIVE_STREAM + STR_IS_OFFLINE;
+                error = Play_LiveEnded(StreamInfo[6]);
             }
         } else {
-            error += Play_CheckIfIsLiveGetError(StreamDataObj, ScreenObj[x].screenType === 1);
+            error = Play_CheckIfIsLiveGetError(StreamDataObj, ScreenObj[x].screenType === 1, StreamInfo[6]);
         }
 
         Screens_LoadPreviewWarn(error, x, 4000);
@@ -36322,7 +36214,22 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         return TwitchBlocks_Has(channelId) || Screens_LocalChannelBlocked(channelId);
     }
 
+    function Screens_ChatBlocked(id, login) {
+        if (!AddUser_IsUserSet()) return false;
+        if (id && /^\d+$/.test(id)) return Screens_getChannelIsBlocked(id);
+        // Only fall back to login when Twitch omitted the stable sender ID.
+        if (typeof login !== 'string' || !login) return false;
+        login = login.toLowerCase();
+        var history = Main_values_History_data[AddUser_UsernameArray[0].id],
+            channels = TwitchBlocks_Combined(history && history.blocked && history.blocked.channel);
+        return Object.keys(channels).some(function (key) {
+            var data = channels[key] && channels[key].data;
+            return data && typeof data[0] === 'string' && data[0].toLowerCase() === login;
+        });
+    }
+
     function Screens_LocalChannelBlocked(channelId) {
+        if (!AddUser_IsUserSet() || !Main_values_History_data[AddUser_UsernameArray[0].id]) return false;
         var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
 
         return Boolean(channelId && blockedObj && blockedObj.channel && blockedObj.channel[channelId]);
@@ -45598,11 +45505,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     Sidepannel_UpdateThumbDoc.src = IMG_404_BANNER;
                 } else {
                     Sidepannel_CheckIfIsLiveWarn(
-                        StreamInfo[1] +
-                            STR_SPACE_HTML +
-                            STR_LIVE +
-                            STR_BR +
-                            (StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_IS_OFFLINE),
+                        StreamData.status === 1 || StreamData.status === 403
+                            ? StreamInfo[1] + STR_SPACE_HTML + STR_LIVE + STR_BR + STR_FORBIDDEN
+                            : Play_LiveEnded(StreamInfo[1]),
                         0
                     );
                 }
@@ -47052,7 +46957,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     return;
                 } else {
-                    error = StreamInfo[6] + STR_SPACE_HTML + Play_CheckIfIsLiveGetError(StreamDataObj, isVod);
+                    error = Play_CheckIfIsLiveGetError(StreamDataObj, isVod, StreamInfo[6]);
                 }
 
                 Play_showWarningMiddleDialog(error, 0);

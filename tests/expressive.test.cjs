@@ -615,23 +615,6 @@ test('player stream info refresh preserves an existing language badge', () => {
     assert.equal(Play_data.data[15], 'en');
 });
 
-test('live stream ended error uses single spacing and lowercase live stream wording', () => {
-    const getError = load('Play.js', 'Play_CheckIfIsLiveGetError', {
-        STR_LIVE: 'Live',
-        STR_LIVE_STREAM: 'live stream',
-        STR_SPACE_HTML: ' ',
-        STR_BR: '<br>',
-        STR_IS_SUB_ONLY_ERROR: ' is sub-only content.',
-        STR_FORBIDDEN: 'Forbidden',
-        STR_PREVIEW_ERROR_LOAD: 'Load failed',
-        STR_PREVIEW_ERROR_LINK: ' link ',
-        STR_PREVIEW_VOD_DELETED: 'deleted',
-        STR_IS_OFFLINE: ' has ended'
-    });
-    assert.equal(getError({status: 0}, false), 'live stream has ended');
-    assert.equal(getError({status: 1}, false), 'live stream is sub-only content.');
-});
-
 test('Following tab refresh hint includes inline left arrow icon', () => {
     const target = {};
     const setRefresh = load('Sidepannel.js', 'Sidepannel_SetLastRefreshUpDiv', {
@@ -736,4 +719,46 @@ test('background alerts preserve legacy choices and only prompt for explicit ove
         [false, false, false], [true, false, false], [true, true, false],
         [true, true, true], [false, true, false]
     ]);
+});
+
+test('live end dialog and previews share the same wording', () => {
+    const ctx = {
+        Settings_AppLang: 'en_US', STR_LIVE_STREAM: 'live stream', STR_IS_OFFLINE: ' has ended',
+        STR_LIVE: 'Live', STR_BR: '<br>', STR_STREAM_END: '', STR_SPACE_HTML: ' ', STR_FORBIDDEN: 'Restricted', STR_IS_SUB_ONLY_ERROR: ' is sub-only content.',
+        Play_data: { data: [0, 'forsen'] }, Play_EndTextCounter: 5, Play_EndTextID: null,
+        Main_ReplaceLargeFont: text => text, Play_isEndDialogVisible: () => false, Main_setTimeout: () => null,
+        Main_innerHTML: (id, text) => { ctx.heading = text.split('<br>')[0]; }
+    };
+    ctx.Play_LiveEnded = load('Play.js', 'Play_LiveEnded', ctx);
+    const preview = load('Play.js', 'Play_CheckIfIsLiveGetError', ctx);
+    load('PlayEtc.js', 'Play_EndText', ctx)(1);
+    assert.equal(ctx.heading, "forsen's live stream has ended");
+    assert.equal(preview({}, false, 'forsen'), ctx.heading);
+    assert.equal(preview({}, false), 'The live stream has ended');
+    assert.equal(preview({ status: 1 }, false), 'live stream is sub-only content.');
+    assert.equal(preview({ status: 403 }, false, 'forsen'), 'forsen Live<br>Restricted');
+});
+
+test('chat checks local and synced blocks, preferring sender IDs over names', () => {
+    const ctx = {
+        AddUser_UsernameArray: [{id: 'a'}], AddUser_IsUserSet: () => ctx.AddUser_UsernameArray.length > 0,
+        Main_values_History_data: {a: {blocked: {channel: {12: {data: ['blocked_login']}}}}},
+        TwitchBlocks_Has: id => id === '34', TwitchBlocks_Combined: local => ({...local, 34: {data: ['remote']}})
+    };
+    for (const name of ['Screens_LocalChannelBlocked', 'Screens_getChannelIsBlocked', 'Screens_ChatBlocked'])
+        ctx[name] = load('Screens.js', name, ctx);
+    ctx.ChatLive_IsBlocked = load('ChatLive.js', 'ChatLive_IsBlocked', ctx);
+    const msg = {prefix: 'Blocked_Login!user@host', tags: {'display-name': 'Other'}};
+    assert.equal(ctx.ChatLive_IsBlocked(msg), true);
+    msg.tags['user-id'] = '56';
+    assert.equal(ctx.ChatLive_IsBlocked(msg), false);
+    for (const id of ['12', '34']) {
+        msg.tags['user-id'] = id;
+        assert.equal(ctx.ChatLive_IsBlocked(msg), true);
+        load('ChatLive.js', 'ChatLive_CheckIfSub', ctx)(msg, 0);
+        load('ChatLive.js', 'ChatLive_LineAdd', ctx)({senderId: id});
+    }
+    assert.equal(ctx.Screens_ChatBlocked(null, 'REMOTE'), true);
+    ctx.AddUser_UsernameArray = [];
+    assert.equal(ctx.ChatLive_IsBlocked(msg), false);
 });

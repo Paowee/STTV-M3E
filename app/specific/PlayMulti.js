@@ -201,7 +201,7 @@ function Play_MultiFirstAvailable() {
 }
 
 function Play_MultiEnd(position, fail_type, errorCode) {
-    var reason = Play_MultiArray[position].data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
+    var reason = Play_LiveEnded(Play_MultiArray[position].data[1]);
     if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
     if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;
 
@@ -331,7 +331,7 @@ function Play_MultiResult(response, pos) {
 }
 
 function Play_MultiStartFail(pos, display_name, string_fail_reason) {
-    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : display_name + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'warning');
+    Play_showWarningMiddleDialog(string_fail_reason ? string_fail_reason : Play_LiveEnded(display_name), 2000, false, 'warning');
     Play_HideBufferDialog();
 
     if (Play_OlddataSet()) {

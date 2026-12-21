@@ -794,7 +794,7 @@ button, input, textarea, select { font-family: inherit; }
     margin: 0 .45vh;
     min-height: 14vh;
 }
-.dialog_end_icons .next_info_dialog { text-align: center; }
+.dialog_end_icons .next_channel, .dialog_end_icons .next_info_dialog { text-align: center; }
 .dialog_end_icons .strokedeline, .dialog_end_icons_start .strokedeline,
 .dialog_end_icons .strokicon, .dialog_end_icons_start .strokicon {
     color: inherit;

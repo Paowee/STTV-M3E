@@ -322,11 +322,9 @@ function Sidepannel_CheckIfIsLiveResult(StreamData, x, y) {
                 Sidepannel_UpdateThumbDoc.src = IMG_404_BANNER;
             } else {
                 Sidepannel_CheckIfIsLiveWarn(
-                    StreamInfo[1] +
-                        STR_SPACE_HTML +
-                        STR_LIVE +
-                        STR_BR +
-                        (StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_IS_OFFLINE),
+                    StreamData.status === 1 || StreamData.status === 403
+                        ? StreamInfo[1] + STR_SPACE_HTML + STR_LIVE + STR_BR + STR_FORBIDDEN
+                        : Play_LiveEnded(StreamInfo[1]),
                     0
                 );
             }

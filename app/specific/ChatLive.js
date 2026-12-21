@@ -1635,7 +1635,15 @@ function ChatLive_SendMessage(message, chat_number) {
 //     ChatLive_loadChatSuccess(message, chat_number);
 // }
 
+function ChatLive_IsBlocked(message) {
+    var tags = message.tags;
+    if (!tags) return false;
+    var prefix = message.prefix || '';
+    return Screens_ChatBlocked(tags['user-id'], tags.login || (prefix.indexOf('!') > 0 ? prefix.split('!')[0] : tags['display-name']));
+}
+
 function ChatLive_CheckIfSub(message, chat_number) {
+    if (ChatLive_IsBlocked(message) || (message.tags && Screens_ChatBlocked(message.tags['msg-param-recipient-id'], message.tags['msg-param-recipient-user-name']))) return;
     //Main_Log(JSON.stringify(message));
 
     if (!ChatLive_Show_SUB) return;
@@ -1745,7 +1753,7 @@ function ChatLive_loadChatSuccess(message, chat_number, addToStart) {
 
     if (
         !tags ||
-        TwitchBlocks_Has(tags['user-id']) ||
+        ChatLive_IsBlocked(message) ||
         !tags.hasOwnProperty('display-name') ||
         (ChatLive_HideBots && KnowBots[tags['display-name']]) ||
         (Settings_value.disabled_shared.defaultValue &&
@@ -1846,6 +1854,7 @@ function ChatLive_loadChatSuccess(message, chat_number, addToStart) {
         '</span>';
 
     var messageObj = {
+        senderId: tags['user-id'],
         chat_number: chat_number,
         message: div,
         atstreamer: atstreamer,
@@ -1981,6 +1990,7 @@ function ChatLive_LineAddSimple(message) {
 }
 
 function ChatLive_LineAdd(messageObj) {
+    if (messageObj.senderId && Screens_ChatBlocked(messageObj.senderId)) return;
     if (ChatLive_Playing) {
         ChatLive_ElementAdd(messageObj);
 

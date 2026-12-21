@@ -42,7 +42,6 @@ function fr_FRLang() {
     STR_ABOUT = 'À propos';
     STR_SEARCH_EMPTY = 'Vous avez saisi une recherche vide';
     STR_SWITCH = "Changer d'écran";
-    STR_SWITCH_USER = "Changer d'écran utilisateur";
     STR_SWITCH_VOD = 'Changer : VOD ou temps forts';
     STR_SWITCH_CLIP = 'Changer : Période (24 h, 7 j, 30 j, tout)';
     STR_GO_TO = "Aller à l'écran";
@@ -56,7 +55,6 @@ function fr_FRLang() {
     STR_SINCE = 'Depuis';
     STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
     STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
-    STR_PLACEHOLDER_PRESS = 'Appuyez sur OK ou Sélectionner pour';
     STR_CHANNELS = 'Chaînes';
     STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
     STR_IS_OFFLINE = "s'est terminé";
@@ -75,7 +73,6 @@ function fr_FRLang() {
     STR_HIGHLIGHTS = 'Temps forts';
     STR_CONTENT = 'Contenu';
     STR_STREAM_ON = 'En live le';
-    STR_DURATION = 'Durée';
     STR_VIEW = 'Vue';
     STR_VIEWS = 'Vues';
     STR_VIEWER = 'Spectateur';
@@ -99,7 +96,6 @@ function fr_FRLang() {
     STR_USER_REMOVE = 'Supprimer un utilisateur';
     STR_USER_HOSTING = 'héberge';
     STR_USER_HOSTED_BY = 'hébergé par';
-    STR_USER_SET = 'déjà défini';
     STR_USER_MAKE_ONE = 'Basculer sur';
     STR_USER_NUMBER_ONE = 'Le premier utilisateur peut voir le flux des chaînes en live et suivre/ne plus suivre';
     STR_CLIP_WEEK = '7j';
@@ -110,7 +106,6 @@ function fr_FRLang() {
     STR_JUMP_TIME = 'Saut';
     STR_JUMP_TIME_CLICK_AGAIN = 'Appuyez à nouveau pour sauter';
     STR_JUMP_T0 = 'vers';
-    STR_JUMP_TIME_BIG = ', temps de saut supérieur à la durée';
     STR_SEC = 's';
     STR_MIN = 'min';
     STR_MS = 'ms';
@@ -120,8 +115,6 @@ function fr_FRLang() {
     STR_PLAYER = 'Lecteur :';
     STR_CHAT = 'Chat :';
     STR_CHAT_SHOW = 'Afficher le chat';
-    STR_CURRENT_VERSION = 'Version actuellement installée';
-    STR_LATEST_VERSION = 'dernière version disponible';
     STR_CONTROLS_MAIN_2 =
         'Lire une vidéo : naviguez avec le pavé directionnel (haut/bas/gauche/droite), appuyez sur OK, lecture/pause, touches média de prévisualisation ou touche 1';
     STR_CONTROLS_MAIN_3 = "Actualiser le contenu de l'écran :";
@@ -164,13 +157,11 @@ function fr_FRLang() {
     STR_OAUTH_IN =
         "Ajouter une clé permet à l'application d'accéder au chat avec votre compte pour envoyer des messages et récupérer votre liste d'émotes (permet aussi de recevoir les sub offerts dans le chat), suivre/ne plus suivre des chaînes et accéder plus rapidement à certains contenus utilisateur.<br><br>Ajouter une clé n'est pas obligatoire et peut être fait plus tard.<br><br>En cas de doute, lisez le contenu de ce lien :<br><br>%x<br><br>Sur certains appareils, une souris est nécessaire pour terminer l'autorisation, car vous devrez peut-être cliquer manuellement sur un bouton pour confirmer certaines actions.<br><br>Ajouter une clé pour";
     STR_OAUTH_WRONG = "Vous essayez d'ajouter une clé pour l'utilisateur";
-    STR_OAUTH_WRONG2 = "mais cette clé appartient à l'utilisateur";
     STR_FOLLOWING = 'Suivi';
     STR_FOLLOW = 'Non suivi';
     STR_IS_SUB_NOOAUTH = "et vous n'avez pas ajouté de clé d'autorisation, l'application ne peut donc pas vérifier votre statut d'abonné.";
     STR_IS_SUB_NOT_SUB = "et vous n'êtes pas abonné à cette chaîne";
     STR_IS_SUB_IS_SUB = 'Vous êtes abonné à cette chaîne, mais un problème inconnu empêche la lecture.';
-    STR_OAUTH_FAIL_USER = "La clé ajoutée n'appartient pas à l'utilisateur";
     STR_NOKEY = 'Aucun utilisateur';
     STR_NOKEY_WARN = 'Vous devez définir un utilisateur pour suivre ou ne plus suivre des chaînes.';
     STR_NOKUSER_WARN = 'Vous devez définir un utilisateur pour voir les contenus suivis.';
@@ -179,7 +170,6 @@ function fr_FRLang() {
     STR_GAME_CONT = 'Contenu du jeu';
     STR_YES = 'Oui';
     STR_REMOVE_USER = "Voulez-vous vraiment supprimer l'utilisateur";
-    STR_PLACEHOLDER_PRESS_UP = 'Appuyez sur Haut pour';
     STR_FOLLOW_GAMES = 'Jeux en live suivis';
     STR_GUIDE = 'Maintenez OK';
     STR_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -565,7 +555,6 @@ function fr_FRLang() {
         "Quand c'est activé et que vous n'êtes pas en Auto, le lecteur bascule en qualité Auto et vous avertit si le lecteur lag. Un lag est détecté quand le lecteur ne peut plus lire pendant quelques secondes (l'algorithme est plus complexe que le simple temps). Si vous lancez autre chose, la qualité repasse à l'origine.";
     STR_PLAYER_LAG = 'Le lecteur lag, la qualité est passée en mode Auto';
     STR_PLAYER_SOURCE = 'Le lecteur lag, la qualité a été réduite';
-    STR_TOO_ERRORS = "ou trop d'erreurs";
     STR_CONTROLS_MEDIA_FF =
         'Avance/retour rapide (VOD et clips uniquement) : utilisez le pavé directionnel Gauche/Droite ou les touches média avance/retour rapide';
     STR_VOD_MUTED =

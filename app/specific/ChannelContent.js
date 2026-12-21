@@ -715,7 +715,7 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
                 Main_AddClassWithEle(img, 'opacity_zero');
             } else {
                 ChannelContent_LoadPreviewWarn(
-                    StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : STR_LIVE_STREAM + STR_IS_OFFLINE,
+                    StreamData.status === 1 || StreamData.status === 403 ? STR_FORBIDDEN : Play_LiveEnded(),
                     4000
                 );
             }

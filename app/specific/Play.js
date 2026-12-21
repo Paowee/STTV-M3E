@@ -261,11 +261,6 @@ function Play_Start(offline_chat) {
     //Play_ResetProxy();
 }
 
-// To Force a warn, not used regularly so keep commented out
-//function Play_Warn(text) {
-//    Play_showWarningMiddleDialog(text);
-//}
-
 //When update this check PlayClip_CheckIfIsLiveResult
 function Play_CheckIfIsLiveResult(response) {
     Play_CheckIfIsLiveResultEnd(response, Play_isOn, Play_OpenLiveFeed);
@@ -278,29 +273,34 @@ function Play_CheckIfIsLiveResultEnd(response, isOn, callback, callbackError) {
         if (UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX) && responseObj.checkResult > 0 && responseObj.checkResult === Play_PreviewCheckId) {
             var StreamInfo = UserLiveFeed_GetObj(UserLiveFeed_FeedPosX),
                 isVod = UserLiveFeed_FeedPosX >= UserLiveFeedobj_UserVodPos,
-                error = StreamInfo[6] + STR_SPACE_HTML;
+                error = StreamInfo[6];
 
             Play_PreviewId = StreamInfo[7];
 
-            Play_CheckIfIsLiveResultCheck(response, responseObj, error, isVod, callback, callbackError);
+            Play_CheckIfIsLiveResultCheck(responseObj, error, isVod, callback, callbackError);
         }
     }
 }
 
-function Play_CheckIfIsLiveResultCheck(response, responseObj, error, isVod, callback, callbackError) {
+function Play_CheckIfIsLiveResultCheck(responseObj, error, isVod, callback, callbackError) {
     if (responseObj.status === 200) {
         Play_PreviewURL = responseObj.url;
         Play_PreviewResponseText = responseObj.responseText;
         callback();
         return;
     } else {
-        error += Play_CheckIfIsLiveGetError(response, isVod);
+        error = Play_CheckIfIsLiveGetError(responseObj, isVod, error);
     }
 
     Play_CheckIfIsLiveStartFail(error, 2000, callbackError);
 }
 
-function Play_CheckIfIsLiveGetError(response, isVod) {
+function Play_LiveEnded(channel) {
+    if (Settings_AppLang === 'en_US') return (channel ? channel + "'s " + STR_LIVE_STREAM : 'The ' + STR_LIVE_STREAM) + STR_IS_OFFLINE;
+    return (channel ? channel + ' ' : '') + STR_LIVE + STR_IS_OFFLINE;
+}
+
+function Play_CheckIfIsLiveGetError(response, isVod, channel) {
     var error;
 
     if (response.status === 1) {
@@ -311,11 +311,11 @@ function Play_CheckIfIsLiveGetError(response, isVod) {
         if (isVod) {
             error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
         } else {
-            error = STR_LIVE_STREAM + STR_IS_OFFLINE;
+            return Play_LiveEnded(channel);
         }
     }
 
-    return error;
+    return (channel ? channel + STR_SPACE_HTML : '') + error;
 }
 
 var Play_PreviewURL = '';
@@ -471,11 +471,6 @@ function Play_ResumeAfterOnline() {
         } else {
             Play_data.watching_time = new Date().getTime();
             Play_SetControlsVisibility('ShowInStay');
-            // TO test a if a stream has ended during a resume process force change this
-            //PlayExtra_data.data[6] = 'testtt';
-            //PlayExtra_data.data[14] = 1234;
-            //Play_data.data[6] = 'testtt';
-            //Play_data.data[14] = 1234;
             if (PlayExtra_PicturePicture) {
                 PlayExtra_Resume(true);
             }
@@ -873,7 +868,7 @@ function Play_loadDataErrorFinish(error_410, Isforbiden) {
         Main_removeEventListener('keydown', Play_handleKeyDown);
         Main_addEventListener('keydown', Play_EndUpclearCalback);
 
-        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'error');
+        Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_LiveEnded(Play_data.data[1]), 2000, false, 'error');
 
         Play_RestorePlayDataValues();
         Main_values.Play_WasPlaying = 0;
@@ -2031,7 +2026,7 @@ function Play_UpdateDurationDiv(duration) {
 function Play_CloseBigAndSwich(error_410) {
     Play_HideBufferDialog();
 
-    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2500, false, 'error');
+    Play_showWarningMiddleDialog(error_410 ? STR_410_ERROR : Play_LiveEnded(Play_data.data[1]), 2500, false, 'error');
 
     if (PlayExtra_data.data.length > 0) {
         if (Main_IsOn_OSInterface) OSInterface_mSwitchPlayer();
@@ -2146,7 +2141,7 @@ function Play_RestorePlayData(error_410, Isforbiden) {
     Play_HideBufferDialog();
 
     Play_showWarningMiddleDialog(
-        error_410 ? STR_410_ERROR : Play_data.data[1] + ' ' + STR_LIVE + STR_BR + (Isforbiden ? STR_FORBIDDEN : STR_IS_OFFLINE),
+        error_410 ? STR_410_ERROR : Isforbiden ? Play_data.data[1] + ' ' + STR_LIVE + STR_BR + STR_FORBIDDEN : Play_LiveEnded(Play_data.data[1]),
         2000
     );
 

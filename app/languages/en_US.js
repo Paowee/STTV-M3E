@@ -42,7 +42,6 @@ function en_USLang() {
     STR_ABOUT = 'About';
     STR_SEARCH_EMPTY = 'Enter a search term.';
     STR_SWITCH = 'Switch screens';
-    STR_SWITCH_USER = 'Switch accounts';
     STR_SWITCH_VOD = 'Switch between VODs and highlights';
     STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
     STR_GO_TO = 'Go to screen';
@@ -58,7 +57,6 @@ function en_USLang() {
     STR_SINCE = 'Since';
     STR_PLACEHOLDER_PASS = 'Enter your password…';
     STR_PLACEHOLDER_SEARCH = 'Search…';
-    STR_PLACEHOLDER_PRESS = 'Press OK to';
     STR_CHANNELS = 'Channels';
     STR_GOBACK_START = 'Press Back to return to the previous screen.';
     STR_IS_OFFLINE = 'has ended';
@@ -77,7 +75,6 @@ function en_USLang() {
     STR_CLIPS = 'Clips';
     STR_CONTENT = 'Content';
     STR_STREAM_ON = 'Streamed';
-    STR_DURATION = 'Duration';
     STR_VIEW = 'View';
     STR_VIEWS = 'Views';
     STR_VIEWER = 'Viewer';
@@ -101,7 +98,6 @@ function en_USLang() {
     STR_USER_REMOVE = 'Remove User';
     STR_USER_HOSTING = 'hosting';
     STR_USER_HOSTED_BY = 'hosted by';
-    STR_USER_SET = 'already set';
     STR_USER_MAKE_ONE = 'Switch to';
     STR_USER_NUMBER_ONE = 'The primary account determines which followed channels appear in the live feed.';
     STR_CLIP_DAY = '24h';
@@ -113,7 +109,6 @@ function en_USLang() {
     STR_JUMP_TIME = 'Jumping';
     STR_JUMP_TIME_CLICK_AGAIN = 'Press the same number again to jump';
     STR_JUMP_T0 = 'to';
-    STR_JUMP_TIME_BIG = ', beyond the end of the video';
     STR_SEC = 'Sec';
     STR_MIN = 'Min';
     STR_MS = 'Ms';
@@ -125,8 +120,6 @@ function en_USLang() {
     STR_PLAYER = 'Playback';
     STR_CHAT = 'Chat';
     STR_CHAT_SHOW = 'Show chat';
-    STR_CURRENT_VERSION = 'Currently installed version';
-    STR_LATEST_VERSION = 'latest available version';
     STR_CONTROLS_MAIN_2 = 'Select a video with the D-pad and press OK, Play/Pause, Previous Track, or 1.';
     STR_CONTROLS_MAIN_3 = 'Refresh the page.';
     STR_CONTROLS_MAIN_4 = 'Select Exit in the sidebar to close the app.';
@@ -164,13 +157,11 @@ function en_USLang() {
     STR_OAUTH_IN =
         'An authorization key lets you chat with your account and use your emotes. You can add a key later.<br><br>Learn more at %x<br><br>Some devices require a mouse to confirm access.<br><br>Add a key for';
     STR_OAUTH_WRONG = 'You selected';
-    STR_OAUTH_WRONG2 = 'but this key belongs to';
     STR_FOLLOWING = 'Following';
     STR_FOLLOW = 'Not Following';
     STR_IS_SUB_NOOAUTH = 'and the app needs an authorization key to check your subscription.';
     STR_IS_SUB_NOT_SUB = 'and you are not subscribed to this channel.';
     STR_IS_SUB_IS_SUB = 'Your subscription is active, but playback failed. Try again.';
-    STR_OAUTH_FAIL_USER = 'This key does not belong to';
     STR_NOKEY = 'No user';
     STR_NOKEY_WARN = 'Add a user first to follow or unfollow channels.';
     STR_NOKUSER_WARN = 'Select Add User at the top of the sidebar to see the channels you follow.';
@@ -182,7 +173,6 @@ function en_USLang() {
     STR_GAME_CONT = 'Game content';
     STR_YES = 'Yes';
     STR_REMOVE_USER = 'Remove this user';
-    STR_PLACEHOLDER_PRESS_UP = 'Press Up to';
     STR_FOLLOW_GAMES = 'Followed Live Games';
     STR_GUIDE = 'Hold OK';
     STR_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
@@ -570,7 +560,6 @@ function en_USLang() {
         'If playback stalls at a fixed quality, the player switches to Auto and shows a notification.';
     STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
     STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
-    STR_TOO_ERRORS = 'or too many errors';
     STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
     STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
     STR_GIFT_SUB = 'has gifted you a sub!';

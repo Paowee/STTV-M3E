@@ -2441,7 +2441,7 @@
                 <path id="loading_ring" pathLength="100" d="M24 4 A20 20 0 1 1 24 44 A20 20 0 1 1 24 4" />
             </defs>
         </svg>
-        <div id="body_container" class="screen_size" style="position: relative">
+        <div class="screen_size" style="position: relative">
             <div id="scene1" class="screen_size" style="background-color: rgba(0, 0, 0, 1); opacity: 1; will-change: opacity; z-index: 2">
                 <div id="dialog_loading" class="screens dialogs hide" style="z-index: 98; margin-top: 50vh; overflow: visible">
                     <svg class="loading" role="progressbar" viewBox="0 0 48 48">
@@ -2450,15 +2450,15 @@
                     </svg>
                 </div>
                 <div id="restore_dialog" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div id="restore_dialog_text_container" class="dialog_exit" style="width: 75%; margin-left: 12.5%">
+                    <div class="dialog_exit" style="width: 75%; margin-left: 12.5%">
                         <div id="restore_dialog_text" class="exit_text"></div>
                         <div style="text-align: center; margin-bottom: 4%">
-                            <div id="restore_dialog_button" class="button_dialog"></div>
+                            <div class="button_dialog"></div>
                         </div>
                     </div>
                 </div>
                 <div id="yes_no_dialog" class="screens hide" style="z-index: 99; background: rgba(0, 0, 0, 0.75)">
-                    <div id="main_dialog_remove_container" class="dialog_exit" style="width: 75%; margin-left: 12.5%">
+                    <div class="dialog_exit" style="width: 75%; margin-left: 12.5%">
                         <div id="main_dialog_remove" class="exit_text"></div>
                         <div style="text-align: center; margin-bottom: 4%">
                             <div id="yes_no_dialog_button_no" class="button_dialog_focused button_dialog" style="margin-left: 0%"></div>
@@ -2471,7 +2471,6 @@
                         <div id="main_dialog_user_text" class="exit_text"></div>
                         <div style="text-align: center; margin-bottom: 4%">
                             <div id="main_dialog_user_first" class="button_dialog_focused button_dialog" style="margin-left: 0%"></div>
-                            <!-- <div id="main_dialog_user_key" class="button_dialog" style="width: 35%"></div> -->
                             <div id="main_dialog_user_remove" class="button_dialog" style="width: 22%"></div>
                         </div>
                     </div>
@@ -2503,11 +2502,11 @@
                         <div id="dialog_OffSet_text_summary" class="exit_text"></div>
                         <div style="text-align: center; margin-bottom: 4%; color: #ffffff; font-size: 200%">
                             <div class="settings_arraw_div">
-                                <div id="dialog_OffSet_left" class="left" style="opacity: 1"></div>
+                                <div class="left" style="opacity: 1"></div>
                             </div>
                             <div id="dialog_OffSet_val" class="strokedeline settings_value settings_value_focus"></div>
                             <div class="settings_arraw_div">
-                                <div id="dialog_OffSet_right" class="right" style="opacity: 1"></div>
+                                <div class="right" style="opacity: 1"></div>
                             </div>
                         </div>
                         <div id="dialog_OffSet_text_end" class="exit_text"></div>
@@ -2863,7 +2862,6 @@
                     <!-- Input screens-->
                     <div id="add_user_scroll" class="screen_holder hide">
                         <div id="add_user" class="input_text_box" style="margin-top: 10%">
-                            <!-- <input id="user_input" class="input_class hide" type="text" placeholder="" /> -->
                             <div id="add_user_text_holder" class="hide">
                                 <div id="add_user_text" class="add_user_text">Text</div>
                                 <div id="add_user_text_counter" class="add_user_text">counter 1 2 ...</div>
@@ -2873,7 +2871,7 @@
                     <div id="search_scroll" class="screen_holder hide">
                         <div id="search" class="input_text_box" style="margin-top: 10%">
                             <input id="search_input" class="input_class" type="text" placeholder="" />
-                            <div id="search_button_holder" class="button_search_container">
+                            <div class="button_search_container">
                                 <div id="chanel_button" class="button_search"></div>
                                 <div id="game_button" class="button_search"></div>
                                 <div id="live_button" class="button_search"></div>
@@ -2885,7 +2883,7 @@
                         <div id="password_" class="input_text_box" style="margin-top: 8%">
                             <div id="password_help" class="stream_user_icon"></div>
                             <input id="password_input" type="password" class="input_class" type="text" placeholder="" />
-                            <div id="pass_button_holder" class="button_search_container">
+                            <div class="button_search_container">
                                 <div id="password_view" class="button_search"></div>
                                 <div id="password_save" class="button_search"></div>
                             </div>
@@ -2901,9 +2899,6 @@
                     </div>
                     <div id="Featured_scroll" class="screen_holder hide">
                         <div id="stream_table_featured" class="streams_div"></div>
-                    </div>
-                    <div id="UserHost_scroll" class="screen_holder hide">
-                        <div id="stream_table_user_host" class="streams_div"></div>
                     </div>
                     <div id="UserLive_scroll" class="screen_holder hide">
                         <div id="stream_table_user_live" class="streams_div"></div>
@@ -2986,7 +2981,7 @@
                             <div id="side_panel_movel_new_1" class="side_panel_new_icons_text_holder"></div>
                             <div class="side_panel_new_icons_text_holder"></div>
                         </div>
-                        <div id="side_panel_movel_center" class="side_panel_fix_center">
+                        <div class="side_panel_fix_center">
                             <div id="side_panel_movel_user_text_holder" class="side_panel_movel_user_text hide">
                                 <span id="side_panel_movel_user_text"></span>
                             </div>
@@ -4008,7 +4003,6 @@
                     <div id="live_feed_scroll" class="user_feed_scroll hide"></div>
                     <div id="user_feed_scroll" class="user_feed_scroll hide"></div>
                     <div id="user_live_history_scroll" class="user_feed_scroll hide"></div>
-                    <div id="user_host_scroll" class="user_feed_scroll hide"></div>
                     <div id="user_games_scroll" class="user_feed_scroll_game hide"></div>
                     <div id="user_agames_scroll" class="user_feed_scroll hide"></div>
                     <div id="user_vod_scroll" class="user_feed_scroll hide"></div>

@@ -124,7 +124,7 @@ function PlayExtra_ResumeResultEnd(responseObj, checkHost) {
         PlayExtra_loadDataFail(STR_FORBIDDEN);
         return;
     } else if (responseObj.status === 404) {
-        PlayExtra_loadDataFail(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE);
+        PlayExtra_loadDataFail(Play_LiveEnded(PlayExtra_data.data[1]));
         return;
     }
 
@@ -171,7 +171,7 @@ function PlayExtra_SavePlayData() {
 }
 
 function PlayExtra_RestorePlayData() {
-    Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE, 2000, false, 'warning');
+    Play_showWarningMiddleDialog(Play_LiveEnded(PlayExtra_data.data[1]), 2000, false, 'warning');
 
     PlayExtra_data = JSON.parse(JSON.stringify(PlayExtra_Save_data));
     PlayExtra_Save_data = JSON.parse(JSON.stringify(Play_data_base));
@@ -229,14 +229,14 @@ function PlayExtra_End(doSwitch, fail_type) {
     // Called only by JAVA
 
     if (!fail_type && Settings_value.open_host.defaultValue) {
-        Play_showWarningMiddleDialog(PlayExtra_data.data[1] + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE + STR_CHECK_HOST, 2000, false, 'warning');
+        Play_showWarningMiddleDialog(Play_LiveEnded(PlayExtra_data.data[1]) + STR_CHECK_HOST, 2000, false, 'warning');
 
         PlayExtra_End_success(doSwitch ? 1 : 0);
     } else PlayExtra_End_success(doSwitch, fail_type);
 }
 
 function PlayExtra_End_success(doSwitch, fail_type, errorCode) {
-    var reason = (doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]) + ' ' + STR_LIVE_STREAM + STR_IS_OFFLINE;
+    var reason = Play_LiveEnded(doSwitch ? Play_data.data[1] : PlayExtra_data.data[1]);
 
     if (fail_type === 1) reason = STR_PLAYER_ERROR + STR_BR + STR_PLAYER_ERROR_MULTI;
     if (fail_type === 2) reason = STR_PLAYER_LAG_ERRO + STR_BR + STR_PLAYER_ERROR_MULTI;

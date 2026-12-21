@@ -1547,10 +1547,10 @@ function Screens_LoadPreviewResultError(UserIsSet, StreamInfo, StreamDataObj, x)
         if (index > -1 && Main_values_History_data[AddUser_UsernameArray[0].id].live[index].forceVod) {
             error = STR_PREVIEW_ERROR_LOAD + STR_SPACE_HTML + 'VOD' + STR_PREVIEW_ERROR_LINK + STR_PREVIEW_VOD_DELETED;
         } else {
-            error += STR_LIVE_STREAM + STR_IS_OFFLINE;
+            error = Play_LiveEnded(StreamInfo[6]);
         }
     } else {
-        error += Play_CheckIfIsLiveGetError(StreamDataObj, ScreenObj[x].screenType === 1);
+        error = Play_CheckIfIsLiveGetError(StreamDataObj, ScreenObj[x].screenType === 1, StreamInfo[6]);
     }
 
     Screens_LoadPreviewWarn(error, x, 4000);
@@ -3712,7 +3712,22 @@ function Screens_getChannelIsBlocked(channelId) {
     return TwitchBlocks_Has(channelId) || Screens_LocalChannelBlocked(channelId);
 }
 
+function Screens_ChatBlocked(id, login) {
+    if (!AddUser_IsUserSet()) return false;
+    if (id && /^\d+$/.test(id)) return Screens_getChannelIsBlocked(id);
+    // Only fall back to login when Twitch omitted the stable sender ID.
+    if (typeof login !== 'string' || !login) return false;
+    login = login.toLowerCase();
+    var history = Main_values_History_data[AddUser_UsernameArray[0].id],
+        channels = TwitchBlocks_Combined(history && history.blocked && history.blocked.channel);
+    return Object.keys(channels).some(function (key) {
+        var data = channels[key] && channels[key].data;
+        return data && typeof data[0] === 'string' && data[0].toLowerCase() === login;
+    });
+}
+
 function Screens_LocalChannelBlocked(channelId) {
+    if (!AddUser_IsUserSet() || !Main_values_History_data[AddUser_UsernameArray[0].id]) return false;
     var blockedObj = Main_values_History_data[AddUser_UsernameArray[0].id].blocked;
 
     return Boolean(channelId && blockedObj && blockedObj.channel && blockedObj.channel[channelId]);

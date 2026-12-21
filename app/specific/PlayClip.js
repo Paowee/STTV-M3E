@@ -1069,9 +1069,9 @@ function Play_ClipCheckIfIsLiveEnd(response) {
         var responseObj = JSON.parse(response);
 
         if (responseObj.checkResult > 0 && responseObj.checkResult === Play_PreviewCheckId) {
-            var error = PlayClip_SetOpenLiveData[6] + STR_SPACE_HTML;
+            var error = PlayClip_SetOpenLiveData[6];
 
-            Play_CheckIfIsLiveResultCheck(response, responseObj, error, false, PlayClip_ClipCheckIfIsLiveOpen, PlayClip_SetOpenLiveError);
+            Play_CheckIfIsLiveResultCheck(responseObj, error, false, PlayClip_ClipCheckIfIsLiveOpen, PlayClip_SetOpenLiveError);
         }
     }
 }

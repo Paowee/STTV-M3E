@@ -38,7 +38,6 @@ function pt_BRLang() {
     STR_ABOUT = 'Sobre';
     STR_SEARCH_EMPTY = 'O texto que você digitou está vazio.';
     STR_SWITCH = 'Alterar de tela';
-    STR_SWITCH_USER = 'Trocar tela de usuário';
     STR_SWITCH_VOD = 'Trocar: Vídeos ou Destaques';
     STR_SWITCH_CLIP = 'Trocar: Período (24h, 7d, 30d, todos)';
     STR_GO_TO = 'Vá para a tela';
@@ -52,7 +51,6 @@ function pt_BRLang() {
     STR_WAITING = 'Tempo de espera';
     STR_SINCE = 'Desde';
     STR_PLACEHOLDER_SEARCH = 'Digite sua pesquisa ...';
-    STR_PLACEHOLDER_PRESS = 'Pressione Enter ou de seleção para,';
     STR_CHANNELS = 'Canais';
     STR_GOBACK_START = 'Voltar para a tela anterior: tecla de retorno';
     STR_IS_OFFLINE = 'terminou';
@@ -70,7 +68,6 @@ function pt_BRLang() {
     STR_CLIPS = 'Clipes';
     STR_CONTENT = 'Conteúdo';
     STR_STREAM_ON = 'Em';
-    STR_DURATION = 'Duração';
     STR_VIEW = 'Visualização';
     STR_VIEWS = 'Visualizações';
     STR_VIEWER = 'Pessoa';
@@ -93,7 +90,6 @@ function pt_BRLang() {
     STR_USER_REMOVE = 'Remover usuário';
     STR_USER_HOSTING = 'host';
     STR_USER_HOSTED_BY = 'host por';
-    STR_USER_SET = 'já definido';
     STR_USER_MAKE_ONE = 'Mudar para';
     STR_USER_NUMBER_ONE = 'O primeiro usuário pode seguir (ao fornecer uma chave) e ver o feed dos canais ao vivo fora da tela do usuário';
     STR_CLIP_DAY = '24h';
@@ -104,7 +100,6 @@ function pt_BRLang() {
     STR_SEEK_FORWARD = 'Avançar';
     STR_JUMP_TIME = 'Salto';
     STR_JUMP_T0 = 'para';
-    STR_JUMP_TIME_BIG = ', tempo de salto maior que duração';
     STR_SEC = 'Sec';
     STR_MIN = 'Min';
     STR_MS = 'Ms';
@@ -116,8 +111,6 @@ function pt_BRLang() {
     STR_PLAYER = 'Relacionado ao player:';
     STR_CHAT = 'Relacionado ao chat:';
     STR_CHAT_SHOW = 'Mostrar chat';
-    STR_CURRENT_VERSION = 'Versão atual instalada';
-    STR_LATEST_VERSION = 'última versão disponível';
     STR_CONTROLS_MAIN_2 =
         'Reproduzir um vídeo: Navegue usando o teclado direcional (para cima/para baixo/esquerda/direita), pressione enter ou reproduzir/pausar ou visualizar as teclas de mídia da trilha ou tecla 1';
     STR_CONTROLS_MAIN_3 = 'Atualizar o conteúdo da tela:';
@@ -156,13 +149,11 @@ function pt_BRLang() {
     STR_OAUTH_IN =
         'Adicionar uma chave permite que o aplicativo acesse o chat usando seu usuário para enviar mensagens e obter sua lista de emoticons (permite que você receba sub de presente pelo chat), seguir/parar de seguir canais e acessar algum conteúdo do usuário mais rápido <br><br>Adicionar uma chave não é obrigatorio e pode ser feito a qualquer momento mais tarde <br><br> Em caso de dúvida, leia este link: <br><br>%x<br><br> Para alguns dispositivos é necessário um mouse para concluir a ação de autorização, pois pode ser necessário clicar manualmente em um botão para confirmar. <br><br> adicionar chave para';
     STR_OAUTH_WRONG = 'Você tentou adicionar uma chave para o usuário';
-    STR_OAUTH_WRONG2 = 'mas esta chave é para o usuário';
     STR_FOLLOWING = 'Seguindo';
     STR_FOLLOW = 'Não Seguindo';
     STR_IS_SUB_NOOAUTH = 'E você não adicionou uma chave de autorização, o aplicativo não pode verificar o seu status de seguidor.';
     STR_IS_SUB_NOT_SUB = 'E você não é um sub deste canal';
     STR_IS_SUB_IS_SUB = 'Você é um sub deste canal, mas alguns problemas de radônio impediram a reprodução deste canal.';
-    STR_OAUTH_FAIL_USER = 'A chave adicionada não pertence a este usuário';
     STR_NOKEY = 'Nenhum usuário';
     STR_NOKEY_WARN = 'Definir usuário e uma chave de autorização para poder seguir/deixar de seguir';
     STR_NOKUSER_WARN = 'Adicionar um usuário primeiro';
@@ -174,7 +165,6 @@ function pt_BRLang() {
     STR_GAME_CONT = 'Conteúdo do jogo';
     STR_YES = 'Sim';
     STR_REMOVE_USER = 'Tem certeza que deseja remover o usuário';
-    STR_PLACEHOLDER_PRESS_UP = 'Pressione até';
     STR_FOLLOW_GAMES = 'Jogos Seguidos Ao Vivo';
     STR_GUIDE = 'Segure enter';
     STR_MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Maio', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -563,7 +553,6 @@ function pt_BRLang() {
         'Quando esta opção está habilitada e você não está usando qualidade automática se o player estiver lento, ele mudará para qualidade automática e avisará sobre isso, um atraso do player é, por exemplo, quando o player não conseguiu reproduzir por mais de 15 segundos ( o algoritmo é mais complexo do que apenas o tempo, é claro), após essa mudança, o reprodutor voltará automaticamente à fonte quando você iniciar um novo fluxo de vod';
     STR_PLAYER_LAG = 'player está lento, qualidade alterada para "Modo automático"';
     STR_PLAYER_SOURCE = 'player está lento, qualidade diminuiu';
-    STR_TOO_ERRORS = 'ou muitos erros';
     STR_CONTROLS_MEDIA_FF = 'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional direita/esquerda ou avançar/retroceder mídia';
     STR_VOD_MUTED =
         'Uma parte deste está silenciado porque contém conteúdo protegido por direitos autorais, a cor mais escura na barra de busca indica as partes';

@@ -627,9 +627,9 @@ function Play_EndIconsRemoveFocus() {
 }
 
 function Play_EndText(PlayVodClip) {
-    if (PlayVodClip === 1) Play_DialogEndText = Play_data.data[1] + ' ' + STR_LIVE;
-    else if (PlayVodClip === 2) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + ' VOD';
-    else if (PlayVodClip === 3) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + STR_CLIP;
+    if (PlayVodClip === 1) Play_DialogEndText = Play_LiveEnded(Play_data.data[1]);
+    else if (PlayVodClip === 2) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + ' VOD' + STR_IS_OFFLINE;
+    else if (PlayVodClip === 3) Play_DialogEndText = Main_values.Main_selectedChannelDisplayname + STR_CLIP + STR_IS_OFFLINE;
 
     Play_DialogEndText = Main_ReplaceLargeFont(Play_DialogEndText);
 
@@ -642,7 +642,6 @@ function Play_EndText(PlayVodClip) {
     Main_innerHTML(
         'dialog_end_stream_text',
         Play_DialogEndText +
-            STR_IS_OFFLINE +
             STR_BR +
             (PlayVodClip === 3 && PlayClip_HasNext && (PlayClip_All || Settings_Obj_default('clip_autoPlayNext'))
                 ? STR_PLAY_NEXT_IN
@@ -655,7 +654,7 @@ function Play_EndText(PlayVodClip) {
         Play_EndTextCounter--;
 
         if (Play_EndTextCounter === -1) {
-            Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_IS_OFFLINE + STR_BR + STR_STREAM_END + '0...');
+            Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END + '0...');
             Play_CleanHideExit();
             Play_hideChat();
             //The content may have refreshed so re-check
@@ -693,7 +692,7 @@ function Play_EndText(PlayVodClip) {
 
 function Play_EndTextClear() {
     Main_clearTimeout(Play_EndTextID);
-    Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_IS_OFFLINE + STR_BR + STR_STREAM_END_EXIT);
+    Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END_EXIT);
 }
 
 function Play_EndDialogPressed(PlayVodClip) {

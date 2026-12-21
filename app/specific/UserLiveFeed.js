@@ -767,7 +767,7 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
 
                 return;
             } else {
-                error = StreamInfo[6] + STR_SPACE_HTML + Play_CheckIfIsLiveGetError(StreamDataObj, isVod);
+                error = Play_CheckIfIsLiveGetError(StreamDataObj, isVod, StreamInfo[6]);
             }
 
             Play_showWarningMiddleDialog(error, 0);

@@ -39,7 +39,6 @@ function es_ESLang() {
     STR_ABOUT = 'Acerca de';
     STR_SEARCH_EMPTY = 'El texto que ingresaste está vacío.';
     STR_SWITCH = 'Cambiar de pantalla';
-    STR_SWITCH_USER = 'Cambiar pantalla de usuario';
     STR_SWITCH_VOD = 'Cambiar: Vods o Highlights';
     STR_SWITCH_CLIP = 'Cambiar: Periodo (24 h, 7 días, 30 días, todos)';
     STR_GO_TO = 'Ir a la pantalla';
@@ -54,7 +53,6 @@ function es_ESLang() {
     STR_SINCE = 'Desde';
 
     STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
-    STR_PLACEHOLDER_PRESS = 'Presione la tecla Enter o Seleccionar para,';
     STR_CHANNELS = 'Canales';
     STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
     STR_IS_OFFLINE = 'ha terminado';
@@ -69,7 +67,6 @@ function es_ESLang() {
     STR_CLIPS = 'Clips';
     STR_CONTENT = 'Contenido';
     STR_STREAM_ON = 'Transmitido';
-    STR_DURATION = 'Duración';
     STR_VIEWS = 'Vistas';
     STR_VIEWER = 'Espectadores';
     STR_EXIT_AGAIN = 'Haga clic de nuevo para salir!';
@@ -90,7 +87,6 @@ function es_ESLang() {
     STR_USER_ADD = 'Agregar usuario';
     STR_USER_REMOVE = 'Remover usuario';
     STR_USER_HOSTING = 'hosteando';
-    STR_USER_SET = 'ya está configurado';
     STR_USER_MAKE_ONE = 'Cambiar a';
     STR_USER_NUMBER_ONE = 'El primer usuario puede seguir (al proporcionar una clave) y ver los canales en directo fuera de la pantalla del usuario';
     STR_CLIP_DAY = '24h';
@@ -101,7 +97,6 @@ function es_ESLang() {
     STR_SEEK_FORWARD = 'Adelante';
     STR_JUMP_TIME = 'Saltar';
     STR_JUMP_T0 = 'a';
-    STR_JUMP_TIME_BIG = ', tiempo de salto mayor que la duración';
     STR_SEC = 'Seg';
     STR_MIN = 'Min';
     STR_MS = 'Ms';
@@ -113,8 +108,6 @@ function es_ESLang() {
     STR_PLAYER = 'Relacionado al Reproductor:';
     STR_CHAT = 'Relacionado al Chat:';
     STR_CHAT_SHOW = 'Mostrar chat';
-    STR_CURRENT_VERSION = 'Versión actual instalada';
-    STR_LATEST_VERSION = 'última versión disponible';
     STR_CONTROLS_MAIN_2 =
         'Reproduce un vídeo: Navega con el pad direccional (arriba/abajo/izquierda/derecha), pulsa enter o las teclas multimedia de reproducir/pausa o ver pista o 1 tecla';
     STR_CONTROLS_MAIN_3 = 'Actualizar el contenido de la pantalla:';
@@ -135,13 +128,11 @@ function es_ESLang() {
     STR_OAUTH_IN =
         'Añadir una clave permite que la aplicación acceda al chat usando tu usuario para enviar mensajes y obtener tu lista de emote (te permite obtener sub dones para el chat), seguir/deshacer canales y acceder a algunos contenidos de los usuarios más rápidamente<br><br>Añadir una clave no es exigente y puede hacerse en cualquier momento posterior<br><br>En caso de duda lee este enlace:<br><br>%x<br><br>Para algunos dispositivos es necesario un ratón para completar la acción de autorización ya que puede ser necesario pulsar manualmente un botón para confirmar.<br><br>Añadir clave para';
     STR_OAUTH_WRONG = 'Intenta añadir una clave para el usuario';
-    STR_OAUTH_WRONG2 = 'pero esta clave es para el usuario';
     STR_FOLLOWING = 'Siguiendo';
     STR_FOLLOW = 'Seguir';
     STR_IS_SUB_NOOAUTH = 'Y si no has añadido una clave de autorización, la aplicación no puede comprobar el estado de tu sub..';
     STR_IS_SUB_NOT_SUB = 'Y no eres un sub de este canal';
 
-    STR_OAUTH_FAIL_USER = 'La clave añadida no pertenece al usuario';
     STR_NOKEY = 'Ningún usuario';
     STR_NOKEY_WARN = 'Establecer un usuario y una clave de autorización para poder seguir o dejar de seguir';
     STR_NOKUSER_WARN = 'Añade primero un usuario';

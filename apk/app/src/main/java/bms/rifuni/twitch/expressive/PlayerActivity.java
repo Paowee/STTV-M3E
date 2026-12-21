@@ -3047,13 +3047,6 @@ public class PlayerActivity extends Activity {
             });
         }
 
-        //        @JavascriptInterface
-        //        public void PlayerEventListenerClearTest() {
-        //
-        //            runOnUiThread(() -> PlayerEventListenerClear(1, 0));
-        //
-        //        }
-
         @JavascriptInterface
         public String mMethodUrlHeaders(String urlString, int timeout, String postMessage, String Method, long checkResult, String JsonHeadersArray) {
             try {
@@ -3279,17 +3272,6 @@ public class PlayerActivity extends Activity {
         public void SetFeedPosition(int position) {
             runOnUiThread(() -> PlayerObj[4].playerView.setLayoutParams(PlayerViewExtraLayout[PreviewSize][position]));
         }
-
-        //        @JavascriptInterface
-        //        public void TestFun() {
-        //            runOnUiThread(() -> {
-        //
-        //                FrameLayout.LayoutParams temp = new FrameLayout.LayoutParams(0, 0, 0);
-        //                PlayerObj[0].playerView.setLayoutParams(temp);
-        //                PlayerObj[0].playerView.setLayoutParams(PlayerViewDefaultSize);
-        //
-        //            });
-        //        }
 
         @JavascriptInterface
         public void ClearFeedPlayer() {

@@ -40,7 +40,6 @@ function tr_TRLang() {
     STR_ABOUT = 'Hakkında';
     STR_SEARCH_EMPTY = 'Boş bir arama terimi girdiniz';
     STR_SWITCH = 'Ekranı değiştir';
-    STR_SWITCH_USER = 'Kullanıcı ekranını değiştir';
     STR_SWITCH_VOD = 'Değiştir: VODlar veya öne çıkanlar';
     STR_SWITCH_CLIP = 'Değiştir: Periyot (24s, 7g, 30g, tümü)';
     STR_GO_TO = 'Ekrana git';
@@ -55,7 +54,6 @@ function tr_TRLang() {
     STR_SINCE = 'Başlangıç';
     STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
     STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
-    STR_PLACEHOLDER_PRESS = 'Şunun için Enter veya Seç tuşuna basın,';
     STR_CHANNELS = 'Kanallar';
     STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
     STR_IS_OFFLINE = 'sona erdi';
@@ -75,7 +73,6 @@ function tr_TRLang() {
     STR_CLIPS = 'Klipler';
     STR_CONTENT = 'İçerik';
     STR_STREAM_ON = 'Yayınlandı';
-    STR_DURATION = 'Süre';
     STR_VIEW = 'Görüntüleme';
     STR_VIEWS = 'Görüntüleme';
     STR_VIEWER = 'İzleyici';
@@ -99,7 +96,6 @@ function tr_TRLang() {
     STR_USER_REMOVE = 'Kullanıcıyı Kaldır';
     STR_USER_HOSTING = 'hostluyor';
     STR_USER_HOSTED_BY = 'hostlayan';
-    STR_USER_SET = 'zaten ayarlı';
     STR_USER_MAKE_ONE = 'Şuna geç';
     STR_USER_NUMBER_ONE = 'İlk kullanıcı canlı kanal akışını görebilir ve takip edebilir/takipten çıkabilir';
     STR_CLIP_DAY = '24s';
@@ -111,7 +107,6 @@ function tr_TRLang() {
     STR_JUMP_TIME = 'Atlanıyor';
     STR_JUMP_TIME_CLICK_AGAIN = 'Atlamak için tekrar tıklayın';
     STR_JUMP_T0 = 'konumuna';
-    STR_JUMP_TIME_BIG = ', atlama süresi toplam süreden daha büyük';
     STR_SEC = 'Sn';
     STR_MIN = 'Dk';
     STR_MS = 'Ms';
@@ -123,8 +118,6 @@ function tr_TRLang() {
     STR_PLAYER = 'Oynatıcı ile ilgili:';
     STR_CHAT = 'Sohbet ile ilgili:';
     STR_CHAT_SHOW = 'Sohbeti göster';
-    STR_CURRENT_VERSION = 'Mevcut yüklü sürüm';
-    STR_LATEST_VERSION = 'mevcut en son sürüm';
     STR_CONTROLS_MAIN_2 =
         'Bir video oynat: (yukarı/aşağı/sol/sağ) D-pad kullanarak gezinin, enter, oynat/duraklat, önizleme medya tuşları veya 1 tuşuna basın';
     STR_CONTROLS_MAIN_3 = 'Ekran içeriğini yenile:';
@@ -164,13 +157,11 @@ function tr_TRLang() {
     STR_OAUTH_IN =
         'Bir anahtar eklemek, uygulamanın mesaj göndermek ve ifade listenizi almak için kullanıcınızı kullanarak sohbete erişmesine olanak tanır (sohbette verilen hediye abonelikleri almanızı sağlar), kanalları takip etmenize/takibi bırakmanıza ve bazı kullanıcı içeriklerine daha hızlı erişmenize olanak tanır.<br><br>Anahtar eklemek zorunlu değildir ve daha sonra herhangi bir noktada yapılabilir.<br><br>Şüpheniz varsa bu bağlantının içeriğini okuyun:<br><br>%x<br><br>Bazı cihazlarda, belirli eylemleri onaylamak için bir düğmeye manuel olarak tıklamanız gerekebileceğinden, yetkilendirme işlemini tamamlamak için bir fare gerekebilir.<br><br>Şunun için bir anahtar ekle';
     STR_OAUTH_WRONG = 'Şu kullanıcı için bir anahtar eklemeye çalışıyorsunuz';
-    STR_OAUTH_WRONG2 = 'ancak bu anahtar şu kullanıcıya ait';
     STR_FOLLOWING = 'Takip Ediliyor';
     STR_FOLLOW = 'Takip Edilmiyor';
     STR_IS_SUB_NOOAUTH = 've bir yetkilendirme anahtarı eklemediniz, bu yüzden uygulama abonelik durumunuzu kontrol edemiyor.';
     STR_IS_SUB_NOT_SUB = 've bu kanalın abonesi değilsiniz';
     STR_IS_SUB_IS_SUB = 'Bu kanalın bir abonesisiniz, ancak bilinmeyen bir sorun videonun oynatılmasını engelledi.';
-    STR_OAUTH_FAIL_USER = 'Eklenen anahtar bu kullanıcıya ait değil';
     STR_NOKEY = 'Kullanıcı yok';
     STR_NOKEY_WARN = 'Kanalları takip etmek veya takibi bırakmak için bir kullanıcı ayarlamalısınız.';
     STR_NOKUSER_WARN = 'Takip edilen içeriği görüntülemek için bir kullanıcı ayarlamanız gerekir.';
@@ -182,7 +173,6 @@ function tr_TRLang() {
     STR_GAME_CONT = 'Oyun içeriği';
     STR_YES = 'Evet';
     STR_REMOVE_USER = 'Kullanıcıyı kaldırmak istediğinizden emin misiniz';
-    STR_PLACEHOLDER_PRESS_UP = 'Şunun için Yukarı tuşuna basın';
     STR_FOLLOW_GAMES = 'Takip Edilen Canlı Oyunlar';
     STR_GUIDE = 'Enter tuşuna basılı tut';
     STR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
@@ -573,7 +563,6 @@ function tr_TRLang() {
         'Etkinleştirildiğinde ve otomatik kalite kullanılmadığında, oynatıcı gecikiyorsa otomatik kaliteye geçer ve bu konuda uyarır. Oynatıcı gecikmesi, oynatıcının birkaç saniye oynatılamamasıdır (algoritma sadece zamandan daha karmaşıktır), başka bir şey oynatırsanız orijinal kaliteye geri döner.';
     STR_PLAYER_LAG = "Oynatıcı gecikiyor, kalite 'Otomatik mod' olarak değiştirildi";
     STR_PLAYER_SOURCE = 'Oynatıcı gecikiyor, kalite düşürüldü';
-    STR_TOO_ERRORS = 'veya çok fazla hata';
     STR_CONTROLS_MEDIA_FF =
         'İleri veya geri sarma (yalnızca VODlar ve klipler için): Sol/sağ D-pad veya hızlı ileri/geri sarma medya tuşlarını kullanın';
     STR_VOD_MUTED =

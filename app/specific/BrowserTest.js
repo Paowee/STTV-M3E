@@ -134,12 +134,6 @@ function BrowserTestFun() {
     Main_getElementById('dialog_OffSet').onclick = function (event) {
         var id = event.target.id;
 
-        //if (Main_A_includes_B(id, 'dialog_OffSet_left')) {
-        //    Screens_OffSethandleKeyLeft(Main_values.Main_Go);
-        //} else
-        //if (Main_A_includes_B(id, 'dialog_OffSet_right')) {
-        //    Screens_OffSethandleKeyRight(Main_values.Main_Go);
-        //} else
         if (
             Main_A_includes_B(id, 'dialog_OffSet_val') ||
             Main_A_includes_B(id, 'dialog_OffSet_text') ||
