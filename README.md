@@ -17,6 +17,8 @@
   <a href="#build-from-source">Build from source</a>
 </p>
 
+![Games on Android TV with a lavender focus ring around Just Chatting and two rows of category art](docs/screenshots/games.png)
+
 ## Features
 
 Browse live channels, categories, VODs and clips; watch with remote-friendly playback and chat. Explore the illustrated guides for [browsing and discovery](https://github.com/Paowee/STTV-M3E/wiki/Browsing-and-Discovery), [player and playback](https://github.com/Paowee/STTV-M3E/wiki/Player-and-Playback), [remote controls](https://github.com/Paowee/STTV-M3E/wiki/Remote-Controls), and [chat and emotes](https://github.com/Paowee/STTV-M3E/wiki/Chat-and-Emotes).
