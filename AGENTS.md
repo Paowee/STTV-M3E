@@ -72,6 +72,8 @@ node release/scripts/maker.js jsh
 
 ## Publishing
 
+Use signed commits on main. If local signing is unavailable, use GitHub’s createCommitOnBranch with an expected head SHA and the reviewed changes. Never rely on a branch-rule bypass. Confirm GitHub marks the commit as verified and that the successful Actions run and release tag resolve to that SHA. APK signature validation is a separate check.
+
 - Push only on request. Review staged files and confirm author and destination. Do not include local experiments, signing files or unrelated work. Use a descriptive subject and a user-facing commit body for release notes.
 - [GitHub Actions](.github/workflows/build-apk.yml) runs code checks before building. A qualifying main push can publish a signed stable release. Only README and screenshot-only changes are currently excluded by the path filters. Do not assume all Markdown changes skip the build.
 - Let the workflow allocate the version, verify identity, certificate and assets, sign with encrypted secrets, and publish the APK and SHA-256 file. Preserve commit links, feature notes and build provenance. Never claim GitHub verification manually or publish a test backport as a release.
