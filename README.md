@@ -44,7 +44,7 @@ The APK bundles the HTML, CSS, JavaScript, and fonts. Android WebView loads the 
 | Backups | Google Drive sync runs when you configure it. |
 | Ping to Twitch | Enabled by default. Turn off **Enable ping monitoring** in Settings to stop periodic pings to `api.twitch.tv`. |
 
-This fork removes Firebase Analytics, Crashlytics, Google Analytics, and the upstream automatic interface and APK update checks. See the [network inventory](docs/NETWORK_ENDPOINTS.md) and [startup audit](https://github.com/Paowee/STTV-M3E/wiki/Startup-Architecture-Audit) for implementation details.
+This fork removes Firebase Analytics, Crashlytics, Google Analytics, and the upstream automatic interface and APK update checks. See the [network inventory](https://github.com/Paowee/STTV-M3E/wiki/Network-Endpoint-Inventory) and [startup audit](https://github.com/Paowee/STTV-M3E/wiki/Startup-Architecture-Audit) for implementation details.
 
 ## Reporting issues
 
