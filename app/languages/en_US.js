@@ -46,6 +46,7 @@ function en_USLang() {
     STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
     STR_GO_TO = 'Go to screen';
     STR_FOR_YOU = 'For You';
+    STR_FOR_YOU_NO_USER = 'To access recommended streams, you need to be logged in.';
     STR_USER = 'User';
     STR_LIVE = 'Live';
     STR_LIVE_STREAM = 'live stream';
@@ -386,6 +387,7 @@ function en_USLang() {
         'Adjust text and icon sizes throughout the app. Chat has its own font setting. Large text may be cut off.';
     STR_MAIN_MENU = 'Main Menu';
     STR_USER_MENU = 'User Menu';
+    STR_USER_MENU_NO_USER = 'To access your user account controls, you need to be logged in.';
     STR_CH_IS_OFFLINE = 'Is offline';
     STR_ROUND_IMAGES = 'Rounded channel images';
     STR_ROUND_IMAGES_SUMMARY = 'Square profile images may lose detail around the corners when rounded.';

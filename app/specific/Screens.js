@@ -2226,7 +2226,7 @@ function Screens_handleKeyDown(key, event) {
                         ScreenObj[key].IsOpen = Main_games;
                         Sidepannel_Go(Main_Featured);
                     }
-                } else Sidepannel_Go(ScreenObj[key].key_pgUp);
+                } else Sidepannel_Go(ScreenObj[key].key_pgUp === Main_ForYou && !AddUser_UserHasToken() ? Main_Clip : ScreenObj[key].key_pgUp);
             }
             break;
         case KEY_MEDIA_FAST_FORWARD:
@@ -2250,7 +2250,7 @@ function Screens_handleKeyDown(key, event) {
                         ScreenObj[key].IsOpen = Main_games;
                         Sidepannel_Go(Main_Vod);
                     }
-                } else Sidepannel_Go(ScreenObj[key].key_pgDown);
+                } else Sidepannel_Go(ScreenObj[key].key_pgDown === Main_ForYou && !AddUser_UserHasToken() ? Main_Live : ScreenObj[key].key_pgDown);
             }
             break;
         case KEY_KEYBOARD_BACKSPACE:

@@ -151,6 +151,7 @@
         STR_STREAM_END,
         STR_STREAM_END_EXIT,
         STR_FOR_YOU,
+        STR_FOR_YOU_NO_USER,
         STR_FEATURED,
         STR_CREATED_AT,
         STR_OPEN_BROADCAST,
@@ -270,6 +271,7 @@
         STR_GLOBAL_FONT_SUMMARY,
         STR_MAIN_MENU,
         STR_USER_MENU,
+        STR_USER_MENU_NO_USER,
         STR_CH_IS_OFFLINE,
         STR_SCREEN_COUNTER,
         STR_ROUND_IMAGES,
@@ -1181,6 +1183,7 @@
         STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
         STR_GO_TO = 'Go to screen';
         STR_FOR_YOU = 'For You';
+        STR_FOR_YOU_NO_USER = 'To access recommended streams, you need to be logged in.';
         STR_USER = 'User';
         STR_LIVE = 'Live';
         STR_LIVE_STREAM = 'live stream';
@@ -1505,6 +1508,7 @@
         STR_GLOBAL_FONT_SUMMARY = 'Adjust text and icon sizes throughout the app. Chat has its own font setting. Large text may be cut off.';
         STR_MAIN_MENU = 'Main Menu';
         STR_USER_MENU = 'User Menu';
+        STR_USER_MENU_NO_USER = 'To access your user account controls, you need to be logged in.';
         STR_CH_IS_OFFLINE = 'Is offline';
         STR_ROUND_IMAGES = 'Rounded channel images';
         STR_ROUND_IMAGES_SUMMARY = 'Square profile images may lose detail around the corners when rounded.';
@@ -34723,7 +34727,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             ScreenObj[key].IsOpen = Main_games;
                             Sidepannel_Go(Main_Featured);
                         }
-                    } else Sidepannel_Go(ScreenObj[key].key_pgUp);
+                    } else Sidepannel_Go(ScreenObj[key].key_pgUp === Main_ForYou && !AddUser_UserHasToken() ? Main_Clip : ScreenObj[key].key_pgUp);
                 }
                 break;
             case KEY_MEDIA_FAST_FORWARD:
@@ -34747,7 +34751,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                             ScreenObj[key].IsOpen = Main_games;
                             Sidepannel_Go(Main_Vod);
                         }
-                    } else Sidepannel_Go(ScreenObj[key].key_pgDown);
+                    } else
+                        Sidepannel_Go(ScreenObj[key].key_pgDown === Main_ForYou && !AddUser_UserHasToken() ? Main_Live : ScreenObj[key].key_pgDown);
                 }
                 break;
             case KEY_KEYBOARD_BACKSPACE:
@@ -45660,7 +45665,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             return;
         }
 
-        if (Sidepannel_Sidepannel_Pos !== 2) {
+        if (Sidepannel_Sidepannel_Pos !== 2 && !(Sidepannel_Sidepannel_Pos === 3 && !AddUser_UserHasToken())) {
             Sidepannel_Hide();
         }
 
@@ -45669,10 +45674,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Sidepannel_SetUserLabels();
                 Sidepannel_UnSetTopOpacity();
             } else {
-                Sidepannel_ShowNoUserWarning();
+                Main_showWarningDialog(STR_USER_MENU_NO_USER, 5000);
             }
-        } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_ForYou);
-        else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
+        } else if (Sidepannel_Sidepannel_Pos === 3) {
+            if (AddUser_UserHasToken()) Sidepannel_Go(Main_ForYou);
+            else Main_showWarningDialog(STR_FOR_YOU_NO_USER, 5000);
+        } else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
         else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_Featured);
         else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_games);
         else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Vod);
@@ -45937,7 +45944,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_innerHTML('side_panel_movel_new_13', STR_SPACE_HTML + STR_EXIT);
 
         Sidepannel_SetIcons('side_panel_new_1', 'search');
-        Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
+        Main_innerHTML(
+            'side_panel_new_2',
+            '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
+                '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1c0 .55.45 1 1 1h14c.55 0 1-.45 1-1v-1c0-2.66-5.33-4-8-4z"/></svg>'
+        );
         Main_innerHTML(
             'side_panel_new_3',
             '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
@@ -49332,10 +49343,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '</div><div id="' +
             Users_ids[6] +
             '0_0' +
-            '"style="color:#FFFFFF;font-size: 17vh; text-align: center; transform: translateY(-24.5vh);"><i id="' +
+            '"style="color:#FFFFFF;font-size: 17vh; text-align: center; transform: translateY(-24.5vh);"><svg id="' +
             Users_ids[7] +
             '0_0' +
-            '" class="icon-user-plus" ></i></div></div></div>';
+            '" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">' +
+            '<path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V8c0-.55-.45-1-1-1s-1 .45-1 1v2H2c-.55 0-1 .45-1 1s.45 1 1 1h2v2c0 .55.45 1 1 1s1-.45 1-1v-2h2c.55 0 1-.45 1-1s-.45-1-1-1H6zm9 4c-2.67 0-8 1.34-8 4v1c0 .55.45 1 1 1h14c.55 0 1-.45 1-1v-1c0-2.66-5.33-4-8-4z"/>' +
+            '</svg></div></div></div>';
 
         row.appendChild(div);
 

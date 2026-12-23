@@ -395,7 +395,13 @@ button, input, textarea, select { font-family: inherit; }
     align-items: center;
     padding: .55vh .4vw;
     line-height: 1.12;
-    border-width: .15vh 0;
+    border-width: 0;
+}
+#settings_scroll_container .settings_div:not(.settings_div_focus):not(:last-child) {
+    background-image: linear-gradient(var(--canvas), var(--canvas));
+    background-size: 100% .12vh;
+    background-position: bottom;
+    background-repeat: no-repeat;
 }
 #settings_scroll_container .settings_div_focus { position: relative; z-index: 1; }
 #settings_scroll_container .settings_name { flex: 1; min-width: 0; margin: 0 1.5%; }
@@ -436,8 +442,14 @@ button, input, textarea, select { font-family: inherit; }
 #settings_main { margin: 0; width: 100%; }
 #settings_main .settings_div {
     padding: .65vh .5%;
-    border-width: .15vh 0;
+    border-width: 0;
     line-height: 1.04em;
+}
+#settings_main .settings_div:not(.settings_div_focus):not(:last-child) {
+    background-image: linear-gradient(var(--canvas), var(--canvas));
+    background-size: 100% .12vh;
+    background-position: bottom;
+    background-repeat: no-repeat;
 }
 #settings_main .settings_summary { margin: .16em 0 0; font-size: 78% !important; line-height: 1.26; }
 #settings_main .settings_value { padding: .35em 0; font-size: 62%; margin: 0 .35em; }

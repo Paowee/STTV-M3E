@@ -475,7 +475,7 @@ function Sidepannel_KeyEnter() {
         return;
     }
 
-    if (Sidepannel_Sidepannel_Pos !== 2) {
+    if (Sidepannel_Sidepannel_Pos !== 2 && !(Sidepannel_Sidepannel_Pos === 3 && !AddUser_UserHasToken())) {
         Sidepannel_Hide();
     }
 
@@ -484,10 +484,12 @@ function Sidepannel_KeyEnter() {
             Sidepannel_SetUserLabels();
             Sidepannel_UnSetTopOpacity();
         } else {
-            Sidepannel_ShowNoUserWarning();
+            Main_showWarningDialog(STR_USER_MENU_NO_USER, 5000);
         }
-    } else if (Sidepannel_Sidepannel_Pos === 3) Sidepannel_Go(Main_ForYou);
-    else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
+    } else if (Sidepannel_Sidepannel_Pos === 3) {
+        if (AddUser_UserHasToken()) Sidepannel_Go(Main_ForYou);
+        else Main_showWarningDialog(STR_FOR_YOU_NO_USER, 5000);
+    } else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
     else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_Featured);
     else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_games);
     else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Vod);
@@ -752,7 +754,8 @@ function Sidepannel_SetDefaultLabels() {
     Main_innerHTML('side_panel_movel_new_13', STR_SPACE_HTML + STR_EXIT);
 
     Sidepannel_SetIcons('side_panel_new_1', 'search');
-    Sidepannel_SetIcons('side_panel_new_2', 'user', 'font-size: 115%; position: relative; top: 2%;');
+    Main_innerHTML('side_panel_new_2', '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
+        '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1c0 .55.45 1 1 1h14c.55 0 1-.45 1-1v-1c0-2.66-5.33-4-8-4z"/></svg>');
     Main_innerHTML('side_panel_new_3', '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
         '<path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>');
     Sidepannel_SetIcons('side_panel_new_4', 'play');

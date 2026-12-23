@@ -762,3 +762,34 @@ test('chat checks local and synced blocks, preferring sender IDs over names', ()
     ctx.AddUser_UsernameArray = [];
     assert.equal(ctx.ChatLive_IsBlocked(msg), false);
 });
+
+test('For You and User Menu drawer tabs warn instead of opening while logged out', () => {
+    let hidden = 0, opened = null, warned = null;
+    let hasToken = false;
+    const ctx = {
+        Main_values: {Sidepannel_IsUser: false},
+        Sidepannel_Sidepannel_Pos: 2,
+        Main_ForYou: 27,
+        STR_USER_MENU_NO_USER: 'To access your user account controls, you need to be logged in.',
+        STR_FOR_YOU_NO_USER: 'To access recommended streams, you need to be logged in.',
+        AddUser_IsUserSet: () => hasToken,
+        AddUser_UserHasToken: () => hasToken,
+        Sidepannel_Hide: () => { hidden++; },
+        Sidepannel_Go: screen => { opened = screen; },
+        Main_showWarningDialog: msg => { warned = msg; }
+    };
+    const keyEnter = load('Sidepannel.js', 'Sidepannel_KeyEnter', ctx);
+    keyEnter();
+    assert.equal(hidden, 0);
+    assert.equal(opened, null);
+    assert.equal(warned, 'To access your user account controls, you need to be logged in.');
+    ctx.Sidepannel_Sidepannel_Pos = 3;
+    keyEnter();
+    assert.equal(hidden, 0);
+    assert.equal(opened, null);
+    assert.equal(warned, 'To access recommended streams, you need to be logged in.');
+    hasToken = true;
+    keyEnter();
+    assert.equal(hidden, 1);
+    assert.equal(opened, 27);
+});
