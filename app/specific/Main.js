@@ -197,6 +197,8 @@ function Main_StartApp() {
                     Play_UpdateDuration: Play_UpdateDuration,
                     PlayExtra_End: PlayExtra_End,
                     Play_MultiEnd: Play_MultiEnd,
+                    Main_NativeResult: Main_NativeResult,
+                    Play_NativeEndMoved: Play_NativeEndMoved,
                     Play_CheckIfIsLiveClean: Play_CheckIfIsLiveClean,
                     UserLiveFeed_CheckIfIsLiveResult: UserLiveFeed_CheckIfIsLiveResult,
                     Sidepannel_CheckIfIsLiveResult: Sidepannel_CheckIfIsLiveResult,
@@ -530,9 +532,7 @@ function Main_CodecGetType(type) {
 
 function Main_SetStringsMain() {
     //set top bar labels
-    Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
-
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
 
     if (Main_IsOn_OSInterface) UserLiveFeed_SetFeedPicText();
     else UserLiveFeed_Unset();
@@ -555,8 +555,9 @@ function Main_SetStringsSecondary() {
     Main_textContent('play_dialog_exit_text', STR_EXIT_AGAIN);
 
     Main_textContent('following_title', STR_FOLLOWING);
-    Main_textContent('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU_HINT);
-    Main_textContent('side_panel_feed_refresh', STR_SIDE_PANEL_REFRESH_HINT);
+    Main_innerHTML('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU_HINT
+        .replace('%back', '<span class="remote_key">↩</span>').replace('%left', '<span class="remote_key">←</span>'));
+    Main_innerHTML('side_panel_feed_refresh', STR_LIVE_HOLD_REFRESH.replace('%x', '<span class="remote_key">→</span>'));
 
     Main_textContent('password_view', STR_VIEW);
     Main_textContent('password_save', STR_CONFIRM);
@@ -576,7 +577,7 @@ function Main_SetStringsSecondary() {
     Main_innerHTML('dialog_controls_text', STR_CONTROLS_MAIN_0);
     Main_innerHTML('dialog_controls_player_text', STR_CONTROLS_PLAYER_0);
     Main_textContent('side_panel_warn_text', STR_NO + STR_LIVE_CHANNELS);
-    Main_innerHTML('side_panel_movel_top_text', STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>'));
+    Main_innerHTML('side_panel_movel_top_text', STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="remote_key">OK</span>'));
 
     Main_textContent('dialog_period_text', STR_SWITCH_CLIP);
     Main_innerHTML('dialog_period_1', Main_Periods[0]);
@@ -644,8 +645,8 @@ function Main_SetStringsSecondary() {
     Main_innerHTML('feed_end_3', STR_LIVE);
     Main_innerHTML('feed_end_4', STR_USER + STR_SPACE_HTML + STR_LIVE);
     Main_innerHTML('feed_end_5', STR_LIVE + STR_SPACE_HTML + STR_HISTORY);
-    Main_innerHTML('feed_end_7', STR_USER + STR_SPACE_HTML + 'VOD');
-    Main_innerHTML('feed_end_8', 'VOD ' + STR_HISTORY);
+    Main_innerHTML('feed_end_6', STR_USER + STR_SPACE_HTML + 'VOD');
+    Main_innerHTML('feed_end_7', 'VOD ' + STR_HISTORY);
     Main_innerHTML('icon_feed_back', STR_SPACE_HTML);
 }
 
@@ -754,6 +755,97 @@ function Main_HideLoadDialog() {
     else Main_HideElement('dialog_loading');
 }
 
+// Dialogs send only presentation data to Android. Keep callbacks and account state in this WebView.
+var Main_NativeSession = 0;
+var Main_NativePending = null;
+
+function Main_HasNativeDialogs() {
+    return Main_IsOn_OSInterface && typeof Android.ShowActionDialog === 'function';
+}
+
+function Main_NativeOpen(menu, callback) {
+    if (Main_NativePending || !Main_HasNativeDialogs()) return 0;
+    menu.animate = Settings_Obj_default('app_animations') === 1;
+    menu.large = Settings_Obj_default('large_prompt_text') === 1;
+    var session = ++Main_NativeSession;
+    if (!OSInterface_ShowActionDialog(session, menu)) return 0;
+    Main_NativePending = {session: session, callback: callback, rows: menu.rows};
+    return session;
+}
+
+function Main_NativeResult(session, id, index) {
+    var pending = Main_NativePending;
+    if (!pending || session !== pending.session) return;
+    Main_NativePending = null;
+    var row = pending.rows.filter(function (item) { return item.id === id; })[0];
+    if (!row || row.enabled === false || (row.values && (index !== Math.floor(index) || index < 0 || index >= row.values.length))) id = -1;
+    pending.callback(id, index, session);
+}
+
+function Main_DismissNative() {
+    if (!Main_NativePending) return;
+    var session = Main_NativePending.session;
+    Main_NativePending = null;
+    OSInterface_DismissActionDialog(session);
+}
+
+function Main_NativeText(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/<br\s*\/?>|<\/div>|<\/li>/gi, '\n').replace(/<[^>]*>/g, '')
+        .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function Main_NativeNotice(title, message, button, done) {
+    return Main_NativeOpen({title: title, secure: true, focus: 1, rows: [
+        {id: 0, info: true, enabled: false, label: message},
+        {id: 1, label: button}
+    ]}, done);
+}
+
+function Main_CloseNotice(session) {
+    if (session && Main_NativePending && Main_NativePending.session === session) Main_DismissNative();
+    return 0;
+}
+
+function Main_NativeConfirm(title, subtitle, done) {
+    return Main_NativeOpen({title: title, subtitle: subtitle, rows: [
+        {id: 0, label: STR_CANCEL}, {id: 1, label: STR_CONFIRM}
+    ]}, function (id) { done(id === 1); });
+}
+
+function Main_NativeRead(title, body, done) {
+    return Main_NativeOpen({title: title, subtitle: '↑ ↓   ·   ' + STR_CLOSE_THIS, body: body, rows: []}, done);
+}
+
+function Main_NativeControls(id, done) {
+    var parts = Main_getElementById(id).querySelectorAll('.controls_list > div, .controls_list li');
+    var lines = [];
+    for (var i = 0; i < parts.length; i++) {
+        var item = parts[i];
+        lines.push((item.tagName === 'LI' ? '•  ' : '\n') + Main_NativeText(item.innerHTML));
+    }
+    return Main_NativeRead(STR_CONTROLS, lines.join('\n\n').trim(), done);
+}
+
+function Main_NativeAbout(focus) {
+    var items = [STR_ABOUT, STR_CHANGELOG, STR_NATIVE_LICENSES];
+    return Main_NativeOpen({title: STR_TWITCH_TV, subtitle: Main_IsOn_OSInterfaceVersion, focus: focus,
+        rows: items.map(function (name, id) { return {id: id, label: name}; })}, function (id) {
+        if (id < 0) return Main_SwitchScreen(false, true);
+        function read(body) {
+            Main_NativeRead(items[id], body, function () { Main_NativeAbout(id); });
+        }
+        if (id === 0) {
+            Main_AboutDialogUpdateTime();
+            read(Main_NativeText(Main_getElementById('dialog_about_text').innerHTML));
+        } else if (id === 1) {
+            read(version.changelog.map(function (section) {
+                return section.title + '\n\n•  ' + section.changes.join('\n\n•  ');
+            }).join('\n\n\n'));
+        } else Main_ShowLicenses(read);
+    });
+}
+
 function Main_clearExitDialog() {
     Main_clearTimeout(Main_ExitDialogID);
 }
@@ -763,6 +855,12 @@ function Main_setExitDialog() {
 }
 
 function Main_showExitDialog() {
+    if (Main_NativeOpen({title: STR_EXIT_MESSAGE, rows: [
+        {id: 0, label: STR_CANCEL}, {id: 1, label: STR_MINIMIZE}, {id: 2, label: STR_CLOSE}
+    ]}, function (id) {
+        if (id !== 2) Main_SwitchScreen(false, true);
+        if (id === 1 || id === 2) OSInterface_mclose(id === 2);
+    })) return;
     Main_setExitDialog();
     Main_ShowElement('main_dialog_exit');
     Main_PreventClick(true, Main_ExitDialog, true);
@@ -836,6 +934,10 @@ function Main_AboutDialogUpdateTime() {
 }
 
 function Main_showAboutDialog(removeEventListener, addEventListener) {
+    if (Main_HasNativeDialogs() && Main_NativeAbout(0)) {
+        Main_removeEventListener('keydown', removeEventListener);
+        return;
+    }
     Main_removeEventListener('keydown', removeEventListener);
     Main_addEventListener('keydown', addEventListener);
 
@@ -848,22 +950,40 @@ function Main_showAboutDialog(removeEventListener, addEventListener) {
     Main_ShowElementWithEle(Main_about_dialog_div);
 }
 
-function Main_ShowLicenses() {
-    Main_AddClass('dialog_about_text', 'hideimp');
-    Main_RemoveClass('dialog_licenses', 'hideimp');
+// Only format our Markdown notices. Keep the bundled license texts verbatim.
+function Main_FormatNotice(source) {
+    var links = [];
+    var body = source.replace(/^#{1,3} +(.+)$/gm, function (_, heading) {
+        return heading.toUpperCase();
+    }).replace(/\[([^\]\n]+)\]\(([^)\n]+)\)/g, function (_, label, url) {
+        var index = links.indexOf(url);
+        if (index < 0) index = links.push(url) - 1;
+        return label + ' [' + (index + 1) + ']';
+    });
+    return body.trim() + (links.length ? '\n\n' + links.map(function (url, i) {
+        return '[' + (i + 1) + ']  ' + url;
+    }).join('\n') : '');
+}
+
+function Main_ShowLicenses(read) {
+    if (!read) {
+        Main_AddClass('dialog_about_text', 'hideimp');
+        Main_RemoveClass('dialog_licenses', 'hideimp');
+    }
     var list = Main_getElementById('dialog_licenses').querySelector('.controls_list');
     list.scrollTop = 0;
-    if (list.textContent) return;
+    if (list.textContent) return read ? read(list.textContent) : undefined;
 
     var apk = window.location.hostname === 'appassets.androidplatform.net';
     var files = ['ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md', apk ? 'githubio/css/fonts/GoogleSansFlex-OFL.txt' : 'app/styles/fonts/GoogleSansFlex-OFL.txt', 'LICENSE'];
     function next() {
         var file = files.shift();
-        if (!file) return;
+        if (!file) return read ? read(list.textContent) : undefined;
         var request = new XMLHttpRequest();
         request.open('GET', (apk ? '' : '../') + file);
         request.onloadend = function () {
-            list.textContent += (request.status === 200 ? request.responseText : 'Could not load ' + file) + '\n\n';
+            var body = request.status === 200 ? request.responseText : 'Could not load ' + file;
+            list.textContent += (file.slice(-3) === '.md' ? Main_FormatNotice(body) : body) + '\n\n';
             next();
         };
         request.send();
@@ -879,12 +999,12 @@ function Main_isAboutDialogVisible() {
     return Main_isElementShowingWithEle(Main_about_dialog_div);
 }
 
-function Main_showSettings() {
+function Main_showSettings(restorePosition) {
     Main_HideControlsDialog();
     Main_HideWarningDialog();
     Main_ExitCurrent(Main_values.Main_Go);
     Main_CounterDialogRst();
-    Settings_init();
+    Settings_init(restorePosition);
 }
 
 function Main_ScrollControls(id, key) {
@@ -895,6 +1015,10 @@ function Main_ScrollControls(id, key) {
 }
 
 function Main_showControlsDialog(removeEventListener, addEventListener) {
+    if (Main_HasNativeDialogs() && Main_NativeControls('dialog_controls_text', function () { Main_SwitchScreen(false, true); })) {
+        Main_removeEventListener('keydown', removeEventListener);
+        return;
+    }
     Main_removeEventListener('keydown', removeEventListener);
     Main_addEventListener('keydown', addEventListener);
     Main_HideAboutDialog();
@@ -969,7 +1093,7 @@ function Main_ReStartScreens(preventRefresh) {
 }
 
 function Main_SwitchScreen(removekey, preventRefresh) {
-    Main_body.classList.remove('browse_tabs', 'browse_scrolled');
+    Main_body.classList.remove('browse_tabs', 'browse_scrolled', 'empty_collection');
     //Main_Log('Main_SwitchScreen removekey ' + removekey + ' Main_Go ' + Main_values.Main_Go);
 
     Main_HideWarningDialog();
@@ -1015,6 +1139,7 @@ function Main_OpenSearch() {
 
 function Main_OpenPassword() {
     Settings_cursorYBackup = Settings_cursorY;
+    Main_values.Main_BeforePassword = Main_values.Main_Go;
     Main_ExitCurrent(Main_values.Main_Go);
     Main_values.Main_Go = Main_Password;
     Main_HideWarningDialog();
@@ -1044,16 +1169,16 @@ function Main_RestoreValues() {
 function Main_ExitCurrent(ExitCurrent) {
     //Main_Log('Main_ExitCurrent ' + ExitCurrent);
     if (ScreenObj[ExitCurrent] && ScreenObj[ExitCurrent].exit_fun) ScreenObj[ExitCurrent].exit_fun();
-    if (Main_isElementShowing('settings_holder')) Settings_exit();
+    if (Settings_isVisible()) Settings_exit();
 }
 
 function Main_RestoreTopLabel() {
-    Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_innerHTML('label_refresh', STR_LIVE_HOLD_REFRESH.replace('%x', '<span class="remote_key">↑</span>'));
+    Main_innerHTML('label_thumb', STR_LIVE_HOLD_OPTIONS.replace('%x', '<span class="remote_key">OK</span>'));
 }
 
 function Main_cleanTopLabel() {
-    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+    Main_innerHTML('label_thumb', '<span class="remote_key">↩</span> ' + STR_GOBACK);
 }
 
 function Main_checkVersion() {
@@ -1093,7 +1218,7 @@ function Main_checkVersion() {
             '</div>' +
             STR_BR +
             '<span id="about_runningtime"></span>' +
-            STR_ABOUT_INFO_0 + '<div>Press Right for open-source licenses.</div>'
+            STR_ABOUT_INFO_0
     );
 
     Main_RunningTime = new Date().getTime();
@@ -1262,8 +1387,12 @@ function Main_CheckBroadcastIDStartSucess(response) {
     historyPos.forceVod = true;
 
     var doc = Main_getElementById(Main_CheckBroadcastIDoc);
-    doc.childNodes[0].classList.add('hideimp');
-    doc.childNodes[2].classList.remove('hideimp');
+    if (doc) {
+        var card = doc.closest('.stream_thumbnail_live');
+        if (card) card.classList.add('history_vod');
+        doc.childNodes[0].classList.add('hideimp');
+        doc.childNodes[2].classList.remove('hideimp');
+    }
 
     Main_OPenAsVod(historyPos);
 }
@@ -1694,7 +1823,6 @@ function Main_ExitDialog(event) {
 
 function Main_ReloadScreen() {
     //Main_Log('Main_ReloadScreen ' + Main_values.Main_Go);
-    Screens_clear = true;
     ChannelContent_clear = true;
 
     if (Main_values.Main_Go !== Main_ChannelContent) {
@@ -2794,7 +2922,8 @@ function Main_CheckResume(skipPlay) {
 
     if (Main_isElementShowing('backup_dialog')) {
         Main_HideElement('backup_dialog');
-        Main_clearTimeout(GDriveCheckCodeId);
+        GDriveClosePrompt();
+        if (Settings_NativeActive) Settings_DialogBackupSync();
     }
 
     var UserIsSet = AddUser_UserHasToken();

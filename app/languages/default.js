@@ -207,7 +207,9 @@ function DefaultLang() {
 
     STR_CONTROLS_MAIN_0 = DefaultControls(
         DefaultControlGroup(STR_CONTROLS, [
-            STR_SIDE_PANEL, STR_USER_LIVE, STR_CONTROLS_MAIN_2, STR_CONTROLS_MAIN_3, STR_CONTROLS_MAIN_4,
+            STR_SIDE_PANEL, STR_CONTROLS_MAIN_2,
+            STR_LIVE_HOLD_REFRESH.replace('%x', '↑') + ' · ' + STR_LIVE_HOLD_OPTIONS.replace('%x', 'OK'),
+            STR_FOLLOWING + ' · ' + STR_SIDE_PANEL_REFRESH_HINT, STR_CONTROLS_MAIN_4,
             STR_CONTROLS_MAIN_5, STR_CONTROLS_MAIN_6, STR_CONTROLS_MAIN_10, STR_CONTROLS_MAIN_14
         ]) + STR_CONTROLS_PLAY_0
     );
@@ -275,9 +277,9 @@ function DefaultLang() {
         STR_DIV_LINK +
         DefaultMakeLink('https://tinyurl.com/sttvdependency') +
         '</div></div>' +
-        STR_DIV_TITLE +
-        STR_CLOSE_THIS +
-        '</div>';
+        (Main_IsOn_OSInterface ? '' : STR_DIV_TITLE + STR_CLOSE_THIS + '</div><div>Press → for open-source licenses.</div>') +
+        STR_BR +
+        '<div>This app has been vibecoded by a Pigeon playing Phigros. Coo coo~</div>';
 
     STR_NOKUSER_WARNING = STR_NOKUSER_WARN + STR_NOKEY_GENERAL_WARN;
 

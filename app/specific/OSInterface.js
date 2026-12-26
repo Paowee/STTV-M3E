@@ -25,6 +25,24 @@
 //If a function is Android specific, the feature that it provides may only be needed on a Android device
 //Check what the function does and if the new OS provides the function make a new one or find a way to adapt
 
+function OSInterface_ShowActionDialog(session, menu) {
+    if (!Main_IsOn_OSInterface || typeof Android.ShowActionDialog !== 'function') return false;
+    try {
+        Android.ShowActionDialog(session, JSON.stringify(menu));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function OSInterface_UpdateActionRow(session, id, label, enabled) {
+    if (Main_IsOn_OSInterface && typeof Android.UpdateActionRow === 'function') Android.UpdateActionRow(session, id, label, enabled);
+}
+
+function OSInterface_DismissActionDialog(session) {
+    if (Main_IsOn_OSInterface && typeof Android.DismissActionDialog === 'function') Android.DismissActionDialog(session);
+}
+
 //public void StopNotificationService()
 //Android specific: true
 //Allows to stop the notification service from js side
@@ -782,6 +800,14 @@ function OSInterface_SetPreviewOthersAudio(volume) {
 //resumePosition = the postion to start the vod
 //Android specific: true
 //Start MultiStream at position
+function OSInterface_PreviewLabel(stream) {
+    return stream ? (stream[8] ? STR_RERUN : STR_LIVE).trim().toUpperCase() : '';
+}
+
+function OSInterface_PreviewViewers(stream) {
+    return stream && stream[4] !== null && stream[4] !== undefined ? String(stream[4]) : '';
+}
+
 function OSInterface_PreviewStartedAt(stream) {
     if (!stream || stream[8] || !stream[12]) return 0;
     var startedAt = new Date(stream[12]).getTime();
@@ -791,7 +817,9 @@ function OSInterface_PreviewStartedAt(stream) {
 function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, isVod, stream) {
     mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-    Android.StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, Boolean(isVod), isVod ? 0 : OSInterface_PreviewStartedAt(stream));
+    Android.StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, Boolean(isVod),
+        isVod ? '' : OSInterface_PreviewLabel(stream), isVod ? '' : OSInterface_PreviewViewers(stream),
+        isVod ? 0 : OSInterface_PreviewStartedAt(stream));
 }
 
 //public void StartFeedPlayer(String uri, String mainPlaylistString, , int top, int right, int bottom, int left)
@@ -802,7 +830,8 @@ function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePo
 function OSInterface_StartSidePanelPlayer(uri, mainPlaylistString, stream) {
     mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-    Android.StartSidePanelPlayer(uri, mainPlaylistString, OSInterface_PreviewStartedAt(stream));
+    Android.StartSidePanelPlayer(uri, mainPlaylistString, OSInterface_PreviewLabel(stream),
+        OSInterface_PreviewViewers(stream), OSInterface_PreviewStartedAt(stream));
 }
 
 //public void SetPlayerViewSidePanel(int bottom, int web_height)
@@ -832,7 +861,7 @@ function OSInterface_SetPlayerViewSidePanel(bottom, right, left, web_height) {
 //who_called 1 live 2 vod 3 clip
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called, stream) {
+function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called, stream, height) {
     if (who_called === 1 || who_called === 2) {
         mainPlaylistString = Play_FixQualities(mainPlaylistString);
     }
@@ -845,8 +874,11 @@ function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition,
         right,
         left,
         parseInt(web_height),
+        height || 0,
         who_called,
         Settings_Obj_default('preview_screen_sizes') === 1,
+        who_called === 1 ? OSInterface_PreviewLabel(stream) : '',
+        who_called === 1 ? OSInterface_PreviewViewers(stream) : '',
         who_called === 1 ? OSInterface_PreviewStartedAt(stream) : 0
     );
 }
@@ -858,10 +890,11 @@ function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition,
 //who_called 1 live 2 vod 3 clip
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called, stream) {
+function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called, stream, height) {
     if (Main_IsOn_OSInterface)
-        Android.ScreenPlayerRestore(bottom, right, left, parseInt(web_height), who_called,
-            Settings_Obj_default('preview_screen_sizes') === 1, OSInterface_PreviewStartedAt(stream));
+        Android.ScreenPlayerRestore(bottom, right, left, parseInt(web_height), height || 0, who_called,
+            Settings_Obj_default('preview_screen_sizes') === 1, OSInterface_PreviewLabel(stream),
+            OSInterface_PreviewViewers(stream), OSInterface_PreviewStartedAt(stream));
 }
 
 //public void ClearFeedPlayer()
@@ -883,7 +916,7 @@ function OSInterface_ClearSidePanelPlayer() {
 //Android specific: true
 //restores the main player as side panel player
 function OSInterface_SidePanelPlayerRestore(stream) {
-    if (Main_IsOn_OSInterface) Android.SidePanelPlayerRestore(OSInterface_PreviewStartedAt(stream));
+    if (Main_IsOn_OSInterface) Android.SidePanelPlayerRestore(OSInterface_PreviewLabel(stream), OSInterface_PreviewViewers(stream), OSInterface_PreviewStartedAt(stream));
 }
 
 //public void SetFeedPosition(int position)

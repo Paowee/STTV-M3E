@@ -86,6 +86,9 @@ function ChannelContent_init() {
 }
 
 function ChannelContent_exit() {
+    Main_clearTimeout(ChannelContent_KeyEnterID);
+    Main_removeEventListener('keyup', ChannelContent_handleKeyUp);
+    window.removeEventListener('blur', ChannelContent_handleKeyUpClear);
     Main_RestoreTopLabel();
     Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
     Main_HideElement('channel_content_scroll');
@@ -496,13 +499,14 @@ function ChannelContent_RestoreChannelValue() {
 }
 
 function ChannelContent_handleKeyUp(e) {
-    if (e.keyCode === KEY_ENTER) {
+    if (e.keyCode === KEY_UP) {
         ChannelContent_handleKeyUpClear();
-        if (!ChannelContent_clear) ChannelContent_keyEnter();
+        if (!ChannelContent_clear) ChannelContent_keyUpDown();
     }
 }
 
 function ChannelContent_handleKeyUpClear() {
+    window.removeEventListener('blur', ChannelContent_handleKeyUpClear);
     Main_clearTimeout(ChannelContent_KeyEnterID);
     Main_removeEventListener('keyup', ChannelContent_handleKeyUp);
     Main_addEventListener('keydown', ChannelContent_handleKeyDown);
@@ -531,6 +535,16 @@ function ChannelContent_handleKeyBakc() {
         ChannelContent_exit();
         Sidepannel_SetDefaultLabels();
         Main_values.Main_selectedChannel_id = '';
+        if (Users_ChannelOrigin && [Main_ChannelContent, Main_ChannelVod, Main_ChannelClip].indexOf(Main_values.Main_Go) !== -1) {
+            Main_values.Main_selectedChannel_id = Users_ChannelOrigin.id;
+            Main_values.Main_selectedChannel = Users_ChannelOrigin.name;
+            Main_values.Main_selectedChannelDisplayname = Users_ChannelOrigin.display;
+            Main_values.Main_selectedChannelLogo = Users_ChannelOrigin.logo;
+            Main_values.Main_BeforeChannel = Users_ChannelOrigin.before;
+            Main_values.My_channel = Users_ChannelOrigin.own;
+            ChannelContent_UserChannels = Users_ChannelOrigin.followed;
+        }
+        Users_ChannelOrigin = null;
         Main_SwitchScreen();
     }
 }
@@ -565,6 +579,13 @@ function ChannelContent_handleKeyDown(event) {
             }
             break;
         case KEY_UP:
+            if (event.repeat) break;
+            Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
+            Main_addEventListener('keyup', ChannelContent_handleKeyUp);
+            window.addEventListener('blur', ChannelContent_handleKeyUpClear);
+            ChannelContent_clear = false;
+            ChannelContent_KeyEnterID = Main_setTimeout(ChannelContent_Refresh, 450, ChannelContent_KeyEnterID);
+            break;
         case KEY_DOWN:
             ChannelContent_keyUpDown();
             break;
@@ -576,13 +597,8 @@ function ChannelContent_handleKeyDown(event) {
         case KEY_PLAY:
         case KEY_PLAYPAUSE:
         case KEY_KEYBOARD_SPACE:
-            ChannelContent_keyEnter();
-            break;
         case KEY_ENTER:
-            Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
-            Main_addEventListener('keyup', ChannelContent_handleKeyUp);
-            ChannelContent_clear = false;
-            ChannelContent_KeyEnterID = Main_setTimeout(ChannelContent_Refresh, Screens_KeyUptimeout, ChannelContent_KeyEnterID);
+            if (!event.repeat) ChannelContent_keyEnter();
             break;
         case KEY_2:
             ChannelContent_Refresh();
@@ -632,7 +648,7 @@ function ChannelContent_LoadPreviewRestore() {
     var img = Main_getElementById(Main_ChannelContent + ChannelContent_Ids[0]);
     var Rect = img.parentElement.getBoundingClientRect();
 
-    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4, ChannelContent_DataObj);
+    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4, ChannelContent_DataObj, Rect.height);
 
     if (Main_IsOn_OSInterface) Main_AddClassWithEle(img, 'opacity_zero');
 }
@@ -702,7 +718,8 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
                     Rect.left,
                     window.innerHeight,
                     1,
-                    StreamInfo
+                    StreamInfo,
+                    Rect.height
                 );
 
                 Main_AddClassWithEle(img, 'opacity_zero');

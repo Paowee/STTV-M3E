@@ -35,7 +35,107 @@ var Users_status = false;
 var Users_Lang = '';
 //Variable initialization end
 
+function Users_NativeMenu() {
+    var account = AddUser_UsernameArray[0], origin = Main_values.Main_Go;
+    var rows = [
+        {id: 0, label: STR_USER_CHANNEL, icon: 'following', enabled: AddUser_UserHasToken()},
+        {id: 1, label: STR_USER_MY_CHANNEL, icon: 'channel'},
+        {id: 2, label: STR_HISTORY, icon: 'history'},
+        {id: 3, label: STR_BLOCKED, icon: 'blocked'}
+    ];
+    var focus = Main_History.indexOf(origin) !== -1 ? 2 : origin === Main_Blocked ? 3 : Main_values.My_channel || !AddUser_UserHasToken() ? 1 : 0;
+    Main_NativeOpen({title: STR_USER_MENU, subtitle: account.display_name || account.name, rows: rows, focus: focus}, function (id) {
+        if (id < 0 || !AddUser_UserIsSet() || account.id !== AddUser_UsernameArray[0].id || origin !== Main_values.Main_Go) {
+            Main_SwitchScreen(false, true);
+        } else if (id === 1) Users_ViewChannel(account);
+        else if (id === 2) Sidepannel_Go(Main_History[Main_values.HistoryPos]);
+        else if (id === 3) Sidepannel_Go(Main_Blocked);
+        else if (AddUser_UserHasToken()) Sidepannel_Go(Main_UserChannels);
+        else Main_SwitchScreen(false, true);
+    });
+}
+
+// Preserve the previous channel context too, including a nested Videos or Clips screen.
+var Users_ChannelOrigin = null;
+
+function Users_ViewChannel(account) {
+    var origin = Main_values.Main_Go;
+    if (origin === Main_ChannelContent && Main_values.Main_selectedChannel_id === account.id) {
+        Main_SwitchScreen(false, true);
+        return;
+    }
+    Users_ChannelOrigin = null;
+    if ([Main_ChannelContent, Main_ChannelVod, Main_ChannelClip].indexOf(origin) !== -1) {
+        Users_ChannelOrigin = {id: Main_values.Main_selectedChannel_id, name: Main_values.Main_selectedChannel,
+            display: Main_values.Main_selectedChannelDisplayname, logo: Main_values.Main_selectedChannelLogo,
+            before: Main_values.Main_BeforeChannel, own: Main_values.My_channel, followed: ChannelContent_UserChannels};
+    }
+    Main_ExitCurrent(origin);
+    Main_values.Main_BeforeChannel = origin;
+    Main_values.Main_BeforeChannelisSet = true;
+    Main_values.Main_selectedChannel_id = account.id;
+    Main_values.Main_selectedChannelDisplayname = account.display_name || account.name;
+    Main_values.Main_selectedChannel = account.name;
+    Main_values.Main_selectedChannelLogo = account.logo || '';
+    Main_values.Main_Go = Main_ChannelContent;
+    Main_values.My_channel = true;
+    AddCode_IsFollowing = false;
+    ChannelContent_UserChannels = false;
+    Main_SwitchScreen();
+}
+
+function Users_NativeAccounts(focus) {
+    var accounts = AddUser_UsernameArray.slice();
+    var rows = accounts.map(function (account, index) {
+        return {id: index, icon: 'account', label: account.display_name || account.name, selected: !index,
+            detail: !index ? STR_MAIN_USER : ''};
+    });
+    rows.push({id: accounts.length, icon: 'add', label: STR_USER_ADD});
+    Main_NativeOpen({title: STR_MANAGE_ACCOUNTS, rows: rows, focus: focus}, function (id) {
+        if (id < 0) {
+            Main_SwitchScreen(false, true);
+        } else if (id === accounts.length) {
+            Users_beforeUser = Main_values.Main_Go;
+            Main_ExitCurrent(Users_beforeUser);
+            Main_values.Main_Before = Main_Users;
+            AddUser_init();
+        } else Users_NativeActions(accounts[id]);
+    });
+}
+
+function Users_NativeActions(account) {
+    var pos = AddUser_UserFindPos(account.id);
+    if (pos < 0) return Users_NativeAccounts(0);
+    var rows = [{id: 1, icon: 'channel', label: STR_OPEN_CHANNEL}];
+    if (pos) rows.unshift({id: 0, icon: 'account', label: STR_USER_MAKE_ONE + ' ' + account.display_name});
+    rows.push({id: 2, icon: 'blocked', label: STR_USER_REMOVE});
+    Main_NativeOpen({title: account.display_name || account.name, rows: rows}, function (id) {
+        var current = AddUser_UserFindPos(account.id);
+        if (id < 0 || current < 0) Users_NativeAccounts(pos);
+        else if (id === 1) Users_ViewChannel(AddUser_UsernameArray[current]);
+        else if (id === 0 && current > 0) {
+            AddUser_UserMakeOne(current, true);
+            Main_SwitchScreen();
+        } else if (id === 2) {
+            Main_NativeConfirm(STR_REMOVE_USER, account.display_name || account.name, function (yes) {
+                var index = AddUser_UserFindPos(account.id);
+                if (!yes || index < 0) return Users_NativeAccounts(pos);
+                AddUser_removeUser(index, true);
+                if (!AddUser_UserIsSet()) Sidepannel_Go(Main_Live);
+                else Users_NativeAccounts(0);
+            });
+        } else Users_NativeAccounts(0);
+    });
+}
+
 function Users_init() {
+    if (Main_HasNativeDialogs()) {
+        var origin = Main_values.Main_Before === Main_Users ? Users_beforeUser : Main_values.Main_Before;
+        Main_values.Main_Go = !AddUser_UserIsSet() || origin === Main_Users || origin === Main_addUser || !ScreenObj[origin] ? Main_Live : origin;
+        Main_SwitchScreen();
+        if (AddUser_UserIsSet()) Users_NativeAccounts(0);
+        return;
+    }
     if (!Users_ids) {
         Users_ids = [
             Main_Users + '_thumbdiv_', //0
@@ -60,7 +160,7 @@ function Users_init() {
     //Main_Log('Users_init');
 
     if (Main_values.Main_Before !== Main_Users) Users_beforeUser = Main_values.Main_Before;
-    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+    Main_cleanTopLabel();
     Main_IconLoad('label_refresh', 'icon-user', STR_USER_TOP_LABEL);
     Main_innerHTML('label_last_refresh', '');
 
@@ -81,10 +181,9 @@ function Users_init() {
 function Users_exit() {
     //Main_Log('Users_exit');
 
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
     Main_removeEventListener('keydown', Users_handleKeyDown);
     Main_HideElement(Users_ids[5]);
-    Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
 }
 
 function Users_StartLoad() {

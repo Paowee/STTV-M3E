@@ -120,7 +120,7 @@ function Sidepannel_isShowingUserLive() {
 }
 
 function Sidepannel_isShowingUserLiveSide() {
-    return !Main_A_includes_B(Sidepannel_SidepannelDoc.className, 'side_panel_hide');
+    return !Sidepannel_IsMain && !Main_A_includes_B(Sidepannel_SidepannelDoc.className, 'side_panel_hide');
 }
 
 function Sidepannel_GetObj() {
@@ -452,6 +452,12 @@ function Sidepannel_KeyEnterBase() {
 }
 
 function Sidepannel_KeyEnter() {
+    if (Main_HasNativeDialogs() && AddUser_UserIsSet() && (Sidepannel_Sidepannel_Pos === 0 || Sidepannel_Sidepannel_Pos === 2)) {
+        Sidepannel_Hide();
+        if (Sidepannel_Sidepannel_Pos === 0) Users_NativeAccounts(0);
+        else Users_NativeMenu();
+        return;
+    }
     if (Main_values.Sidepannel_IsUser) {
         Sidepannel_KeyEnterUser();
         return;
@@ -577,10 +583,10 @@ function Sidepannel_UpdateFollowingCount() {
     Main_textContent('drawer_following_count', ready ? String(Sidepannel_GetSize()) : '');
 }
 
-function Sidepannel_StartMain() {
+function Sidepannel_StartMain(keepFollowing) {
     Sidepannel_UpdateFollowingCount();
     Main_body.style.setProperty('--drawer-shift', (Sidepannel_MovelDiv.offsetWidth - Sidepannel_FixDiv.offsetWidth) + 'px');
-    Sidepannel_Hidecenefeed();
+    if (!keepFollowing) Sidepannel_Hidecenefeed();
     Sidepannel_IsMain = true;
     Main_AddClassWithEle(Main_body, 'drawer_open');
     Sidepannel_MovelDiv.style.transform = 'translateX(' + Sidepannel_FixdefaultMargin + '%)';
@@ -635,6 +641,10 @@ function Sidepannel_SetTopOpacity(Main_Go) {
         Sidepannel_Sidepannel_Pos = Sidepannel_Pos_Screens[Main_Go];
     }
 
+    if (Main_HasNativeDialogs() && ([Main_UserLive, Main_usergames, Main_UserVod, Main_UserChannels, Main_Blocked].indexOf(Main_Go) !== -1 ||
+        Main_History.indexOf(Main_Go) !== -1 || (Main_Go === Main_ChannelContent && Main_values.My_channel))) {
+        Sidepannel_Sidepannel_Pos = 2;
+    }
     Sidepannel_UnSetTopOpacity();
 
     if (Sidepannel_Sidepannel_Pos && Sidepannel_Sidepannel_Pos < 10) {
@@ -682,6 +692,11 @@ function Sidepannel_UnSetTopOpacity() {
 }
 
 function Sidepannel_SetUserLabels() {
+    if (Main_HasNativeDialogs()) {
+        Sidepannel_SetDefaultLabels();
+        Sidepannel_Sidepannel_Pos = 2;
+        return;
+    }
     Main_values.Sidepannel_IsUser = true;
     Main_ShowElement('side_panel_movel_new_5');
     Main_ShowElement('side_panel_new_5');
@@ -721,6 +736,7 @@ function Sidepannel_SetUserLabels() {
 }
 
 function Sidepannel_SetDefaultLabels() {
+    if (Main_HasNativeDialogs()) Main_values.Sidepannel_IsUser = false;
     Main_ShowElement('side_panel_movel_new_14');
     Main_ShowElement('side_panel_new_14');
     Main_textContent('drawer_following_label', STR_FOLLOWING);
@@ -763,7 +779,7 @@ function Sidepannel_SetDefaultLabels() {
 function Sidepannel_SetUserLabel(text) {
     Main_innerHTML(
         'side_panel_movel_new_0',
-        '<span>' + text + '</span><span class="drawer_account_hint">' + STR_USER_EXTRAS + '</span>'
+        '<span>' + text + '</span><span class="drawer_account_hint">' + STR_MANAGE_ACCOUNTS + '</span>'
     );
 }
 
@@ -809,11 +825,15 @@ function Sidepannel_Scroll(skipAnimation) {
 }
 
 function Sidepannel_userLiveKeyRight() {
-    Sidepannel_HideEle(false, true);
-    Sidepannel_Hidecenefeed();
-    Main_AddClassWithEle(Sidepannel_ThumbDoc, 'opacity_zero');
+    // Move focus to the drawer without exposing the browsing screen beneath Following.
+    Sidepannel_ReleaseRefresh();
+    Sidepannel_CheckIfIsLiveSTop();
+    if (Sidepannel_ObjNotNull()) {
+        Sidepannel_UpdateThumbDoc.src = Sidepannel_GetObj()[0].replace('{width}x{height}', Main_SidePannelSize) + Main_randomImg;
+    }
     Main_removeEventListener('keydown', Sidepannel_handleKeyDown);
-    Sidepannel_StartMain();
+    Sidepannel_SelectFollowing();
+    Sidepannel_StartMain(true);
 }
 
 function Sidepannel_userLiveKeyEnter() {
@@ -916,8 +936,18 @@ function Sidepannel_handleKeyDown(event) {
     }
 }
 
+function Sidepannel_SelectFollowing() {
+    if (Main_values.Sidepannel_IsUser) {
+        Main_values.Sidepannel_IsUser = false;
+        Sidepannel_SetDefaultLabels();
+    }
+    Sidepannel_Sidepannel_Pos = 14;
+}
+
 function Sidepannel_OpenFollowing() {
     if (AddUser_UserHasToken()) {
+        Sidepannel_RemoveFocusMain();
+        Sidepannel_SelectFollowing();
         Main_removeEventListener('keydown', Sidepannel_handleKeyDownMain);
         Sidepannel_StartFeed();
     } else {
@@ -947,6 +977,10 @@ function Sidepannel_handleKeyDownMain(event) {
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:
         case KEY_RIGHT:
+            if (Main_body.classList.contains('following_open') && AddUser_UserHasToken()) {
+                Sidepannel_OpenFollowing();
+                break;
+            }
             Sidepannel_Hide();
             Main_SwitchScreen();
             break;

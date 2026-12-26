@@ -45,7 +45,7 @@ test('drawer focus follows the D-pad independently of the current screen', () =>
     const classes = new Map();
     const context = {
         Sidepannel_Sidepannel_Pos: 0,
-        Sidepannel_Pos_Screens: [1, 3],
+        Main_HasNativeDialogs: () => false, Sidepannel_Pos_Screens: [1, 3],
         Main_AddClass: (id, name) => classes.set(id, name),
         Main_RemoveClass: (id, name) => {
             if (classes.get(id) === name) classes.delete(id);
@@ -121,6 +121,8 @@ test('About keeps license and dependency links in every shipped language', () =>
         assert.match(context.STR_ABOUT_INFO_0, /SmartTwitchTV · fgl27/);
         assert.match(context.STR_ABOUT_INFO_0, /github.com\/fgl27\/SmartTwitchTV/);
         assert.match(context.STR_ABOUT_INFO_0, /sttvdependency/);
+        const about = load('Main.js', 'Main_NativeText')(context.STR_ABOUT_INFO_0);
+        assert.ok(about.endsWith('This app has been vibecoded by a Pigeon playing Phigros. Coo coo~'));
         assert.doesNotMatch(context.STR_ABOUT_INFO_0, /about_support|about_qr|paypal|bitcoin|donatetofgl27|<img|mailto:|\/issues|\/releases|undefined/);
     }
 });
@@ -264,13 +266,17 @@ test('system clock follows Android on refresh and preserves manual formats', () 
     assert.equal(reads, 2);
 });
 
-test('Back from Live Feed restores the previous sidebar focus before returning to the screen', () => {
+test('Left or Back opens the drawer over Following and closing it returns to the feed', () => {
     const calls = [];
     const ctx = vm.createContext({
-        Sidepannel_UpdateFollowingCount() {}, Sidepannel_Sidepannel_Pos: 14, Sidepannel_ThumbDoc: {}, Main_body: {style: {setProperty: (name, value) => assert.equal(value, '288px')}},
+        Sidepannel_UpdateFollowingCount() {}, Sidepannel_Sidepannel_Pos: 14, Main_values: {}, Sidepannel_PosFeed: 5,
+        Sidepannel_ReleaseRefresh() {}, Sidepannel_CheckIfIsLiveSTop() {}, Sidepannel_ObjNotNull: () => false,
+        Sidepannel_RemoveFocusMain() {}, AddUser_UserHasToken: () => true,
+        Sidepannel_StartFeed: () => calls.push('resume'),
+        Main_body: {classList: {contains: name => name === 'following_open'}, style: {setProperty: (name, value) => assert.equal(value, '288px')}},
         Sidepannel_MovelDiv: {style: {}, offsetWidth: 384}, Sidepannel_FixDiv: {style: {}, offsetWidth: 96}, Sidepannel_FixdefaultMargin: 0,
         Sidepannel_HideEle: (keep, full) => calls.push(['feed', keep, full]),
-        Sidepannel_Hidecenefeed() {}, Main_AddClassWithEle() {},
+        Sidepannel_Hidecenefeed: () => calls.push('closed'), Main_AddClassWithEle() {},
         Main_removeEventListener: (type, fn) => calls.push(['remove', fn]),
         Main_addEventListener: (type, fn) => calls.push(['add', fn]),
         Sidepannel_AddFocusMain: () => calls.push(['focus', ctx.Sidepannel_Sidepannel_Pos]),
@@ -278,7 +284,7 @@ test('Back from Live Feed restores the previous sidebar focus before returning t
     });
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/general/TVKeyValue.js'), 'utf8'), ctx);
     assert.equal(ctx.KEY_RETURN, 113); // Android forwards Back to the WebView as F2.
-    for (const name of ['Sidepannel_handleKeyDown', 'Sidepannel_handleKeyDownMain', 'Sidepannel_userLiveKeyRight', 'Sidepannel_StartMain']) {
+    for (const name of ['Sidepannel_handleKeyDown', 'Sidepannel_handleKeyDownMain', 'Sidepannel_userLiveKeyRight', 'Sidepannel_StartMain', 'Sidepannel_OpenFollowing', 'Sidepannel_SelectFollowing']) {
         ctx[name] = load('Sidepannel.js', name, ctx);
     }
     for (const keyCode of [ctx.KEY_RETURN, ctx.KEY_KEYBOARD_BACKSPACE, ctx.KEY_LEFT]) {
@@ -286,10 +292,13 @@ test('Back from Live Feed restores the previous sidebar focus before returning t
         ctx.Sidepannel_IsMain = false;
         ctx.Sidepannel_handleKeyDown({keyCode});
         assert.equal(ctx.Sidepannel_IsMain, true);
-        assert.deepEqual(calls, [['feed', false, true], ['remove', ctx.Sidepannel_handleKeyDown],
+        assert.deepEqual(calls, [['remove', ctx.Sidepannel_handleKeyDown],
             ['add', ctx.Sidepannel_handleKeyDownMain], ['focus', 14]]);
-        ctx.Sidepannel_handleKeyDownMain({keyCode: ctx.KEY_RETURN});
-        assert.deepEqual(calls.slice(4), ['hide', 'screen']);
+        ctx.Sidepannel_Sidepannel_Pos = 4;
+        ctx.Sidepannel_handleKeyDownMain({keyCode: keyCode === ctx.KEY_LEFT ? ctx.KEY_RIGHT : ctx.KEY_RETURN});
+        assert.deepEqual(calls.slice(3), [['remove', ctx.Sidepannel_handleKeyDownMain], 'resume']);
+        assert.equal(ctx.Sidepannel_PosFeed, 5);
+        assert.equal(ctx.Sidepannel_Sidepannel_Pos, 14);
     }
 });
 
@@ -619,6 +628,7 @@ test('menu header clears old sections, including on a direct transition to Add U
     const text = {}, hidden = new Set();
     const ctx = {
         STR_SPACE_HTML: '&nbsp;', STR_USER_ADD: 'Add User', Main_values: {}, Main_addUser: 17,
+        AddUser_Attempt: 0, AddUser_Prompt: 0, Main_CloseNotice: () => 0,
         Main_textContent: (id, value) => { text[id] = value; },
         Main_HideElement: id => hidden.add(id), Main_ShowElement: id => hidden.delete(id),
         Main_HideWarningDialog() {}, Main_showLoadDialog() {}, AddUser_inputFocus() {},
@@ -642,6 +652,8 @@ test('Settings hides the whole refresh group until exit and keeps Back available
     const hidden = new Set(), hints = {};
     const ctx = {
         Main_addEventListener() {}, Main_removeEventListener() {}, Settings_handleKeyDown() {},
+        Main_HasNativeDialogs: () => false, Settings_NativeActive: false,
+        Main_RestoreTopLabel() {hints.label_thumb = 'Options';},
         STR_SETTINGS: 'Settings', STR_GOBACK: 'Back', STR_THUMB_OPTIONS_TOP: 'Options',
         Main_IconLoad: (id, icon, hint) => { hints[id] = hint; }, ScreensObj_SetTopLable() {},
         Main_HideElement: id => hidden.add(id), Main_ShowElement: id => hidden.delete(id),
@@ -658,19 +670,24 @@ test('Settings hides the whole refresh group until exit and keeps Back available
 test('preview uptime uses a real live start and excludes reruns, missing dates, VODs and clips', () => {
     const calls = [];
     const ctx = {
-        Android: {StartScreensPlayer: (...args) => calls.push(args.at(-1))},
+        Android: {StartScreensPlayer: (...args) => calls.push(args.slice(-3))},
+        STR_LIVE: 'Live', STR_RERUN: 'Rerun',
         Play_FixQualities: value => value, Settings_Obj_default: () => 0
     };
+    ctx.OSInterface_PreviewLabel = load('OSInterface.js', 'OSInterface_PreviewLabel', ctx);
+    ctx.OSInterface_PreviewViewers = load('OSInterface.js', 'OSInterface_PreviewViewers', ctx);
     const start = ctx.OSInterface_PreviewStartedAt = load('OSInterface.js', 'OSInterface_PreviewStartedAt', ctx);
     const launch = load('OSInterface.js', 'OSInterface_StartScreensPlayer', ctx);
     assert.equal(start(null), 0);
     assert.equal(start({12: 'invalid'}), 0);
     assert.equal(start({12: Date.now() + 60000}), 0);
-    const stream = {12: '2025-05-06T00:00:00Z'};
+    const stream = {4: '1,234', 12: '2025-05-06T00:00:00Z'};
     for (const type of [1, 2, 3]) launch('', '', 0, 10, 10, 10, 720, type, stream);
-    assert.deepEqual(calls, [Date.parse(stream[12]), 0, 0]);
+    assert.deepEqual(calls, [['LIVE', '1,234', Date.parse(stream[12])], ['', '', 0], ['', '', 0]]);
     stream[8] = true;
-    assert.equal(start(stream), 0);
+    stream[4] = 0;
+    launch('', '', 0, 10, 10, 10, 720, 1, stream);
+    assert.deepEqual(calls.at(-1), ['RERUN', '0', 0]);
 });
 
 test('preview errors are scoped to the thumbnail and clear on focus change or timeout', () => {
@@ -888,7 +905,7 @@ test('User Menu warns while signed out and Live remains available', () => {
     let hidden = 0, opened = null, warned = null;
     let hasToken = false;
     const ctx = {
-        Main_values: {Sidepannel_IsUser: false},
+        Main_HasNativeDialogs: () => false, Main_values: {Sidepannel_IsUser: false},
         Sidepannel_Sidepannel_Pos: 2,
         Main_ForYou: 27,
         STR_USER_MENU_NO_USER: 'To access your user account controls, you need to be logged in.',
@@ -914,13 +931,13 @@ test('User Menu warns while signed out and Live remains available', () => {
 test('Following is selected with OK, skips the blocked row and keeps user navigation intact', () => {
     let opens = 0, warnings = 0, signedIn = false;
     const ctx = vm.createContext({
-        Main_values: {Sidepannel_IsUser: false}, Sidepannel_Sidepannel_Pos: 2,
+        Main_HasNativeDialogs: () => false, Main_values: {Sidepannel_IsUser: false}, Sidepannel_Sidepannel_Pos: 2,
         Sidepannel_RemoveFocusMain() {}, Sidepannel_AddFocusMain() {},
         AddUser_UserHasToken: () => signedIn, Sidepannel_ShowNoUserWarning: () => warnings++,
         Sidepannel_StartFeed: () => opens++, Main_removeEventListener() {}, Sidepannel_handleKeyDownMain: null
     });
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/general/TVKeyValue.js'), 'utf8'), ctx);
-    for (const name of ['Sidepannel_handleKeyDownMain', 'Sidepannel_handleMainKey', 'Sidepannel_KeyEnter', 'Sidepannel_OpenFollowing']) {
+    for (const name of ['Sidepannel_handleKeyDownMain', 'Sidepannel_handleMainKey', 'Sidepannel_KeyEnter', 'Sidepannel_OpenFollowing', 'Sidepannel_SelectFollowing']) {
         ctx[name] = load('Sidepannel.js', name, ctx);
     }
     const press = keyCode => ctx.Sidepannel_handleKeyDownMain({keyCode});
@@ -986,9 +1003,9 @@ test('collapsed sidebar keeps the fixed rail and current destination visible', (
     assert.match(css, /\.side_panel_new_icons_start\s*\{[^}]*background:\s*var\(--selected\)/);
 });
 
-test('live browsing cards show viewer counts once and leave history markup intact', () => {
+test('live browsing and Live History cards show the same avatar and single viewer count', () => {
     const ctx = {
-        Main_Live: 1, Main_Featured: 3, Main_UserLive: 7, Main_ForYou: 27,
+        Main_Live: 1, Main_Featured: 3, Main_UserLive: 7, Main_ForYou: 27, Main_HistoryLive: 21,
         Main_randomImg: '', Main_VideoSize: '640x360', STR_LIVE: 'Live', STR_RERUN: 'Rerun',
         STR_PLAYING: 'Playing ', STR_FOR: 'for ', STR_SINCE: 'Since ', STR_SPACE_HTML: ' ',
         Main_GetViewerStrings: () => 'viewers', Main_LanguageBadge: () => '',
@@ -1004,9 +1021,9 @@ test('live browsing cards show viewer counts once and leave history markup intac
         const html = ctx.Screens_createCellLive('0', ids, data, key);
         assert.equal(html.split('1,456').length, 2);
         assert.equal(html.split('id="row10_0"').length, 2);
-        assert.equal(html.includes('browse_viewers'), key !== 21);
-        assert.equal(html.includes('browse_avatar'), key !== 21);
-        assert.equal(html.includes('Playing Game'), key === 21);
+        assert.match(html, /browse_viewers/);
+        assert.match(html, /browse_avatar/);
+        assert.doesNotMatch(html, /Playing Game/);
     }
     assert.doesNotMatch(ctx.Screens_BrowseAvatar('X', 'https://bad/" onload="evil'), /<img/);
 });
@@ -1074,4 +1091,476 @@ test('signed-in Live ranks Helix rows with follows and history after Front Page,
     assert.equal(ctx.ScreensObj_PersonalizeLive(screen, rows, [edge('friend')]), rows);
     ctx.AddUser_UserHasToken = () => false;
     assert.equal(ctx.ScreensObj_PersonalizeLive(screen, rows, [edge('friend')]), rows);
+});
+
+test('Live resolves short and held remote presses once, and cancels on focus loss', () => {
+    let timeout, release, blur;
+    const events = [];
+    const ctx = {
+        Main_Live: 1, KEY_ENTER: 13, KEY_LEFT: 37, KEY_UP: 38, Screens_GridPress: null, Screens_NativeOptions: null,
+        Main_CantClick: () => false, Main_keyClickDelayStart() {}, Screens_IsInUse: () => true,
+        Screens_ObjNotNull: () => true, ScreenObj: {1: {posX: 0, key_play: () => events.push('play')}},
+        Main_setTimeout(fn) { timeout = fn; return 1; }, Main_clearTimeout() { timeout = null; },
+        window: {addEventListener(name, fn) {blur = fn;}, removeEventListener() {blur = null;}},
+        Main_addEventListener(name, fn) {release = fn;}, Main_removeEventListener() {release = null;},
+        Screens_OpenSidePanel: () => events.push('sidebar'), Screens_KeyLeftRight: () => events.push('left'),
+        Screens_KeyUpDownClick: () => events.push('up'), Main_ReloadScreen: () => events.push('refresh'),
+        Screens_ThumbOptionStart: () => events.push('options')
+    };
+    for (const fn of ['Screens_ClearGridPress', 'Screens_GridRelease', 'Screens_GridKeyDown', 'Screens_handleKeyDown']) {
+        ctx[fn] = load('Screens.js', fn, ctx);
+    }
+    for (const [keyCode, held] of [[13, false], [38, false], [13, true], [38, true], [37, false], [37, false]]) {
+        ctx.Screens_handleKeyDown(1, {keyCode});
+        release({keyCode: 40});
+        if (held) timeout();
+        ctx.Screens_handleKeyDown(1, {keyCode, repeat: true});
+        release({keyCode});
+        assert.equal(timeout, null);
+        assert.equal(blur, null);
+        if (keyCode === 37) ctx.ScreenObj[1].posX = 1;
+    }
+    ctx.Screens_handleKeyDown(1, {keyCode: 13});
+    const late = timeout;
+    blur();
+    late();
+    assert.equal(release, null);
+    assert.deepEqual(events, ['play', 'up', 'options', 'refresh', 'sidebar', 'left']);
+});
+
+test('Live native results are scoped to one menu, channel, account and offered choices', () => {
+    const calls = [];
+    const ctx = {
+        Main_values: {Main_Go: 1}, Main_Live: 1, Main_ChannelVod: 15, Main_ChannelClip: 16,
+        ScreenObj: {1: {}}, Main_addEventListener() {}, Screens_ObjNotNull: () => true,
+        AddUser_IsUserSet: () => true, AddUser_UsernameArray: [{id: 'a'}], Screens_GetObj: () => ({14: 'x'}),
+        Screens_LoadPreview: () => calls.push('resume'), Screens_OpenChannel: (_, tab) => calls.push(tab),
+        Screens_ThumbOptionPosXArrays: [], Screens_ThumbOptionDialogHide: () => calls.push(ctx.Screens_ThumbOptionPosY),
+        Screens_canFollow: false, Screens_FollowUnfollow: () => calls.push('follow')
+    };
+    ctx.Screens_OptionIdentity = load('Screens.js', 'Screens_OptionIdentity', ctx);
+    const callback = load('Screens.js', 'Screens_NativeOptionsResult', ctx);
+    const dispatch = load('Main.js', 'Main_NativeResult', ctx);
+    function result(session, id, index) {
+        if (ctx.Screens_NativeOptions) ctx.Main_NativePending = {session: 7, rows: menu.rows, callback};
+        dispatch(session, id, index);
+    }
+    const menu = {session: 7, key: 1, account: 'a', item: 'x/undefined', rows: [{id: 2}, {id: 7, values: ['a', 'b']}, {id: 9}, {id: 10}]};
+    ctx.Screens_NativeOptions = menu;
+    result(6, 9, 0);
+    assert.equal(ctx.Screens_NativeOptions, menu);
+    for (const [id, index] of [[9, 0], [10, 0], [7, 1], [7, 2], [3, 0], [-1, 0], [2, 0]]) {
+        ctx.Screens_NativeOptions = menu;
+        result(7, id, index);
+        result(7, id, index);
+    }
+    for (const stale of [{account: 'b'}, {item: 'y/undefined'}]) {
+        ctx.Screens_NativeOptions = {...menu, ...stale};
+        result(7, 9, 0);
+    }
+    assert.equal(ctx.Screens_ThumbOptionPosXArrays[7], 1);
+    assert.deepEqual(calls, [15, 16, 7, 'resume', 'resume', 'resume', 'resume', 'resume', 'resume']);
+});
+
+test('the native bridge sends data as JSON and keeps the WebView fallback available', () => {
+    let payload;
+    const ctx = {Main_IsOn_OSInterface: true, Android: {}};
+    const show = load('OSInterface.js', 'OSInterface_ShowActionDialog', ctx);
+    const model = {title: '<b>Channel</b>', rows: [{id: 0, label: 'View'}]};
+    assert.equal(show(3, model), false);
+    ctx.Android.ShowActionDialog = (session, menu) => { payload = [session, JSON.parse(menu)]; };
+    assert.equal(show(3, model), true);
+    assert.deepEqual(payload, [3, model]);
+});
+
+test('native User Menu has exactly four routes and opens My Channel without an intermediate screen', () => {
+    let model, choose;
+    const calls = [];
+    const account = {id: 'a', display_name: 'My display', name: 'mylogin', access_token: 'demo-secret'};
+    const ctx = {
+        Main_values: {Main_Go: 4, HistoryPos: 1}, AddUser_UsernameArray: [account], Main_History: [21, 22, 23],
+        Main_ChannelContent: 14, Main_ChannelVod: 15, Main_ChannelClip: 16, Main_UserChannels: 10, Main_Blocked: 25,
+        STR_USER_MENU: 'User Menu', STR_USER_CHANNEL: 'Following channels', STR_USER_MY_CHANNEL: 'My Channel',
+        STR_HISTORY: 'History', STR_BLOCKED: 'Blocked', AddUser_UserHasToken: () => true, AddUser_UserIsSet: () => true,
+        Main_NativeOpen(menu, result) { model = menu; choose = result; },
+        Sidepannel_Go(key) {calls.push(key);}, Main_ExitCurrent() {}, Main_SwitchScreen() {calls.push(ctx.Main_values.Main_Go);}
+    };
+    ctx.Users_ViewChannel = load('Users.js', 'Users_ViewChannel', ctx);
+    const open = load('Users.js', 'Users_NativeMenu', ctx);
+    for (const id of [0, 2, 3, 1]) {
+        open();
+        assert.deepEqual(Array.from(model.rows, row => row.label), ['Following channels', 'My Channel', 'History', 'Blocked']);
+        assert.ok(!JSON.stringify(model).includes('demo-secret'));
+        choose(id);
+    }
+    assert.deepEqual(calls, [10, 22, 25, 14]);
+    assert.equal(ctx.Main_values.Main_BeforeChannel, 4);
+});
+
+function settingsRuntime() {
+    const ctx = vm.createContext({
+        Main_IsOn_OSInterface: true, Main_isTV: true, Android: {ShowAppUpdates() {}}, Main_GetAppImageUrl: name => name,
+        Main_innerHTML() {}, Play_timeS: String, Main_addEventListener() {}, Main_removeEventListener() {},
+        Main_NativeText: load('Main.js', 'Main_NativeText'), Main_A_includes_B: (s, find) => s.includes(find),
+        Main_NativeOpen(menu, callback) { ctx.menu = menu; ctx.choose = callback; return 1; }
+    });
+    for (const file of ['languages/0_Strings', 'languages/default', 'languages/en_US', 'specific/Settings']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '../app', file + '.js'), 'utf8'), ctx, {filename: file});
+    }
+    ctx.en_USLang();
+    ctx.DefaultLang();
+    ctx.Settings_SetSettings();
+    for (const setting of Object.values(ctx.Settings_value)) setting.defaultValue = Math.max(0, setting.defaultValue - 1);
+    return ctx;
+}
+
+test('Language flags uses localized choices in both Settings UIs and Back discards edits', () => {
+    const ctx = settingsRuntime();
+    ctx.Settings_NativeActive = true;
+    ctx.Settings_NativeRoot();
+    const ui = ctx.Settings_value_keys.indexOf('ui_opt');
+    assert.ok(ui >= 0);
+    ctx.choose(ui);
+    const flags = ctx.menu.rows.find(row => row.label.startsWith('Language flags'));
+    assert.match(flags.label, /·    Yes$/);
+    assert.equal(ctx.Settings_Obj_values('language_flags'), 'Yes');
+    ctx.choose(flags.id);
+    assert.deepEqual(Array.from(ctx.menu.rows, row => row.label), ['No', '✓   Yes']);
+    ctx.choose(-1);
+    assert.equal(ctx.Settings_Obj_values('language_flags'), 'Yes');
+    ctx.choose(flags.id);
+    const writes = [];
+    ctx.Main_setItem = (key, value) => writes.push([key, value]);
+    ctx.Main_textContent = () => {};
+    ctx.Settings_SetarrowsKey = () => {};
+    ctx.Settings_SetLanguageFlags = () => {};
+    ctx.choose(0);
+    assert.deepEqual(writes, [['language_flags', 1]]);
+    assert.equal(ctx.Settings_Obj_values('language_flags'), 'No');
+});
+
+test('native Settings opens each preference group and restores the highlighted parent', () => {
+    const ctx = settingsRuntime();
+    Object.assign(ctx, {GDriveConfig: {}, GDriveFileName: 'test', Main_getElementById() {return null;},
+        Settings_NativeActive: true});
+    ctx.Settings_NativeRoot();
+    const root = ctx.menu;
+    assert.equal(root.rows.length, ctx.Settings_positions_length);
+    for (const row of root.rows) {
+        const key = ctx.Settings_value_keys[row.id];
+        if (['app_updates', 'blocked_codecs'].includes(key)) continue;
+        assert.ok(row.label && !row.label.includes('undefined'), key);
+        ctx.choose(row.id);
+        assert.notEqual(ctx.menu, root, key);
+        assert.ok(ctx.menu.title && ctx.menu.rows.length, key);
+        for (const child of ctx.menu.rows) {
+            assert.ok(child.label && !child.label.includes('undefined'), key + ' ' + child.label);
+        }
+        ctx.choose(-1);
+        assert.equal(ctx.menu.title, 'Settings', key);
+        assert.equal(ctx.menu.focus, row.id);
+    }
+});
+
+test('Games, clips, VODs, history and channel cards offer only relevant actions', () => {
+    for (const [key, type] of [[4, 3], [6, 2], [5, 1], [21, 0], [10, 4]]) {
+        let menu;
+        const data = Array(19).fill('');
+        data[1] = 'Name'; data[2] = 'channel'; data[3] = 'Game'; data[4] = 'Creator';
+        data[7] = 'item'; data[14] = 'abc'; data[16] = '123'; data[18] = '123';
+        const ctx = {
+            Main_HasNativeDialogs: () => true, Screens_values_Play_data: data, Main_History: [21, 22, 23],
+            ScreenObj: {[key]: {screenType: type, posY: 0, histPosXName: type < 3, setTODialog() {}}},
+            Main_NativeOpen(m) {menu = m; return 1;}, AddUser_IsUserSet: () => true, AddUser_UserHasToken: () => true,
+            AddUser_UsernameArray: [{id: 'test'}], Screens_ThumbFollowHistory: 'setting',
+            Main_removeEventListener() {}, Screens_ClearGridPress() {}, Main_NativeText: String,
+            Screens_OptionIdentity: load('Screens.js', 'Screens_OptionIdentity'), Screens_NativeOptionsResult() {},
+            Screens_ThumbOptionArrays: Array(9).fill(['a', 'b']), Screens_ThumbOptionPosXArrays: Array(9).fill(0),
+            Main_getElementById() {return {textContent: 'Label'};}, STR_OPEN_CHANNEL: 'Channel', STR_OPEN_GAME: 'Game',
+            STR_THUMB_OPTIONS: 'Options', STR_CHECK_FOLLOW: 'Follow', STR_VIDEOS: 'Videos', STR_CLIPS: 'Clips',
+            STR_BLOCK_OVERWRITE: 'Show blocked', STR_CONTENT_LANG: 'Language', STR_GO_TO: 'Go', STR_CANCEL: 'Cancel',
+            STR_DELETE_FROM_HISTORY: 'Remove'
+        };
+        assert.ok(load('Screens.js', 'Screens_ShowNativeOptions', ctx)(key));
+        const ids = Array.from(menu.rows, item => item.id);
+        assert.equal(ids.includes(0), type !== 3);
+        assert.equal(ids.includes(1), type !== 4);
+        assert.equal(ids.includes(3), type !== 3);
+        assert.equal(ids.includes(4), type !== 4);
+        assert.equal(ids.includes(6), type < 3);
+        assert.equal(ids.includes(11), key === 21);
+    }
+});
+
+test('missing Live, Following and channel images batch by ID and reject stale or unsafe URLs', () => {
+    const requests = [], images = {};
+    const live = id => ({14: id});
+    const screen = {screenType: 0, row_id: 1, ColumnsCount: 3, Cells: [], ids: ['', '', '', 'card_'],
+        DataObj: {'0_0': live('22'), '0_1': live('44'), '0_2': {14: '33', 9: 'https://cdn/existing'}}};
+    screen.Cells[0] = {children: [0, 1, 2].map(x => ({id: 'card_0_' + x, querySelector: () => ({
+        appendChild(img) {images[x] = img;}
+    })}))};
+    const drawer = {0: live('12')};
+    const ctx = {
+        ScreenObj: {1: screen}, Screens_AvatarBatches: {}, Screens_AvatarSequence: 0,
+        UserLiveFeed_DataObj: [drawer], UserLiveFeedobj_UserLivePos: 0, UserLiveFeed_side_ids: ['', 'pic_'],
+        Main_getElementById: id => (images[id] = {}), document: {createElement: () => ({})},
+        Main_helix_api: 'helix/', BaseXmlHttpGet(url, success, fail, key, seq) {
+            requests.push({url, done: data => success(JSON.stringify({data}), key, seq)});
+        }
+    };
+    for (const name of ['Screens_LoadAvatars', 'Screens_AvatarsReady', 'Screens_AvatarsFailed']) ctx[name] = load('Screens.js', name, ctx);
+    ctx.Screens_LoadAvatars(1, 0);
+    assert.equal(requests[0].url, 'helix/users?id=22&id=44');
+    requests[0].done([{id: '44', profile_image_url: 'https://cdn/44'}, {id: '22', profile_image_url: 'javascript:bad'}]);
+    assert.equal(images[1].src, 'https://cdn/44');
+    assert.equal(images[0], undefined);
+    ctx.Screens_LoadAvatars(1, 0);
+    screen.DataObj = {'0_0': live('22')};
+    requests[1].done([{id: '22', profile_image_url: 'https://cdn/22'}]);
+    assert.equal(images[0], undefined);
+    ctx.Screens_LoadAvatars(-1, 0);
+    requests[2].done([{id: '12', profile_image_url: 'https://cdn/12'}]);
+    assert.equal(images.pic_0.src, 'https://cdn/12');
+    const picture = {};
+    screen.screenType = 4;
+    screen.DataObj = {'0_0': {1: '66'}};
+    screen.Cells[0].children[0].querySelector = () => picture;
+    ctx.Screens_LoadAvatars(1, 0);
+    requests[3].done([{id: '66', profile_image_url: 'https://cdn/66'}]);
+    assert.equal(picture.src, 'https://cdn/66');
+    assert.deepEqual(ctx.Screens_AvatarBatches, {});
+});
+
+test('credit reader keeps destinations and badge names without raw Markdown', () => {
+    const format = load('Main.js', 'Main_FormatNotice');
+    const source = fs.readFileSync(path.join(__dirname, '../ATTRIBUTION.md'), 'utf8');
+    const body = format(source);
+    assert.match(body, /^ARTWORK CREDITS/);
+    assert.match(body, /\[EN\]/);
+    assert.doesNotMatch(body, /\]\(/);
+    for (const match of source.matchAll(/\]\(([^)]+)\)/g)) assert.ok(body.includes(match[1]));
+});
+
+test('native range ignores Back, unchanged selections and results after navigation', () => {
+    let select;
+    const ctx = {ScreenObj: {2: {}}, Main_values: {Main_Go: 2}, Main_NativeText: String,
+        Main_NativeOpen(menu, done) { select = done; return 1; }};
+    const open = load('Screens.js', 'Screens_NativeSelection', ctx);
+    const applied = [];
+    for (const id of [-1, 0, 1, 2]) {
+        open(2, 'Range', ['Day', 'Week', 'Month'], 0, value => applied.push(value));
+        if (id === 2) ctx.Main_values.Main_Go = 4;
+        select(id);
+    }
+    assert.deepEqual(applied, [1]);
+});
+
+test('native custom colors stage RGB changes until Apply', () => {
+    let select, saved;
+    const ctx = {Settings_NativeActive: true, STR_COLOR_ARRAY: 'Background,Text,Border,Progress',
+        STR_COLORS: 'Colors', STR_APPLY: 'Apply', STR_CANCEL: 'Cancel', STR_CONFIRM: 'Confirm',
+        Main_NativeOpen(menu, done) { select = done; }, Settings_NativeGroup() {},
+        SettingsColor_NativeApply(pos, rgb) { saved = rgb; }};
+    ctx.SettingsColor_Pack = load('SettingsColor.js', 'SettingsColor_Pack');
+    ctx.SettingsColor_NativeCustom = load('SettingsColor.js', 'SettingsColor_NativeCustom', ctx);
+    const rgb = Array.from({length: 3}, () => [0, 0, 0, 0]);
+    ctx.SettingsColor_NativeCustom(rgb, 0);
+    select(2);
+    select(-1, 0xffffff);
+    assert.equal(ctx.SettingsColor_Pack(rgb, 2), 0);
+    select(2);
+    select(0, 0x8b47df);
+    assert.equal(saved, undefined);
+    select(4);
+    assert.deepEqual(saved.map(row => row[2]), [139, 71, 223]);
+});
+
+test('debug builds disable the updater row and refuse manual checks, release keeps its action', () => {
+    for (const debug of [true, false]) {
+        const ctx = settingsRuntime();
+        let opened = 0;
+        ctx.Android.IsDebugBuild = () => debug;
+        ctx.Android.ShowAppUpdates = () => opened++;
+        ctx.Settings_SetSettings();
+        ctx.Settings_cursorY = ctx.Settings_value_keys.indexOf('app_updates');
+        ctx.Settings_NativeRoot();
+        const row = ctx.menu.rows[ctx.Settings_cursorY];
+        assert.equal(row.enabled === false, debug);
+        if (debug) assert.match(row.detail, /unavailable in debug builds/);
+        ctx.Settings_KeyEnter();
+        assert.equal(opened, debug ? 0 : 1);
+    }
+});
+
+test('Clip and Video captions share the Live layout and preserve the progress target without live badges', () => {
+    const ctx = {Play_timeS: String, Main_GetViewsStrings: () => ' views', Main_LanguageBadge: String,
+        Screens_BrowseAvatar: load('Screens.js', 'Screens_BrowseAvatar')};
+    const caption = load('Screens.js', 'Screens_RecordingCaption', ctx);
+    for (const clip of [true, false]) {
+        const data = {1: clip ? 30 : 'Creator', 4: clip ? 'Creator' : 500, 10: 'A title',
+            11: clip ? 'EN' : 30, 5: 'EN', 14: clip ? 500 : 0};
+        const html = caption({2: 'name', 8: 'time'}, '0_1', data, clip);
+        assert.match(html, /browse_caption recording_caption/);
+        assert.match(html, /browse_avatar/);
+        assert.match(html, /id="time0_1">30/);
+        assert.match(html, /Creator/);
+        assert.doesNotMatch(html, /browse_live|browse_viewers/);
+    }
+});
+
+test('both preview calls preserve the measured image height across the bridge', () => {
+    let start, restore;
+    const ctx = {Main_IsOn_OSInterface: true, Settings_Obj_default: () => 0, OSInterface_PreviewLabel: () => '',
+        OSInterface_PreviewViewers: () => '', OSInterface_PreviewStartedAt: () => 0,
+        Android: {StartScreensPlayer(...args) {start = args;}, ScreenPlayerRestore(...args) {restore = args;}}};
+    load('OSInterface.js', 'OSInterface_StartScreensPlayer', ctx)('', '', 0, 350, 600, 200, 720, 3, {}, 209);
+    load('OSInterface.js', 'OSInterface_ScreenPlayerRestore', ctx)(350, 600, 200, 720, 3, {}, 209);
+    assert.deepEqual(start.slice(3, 10), [350, 600, 200, 720, 209, 3, false]);
+    assert.deepEqual(restore.slice(0, 7), start.slice(3, 10));
+});
+
+test('late responses after leaving account setup are ignored before reading the response', () => {
+    const ctx = {AddUser_Attempt: 8, GDriveAttempt: 6};
+    for (const name of ['AddUser_getCodeSuccess', 'AddUser_getDeviceCodeSuccess', 'AddUser_getUserTokenSuccess',
+        'GDriveGetCodesSuccess', 'GDriveDeviceCodeSuccess', 'GDriveBackupAndSyncSuccess', 'GDriveBackupAndSyncGetFileInfoSuccess']) {
+        load(name.startsWith('GDrive') ? 'BackupSyncSave.js' : 'AddUser.js', name, ctx)(null, 2);
+    }
+});
+
+test('a visible grid clears loading before focus callbacks, including under a modal', () => {
+    const calls = [];
+    const ctx = {Main_FirstRun: false, Main_values: {Main_Go: 6}, Main_aGame: 4, ScreenObj: {6: {emptyContent: true}},
+        Screens_IsInUse: () => false, Screens_SetAutoRefresh() {}, Main_isScene1DocVisible: () => true,
+        Main_HideLoadDialog: () => calls.push('hide'), Screens_addFocus: () => calls.push('focus'), Main_SaveValuesWithTimeout() {}};
+    const finish = load('Screens.js', 'Screens_loadDataSuccessFinish', ctx);
+    finish(6);
+    assert.deepEqual(calls, ['hide', 'focus']);
+    ctx.Main_values.Main_Go = 3;
+    finish(6);
+    assert.deepEqual(calls, ['hide', 'focus', 'focus']);
+});
+
+test('native end timer cancellation is scoped to the active dialog', () => {
+    let cleared = 0;
+    const ctx = {Play_EndSession: 9, Play_isEndDialogVisible: () => true, Play_EndTextClear() { cleared++; },
+        OSInterface_UpdateActionRow() {}, STR_LIVE_FEED: 'Following'};
+    const move = load('PlayEtc.js', 'Play_NativeEndMoved', ctx);
+    move(3);
+    assert.equal(cleared, 0);
+    move(9);
+    assert.equal(cleared, 1);
+});
+
+test('repeated creator thumbnails share one lookup without changing clip offsets or VOD language', () => {
+    for (const type of [1, 2]) {
+        const images = [], requests = [];
+        const card = () => type === 1 ? {14: '18', 9: 'en'} : {2: '18', 9: 70, 14: '123'};
+        const data = {'0_0': card(), '0_1': card()};
+        const children = Object.keys(data).map(slot => ({id: 'card_' + slot,
+            querySelector: () => ({appendChild(image) {images.push(image);}})}));
+        const ctx = {Screens_AvatarBatches: {}, Screens_AvatarSequence: 0, Main_helix_api: 'helix/',
+            ScreenObj: {1: {DataObj: data, screenType: type, Cells: [{children}], row_id: 0, ColumnsCount: 2,
+                ids: ['', '', '', 'card_']}},
+            document: {createElement: () => ({})},
+            BaseXmlHttpGet(url, success, fail, key, seq) {
+                requests.push(url);
+                success(JSON.stringify({data: [{id: '18', profile_image_url: 'https://example.org/avatar'}]}), key, seq);
+            }};
+        for (const name of ['Screens_LoadAvatars', 'Screens_AvatarsReady', 'Screens_AvatarsFailed']) ctx[name] = load('Screens.js', name, ctx);
+        ctx.Screens_LoadAvatars(1, 0);
+        assert.deepEqual(requests, ['helix/users?id=18']);
+        assert.deepEqual(images.map(image => image.src), ['https://example.org/avatar', 'https://example.org/avatar']);
+        assert.deepEqual(data, {'0_0': card(), '0_1': card()});
+    }
+});
+
+test('pairing UI receives only the TV instructions, and cancel returns exactly once', () => {
+    let menu, close, back = 0;
+    const ctx = {AddUser_Attempt: 3, AddUser_IsInUserScreen: () => true, Main_IsOn_OSInterface: true,
+        STR_BR: '<br>', LINK_COLOR: 'white', STR_ADD_USER_TEXT: 'Visit %site then enter %code',
+        STR_USER_ADD: 'Add user', STR_CANCEL: 'Cancel', AddUser_DeviceCodeTimeout: 5,
+        Main_NativeOpen(m, done) { menu = m; close = done; return 1; },
+        Main_HideLoadDialog() {}, AddUser_getCodeCheck() {}, AddUser_handleKeyBack() { back++; }};
+    ctx.Main_NativeNotice = load('Main.js', 'Main_NativeNotice', ctx);
+    load('AddUser.js', 'AddUser_getCodeSuccess', ctx)({status: 200, responseText: JSON.stringify({
+        verification_uri: 'https://example.org', user_code: 'sample', device_code: 'internal-only'
+    })}, 3);
+    assert.equal(menu.secure, true);
+    assert.equal(menu.rows[0].label, 'Visit https://example.org then enter sample');
+    assert.ok(!JSON.stringify(menu).includes('internal-only'));
+    close(-1);
+    assert.equal(ctx.AddUser_Prompt, 0);
+    assert.equal(back, 1);
+});
+
+test('Clips drops malformed game and clip nodes and still returns the good rows', () => {
+    const format = load('ScreensObj.js', 'ScreensObj_FormatTopClipVod');
+    const data = [null, {}, {node: {clips: {}}}, {node: {id: '4', name: 'Chess',
+        clips: {edges: [null, {}, {node: {viewCount: 11}}, {node: {viewCount: 23}}]}}}];
+    const clips = Array.from(format(data, 'clips'));
+    assert.deepEqual(clips.map(item => item.viewCount), [23, 11]);
+    assert.ok(clips.every(item => item.game_name === 'Chess'));
+});
+
+test('all History cards preserve watched positions and distinguish live streams from recordings', () => {
+    const ctx = {ScreenObj: {}, Main_HistoryLive: 21, Main_HistoryVod: 22, Main_HistoryClip: 23,
+        Main_Live: 1, Main_UserLive: 7, Main_Featured: 3, Main_Vod: 4, Main_Clip: 5, Main_UserVod: 9,
+        Main_VideoSize: '', Main_randomImg: '', Main_history_Watched_Obj: {stream: 50},
+        Main_GetViewsStrings: () => ' views', Main_LanguageBadge: () => '[EN]', Main_videoCreatedAtWithHM: () => 'Yesterday',
+        Main_ReplaceLargeFont: String, twemoji: {parse: String}, Play_timeMs: ms => ms / 1000, Play_timeS: String,
+        STR_PLAYING: 'Playing ', STR_WATCHED: 'Watched on ', STR_SPACE_HTML: ' ', STR_UNTIL: 'until ', STR_LIVE: 'Live'};
+    for (const fn of ['Screens_BrowseLive', 'Screens_BrowseRecording', 'Screens_BrowseAvatar', 'Screens_WatchedCaption',
+        'Screens_RecordingCaption', 'Screens_createCellLive', 'Screens_createCellVod', 'Screens_createCellClip'])
+        ctx[fn] = load('Screens.js', fn, ctx);
+    const ids = Array.from({length: 13}, (_, i) => 'field' + i + '_');
+    for (const key of [21, 22, 23]) {
+        ctx.ScreenObj[key] = {DataObj: {}, thumbclass: 'holder', img_404: 'fallback'};
+        const clip = key === 23;
+        const data = ['preview', clip ? 30 : 'Creator', 'Title', 'Game', clip ? 'Creator' : 42,
+            'EN', 'creator', 'stream', false, '', 'Title', clip ? 'EN' : 30, 0, 42, 11];
+        const make = [ctx.Screens_createCellLive, ctx.Screens_createCellVod, ctx.Screens_createCellClip][key - 21];
+        const html = make('0_0', ids, data, key, 15000, key === 21 ? 'archive' : 15);
+        assert.match(html, /browse_avatar/);
+        assert.match(html, /browse_caption/);
+        assert.match(html, /Creator/);
+        assert.match(html, /Watched on Yesterday until <span[^>]*>15<\/span>/);
+        if (key === 21) {
+            assert.match(html, /id="field7_0_0">15/);
+            const archived = make('0_1', ids, data, key, 15000, 'archive', true);
+            assert.match(archived, />VOD</);
+            assert.doesNotMatch(archived, /browse_live|browse_viewers/);
+        } else {
+            assert.match(html, /recording_duration" id="field8_0_0">30/);
+            assert.match(html, /id="field7_0_0" class="vod_watched" style="width: 50%/);
+            assert.doesNotMatch(html, /browse_live|browse_viewers/);
+            if (!clip) assert.match(html, /id="field9_0_0">15/);
+        }
+    }
+});
+
+test('History and Blocked use centered actions and keep focus on real controls when empty', () => {
+    for (const key of [21, 22, 23, 25]) {
+        const screen = {isHistory: key !== 25, isBlocked: key === 25, ids: ['card', 'img', 'title', 'cell'],
+            SwitchesIcons: ['movie', 'settings'], tableDoc: {appendChild() {}}, FirstRunEnd: true,
+            posY: 0, posX: 0, DataObj: {'0_0': {empty: true}}, HasSwitches: true};
+        const ctx = {ScreenObj: {[key]: screen}, Main_values: {Main_Go: key}, Screens_NativeOptions: null,
+            Main_body: {classList: {toggle: (name, on) => {ctx.empty = on;}}},
+            Main_AddClass: id => {ctx.focus = id;}, Main_RemoveClass() {},
+            document: {createElement: () => ({appendChild() {}, setAttribute() {}})}};
+        for (const fn of ['Screens_EmptyCollection', 'Screens_addFocus', 'Screens_addFocusFollow', 'Screens_removeFocusFollow',
+            'Screens_KeyUpDown', 'Screens_KeyLeftRight', 'Screens_ThumbOptionStart']) ctx[fn] = load('Screens.js', fn, ctx);
+        load('ScreensObj.js', 'ScreensObj_addSwitches', ctx)(['Videos', 'Settings'], key);
+        assert.equal(screen.row.className, 'browse_actions');
+        ctx.Screens_addFocus(true, key);
+        assert.equal(ctx.empty, true);
+        assert.equal(ctx.focus, 'card-1_0');
+        ctx.Screens_KeyUpDown(1, key);
+        assert.equal(screen.posY, -1);
+        ctx.Screens_KeyLeftRight(1, 0, key);
+        assert.equal(ctx.focus, 'card-1_1');
+        ctx.Screens_ThumbOptionStart(key);
+        screen.DataObj['0_0'] = ['real item'];
+        assert.equal(ctx.Screens_EmptyCollection(screen), false);
+    }
 });

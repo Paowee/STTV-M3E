@@ -736,6 +736,22 @@ public final class Tools {
         }
     }
 
+    // Switch rows shorten the image area independently of its width.
+    static FrameLayout.LayoutParams screenPreviewLayout(float bottom, float right, float left,
+            float height, int webHeight, Point display, boolean larger) {
+        if (larger || height <= 0) return BasePreviewLayout(bottom, right, left, webHeight, display, larger);
+        float scale = (float) display.y / Math.max(1, webHeight);
+        int inset = Math.max(1, Math.round(display.y * 0.003f));
+        int x = Math.round(left * scale) + inset;
+        int y = Math.round((bottom - height) * scale) + inset;
+        FrameLayout.LayoutParams frame = new FrameLayout.LayoutParams(
+                Math.max(1, Math.round(right * scale) - inset - x),
+                Math.max(1, Math.round(bottom * scale) - inset - y), Gravity.LEFT | Gravity.TOP);
+        frame.leftMargin = x;
+        frame.topMargin = y;
+        return frame;
+    }
+
     static FrameLayout.LayoutParams BasePreviewLayout(float bottom, float right, float left, int web_height, Point ScreenSize, boolean bigger) {
         float scale = (float) ScreenSize.y / web_height; //WebView screen size is not the same size as device screen
 

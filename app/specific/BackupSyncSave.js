@@ -19,11 +19,32 @@
  */
 /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
-function GDriveStart() {
-    GDriveGetCodes(GDriveGetCodesSuccess, noop_fun, 0, 0);
+var GDrivePrompt = 0;
+var GDriveAttempt = 0;
+
+function GDriveClosePrompt() {
+    GDriveAttempt++;
+    Main_clearTimeout(GDriveCheckCodeId);
+    GDrivePrompt = Main_CloseNotice(GDrivePrompt);
 }
 
-function GDriveGetCodesSuccess(obj) {
+function GDriveShowPrompt(text, close) {
+    if (!Settings_NativeActive || !Main_isElementShowing('backup_dialog')) return;
+    GDrivePrompt = Main_CloseNotice(GDrivePrompt);
+    GDrivePrompt = Main_NativeNotice(STR_BACKUP_ACCOUNT_ADD, text, close ? STR_CLOSE : STR_CANCEL, function () {
+        GDrivePrompt = 0;
+        if (Settings_NativeActive) Settings_NativeBackupKey({keyCode: KEY_RETURN});
+    });
+}
+
+function GDriveStart() {
+    GDriveClosePrompt();
+    GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_BODY);
+    GDriveGetCodes(GDriveGetCodesSuccess, noop_fun, GDriveAttempt, 0);
+}
+
+function GDriveGetCodesSuccess(obj, attempt) {
+    if (attempt !== GDriveAttempt) return;
     if (obj.status === 200) {
         var data = JSON.parse(obj.responseText);
         GDriveDeviceCode = data.device_code;
@@ -32,10 +53,13 @@ function GDriveGetCodesSuccess(obj) {
         var urlDiv = STR_DIV_LINK + DefaultMakeLink(data.verification_url) + '</div>',
             codeDiv = STR_BR + STR_BR + data.user_code.replace(/-/g, '') + STR_BR + STR_BR;
 
-        Main_innerHTML('backup_body', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
+        if (Settings_NativeActive) {
+            GDriveShowPrompt(STR_ADD_USER_TEXT.replace('%site', data.verification_url).replace('%code', data.user_code));
+        } else Main_innerHTML('backup_body', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
         GDriveCheckCode(GDriveDeviceCodeTimeout);
     } else {
-        Main_innerHTML('backup_body', obj.responseText);
+        Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL);
+        GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL, true);
     }
 }
 
@@ -52,11 +76,12 @@ function GDriveCheckCode(counter) {
         );
     } else {
         Main_textContent('backup_body_checking', STR_ADD_USER_TEXT_COUNTER_NOW);
-        GDriveCheckDeviceCode(GDriveDeviceCodeSuccess, noop_fun, 0, 0);
+        GDriveCheckDeviceCode(GDriveDeviceCodeSuccess, noop_fun, GDriveAttempt, 0);
     }
 }
 
-function GDriveDeviceCodeSuccess(obj) {
+function GDriveDeviceCodeSuccess(obj, attempt) {
+    if (attempt !== GDriveAttempt) return;
     if (obj.status === 200) {
         GDriveSave(JSON.parse(obj.responseText));
     } else if (obj.status === 428) {
@@ -65,7 +90,8 @@ function GDriveDeviceCodeSuccess(obj) {
     } else {
         //authorization_fail
         Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL);
-        Main_textContent('backup_body_checking', obj.responseText);
+        Main_textContent('backup_body_checking', '');
+        GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL, true);
     }
 }
 
@@ -76,6 +102,7 @@ function GDriveSave(obj) {
     GDriveSetHeader();
     GDriveSetExpires(obj);
 
+    GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS);
     Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS);
     Main_textContent('backup_body_checking', '');
     Main_textContent('backup_end_info', '');
@@ -94,6 +121,7 @@ function GDriveSaveConfig() {
 
 function GDriveBackupAndSync() {
     if (!GDriveCanDoBackup()) {
+        GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
         return;
     }
 
@@ -102,10 +130,11 @@ function GDriveBackupAndSync() {
         return;
     }
 
-    GDriveDownloadBackupFile(GDriveBackupAndSyncSuccess, noop_fun, 0, 0);
+    GDriveDownloadBackupFile(GDriveBackupAndSyncSuccess, noop_fun, GDriveAttempt, 0);
 }
 
-function GDriveBackupAndSyncSuccess(obj) {
+function GDriveBackupAndSyncSuccess(obj, attempt) {
+    if (attempt !== GDriveAttempt) return;
     GDriveBackupAndSyncValidate(obj);
 }
 
@@ -114,10 +143,11 @@ function GDriveBackupAndSyncValidate(obj) {
     if (obj.status === 200) {
         GDriveBackupAndSyncValidateBackup = JSON.parse(obj.responseText);
 
+        GDriveClosePrompt();
         Main_HideElement('backup_dialog');
         Settings_DialogShowRestoreBackup(!Main_IsOn_OSInterface);
     } else {
-        console.log('GDriveDoBackupSuccess fail', obj);
+        GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
         Main_textContent('backup_body', STR_BACKUP_RESTORE_FAIL);
         Main_textContent('backup_end_info', STR_CLOSE_THIS);
     }
@@ -148,14 +178,16 @@ function GDriveBackupAndSyncRunRestore() {
 }
 
 function GDriveBackupAndSyncGetFileInfo() {
-    GDriveGetFileByName(GDriveBackupAndSyncGetFileInfoSuccess, noop_fun, 0, 0);
+    GDriveGetFileByName(GDriveBackupAndSyncGetFileInfoSuccess, noop_fun, GDriveAttempt, 0);
 }
 
-function GDriveBackupAndSyncGetFileInfoSuccess(obj) {
+function GDriveBackupAndSyncGetFileInfoSuccess(obj, attempt) {
+    if (attempt !== GDriveAttempt) return;
     if (obj.status === 200) {
         GDriveSaveFileInfo(obj);
     } else {
-        console.log('GDriveGetFileInfoSuccess fail', obj.responseText);
+        GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
+        return;
     }
 
     if (GDriveConfig.fileID) {
@@ -169,5 +201,6 @@ function GDriveBackupAndSyncGetFileInfoSuccess(obj) {
         Main_textContent('backup_body_checking', '');
         Main_textContent('backup_end_info', STR_CLOSE_THIS);
         GDrivePreventClose = false;
+        GDriveShowPrompt(Main_NativeText(STR_BACKUP_NO_BACKUP_FOUND + extraSummary), true);
     }
 }

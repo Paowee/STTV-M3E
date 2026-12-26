@@ -575,7 +575,6 @@ function BrowserTestFun() {
                 } else if (Screens_IsInUse(Main_values.Main_Go)) {
                     Screens_ThumbOptionStart(Main_values.Main_Go, true);
                 }
-                Screens_handleKeyUpIsClear = true;
             } else if (Main_values.Main_Go === Main_ChannelContent) {
                 ChannelContent_handleKeyBakc();
             } else if (Main_values.Main_Go === Main_addUser) {
@@ -790,28 +789,10 @@ function BrowserTestFun() {
             } else if (Main_A_includes_B(id, 'scene2_click') && previewShowing) {
                 UserLiveFeed_Hide();
             } else if (Main_A_includes_B(id, 'feed_end_') && previewShowing) {
-                pos = parseInt(id.split('_')[2]) + 1;
-
-                if (isNaN(pos)) {
-                    // console.log('feed_end_ ' + pos + ' dsd ' + id.split('_'));
-                    return;
-                }
-
-                if (pos > UserLiveFeedobj_UserGamesPos) {
-                    pos++;
-                } else if (pos === UserLiveFeedobj_GamesPos) {
-                    pos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
-                } else if (pos === UserLiveFeedobj_UserGamesPos) {
-                    pos = UserLiveFeedobj_CurrentUserAGameEnable ? 8 : 7;
-                }
-
-                if (pos !== UserLiveFeedobj_AGamesPos || pos !== UserLiveFeedobj_UserAGamesPos) {
-                    Main_AddClass('icon_feed_back', 'opacity_zero');
-                }
-
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                UserLiveFeed_FeedPosX = pos;
-                UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+                pos = UserLiveFeedobj_Tabs[parseInt(id.split('_')[2])];
+                if (pos === undefined || (pos > UserLiveFeedobj_LivePos && !AddUser_UserIsSet()) ||
+                    (pos === UserLiveFeedobj_UserVodPos && !AddUser_UsernameArray[0].access_token)) return;
+                UserLiveFeed_SelectTab(pos);
             } else if (Main_A_includes_B(id, 'icon_feed_back') && previewShowing) {
                 UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
             } else if (Play_isEndDialogVisible()) {

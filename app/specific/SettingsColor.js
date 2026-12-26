@@ -121,7 +121,59 @@ var SettingsColor_DialogColorsResultRGBA;
 var SettingsColor_ColorTemp;
 var SettingsColor_RBG_temp;
 
+function SettingsColor_Pack(rgb, i) {
+    return (rgb[0][i] << 16) | (rgb[1][i] << 8) | rgb[2][i];
+}
+
+function SettingsColor_NativeStyles(focus) {
+    var rows = STR_STYLES_ARRAY.split(',').map(function (label, id) {
+        return {id: id, label: label, selected: id === SettingsColor_DefaultColorsPos,
+            swatch: SettingsColor_Pack(SettingsColor_ColorExtrackRGB(SettingsColor_DefaultColors[id]), 0)};
+    });
+    return Main_NativeOpen({title: STR_COLORS, rows: rows, focus: focus}, function (id) {
+        if (!Settings_NativeActive) return;
+        if (id === 1) return SettingsColor_NativeCustom(SettingsColor_ColorExtrackRGB(SettingsColor_DefaultColors[1]), 0);
+        if (id >= 0) SettingsColor_NativeApply(id);
+        Settings_NativeGroup();
+    });
+}
+
+function SettingsColor_NativeApply(pos, rgb) {
+    SettingsColor_SetColorsObj();
+    SettingsColor_ColorsObj[SettingsColor_ColorsObjStyles].pos = pos;
+    if (rgb) {
+        for (var i = 0; i < 3; i++) SettingsColor_ColorsObj[SettingsColor_ColorsObjR + i].pos = rgb[i];
+    }
+    SettingsColor_CollorApply();
+}
+
+function SettingsColor_NativeCustom(rgb, focus) {
+    var rows = STR_COLOR_ARRAY.split(',').map(function (label, id) {
+        return {id: id, label: label, swatch: SettingsColor_Pack(rgb, id)};
+    });
+    rows.push({id: 4, label: STR_APPLY});
+    Main_NativeOpen({title: STR_COLORS, rows: rows, focus: focus}, function (id) {
+        if (!Settings_NativeActive) return;
+        if (id < 0) return SettingsColor_NativeStyles(1);
+        if (id === 4) {
+            SettingsColor_NativeApply(1, rgb);
+            return Settings_NativeGroup();
+        }
+        Main_NativeOpen({title: rows[id].label, rgb: rows[id].swatch, focus: -2,
+            rows: [{id: 0, label: STR_CONFIRM}, {id: 1, label: STR_CANCEL}]}, function (button, color) {
+            if (!Settings_NativeActive) return;
+            if (button === 0 && color >= 0 && color <= 16777215) {
+                rgb[0][id] = (color >> 16) & 255;
+                rgb[1][id] = (color >> 8) & 255;
+                rgb[2][id] = color & 255;
+            }
+            SettingsColor_NativeCustom(rgb, id);
+        });
+    });
+}
+
 function SettingsColor_DialogColorsShow() {
+    if (Settings_NativeActive && SettingsColor_NativeStyles(SettingsColor_DefaultColorsPos)) return;
     if (!SettingsColor_canvasDivContext) SettingsColor_DialogColorsStart();
 
     Main_ShowElement('dialog_color');
@@ -138,8 +190,9 @@ function SettingsColor_DialogColorsShow() {
 function SettingsColor_DialogColorsHide() {
     Main_HideElement('dialog_color');
     Main_removeEventListener('keydown', SettingsColor_DialogColorKeyDown);
-    Main_addEventListener('keydown', Settings_DialoghandleKeyDown);
     SettingsColor_ColorsObj[SettingsColor_canvasPosY].removefocus();
+    if (Settings_NativeActive) Settings_NativeGroup();
+    else Main_addEventListener('keydown', Settings_DialoghandleKeyDown);
 }
 
 function SettingsColor_DialogisVisible() {

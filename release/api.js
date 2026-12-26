@@ -47,6 +47,8 @@
         Play_UpdateDuration: Play_UpdateDuration,
         PlayExtra_End: PlayExtra_End,
         Play_MultiEnd: Play_MultiEnd,
+        Main_NativeResult: Main_NativeResult,
+        Play_NativeEndMoved: Play_NativeEndMoved,
         Play_CheckIfIsLiveClean: Play_CheckIfIsLiveClean,
         UserLiveFeed_CheckIfIsLiveResult: UserLiveFeed_CheckIfIsLiveResult,
         Sidepannel_CheckIfIsLiveResult: Sidepannel_CheckIfIsLiveResult,

@@ -55,7 +55,7 @@ function tr_TRLang() {
     STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
     STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
     STR_CHANNELS = 'Kanallar';
-    STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
+    STR_GOBACK_START = 'Önceki ekrana dön';
     STR_IS_OFFLINE = 'sona erdi';
     STR_CHECK_HOST = ', host kontrol ediliyor';
     STR_IS_SUB_ONLY = 'Bu video yalnızca abonelere açıktır';
@@ -113,8 +113,8 @@ function tr_TRLang() {
     STR_HR = 'Sa';
     STR_SOURCE = 'Kaynak';
     STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
-    STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
-    STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
+    STR_CLOSE_THIS = 'Kapatmak için ↩ veya OK tuşuna basın.';
+    STR_CLOSE_THIS3 = 'Kapatmak için ↩ veya enter tuşuna basın';
     STR_PLAYER = 'Oynatıcı ile ilgili:';
     STR_CHAT = 'Sohbet ile ilgili:';
     STR_CHAT_SHOW = 'Sohbeti göster';
@@ -123,7 +123,7 @@ function tr_TRLang() {
     STR_CONTROLS_MAIN_3 = 'Ekran içeriğini yenile:';
     STR_CONTROLS_MAIN_4 = 'Uygulamadan çık: Yan paneldeki çıkışa tıklayın';
     STR_CONTROLS_MAIN_5 = 'Uygulamayı kapanmaya zorla: Otomatik olarak kapanana kadar geri tuşunu basılı tutun';
-    STR_CONTROLS_MAIN_6 = 'Ekranları değiştir: Geri tuşuna, ardından yukarı/aşağı D-Pad veya ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
+    STR_CONTROLS_MAIN_6 = 'Ekranları değiştir: ↩ tuşuna, ardından ↑/↓ D-Pad veya ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
     STR_CONTROLS_MAIN_10 =
         "Arama başlat: Yan panelde ara'ya tıklayın, sorgunuzu yazın ve sanal klavyede enter'a basın, ardından arama seçeneklerinden birini seçin";
     STR_CONTROLS_MAIN_14 = "Bu uygulama hakkında: Yan paneldeki hakkında'ya tıklayın";
@@ -139,10 +139,10 @@ function tr_TRLang() {
     STR_CONTROLS_PLAY_1 = 'Bilgi panelini göster: Sohbet ve canlı kanal akışı görünmüyorsa enter veya D-pad tuşlarına basın';
     STR_CONTROLS_PLAY_2 = 'Videoyu kapat: İki kez geri tuşuna veya durdurma medya tuşuna basın';
     STR_CONTROLS_PLAY_3 = 'Bir videoyu duraklat/oynat: Bilgi panelini açın ve duraklatma simgesine tıklayın';
-    STR_CONTROLS_PLAY_4 = 'Önizleme akışını göster: Yukarı D-pad';
+    STR_CONTROLS_PLAY_4 = 'Önizleme akışını göster: ↑ D-pad';
     STR_CONTROLS_PLAY_5 = "Video kalitesini değiştir: Oynatıcının altındaki 'Kalite' seçeneğini seçin";
     STR_CONTROLS_PLAY_6 = 'Bir videoyu yenilemeye zorla (donması durumunda): Video kalitesini aynı değere değiştirin';
-    STR_CONTROLS_PLAY_7 = 'Sohbeti göster veya gizle: Aşağı D-pad veya 3 tuşu ' + STR_CONTROLS_PLAY_0;
+    STR_CONTROLS_PLAY_7 = 'Sohbeti göster veya gizle: ↓ D-pad veya 3 tuşu ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_8 =
         'Sohbet konumunu değiştir: Sol D-pad, PG yukarı veya geri sarma tuşları (yalnızca VODlar ve klipler) ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_9 = 'Sohbet boyutunu değiştir: Sağ D-pad, PG aşağı ' + STR_CONTROLS_PLAY_0;
@@ -234,7 +234,7 @@ function tr_TRLang() {
     STR_VIDEOS_ANIMATION = 'Animasyonlu Video Küçük Resimleri';
     STR_VIDEOS_ANIMATION_SUMMARY =
         'Bir VOD veya öne çıkan seçildiğinde, animasyonlu bir sürüm mevcutsa küçük resmi canlandırın (not: tüm videolarda yoktur).';
-    STR_SIDE_PANEL = 'Yan panel: Sol D-pad veya geri tuşuna basın';
+    STR_SIDE_PANEL = 'Yan panel: ← D-pad veya ↩ tuşuna basın';
     STR_SIZE = 'Boyut';
     STR_BRIGHTNESS = 'Parlaklık';
     STR_FORBIDDEN = 'Bu içerik bölgenizde kısıtlanmıştır veya yalnızca resmi Twitch uygulaması aracılığıyla erişilebilir.';
@@ -264,10 +264,20 @@ function tr_TRLang() {
     STR_PLAY_ALL = 'Tümünü Oynat';
     STR_AUTO_PLAY_NEXT = 'Sıradaki klibi otomatik oynat';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Ana menüye geri dön';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Kenar çubuğu için Geri veya Sol';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Kenar çubuğu için %back veya %left';
+    STR_LIVE_HOLD_REFRESH = 'Yenilemek için %x tuşunu basılı tutun';
+    STR_LIVE_HOLD_OPTIONS = 'Küçük resim seçenekleri için %x tuşunu basılı tutun';
+    STR_ACTION_FOLLOW = 'Takip et';
+    STR_ACTION_UNFOLLOW = 'Takibi bırak';
+    STR_FOLLOW_UNAVAILABLE = 'Takip durumu alınamadı';
+    STR_MANAGE_ACCOUNTS = 'Hesapları yönet';
+    STR_DEBUG_UPDATES = 'Hata ayıklama sürümlerinde güncellemeler kullanılamaz';
+    STR_NATIVE_LICENSES = 'Açık kaynak lisansları';
+    STR_NATIVE_FLAGS = 'Dil bayrakları';
+    STR_NATIVE_FLAGS_HELP = 'Yayın dili kodları yerine bayrakları göster.';
     STR_SIDE_PANEL_REFRESH_HINT = 'Yenilemek için Sağ tuşunu basılı tutun';
     STR_UP = 'Yukarı tuşuna bas';
-    STR_HOLD_UP = 'YUKARI tuşunu veya 2 tuşunu basılı tut';
+    STR_HOLD_UP = '↑ tuşunu basılı tutun veya 2’ye basın';
     STR_LIVE_FEED = 'Canlı Akış';
     STR_VOD_DIALOG = 'VOD başlangıç penceresi';
     STR_VOD_DIALOG_SUMMARY =
@@ -343,9 +353,9 @@ function tr_TRLang() {
         'Resim içinde resim modunu etkinleştir: Bir video oynatırken yukarı tuşuna basın. Önizleme akışını göstermek için bir yayın seçin, ardından başlatmak için enter tuşunu basılı tutun veya 1 tuşuna basın';
     STR_PICTURE_CONTROLS2 =
         'Video içeriğini değiştir: Çok oyunculu moddaysa, her zaman oynatıcı önizlemesinden tek tıklayın. Resim içinde resim veya 50/50 modundaysa, tek bir tıklama büyük veya üst videoyu günceller; enter tuşunu basılı tutmak veya 1 tuşuna basmak ise küçük veya alt videoyu günceller';
-    STR_PICTURE_CONTROLS4 = 'Videolar arasında içeriği değiştir (sadece resim içinde resim): Aşağı D-pad. Büyük küçük olur ve tam tersi';
-    STR_PICTURE_CONTROLS5 = 'Küçük video konumunu değiştir (sadece resim içinde resim): Sol D-pad';
-    STR_PICTURE_CONTROLS6 = 'Küçük video boyutunu değiştir (sadece resim içinde resim): Sağ D-pad';
+    STR_PICTURE_CONTROLS4 = 'Videolar arasında içeriği değiştir (sadece resim içinde resim): ↓ D-pad. Büyük küçük olur ve tam tersi';
+    STR_PICTURE_CONTROLS5 = 'Küçük video konumunu değiştir (sadece resim içinde resim): ← D-pad';
+    STR_PICTURE_CONTROLS6 = 'Küçük video boyutunu değiştir (sadece resim içinde resim): → D-pad';
     STR_PICTURE_CONTROLS7 =
         "Ses kaynağını değiştir: Oynatıcının altındaki 'Ses kaynağı' seçeneğini seçin. 50/50 veya çoklu yayın modundaysa, sol/sağ D-pad'i kullanın. Resim içinde resim modundaysa, önceki/sonraki parça medya tuşlarını kullanın";
     STR_PICTURE_CONTROLS3 = 'Tüm videolar için ses kaynağını değiştir: Aşağı D-pad tuşunu basılı tutun.';
@@ -431,7 +441,7 @@ function tr_TRLang() {
     STR_MAX_LEVEL = 'Maks seviye:';
     STR_MAX_INSTANCES = 'Maks örnek sayısı:';
     STR_UNKNOWN = 'Bilinmiyor';
-    STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden Sol D-pad veya herhangi bir yerden 3 tuşu';
+    STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden ← D-pad veya herhangi bir yerden 3 tuşu';
     STR_PP_WORKAROUND = 'Çoklu oyuncu, RİR ve önizleme modu geçici çözümü';
     STR_PP_WORKAROUND_SUMMARY =
         'Bazı cihazlarda, çoklu oyuncu modunun düzgün çalışması için bunu etkinleştirmek gerekir. Sorun genellikle iki oynatıcıdan birinin siyah ekran olmasıdır. Sorun yaşamıyorsanız etkinleştirmeyin, çünkü bu daha düşük görüntü kalitesine ve zayıf performansa neden olur.';
@@ -490,7 +500,7 @@ function tr_TRLang() {
     STR_CONTROLS_MULTI_0 = 'Çoklu yayın yardımı:';
     STR_CONTROLS_MULTI_1 =
         "Çoklu yayını etkinleştirdikten sonra gecikme sorunları yaşıyorsanız, ayarlarda 'Küçük oynatıcı bit hızı' değerini düşürmeyi deneyin; atlanan karelerin birikmesi veya sürekli arabelleğe alma, çok yüksek bit hızının veya çok yavaş internetin bir göstergesidir";
-    STR_CONTROLS_MULTI_2 = 'Yayın ekle: önizleme akışını yukarı tuşuyla açın ve bir canlı yayına tıklayın';
+    STR_CONTROLS_MULTI_2 = 'Yayın ekle: önizleme akışını ↑ tuşuyla açın ve bir canlı yayına tıklayın';
     STR_CONTROLS_MULTI_3 =
         'Yayınları değiştir: çoklu yayın dolduktan sonra, önizleme akışından birini seçin ve iletişim kutusundan değiştirmek için birini seçin';
     STR_CONTROLS_MULTI_4 =
@@ -695,8 +705,8 @@ function tr_TRLang() {
     STR_VOD_SEEK_MIN = 'Minimum (başlangıç) adım süresi';
     STR_VOD_SEEK_MAX = 'Maksimum adım süresi';
     STR_VOD_SEEK_TIME = 'Şu süreyle basılı tuttuktan sonra artış zaman aşımı';
-    STR_UP_LOCKED = 'adım değerini kilitlemek için yukarı basın';
-    STR_LOCKED = 'kilitlendi, değiştirmek için yukarı basın';
+    STR_UP_LOCKED = 'adım değerini kilitlemek için ↑ basın';
+    STR_LOCKED = 'kilitlendi, değiştirmek için ↑ basın';
     STR_IN_CHAT = 'Sohbette';
     STR_IN_SHARED_CHAT = 'Paylaşılan Sohbette';
     STR_SHOW_IN_CHAT = 'Sohbetin veya izleyicilerin üstünde toplam giriş yapmış kullanıcı sayısını göster';

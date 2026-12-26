@@ -25,7 +25,10 @@ var AddUser_UsernameArrayRemoved = {};
 var AddUser_Username = null;
 //Variable initialization end
 
+var AddUser_Prompt = 0;
+var AddUser_Attempt = 0;
 function AddUser_init() {
+    AddUser_Attempt++;
     Main_values.Main_Go = Main_addUser;
     ScreensObj_SetTopLable(STR_USER_ADD);
     Main_HideElement('controls_div');
@@ -37,6 +40,8 @@ function AddUser_init() {
 }
 
 function AddUser_exit() {
+    AddUser_Attempt++;
+    AddUser_Prompt = Main_CloseNotice(AddUser_Prompt);
     if (AddUser_UsernameArray.length > 0) Main_values.Main_Go = Main_values.Main_Before;
     else Main_values.Main_Go = Main_values.Main_Before !== Main_Users ? Main_values.Main_Before : Main_Live;
 
@@ -77,23 +82,18 @@ function AddUser_inputFocus() {
 }
 
 function AddUser_getCode() {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+    if (!AddUser_IsInUserScreen()) return;
     AddUser_DeviceCode = null;
     var theUrl = AddCode_Url + 'device?scopes=' + encodeURIComponent(AddCode_Scopes.join(' ')) + '&client_id=' + AddCode_backup_client_id;
 
-    FullxmlHttpGet(theUrl, null, AddUser_getCodeSuccess, AddUser_getCodeError, 0, 0, 'POST', null);
+    FullxmlHttpGet(theUrl, null, AddUser_getCodeSuccess, AddUser_getCodeError, AddUser_Attempt, 0, 'POST', null);
 }
 
 var AddUser_DeviceCode = null;
 var AddUser_DeviceCodeTimeout = 5;
-function AddUser_getCodeSuccess(resultObj) {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+function AddUser_getCodeSuccess(resultObj, attempt) {
+    if (attempt !== AddUser_Attempt) return;
+    if (!AddUser_IsInUserScreen()) return;
 
     if (resultObj.status === 200) {
         var data = JSON.parse(resultObj.responseText);
@@ -108,8 +108,16 @@ function AddUser_getCodeSuccess(resultObj) {
 
         AddUser_DeviceCode = data.device_code;
 
-        Main_innerHTML('add_user_text', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
-        Main_ShowElement('add_user_text_holder');
+        // The TV displays only the same public instructions as the browser.
+        var instructions = STR_ADD_USER_TEXT.replace('%site', data.verification_uri).replace('%code', data.user_code);
+        AddUser_Prompt = Main_NativeNotice(STR_USER_ADD, instructions, STR_CANCEL, function () {
+            AddUser_Prompt = 0;
+            if (AddUser_IsInUserScreen()) AddUser_handleKeyBack();
+        });
+        if (!AddUser_Prompt) {
+            Main_innerHTML('add_user_text', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
+            Main_ShowElement('add_user_text_holder');
+        }
         Main_HideLoadDialog();
         AddUser_getCodeCheck(AddUser_DeviceCodeTimeout);
     } else {
@@ -122,19 +130,19 @@ function AddUser_getCodeSuccess(resultObj) {
 // }
 
 function AddUser_getCodeError() {
+    if (!AddUser_IsInUserScreen()) return;
+    var attempt = AddUser_Attempt;
+    AddUser_Prompt = Main_CloseNotice(AddUser_Prompt);
     Main_HideLoadDialog();
     Main_showWarningDialog(STR_ADD_ERROR, 7500, true, 'error');
     Main_setTimeout(function () {
-        AddUser_handleKeyBack();
+        if (attempt === AddUser_Attempt && AddUser_IsInUserScreen()) AddUser_handleKeyBack();
     }, 3000);
 }
 
 var AddUser_getCodeCheckId;
 function AddUser_getCodeCheck(counter) {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+    if (!AddUser_IsInUserScreen()) return;
 
     if (counter) {
         Main_textContent('add_user_text_counter', STR_ADD_USER_TEXT_COUNTER.replace('%d', counter));
@@ -153,10 +161,7 @@ function AddUser_getCodeCheck(counter) {
 }
 
 function AddUser_getDeviceCode() {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+    if (!AddUser_IsInUserScreen()) return;
 
     AddUser_getDeviceCodeToken = null;
     var theUrl =
@@ -168,15 +173,13 @@ function AddUser_getDeviceCode() {
         '&device_code=' +
         AddUser_DeviceCode;
 
-    FullxmlHttpGet(theUrl, null, AddUser_getDeviceCodeSuccess, AddUser_getCodeError, 0, 0, 'POST', null);
+    FullxmlHttpGet(theUrl, null, AddUser_getDeviceCodeSuccess, AddUser_getCodeError, AddUser_Attempt, 0, 'POST', null);
 }
 
 var AddUser_getDeviceCodeToken;
-function AddUser_getDeviceCodeSuccess(resultObj) {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+function AddUser_getDeviceCodeSuccess(resultObj, attempt) {
+    if (attempt !== AddUser_Attempt) return;
+    if (!AddUser_IsInUserScreen()) return;
 
     var data;
     if (resultObj.status === 200) {
@@ -196,10 +199,7 @@ function AddUser_getDeviceCodeSuccess(resultObj) {
 }
 
 function AddUser_getUserToken() {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+    if (!AddUser_IsInUserScreen()) return;
 
     var header = [
         [clientIdHeader, AddCode_backup_client_id],
@@ -208,14 +208,12 @@ function AddUser_getUserToken() {
 
     var theUrl = Main_helix_api + 'users';
 
-    FullxmlHttpGet(theUrl, header, AddUser_getUserTokenSuccess, noop_fun, 0, 0, null, null);
+    FullxmlHttpGet(theUrl, header, AddUser_getUserTokenSuccess, noop_fun, AddUser_Attempt, 0, null, null);
 }
 
-function AddUser_getUserTokenSuccess(resultObj) {
-    if (!AddUser_IsInUserScreen()) {
-        AddUser_handleKeyBack();
-        return;
-    }
+function AddUser_getUserTokenSuccess(resultObj, attempt) {
+    if (attempt !== AddUser_Attempt) return;
+    if (!AddUser_IsInUserScreen()) return;
 
     if (resultObj.status === 200) {
         AddUser_SaveNewUser(resultObj.responseText);

@@ -9,3 +9,7 @@ The [CA] badge is an original SVG drawing of the Catalan Senyera. The [ASL] badg
 Badges indicate the stream language. They do not indicate the broadcaster’s location. Turn off Language flags in the interface settings to show codes instead.
 
 The same graphics license applies to Twemoji emoji artwork used in chat. The JavaScript library has a separate MIT license. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+The native User Menu and account action icons in res/drawable/menu_*.xml are original vector drawings for STTV Expressive, distributed under GPL-3.0.
+
+The remote and player SVG masks in sttv-m3e.css are original drawings for STTV Expressive under GPL-3.0.

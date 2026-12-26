@@ -555,6 +555,46 @@ function Play_EndCheckPreview(PlayVodClip) {
     }
 }
 
+var Play_EndSession = 0;
+
+function Play_NativeEndMoved(session) {
+    if (!Play_EndSession || session !== Play_EndSession || !Play_isEndDialogVisible()) return;
+    Play_EndTextClear();
+    OSInterface_UpdateActionRow(session, 7, STR_LIVE_FEED, true);
+}
+
+function Play_NativeEnd(type) {
+    if (!Main_HasNativeDialogs() || Play_EndSession) return;
+    var actions = ['next', 'replay', 'live', 'vod', 'channel', 'game'];
+    var rows = [];
+    actions.forEach(function (action, id) {
+        var pos = id - 1;
+        var item = Main_getElementById('dialog_end_' + pos);
+        if (!item || item.style.display === 'none' || item.classList.contains('hide')) return;
+        var label = Main_getElementById('dialog_end_' + action + '_text_' + pos).textContent;
+        if (label) rows.push({id: id, label: label});
+    });
+    rows.push({id: 7, label: STR_LIVE_FEED, icon: 'following'});
+    Play_EndSession = Main_NativeOpen({title: Main_NativeText(Play_DialogEndText), rows: rows,
+        endMenu: true, focus: Play_EndCounter + 1, wide: true}, function (id, index, session) {
+        if (session !== Play_EndSession) return;
+        Play_EndSession = 0;
+        if (!Play_isEndDialogVisible()) return;
+        Play_EndTextClear();
+        if (id < 0) {
+            if (type === 3 && Settings_Obj_default('single_clickExit')) PlayClip_Exit();
+            else Play_KeyReturn(type === 2);
+        } else if (id === 7) {
+            Play_EndDialogUpDown(1);
+        } else {
+            Play_EndIconsRemoveFocus();
+            Play_EndCounter = id - 1;
+            Play_EndIconsAddFocus();
+            Play_EndDialogPressed(type);
+        }
+    });
+}
+
 function Play_showEndDialog(PlayVodClip) {
     UserLiveFeed_SetHoldUp();
     Play_EndFocus = true;
@@ -578,12 +618,14 @@ function Play_showEndDialog(PlayVodClip) {
     Play_EndCheckPreview(PlayVodClip);
 
     Main_ShowElementWithEle(Play_EndDialogElem);
+    Play_NativeEnd(PlayVodClip);
 
     Main_values.Play_WasPlaying = 0;
     Main_SaveValues();
 }
 
 function Play_HideEndDialog() {
+    Play_EndSession = Main_CloseNotice(Play_EndSession);
     Play_EndFocus = false;
     Main_HideElementWithEle(Play_EndDialogElem);
     Play_EndTextClear();
@@ -651,9 +693,15 @@ function Play_EndText(PlayVodClip) {
     );
 
     if (Play_isEndDialogVisible()) {
+        if (Play_EndSession) {
+            var autoNext = PlayVodClip === 3 && PlayClip_HasNext && (PlayClip_All || Settings_Obj_default('clip_autoPlayNext'));
+            OSInterface_UpdateActionRow(Play_EndSession, 7, STR_LIVE_FEED + '   ·   ' +
+                Main_NativeText(autoNext ? STR_PLAY_NEXT_IN : STR_STREAM_END) + ' ' + Play_EndTextCounter, true);
+        }
         Play_EndTextCounter--;
 
         if (Play_EndTextCounter === -1) {
+            Play_EndSession = Main_CloseNotice(Play_EndSession);
             Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END + '0...');
             Play_CleanHideExit();
             Play_hideChat();
@@ -1336,7 +1384,7 @@ function Play_KeyReturn(is_vod) {
         Play_EndTextClear();
 
         if (!Play_EndFocus) {
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
+            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
                 UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
             } else {
                 Play_EndFocus = true;
@@ -1351,7 +1399,7 @@ function Play_KeyReturn(is_vod) {
     } else if (Play_MultiDialogVisible()) {
         Play_HideMultiDialog();
     } else if (UserLiveFeed_isPreviewShowing() && !Play_isEndDialogVisible()) {
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
+        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
             UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
         } else UserLiveFeed_Hide();
     } else if (Play_isPanelShowing() && !Play_isVodDialogVisible()) {
@@ -1845,9 +1893,7 @@ function Play_handleKeyDown(e) {
 
                 Play_setHidePanel();
             } else if (Play_MultiDialogVisible()) {
-                Play_HideMultiDialog(Play_PreviewId);
-                Main_Set_history('live', Play_MultiArray[Play_MultiDialogPos].data); //save before we change
-                Play_MultiStartPrestart(Play_MultiDialogPos);
+                Play_MultiChooseSlot(Play_MultiDialogPos);
             } else if (UserLiveFeed_isPreviewShowing()) {
                 if (UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]].image) {
                     UserLiveFeed_OpenBanner();
@@ -4129,7 +4175,21 @@ function Play_showVodDialog(isFromVod) {
     PlayVod_showPanel(false);
     Main_textContentWithEle(Play_info_quality, '');
     Main_innerHTML('dialog_vod_saved_text', STR_FROM + Play_timeMs(PlayVod_VodOffset * 1000));
-    Main_ShowElement('dialog_vod_start');
+    var vod = Main_values.ChannelVod_vodId;
+    Play_NativeVodSession = Main_NativeOpen({title: STR_VIDEOS, subtitle: isFromVod ? STR_VOD_HISTORY : STR_VOD_HISTORY_FORM_LIVE,
+        rows: [{id: 0, label: Main_NativeText(STR_FROM + Play_timeMs(PlayVod_VodOffset * 1000))},
+            {id: 1, label: Main_NativeText(STR_FROM_START)}]}, function (id, index, session) {
+        if (Play_NativeVodSession !== session) return;
+        Play_NativeVodSession = 0;
+        if (Main_values.ChannelVod_vodId !== vod) return;
+        if (id >= 0) PlayVod_DialogPressed(id === 1);
+        else {
+            Play_HideVodDialog();
+            PlayVod_PreshutdownStream(false);
+            Play_exitMain();
+        }
+    });
+    if (!Play_NativeVodSession) Main_ShowElement('dialog_vod_start');
 }
 
 var Play_BottonIcons_Pause;
@@ -4562,6 +4622,12 @@ function Play_SetSceneBackground(url, reset) {
 
 var Play_controlsEventListener;
 function Play_showControlsDialog(removeEventListener) {
+    if (Main_HasNativeDialogs() && Main_NativeControls('dialog_controls_player_text', function () {
+        if (!Main_isScene1DocVisible()) Main_addEventListener('keydown', removeEventListener);
+    })) {
+        Main_removeEventListener('keydown', removeEventListener);
+        return;
+    }
     Main_clearAllPlayerEvents();
 
     Play_controlsEventListener = removeEventListener;

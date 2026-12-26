@@ -56,7 +56,7 @@ function fr_FRLang() {
     STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
     STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
     STR_CHANNELS = 'Chaînes';
-    STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
+    STR_GOBACK_START = 'Revenir à l’écran précédent';
     STR_IS_OFFLINE = "s'est terminé";
     STR_CHECK_HOST = ", vérification de l'hôte";
     STR_IS_SUB_ONLY = 'Cette vidéo est réservée aux abonnés';
@@ -110,8 +110,8 @@ function fr_FRLang() {
     STR_MIN = 'min';
     STR_MS = 'ms';
     STR_HR = 'h';
-    STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
-    STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
+    STR_CLOSE_THIS = 'Appuyez sur ↩ ou OK pour fermer.';
+    STR_CLOSE_THIS3 = 'Appuyez sur ↩ ou Entrée pour fermer.';
     STR_PLAYER = 'Lecteur :';
     STR_CHAT = 'Chat :';
     STR_CHAT_SHOW = 'Afficher le chat';
@@ -138,10 +138,10 @@ function fr_FRLang() {
         "Afficher le panneau d'information : appuyez sur OK ou sur le pavé directionnel si le chat et le flux des chaînes en live ne sont pas affichés";
     STR_CONTROLS_PLAY_2 = 'Fermer la vidéo : appuyez deux fois sur Retour ou utilisez la touche média Stop';
     STR_CONTROLS_PLAY_3 = "Mettre en pause / reprendre une vidéo : ouvrez le panneau d'information et cliquez sur l'icône Pause";
-    STR_CONTROLS_PLAY_4 = "Afficher le flux d'aperçu : pavé directionnel Haut";
+    STR_CONTROLS_PLAY_4 = "Afficher le flux d'aperçu : pavé directionnel ↑";
     STR_CONTROLS_PLAY_5 = "Changer la qualité vidéo : choisissez l'option « Qualité » en bas du lecteur";
     STR_CONTROLS_PLAY_6 = "Forcer l'actualisation d'une vidéo (en cas de gel) : changez la qualité vidéo pour la même";
-    STR_CONTROLS_PLAY_7 = 'Afficher ou masquer le chat : pavé directionnel Bas ou touche 3 ' + STR_CONTROLS_PLAY_0;
+    STR_CONTROLS_PLAY_7 = 'Afficher ou masquer le chat : pavé directionnel ↓ ou touche 3 ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_8 =
         'Changer la position du chat : pavé directionnel Gauche, Pg haut ou touches de retour rapide (VOD et clips uniquement) ' +
         STR_CONTROLS_PLAY_0;
@@ -231,7 +231,7 @@ function fr_FRLang() {
     STR_VIDEOS_ANIMATION = 'Vignettes vidéo animées';
     STR_VIDEOS_ANIMATION_SUMMARY =
         "Lorsqu'une VOD ou un temps fort est sélectionné, animer la vignette si une version animée est disponible (toutes les vidéos n'en ont pas).";
-    STR_SIDE_PANEL = 'Panneau latéral : pavé directionnel Gauche ou Retour';
+    STR_SIDE_PANEL = 'Panneau latéral : pavé directionnel ← ou ↩';
     STR_SIZE = 'Taille';
     STR_BRIGHTNESS = 'Luminosité';
     STR_FORBIDDEN = "Ce contenu est restreint dans votre région ou uniquement accessible via l'application officielle Twitch.";
@@ -260,10 +260,20 @@ function fr_FRLang() {
     STR_PLAY_ALL = 'Tout lire';
     STR_AUTO_PLAY_NEXT = 'Lecture automatique du clip suivant';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Retour au menu principal';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Retour ou Gauche pour ouvrir le menu latéral';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back ou %left pour ouvrir le menu latéral';
+    STR_LIVE_HOLD_REFRESH = 'Maintenez %x pour actualiser';
+    STR_LIVE_HOLD_OPTIONS = 'Maintenez %x pour les options de miniature';
+    STR_ACTION_FOLLOW = 'Suivre';
+    STR_ACTION_UNFOLLOW = 'Ne plus suivre';
+    STR_FOLLOW_UNAVAILABLE = 'Statut de suivi indisponible';
+    STR_MANAGE_ACCOUNTS = 'Gérer les comptes';
+    STR_DEBUG_UPDATES = 'Mises à jour indisponibles en mode débogage';
+    STR_NATIVE_LICENSES = 'Licences libres';
+    STR_NATIVE_FLAGS = 'Drapeaux des langues';
+    STR_NATIVE_FLAGS_HELP = 'Afficher les drapeaux à la place des codes de langue.';
     STR_SIDE_PANEL_REFRESH_HINT = 'Maintenez Droite pour actualiser';
     STR_UP = 'Appuyez sur Haut';
-    STR_HOLD_UP = 'Maintenez Haut ou la touche 2';
+    STR_HOLD_UP = 'Maintenez ↑ ou appuyez sur 2';
     STR_LIVE_FEED = 'Flux live';
     STR_VOD_DIALOG = 'Boîte de dialogue de démarrage VOD';
     STR_VOD_DIALOG_SUMMARY =
@@ -338,7 +348,7 @@ function fr_FRLang() {
         "Changer le contenu vidéo : en mode multijoueur, cliquez toujours une fois depuis l'aperçu. En mode picture-in-picture ou 50/50, un simple clic met à jour la grande ou la vidéo du haut, et maintenir OK ou appuyer sur la touche 1 met à jour la petite ou la vidéo du bas";
     STR_PICTURE_CONTROLS4 =
         'Échanger le contenu entre les vidéos (picture-in-picture uniquement) : pavé directionnel Bas. Le grand devient petit et inversement';
-    STR_PICTURE_CONTROLS5 = 'Changer la position de la petite vidéo (picture-in-picture uniquement) : pavé directionnel Gauche';
+    STR_PICTURE_CONTROLS5 = 'Changer la position de la petite vidéo (picture-in-picture uniquement) : pavé directionnel ←';
     STR_PICTURE_CONTROLS6 = 'Changer la taille de la petite vidéo (picture-in-picture uniquement) : pavé directionnel Droit';
     STR_PICTURE_CONTROLS7 =
         "Changer la source audio : choisissez l'option « Source audio » en bas du lecteur. En 50/50 ou multistream, utilisez le pavé directionnel gauche/droite. En picture-in-picture, utilisez les touches média piste précédente/suivante";
@@ -425,7 +435,7 @@ function fr_FRLang() {
     STR_MAX_LEVEL = 'Niveau max :';
     STR_MAX_INSTANCES = 'Instances max :';
     STR_UNKNOWN = 'Inconnu';
-    STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel Gauche depuis le panneau latéral ou touche 3 depuis n'importe où";
+    STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel ← depuis le panneau latéral ou touche 3 depuis n'importe où";
     STR_PP_WORKAROUND = 'Solution multijoueur, PIP et mode aperçu';
     STR_PP_WORKAROUND_SUMMARY =
         "Sur certains appareils, il est nécessaire d'activer ceci pour que le mode multistream fonctionne correctement. Le problème est généralement qu'un des deux lecteurs reste en écran noir. Ne l'activez pas si vous n'avez pas de problème, car cela réduit la qualité d'image et les performances.";
@@ -484,7 +494,7 @@ function fr_FRLang() {
     STR_CONTROLS_MULTI_0 = 'Aide multistream :';
     STR_CONTROLS_MULTI_1 =
         "Si vous avez des lags après l'activation du multistream, essayez de baisser la valeur du « Débit du petit lecteur » dans les paramètres ; une accumulation d'images sautées ou un buffering constant indique un débit trop élevé ou une connexion trop lente";
-    STR_CONTROLS_MULTI_2 = "Ajouter des streams : ouvrez le flux d'aperçu (touche Haut) et cliquez sur un live";
+    STR_CONTROLS_MULTI_2 = "Ajouter des streams : ouvrez le flux d'aperçu (touche ↑) et cliquez sur un live";
     STR_CONTROLS_MULTI_3 =
         "Remplacer des streams : une fois le multistream plein, choisissez-en un dans le flux d'aperçu et un à remplacer dans la boîte de dialogue";
     STR_CONTROLS_MULTI_4 =
@@ -551,7 +561,7 @@ function fr_FRLang() {
         "Quand « Délai d'actualisation automatique » est défini et que ceci est activé, l'actualisation automatique se fait en arrière-plan (mais avec l'app visible, Android n'autorise pas un fonctionnement totalement libre en arrière-plan pour éviter de faire laguer d'autres apps). Quand l'écran n'est pas visible ou que vous revenez sur un écran où l'actualisation n'a pas eu lieu, attention : si l'app a trop d'écrans, l'actualisation automatique peut provoquer des lags aléatoires sur certains appareils d'entrée de gamme.";
     STR_MAIN_WINDOW = 'Vidéo principale';
     STR_MULTI_MAIN_WINDOW = 'Vidéo principale multistream';
-    STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' plus grande et chat : appuyez sur Bas puis utilisez Gauche/Droite pour changer la grande vidéo';
+    STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' plus grande et chat : appuyez sur ↓ puis utilisez ←/→ pour changer la grande vidéo';
     STR_SOURCE_CHECK = 'Changer automatiquement la qualité de Source à Auto quand le lecteur lag';
     STR_SOURCE_CHECK_SUMMARY =
         "Quand c'est activé et que vous n'êtes pas en Auto, le lecteur bascule en qualité Auto et vous avertit si le lecteur lag. Un lag est détecté quand le lecteur ne peut plus lire pendant quelques secondes (l'algorithme est plus complexe que le simple temps). Si vous lancez autre chose, la qualité repasse à l'origine.";
@@ -691,8 +701,8 @@ function fr_FRLang() {
     STR_VOD_SEEK_MIN = 'Durée minimale (de départ) du pas';
     STR_VOD_SEEK_MAX = 'Durée maximale du pas';
     STR_VOD_SEEK_TIME = "Délai d'augmentation après un maintien de";
-    STR_UP_LOCKED = 'appuyez sur Haut pour verrouiller la valeur de pas';
-    STR_LOCKED = 'verrouillé, appuyez sur Haut pour changer';
+    STR_UP_LOCKED = 'appuyez sur ↑ pour verrouiller la valeur de pas';
+    STR_LOCKED = 'verrouillé, appuyez sur ↑ pour changer';
     STR_IN_CHAT = 'Dans le chat';
     STR_IN_SHARED_CHAT = 'Dans le chat partagé';
     STR_SHOW_IN_CHAT = "Afficher en haut du chat le total d'utilisateurs connectés ou de spectateurs";

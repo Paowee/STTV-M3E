@@ -31,18 +31,37 @@ function Password_init() {
     Main_HideWarningDialog();
     ScreensObj_SetTopLable(STR_SETTINGS, STR_ENABLE_MATURE);
     Main_HideElement('label_refresh');
-    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+    Main_cleanTopLabel();
 
     Main_textContent('password_help', Settings_enable_matureBackup ? STR_MATURE_HELP_CHECK_PASS : STR_MATURE_HELP_SET_PASS);
 
     Main_innerHTML('label_last_refresh', '');
     Main_PasswordInput = Main_getElementById('password_input');
     Main_PasswordInput.placeholder = STR_PLACEHOLDER_PASS;
+    if (Main_HasNativeDialogs() && window.location.href === 'https://appassets.androidplatform.net/assets/index.html') {
+        Password_NativeInput();
+        return;
+    }
     Main_ShowElement('password_scroll');
     Password_cursorY = 0;
     Password_cursorX = 0;
     Password_refreshInputFocusTools();
     Password_inputFocus();
+}
+
+function Password_NativeInput() {
+    if (Main_values.Main_Go !== Main_Password) return;
+    var value = window.prompt('sttv.mature', JSON.stringify({
+        title: STR_ENABLE_MATURE, help: Settings_enable_matureBackup ? STR_MATURE_HELP_CHECK_PASS : STR_MATURE_HELP_SET_PASS,
+        hint: STR_PLACEHOLDER_PASS, confirm: STR_CONFIRM, cancel: STR_CANCEL,
+        animate: Settings_Obj_default('app_animations') === 1, large: Settings_Obj_default('large_prompt_text') === 1
+    }));
+    if (value === null) return Password_exitWarning();
+    Password_cursorY = 1;
+    Password_cursorX = 1;
+    Main_PasswordInput.value = value;
+    Password_KeyEnter();
+    Main_PasswordInput.value = '';
 }
 
 function Password_exitWarning() {
@@ -56,13 +75,14 @@ function Password_exit() {
     Main_removeEventListener('keydown', Password_handleKeyDown);
     Password_refreshInputFocusTools();
     Main_values.Main_Go = Main_values.Main_BeforePassword;
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
     Main_ShowElement('label_refresh');
     Main_PasswordInput.value = '';
     Main_HideElement('password_scroll');
     Main_PasswordInput.type = 'password';
 
-    Main_showSettings();
+    Main_showSettings(Settings_cursorYBackup);
+    if (Settings_NativeActive) return;
     Settings_RemoveInputFocus();
     Settings_cursorY = Settings_cursorYBackup;
     Settings_inputFocus(Settings_cursorY);
@@ -176,13 +196,20 @@ function Password_KeyEnter() {
                     Password_showWarning(STR_PASS_MATURE_ENABLED, 5000);
                 }
             } else {
-                Password_showWarning(STR_SEARCH_EMPTY, 1000);
+                Password_showWarning(STR_PLACEHOLDER_PASS, 1000);
             }
         }
     }
 }
 
 function Password_showWarning(warning, time) {
+    if (Main_values.Main_Go === Main_Password && Main_HasNativeDialogs() && !Main_isElementShowing('password_scroll')) {
+        Main_NativeConfirm(STR_ENABLE_MATURE, Main_NativeText(warning), function (retry) {
+            if (retry) Password_NativeInput();
+            else Password_exitWarning();
+        });
+        return;
+    }
     Main_showWarningDialog(warning, 0, false, warning === STR_PASS_MATURE_ENABLED ? 'success' : 'warning');
 
     Main_setTimeout(function () {

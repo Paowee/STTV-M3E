@@ -884,7 +884,7 @@ function PlayClip_handleKeyDown(e) {
                 Play_EndTextClear();
 
                 if (!Play_EndFocus) {
-                    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
+                    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
                         UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                     else {
                         Play_EndFocus = true;
@@ -899,7 +899,7 @@ function PlayClip_handleKeyDown(e) {
             } else if (Play_isPanelShowing()) {
                 PlayClip_hidePanel();
             } else if (UserLiveFeed_isPreviewShowing() && !Play_isEndDialogVisible()) {
-                if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
+                if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
                     UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                 else {
                     UserLiveFeed_Hide();

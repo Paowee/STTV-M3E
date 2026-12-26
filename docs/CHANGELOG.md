@@ -1,5 +1,37 @@
 # STTV implementation changelog
 
+## Unreleased
+
+### About and browsing fixes after the WebView freeze
+
+- Grouped version, device and uptime details in the native About dialog. Separated the credits, links and sign-off with room to scroll.
+
+- Restored channel names beside duration and preview timers in Videos and Clips.
+- Matched Live, Video and Clip History to their browsing grids, including avatars, language and progress. Reserved a line for the watched date and resume time and hid live badges on archived recordings.
+- Centered History and Blocked actions above the grid and separated the section headings. Empty lists show a relevant icon, hide unavailable thumbnail options and keep D-pad focus on the actions.
+
+### 3.0.405 · Final WebView UI update
+
+Version 3.0.405 is the last build in the WebView interface improvement series. The WebView build is frozen at this version. Future UI work will focus on native Android TV screens.
+
+- Added a personal sign-off below the existing About credits.
+- Removed User Games and its nested stream list from the player feed. Remote and pointer navigation share the same tab order, preserving regular Games and saved VOD positions.
+
+- Videos and Clips reuse Live captions with creator avatars, elapsed time, duration, language and watched progress. Avatar batches now update repeated creators without overwriting clip offsets or video language.
+- The active grid releases the spinner independently of sidebar or dialog focus. Clips handles missing games, nodes and language metadata.
+- Thumbnail-size previews use measured height and width on start and restore, with an inset and rounded top corners. The larger preview option remains available.
+- Account pairing, Google Drive setup, mature content entry, multistream replacement and end-of-playback choices use Android dialogs. Directional navigation cancels the end timer. Dialog focus transitions follow the animation preference.
+- Refreshed player and navigation glyphs, directional hints and in-app release notes. Debug builds disable automatic and manual updates without changing release checks.
+
+- Android dialogs now cover history options and deletion, time ranges, video sorting, custom thumbnail colors and video resume.
+- Following shows remote key symbols. The in-app changelog highlights current changes, and license references appear after the credits.
+
+- Across browsing grids, hold Up to refresh or hold OK for native Android thumbnail options. Tap OK to open the selection. Left opens the sidebar at the first column.
+- The native User Menu brings together Following channels, My Channel, History and Blocked. Select your profile to manage accounts. Back from View Channel returns directly to the previous page.
+- Settings, About, Controls and Exit use remote-friendly Android dialogs. Language flags now uses translated Yes and No labels.
+- Live, Following and channel cards fetch missing profile pictures in batches. Stream metadata updates preserve existing avatars.
+- Returning from Following with Left keeps the sidebar open. Live previews retain their live and viewer badges, and the clock uses Google Sans Flex.
+
 ## STTV Expressive 3.0.400
 
 - Live now starts with Front Page picks, removes duplicate streams and personalizes recommendations for signed-in viewers.

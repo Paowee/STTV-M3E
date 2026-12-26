@@ -52,7 +52,7 @@ function pt_BRLang() {
     STR_SINCE = 'Desde';
     STR_PLACEHOLDER_SEARCH = 'Digite sua pesquisa ...';
     STR_CHANNELS = 'Canais';
-    STR_GOBACK_START = 'Voltar para a tela anterior: tecla de retorno';
+    STR_GOBACK_START = 'Voltar à tela anterior';
     STR_IS_OFFLINE = 'terminou';
     STR_CHECK_HOST = ', verificando host';
     STR_IS_SUB_ONLY = 'Este vídeo é disponível apenas para subs.';
@@ -106,8 +106,8 @@ function pt_BRLang() {
     STR_HR = 'Hr';
     STR_SOURCE = 'Original';
     STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
-    STR_CLOSE_THIS = 'Pressione Retornar ou Enter para fechar isto.';
-    STR_CLOSE_THIS3 = 'Pressione Retornar ou Enter para fechar.';
+    STR_CLOSE_THIS = 'Pressione ↩ ou OK para fechar.';
+    STR_CLOSE_THIS3 = 'Pressione ↩ ou Enter para fechar.';
     STR_PLAYER = 'Relacionado ao player:';
     STR_CHAT = 'Relacionado ao chat:';
     STR_CHAT_SHOW = 'Mostrar chat';
@@ -116,7 +116,7 @@ function pt_BRLang() {
     STR_CONTROLS_MAIN_3 = 'Atualizar o conteúdo da tela:';
     STR_CONTROLS_MAIN_4 = 'Saia do aplicativo: no painel lateral, clique em sair';
     STR_CONTROLS_MAIN_5 = 'Forçar o fechamento do aplicativo: Segure a tecla Enter até forçar o fechamento automático';
-    STR_CONTROLS_MAIN_6 = 'Alternar tela: tecla de retorno e depois D-Pad para cima/para baixo ou' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
+    STR_CONTROLS_MAIN_6 = 'Alternar tela: tecla de retorno e depois D-Pad para ↑/para ↓ ou' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
     STR_CONTROLS_MAIN_10 =
         'Iniciar uma pesquisa: no painel lateral clique em pesquisa, escrevendo a pesquisa pressione a tecla Enter no teclado virtual e escolha uma opção de pesquisa';
     STR_CONTROLS_MAIN_14 = 'Sobre este aplicativo: no painel lateral, clique em';
@@ -132,10 +132,10 @@ function pt_BRLang() {
         'Mostrar painel de informações: Pressione a tecla Enter ou D-pad se o chat e o feed do canais ao vivo não estiverem sendo exibidos';
     STR_CONTROLS_PLAY_2 = 'Fechar o vídeo: pressione a tecla de retorno duas vezes ou a tecla de mídia Parar';
     STR_CONTROLS_PLAY_3 = 'Reproduzir/pausar um vídeo: abra o painel de informações e clique no símbolo de pausa';
-    STR_CONTROLS_PLAY_4 = 'Mostrar preview: D-pad para cima';
+    STR_CONTROLS_PLAY_4 = 'Mostrar preview: D-pad para ↑';
     STR_CONTROLS_PLAY_5 = 'Alterar a qualidade do vídeo: use os controles de qualidade da parte inferior do player';
     STR_CONTROLS_PLAY_6 = 'Forçar a atualização de um vídeo (caso ele congele): Altere a qualidade do vídeo para a mesma';
-    STR_CONTROLS_PLAY_7 = 'Mostrar ou ocultar o Chat: D-pad para baixo ou tecla número 3' + STR_CONTROLS_PLAY_0;
+    STR_CONTROLS_PLAY_7 = 'Mostrar ou ocultar o Chat: D-pad para ↓ ou tecla número 3' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_8 = 'Alterar posição de chat: D-pad para a esquerda, PG para cima ou retroceder (apenas VOD e clipes)' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_9 = 'Alterar tamanho do chat: D-pad para a direita ou PG para baixo' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_10 = 'Alterar brilho de fundo do chat: alterar os controles da parte inferior do player';
@@ -225,7 +225,7 @@ function pt_BRLang() {
     STR_VIDEOS_ANIMATION = 'Miniaturas animadas de vídeos';
     STR_VIDEOS_ANIMATION_SUMMARY =
         'Quando um Vídeo ou destaque é selecionado a miniatura é animada se estiver disponível para aquele vídeo (nem todos os vídeos têm animação)';
-    STR_SIDE_PANEL = 'Painel lateral: D-pad para a esquerda ou tecla de retorno';
+    STR_SIDE_PANEL = 'Painel lateral: D-pad para a ← ou tecla de retorno';
     STR_SIZE = 'Tamanho';
     STR_BRIGHTNESS = 'Brilho';
     STR_FORBIDDEN = 'Conteúdo proibido, restrito à sua região ou a aplicativos oficiais do Twitch';
@@ -255,10 +255,20 @@ function pt_BRLang() {
     STR_PLAY_ALL = 'Reproduzir tudo';
     STR_AUTO_PLAY_NEXT = 'Reproduzir automaticamente o próximo clipe';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Voltar ao menu principal';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Voltar ou Esquerda para abrir o menu lateral';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back ou %left para abrir o menu lateral';
+    STR_LIVE_HOLD_REFRESH = 'Segure %x para atualizar';
+    STR_LIVE_HOLD_OPTIONS = 'Segure %x para opções da miniatura';
+    STR_ACTION_FOLLOW = 'Seguir';
+    STR_ACTION_UNFOLLOW = 'Deixar de seguir';
+    STR_FOLLOW_UNAVAILABLE = 'Status de seguidor indisponível';
+    STR_MANAGE_ACCOUNTS = 'Gerenciar contas';
+    STR_DEBUG_UPDATES = 'Atualizações indisponíveis em versões de depuração';
+    STR_NATIVE_LICENSES = 'Licenças de código aberto';
+    STR_NATIVE_FLAGS = 'Bandeiras de idioma';
+    STR_NATIVE_FLAGS_HELP = 'Mostrar bandeiras em vez dos códigos de idioma.';
     STR_SIDE_PANEL_REFRESH_HINT = 'Segure Direita para atualizar';
     STR_UP = 'Pressione para cima';
-    STR_HOLD_UP = 'Segure pra cima';
+    STR_HOLD_UP = 'Segure ↑ ou pressione 2';
     STR_LIVE_FEED = 'Live Feed';
     STR_VOD_DIALOG = 'Diálogo inicial de Vídeos';
     STR_VOD_DIALOG_SUMMARY =
@@ -333,8 +343,8 @@ function pt_BRLang() {
     STR_PICTURE_CONTROLS2 =
         'Alterar um conteúdo de vídeo: a partir da preview do player, se estiver no modo multiplayer, clique sempre uma vez, Se em PP ou 50/50 um único clique atualizar o vídeo grande ou superior, segure a tecla Enter ou pressione a tecla 1 para atualizar o vídeo pequeno ou inferior';
     STR_PICTURE_CONTROLS4 = 'Alterar conteúdo entre vídeos (somente imagem sobre imagem): D-pad grande torna-se pequeno e vice-versa';
-    STR_PICTURE_CONTROLS5 = 'Alterar a posição do vídeo pequeno (somente Picture in picture): D-pad para a esquerda';
-    STR_PICTURE_CONTROLS6 = 'Alterar tamanho pequeno do vídeo (somente Picture in picture): D-pad à direita';
+    STR_PICTURE_CONTROLS5 = 'Alterar a posição do vídeo pequeno (somente Picture in picture): D-pad para a ←';
+    STR_PICTURE_CONTROLS6 = 'Alterar tamanho pequeno do vídeo (somente Picture in picture): D-pad à →';
     STR_PICTURE_CONTROLS7 =
         'Alterar fonte de áudio: Use os controles inferiores do reprodutor Fonte de áudio, se em 50/50 ou multistream use a tecla esquerda/direita se em PP use as teclas de mídia da faixa seguinte/anterior';
     STR_PICTURE_CONTROLS3 = 'Mudar a fonte de áudio para todos os vídeos: Mantenha a tecla para baixp pressionada.';
@@ -555,7 +565,7 @@ function pt_BRLang() {
         'Quando esta opção está habilitada e você não está usando qualidade automática se o player estiver lento, ele mudará para qualidade automática e avisará sobre isso, um atraso do player é, por exemplo, quando o player não conseguiu reproduzir por mais de 15 segundos ( o algoritmo é mais complexo do que apenas o tempo, é claro), após essa mudança, o reprodutor voltará automaticamente à fonte quando você iniciar um novo fluxo de vod';
     STR_PLAYER_LAG = 'player está lento, qualidade alterada para "Modo automático"';
     STR_PLAYER_SOURCE = 'player está lento, qualidade diminuiu';
-    STR_CONTROLS_MEDIA_FF = 'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional direita/esquerda ou avançar/retroceder mídia';
+    STR_CONTROLS_MEDIA_FF = 'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional →/← ou avançar/retroceder mídia';
     STR_VOD_MUTED =
         'Uma parte deste está silenciado porque contém conteúdo protegido por direitos autorais, a cor mais escura na barra de busca indica as partes';
     STR_GIFT_SUB = 'tem de presente um sub!';
@@ -692,8 +702,8 @@ function pt_BRLang() {
     STR_VOD_SEEK_MIN = 'Tempo mínimo (inicial) de passo';
     STR_VOD_SEEK_MAX = 'Tempo máximo de passo';
     STR_VOD_SEEK_TIME = 'Aumentar o tempo limite após segurar por';
-    STR_UP_LOCKED = 'pressione para cima para bloquear o valor do passo';
-    STR_LOCKED = 'bloqueado pressione para cima para alterar';
+    STR_UP_LOCKED = 'pressione para ↑ para bloquear o valor do passo';
+    STR_LOCKED = 'bloqueado pressione para ↑ para alterar';
     STR_IN_CHAT = 'No chat';
     STR_IN_SHARED_CHAT = 'No Chat Compartilhado';
     STR_SHOW_IN_CHAT = 'Mostrar total de usuários no chat ou visualizações';

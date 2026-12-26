@@ -1,6 +1,12 @@
 # STTV Expressive maintenance guide
 
-Read this file before editing. Keep lasting engineering decisions here and implementation details in the linked project docs. Do not leave agent handoffs, personal device details or session transcripts in the repository.
+Read this file before editing. Keep lasting engineering decisions here and implementation details in the linked project docs. Keep [handoff.md](handoff.md) as the concise migration brief. Keep private device details and session transcripts out of the repository.
+
+## 2026 hybrid freeze and Phase 4
+
+Phases 1–3 are complete. Preserve the hybrid release at `2026-frozen` on main. Do not debloat, refactor or edit the legacy WebView, HTML or JavaScript. Start Phase 4 from that tag on a separate `compose-rewrite` branch. Do not merge back or publish without an explicit request.
+
+Follow [handoff.md](handoff.md) for the native Kotlin, Compose for TV and Media3 target. Use the hybrid build as a behavioral reference. Preserve the custom purple palette, Google Sans Flex, compact single-line headers, D-pad shortcuts and preview focus behavior. Avoid generic Material defaults. The hybrid architecture and build directions below document the frozen reference.
 
 ## Scope and identity
 
@@ -41,7 +47,7 @@ STTV Expressive is Paowee’s independent Android TV and Google TV derivative of
 
 - Use the existing Material 3 Expressive tokens, local Google Sans Flex, dark tonal surfaces, mint accents, readable contrast and remote-first spacing. Distinguish selection, focus, press and disabled states. Keep animations optional and lightweight. Avoid full-screen blur, unnecessary shadows and expensive per-frame layout.
 - Every action must work with a D-pad. Restore focus after dismissing a modal or returning from a stream. Keep floating dialogs inside TV safe margins. Respect large prompt text, reduced motion and the system clock format by default. Use concise sentence case and name Back explicitly in repeat-press prompts.
-- Default to **For You** when signed in and **Live** when signed out. Honor explicit startup preferences and playback restoration. Preserve hybrid ranking from discovery, follows, history and language. Keep blocked channels filtered. Back from the Following drawer returns to the sidebar. Keep refresh age beside the stream count and the refresh action in the drawer.
+- Default to **Live** with signed-in recommendations integrated into the feed. Honor explicit startup preferences and playback restoration. Preserve hybrid ranking from discovery, follows, history and language. Keep blocked channels filtered. Left or Back from Following returns to the sidebar. Hold Right to refresh Following.
 - Keep grid cards aligned and titles limited to two lines. Resolve language from matching stream and broadcaster metadata, including broadcast settings when needed. Preserve badges across grid, drawer, preview and player updates. Use local SVGs, bracketed alternative text and text pills for unknown codes and Arabic. Document modified artwork and licenses when adding icons.
 - Preserve live, VOD and clip playback, seeking, quality, codecs, latency, chat, audio, multistream and picture-in-picture. Keep video corners square in floating PiP, size bounded and inset from the edge. In 50/50 mode, separate channel headers, chat counts and messages. Keep viewer counts mint and the player clock neutral.
 - OK toggles the selected channel’s audio. Show only Enabled or Disabled. Up and Down adjust volume. Keep level icons synchronized in the player and split chat. End-of-stream actions must clear the live channel row.
@@ -53,6 +59,10 @@ STTV Expressive is Paowee’s independent Android TV and Google TV derivative of
 The foreground card and optional background overlay share the adaptive layout, rounded avatar, soft shadow and fade. Match the outer blur bounds to the card to avoid a bright gap. Use one continuous timer including both fades. Live durations are 5, 7, 10, 15, 20, 25 and 30 seconds, defaulting to 7. Do not loop Android toasts to extend their lifetime.
 
 Background notifications default to Disabled. Existing enabled preferences select Android. STTV overlay is opt-in. Request display-over-other-apps access only after an explicit selection, never on launch or restore. Fall back to Android alerts if access is unavailable. Keep overlay windows non-focusable and non-touchable, remove them on service shutdown and respect screen and account state. Android controls native toast timing.
+
+## Changelogs
+
+With each functional or visual change, update both the Unreleased section in `docs/CHANGELOG.md` and the in-app changelog in `app/general/version.js`. Keep the in-app list cumulative for the current round of work, grouped by feature and written for TV users. Retain previous release history in the repository changelog. Describe implemented behavior accurately and keep planned work out of release notes.
 
 ## Build and verification
 

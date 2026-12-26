@@ -112,6 +112,14 @@ import net.grandcentrix.tray.AppPreferences;
 //Media3 issue TODO review and remove this when the problem is resolved
 public class PlayerActivity extends Activity {
 
+    private TvActionDialog actionDialog;
+
+    private void actionResult(int session, int action, int choice) {
+        if (mWebView == null || isFinishing() || isDestroyed()) return;
+        mWebView.evaluateJavascript("window.sttvExpressive && sttvExpressive.Main_NativeResult("
+                + session + "," + action + "," + choice + ")", null);
+    }
+
     private final String TAG = "STTV_PlayerActivity";
     private final Pattern TIME_NAME = Pattern.compile("time=([^\\s]+)");
 
@@ -295,6 +303,8 @@ public class PlayerActivity extends Activity {
         boolean isScreenPreview;
         long previewStartedAt;
         Chronometer previewUptime;
+        TextView previewLive;
+        TextView previewViewers;
 
         DefaultTrackSelector trackSelector;
         int trackSelectorParametersPosition;
@@ -510,15 +520,15 @@ public class PlayerActivity extends Activity {
     // The native preview sits above the WebView, outside its rounded thumbnail clip.
     private void watchLiveFeedPreview(PlayerView player) {
         player.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            boolean preview = view.getLayoutParams() == PlayerViewSidePanel;
-            if (preview == (player.getForeground() != null)) return;
+            boolean grid = view.getLayoutParams() == PlayerViewScreensLayout;
+            boolean preview = grid || view.getLayoutParams() == PlayerViewSidePanel;
             if (!preview) {
                 player.setForeground(null);
                 return;
             }
             float radius = ScreenSize.y * 0.0175f; // Match --corner on the User's Live card.
             float[] corners = new float[8];
-            java.util.Arrays.fill(corners, radius);
+            java.util.Arrays.fill(corners, 0, grid ? 4 : 8, radius);
             ShapeDrawable frame = new ShapeDrawable(new RoundRectShape(null, new RectF(1, 1, 1, 1), corners));
             frame.getPaint().setColor(0xFF252130); // --surface
             player.setForeground(frame);
@@ -527,6 +537,43 @@ public class PlayerActivity extends Activity {
 
     // The WebView is behind the video. Attach the clock to the preview so it also
     // follows enlarged previews, and use elapsed time between player state changes.
+    private void stylePreviewBadge(FrameLayout overlay, TextView badge, int gravity, boolean live) {
+        int inset = Math.round(ScreenSize.y * 0.012f);
+        badge.setTypeface(Tools.notificationFont(this), android.graphics.Typeface.BOLD);
+        badge.setTextSize(TypedValue.COMPLEX_UNIT_PX, ScreenSize.y * 0.0185f);
+        badge.setTextColor(Color.WHITE);
+        badge.setSingleLine();
+        badge.setPadding(inset, inset / 3, inset, inset / 3);
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setColor(live ? 0xFFDA2344 : 0xE00C0912);
+        pill.setCornerRadius(live ? inset * .75f : inset * 2f);
+        badge.setBackground(pill);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, gravity);
+        params.setMargins(inset, inset, inset, inset);
+        overlay.addView(badge, params);
+    }
+
+    private void setPreviewBadges(int position, String label, String viewers, long startedAt) {
+        clearPreviewBadges(position);
+        PlayerObj slot = PlayerObj[position];
+        FrameLayout overlay = slot.playerView.getOverlayFrameLayout();
+        if (slot.Type != 1 || overlay == null || label == null || label.isEmpty()) return;
+        slot.previewStartedAt = startedAt;
+        slot.previewLive = new TextView(this);
+        slot.previewLive.setText(label);
+        stylePreviewBadge(overlay, slot.previewLive, Gravity.TOP | Gravity.LEFT, true);
+        if (viewers == null || viewers.isEmpty()) return;
+        slot.previewViewers = new TextView(this);
+        slot.previewViewers.setText(viewers);
+        android.graphics.drawable.Drawable eye = getDrawable(R.drawable.preview_viewers);
+        int size = Math.round(ScreenSize.y * 0.0215f);
+        eye.setBounds(0, 0, size, size);
+        slot.previewViewers.setCompoundDrawables(eye, null, null, null);
+        slot.previewViewers.setCompoundDrawablePadding(size / 4);
+        stylePreviewBadge(overlay, slot.previewViewers, Gravity.BOTTOM | Gravity.RIGHT, false);
+    }
+
     private void updatePreviewUptime(int position) {
         PlayerObj slot = PlayerObj[position];
         long elapsed = System.currentTimeMillis() - slot.previewStartedAt;
@@ -545,18 +592,7 @@ public class PlayerActivity extends Activity {
             FrameLayout overlay = slot.playerView.getOverlayFrameLayout();
             if (overlay == null) return;
             Chronometer clock = new Chronometer(this);
-            int inset = Math.round(ScreenSize.y * 0.012f);
-            clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, ScreenSize.y * 0.0185f);
-            clock.setTextColor(Color.WHITE);
-            clock.setPadding(inset, inset / 3, inset, inset / 3);
-            android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
-            pill.setColor(0xE00C0912);
-            pill.setCornerRadius(inset * 2f);
-            clock.setBackground(pill);
-            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);
-            params.setMargins(0, inset, inset, 0);
-            overlay.addView(clock, params);
+            stylePreviewBadge(overlay, clock, Gravity.TOP | Gravity.RIGHT, false);
             slot.previewUptime = clock;
         }
         slot.previewUptime.setBase(SystemClock.elapsedRealtime() - elapsed);
@@ -564,9 +600,17 @@ public class PlayerActivity extends Activity {
         slot.previewUptime.start();
     }
 
-    private void clearPreviewUptime(int position) {
+    private void clearPreviewBadges(int position) {
         PlayerObj slot = PlayerObj[position];
         slot.previewStartedAt = 0;
+        if (slot.previewLive != null) {
+            ((FrameLayout) slot.previewLive.getParent()).removeView(slot.previewLive);
+            slot.previewLive = null;
+        }
+        if (slot.previewViewers != null) {
+            ((FrameLayout) slot.previewViewers.getParent()).removeView(slot.previewViewers);
+            slot.previewViewers = null;
+        }
         if (slot.previewUptime == null) return;
         slot.previewUptime.stop();
         ((FrameLayout) slot.previewUptime.getParent()).removeView(slot.previewUptime);
@@ -584,7 +628,7 @@ public class PlayerActivity extends Activity {
         }
 
         for (int i = 0; i < PlayerAccountPlus; i++) {
-            clearPreviewUptime(i);
+            clearPreviewBadges(i);
             PlayerObj[i].playerView = findViewById(idGone[i]);
             PlayerObj[i].playerView.setVisibility(View.GONE);
             PlayerObj[i].playerView = findViewById(idVisible[i]);
@@ -769,7 +813,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void Set_PlayerObj(boolean isScreenPreview, int Type, long ResumePosition, int trackSelectorParametersPosition, int position) {
-        clearPreviewUptime(position);
+        clearPreviewBadges(position);
         PlayerObj[position].isScreenPreview = isScreenPreview;
         PlayerObj[position].trackSelectorParametersPosition = trackSelectorParametersPosition;
         PlayerObj[position].Type = Type;
@@ -871,7 +915,7 @@ public class PlayerActivity extends Activity {
 
     //Main release function
     private void releasePlayer(int position) {
-        clearPreviewUptime(position);
+        clearPreviewBadges(position);
         if (BuildConfig.DEBUG) {
             Log.i(TAG, "releasePlayer start position " + position);
         }
@@ -1547,7 +1591,7 @@ public class PlayerActivity extends Activity {
     @Override
     public void onResume() {
         super.onResume();
-        if (onCreateReady) {
+        if (onCreateReady && !BuildConfig.DEBUG) {
             if (updater == null) updater = new AppUpdater(this);
             updater.resume();
         }
@@ -1801,6 +1845,10 @@ public class PlayerActivity extends Activity {
 
     @Override
     public void onDestroy() {
+        if (actionDialog != null) {
+            actionDialog.dismiss();
+            actionDialog = null;
+        }
         if (updater != null) updater.close();
         super.onDestroy();
         StopPing();
@@ -2095,6 +2143,26 @@ public class PlayerActivity extends Activity {
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
 
+        mWebView.setWebChromeClient(new android.webkit.WebChromeClient() {
+            @Override public boolean onJsPrompt(WebView view, String url, String message, String defaults,
+                                                 android.webkit.JsPromptResult result) {
+                if (!"sttv.mature".equals(message) || view != mWebView || !Constants.PageUrl.equals(url)
+                        || !Constants.PageUrl.equals(view.getUrl()) || isFinishing() || isDestroyed()
+                        || actionDialog != null || defaults == null || defaults.length() > 4096) {
+                    result.cancel();
+                    return true;
+                }
+                try {
+                    actionDialog = TvActionDialog.maturePrompt(PlayerActivity.this, new org.json.JSONObject(defaults),
+                            result, () -> actionDialog = null);
+                    actionDialog.show();
+                } catch (org.json.JSONException | android.view.WindowManager.BadTokenException ignored) {
+                    actionDialog = null;
+                    result.cancel();
+                }
+                return true;
+            }
+        });
         WebSettings websettings = mWebView.getSettings();
 
         websettings.setJavaScriptEnabled(true);
@@ -2508,6 +2576,46 @@ public class PlayerActivity extends Activity {
     //TO understand better the use of it WebAppInterface function is used check the file app/specific/Android.js
     @SuppressWarnings({ "unused", "RedundantSuppression" })
     public class WebAppInterface {
+        @JavascriptInterface
+        public void ShowActionDialog(int session, String menu) {
+            runOnUiThread(() -> {
+                if (mWebView == null || isFinishing() || isDestroyed()) return;
+                if (session <= 0 || actionDialog != null || menu == null || menu.length() > 262144) {
+                    actionResult(session, -1, 0);
+                    return;
+                }
+                try {
+                    actionDialog = new TvActionDialog(PlayerActivity.this, session, menu, () -> {
+                        if (mWebView != null && !isFinishing() && !isDestroyed()) {
+                            mWebView.evaluateJavascript("window.sttvExpressive && sttvExpressive.Play_NativeEndMoved(" + session + ")", null);
+                        }
+                    }, (dialog, action, choice) -> {
+                        if (actionDialog != dialog) return;
+                        actionDialog = null;
+                        actionResult(session, action, choice);
+                    });
+                    actionDialog.show();
+                } catch (org.json.JSONException | android.view.WindowManager.BadTokenException ignored) {
+                    actionDialog = null;
+                    actionResult(session, -1, 0);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void UpdateActionRow(int session, int id, String label, boolean enabled) {
+            runOnUiThread(() -> {
+                if (actionDialog != null && actionDialog.session == session) actionDialog.updateRow(id, label, enabled);
+            });
+        }
+
+        @JavascriptInterface
+        public void DismissActionDialog(int session) {
+            runOnUiThread(() -> {
+                if (actionDialog != null && actionDialog.session == session) actionDialog.dismiss();
+            });
+        }
+
 
         final Context mWebViewContext;
 
@@ -2519,7 +2627,13 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean IsDebugBuild() {
+            return BuildConfig.DEBUG;
+        }
+
+        @JavascriptInterface
         public void ShowAppUpdates() {
+            if (BuildConfig.DEBUG) return;
             runOnUiThread(() -> {
                 if (updater != null) updater.show();
             });
@@ -3079,7 +3193,7 @@ public class PlayerActivity extends Activity {
 
         void mFixViewPosition(int position, int Type) {
             hideLoading(5);
-            clearPreviewUptime(position);
+            clearPreviewBadges(position);
             PlayerObj[position].isScreenPreview = false;
             PlayerObj[position].Type = Type;
             PlayerObj[0].playerView.setLayoutParams(PlayerViewDefaultSize);
@@ -3336,7 +3450,7 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void StartFeedPlayer(String uri, String mainPlaylistString, int position, long resumePosition, boolean isVod, long startedAt) {
+        public void StartFeedPlayer(String uri, String mainPlaylistString, int position, long resumePosition, boolean isVod, String label, String viewers, long startedAt) {
             runOnUiThread(() -> {
                 //Reset the Z position of the PP player so it show above the other on android 7 and older
                 //Call this always before starting the player
@@ -3370,7 +3484,7 @@ public class PlayerActivity extends Activity {
 
                 PlayerObj[4].playerView.setLayoutParams(PlayerViewExtraLayout[PreviewSize][position]);
 
-                PlayerObj[4].previewStartedAt = startedAt;
+                setPreviewBadges(4, label, viewers, startedAt);
                 SetupPlayer(4);
             });
         }
@@ -3396,7 +3510,7 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void StartSidePanelPlayer(String uri, String mainPlaylistString, long startedAt) {
+        public void StartSidePanelPlayer(String uri, String mainPlaylistString, String label, String viewers, long startedAt) {
             runOnUiThread(() -> {
                 PlayerObj[0].mediaSources = Tools.buildMediaSource(
                     Uri.parse(uri),
@@ -3412,7 +3526,7 @@ public class PlayerActivity extends Activity {
                 PlayerObj[0].playerView.setLayoutParams(PlayerViewSidePanel);
 
                 Set_PlayerObj(true, 1, 0, 0, 0);
-                PlayerObj[0].previewStartedAt = startedAt;
+                setPreviewBadges(0, label, viewers, startedAt);
 
                 SetupPlayer(0);
             });
@@ -3427,8 +3541,11 @@ public class PlayerActivity extends Activity {
             float right,
             float left,
             int web_height,
+            float height,
             int Type,
             boolean bigger,
+            String label,
+            String viewers,
             long startedAt
         ) {
             runOnUiThread(() -> {
@@ -3442,23 +3559,23 @@ public class PlayerActivity extends Activity {
                     userAgent
                 );
 
-                PlayerViewScreensLayout = Tools.BasePreviewLayout(bottom, right, left, web_height, ScreenSize, bigger);
+                PlayerViewScreensLayout = Tools.screenPreviewLayout(bottom, right, left, height, web_height, ScreenSize, bigger);
 
                 VideoWebHolder.bringChildToFront(VideoHolder);
                 PlayerObj[0].playerView.setLayoutParams(PlayerViewScreensLayout);
 
                 Set_PlayerObj(true, Type, ResumePosition, 0, 0);
-                PlayerObj[0].previewStartedAt = startedAt;
+                setPreviewBadges(0, label, viewers, startedAt);
 
                 SetupPlayer(0);
             });
         }
 
         @JavascriptInterface
-        public void SidePanelPlayerRestore(long startedAt) {
+        public void SidePanelPlayerRestore(String label, String viewers, long startedAt) {
             runOnUiThread(() -> {
                 PlayerObj[0].isScreenPreview = true;
-                PlayerObj[0].previewStartedAt = startedAt;
+                setPreviewBadges(0, label, viewers, startedAt);
                 updatePreviewUptime(0);
                 VideoWebHolder.bringChildToFront(VideoHolder);
                 //Add a delay to make sure the VideoWebHolder already bringChildToFront before change size also WebView may need a small delay to hide the player UI and show the screen
@@ -3467,17 +3584,22 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void ScreenPlayerRestore(float bottom, float right, float left, int web_height, int Type, boolean bigger, long startedAt) {
+        public void ScreenPlayerRestore(float bottom, float right, float left, int web_height, float height, int Type, boolean bigger, String label, String viewers, long startedAt) {
             runOnUiThread(() -> {
                 if (PlayerObj[0].player != null) {
                     PlayerObj[0].isScreenPreview = true;
-                    PlayerObj[0].previewStartedAt = startedAt;
+                    setPreviewBadges(0, label, viewers, startedAt);
                     updatePreviewUptime(0);
                     VideoWebHolder.bringChildToFront(VideoHolder);
 
-                    PlayerViewScreensLayout = Tools.BasePreviewLayout(bottom, right, left, web_height, ScreenSize, bigger);
+                    PlayerViewScreensLayout = Tools.screenPreviewLayout(bottom, right, left, height, web_height, ScreenSize, bigger);
                     //Add a delay to make sure the VideoWebHolder already bringChildToFront before change size also webview may need a small delay to hide the player UI and show the screen
-                    MainThreadHandler.postDelayed(() -> PlayerObj[0].playerView.setLayoutParams(PlayerViewScreensLayout), 100);
+                    FrameLayout.LayoutParams requested = PlayerViewScreensLayout;
+                    MainThreadHandler.postDelayed(() -> {
+                        if (PlayerObj[0].isScreenPreview && PlayerViewScreensLayout == requested && PlayerObj[0].player != null) {
+                            PlayerObj[0].playerView.setLayoutParams(requested);
+                        }
+                    }, 100);
                 }
             });
         }

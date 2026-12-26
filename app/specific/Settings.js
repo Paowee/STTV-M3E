@@ -900,10 +900,128 @@ function Settings_GetBitrates(values) {
 }
 
 var Settings_value_keys = [];
+var Settings_Descriptions = {};
+var Settings_NativeActive = false;
+var Settings_NativeSection = null;
+var Settings_NativeFocus = 0;
+
+function Settings_NativeRows(keys, descriptions) {
+    return keys.map(function (key, id) {
+        var entry = descriptions[key], setting = Settings_value[key];
+        if (key === 'app_updates' && entry.disabled) return {id: id, label: entry.title, detail: entry.summary, enabled: false};
+        var action = entry.keyenter || setting.values.length === 1 && setting.values[0] === STR_ENTER_TO_OPEN;
+        return {id: id, label: Main_NativeText(entry.title) + (action ? '    ›' : '    ·    ' + Main_NativeText(Settings_Obj_values(key))),
+            detail: Main_NativeText(entry.summary)};
+    });
+}
+
+// Select a value explicitly. Back discards the pending selection without touching the stored value.
+function Settings_NativeChoose(key, entry, apply, back) {
+    var current = Settings_Obj_default(key);
+    var rows = Settings_value[key].values.map(function (value, id) {
+        return {id: id, label: (current === id ? '✓   ' : '') + Main_NativeText(value), selected: current === id};
+    });
+    Main_NativeOpen({title: Main_NativeText(entry.title), subtitle: Main_NativeText(entry.summary), focus: current, rows: rows}, function (id) {
+        if (id >= 0 && id !== current && id < rows.length) apply(id - current);
+        else back();
+    });
+}
+
+function Settings_NativeRoot() {
+    Settings_NativeSection = null;
+    var keys = Settings_value_keys.slice(0, Settings_positions_length);
+    var rows = Settings_NativeRows(keys, Settings_Descriptions);
+    return Main_NativeOpen({title: STR_SETTINGS, rows: rows, focus: Settings_cursorY, wide: true}, function (id) {
+        if (id < 0) {
+            Settings_exit();
+            Main_SwitchScreen();
+            return;
+        }
+        Settings_cursorY = id;
+        Settings_NativeFocus = 0;
+        var key = keys[id];
+        if (Settings_value[key].values.length > 1) {
+            Settings_NativeChoose(key, Settings_Descriptions[key], function (offset) {
+                Settings_value[key].defaultValue += offset;
+                Settings_ChangeSettings(id);
+                if (Settings_NativeActive && !Main_NativePending) Settings_NativeRoot();
+            }, Settings_NativeRoot);
+        } else {
+            if (key === 'app_updates') Settings_NativeRoot();
+            Settings_KeyEnter();
+        }
+    });
+}
+
+function Settings_NativeGroup() {
+    var group = Settings_NativeSection;
+    if (!group || !Settings_NativeActive) return;
+    var keys = group.keys.filter(function (key) {
+        return group.restore || Settings_Obj_default('sync_enabled') || ['sync_users', 'sync_history', 'sync_settings'].indexOf(key) === -1;
+    });
+    var rows = Settings_NativeRows(keys, group.entries);
+    if (group.restore) rows.push({id: keys.length, label: STR_CONFIRM});
+    if (!rows.length) return Settings_NativeRoot();
+    Main_NativeOpen({title: group.title, subtitle: group.subtitle, rows: rows, wide: true, focus: Settings_NativeFocus}, function (id) {
+        if (id < 0) {
+            Settings_DialogRestoreBackupShowing = false;
+            Settings_NativeRoot();
+            return;
+        }
+        if (group.restore && id === keys.length) {
+            Settings_DialogRestoreBackupShowingCheck();
+            Settings_NativeRoot();
+            return;
+        }
+        Settings_NativeFocus = id;
+        var key = keys[id];
+        if (key === 'thumb_background') {
+            SettingsColor_DialogColorsShow();
+        } else if (key === 'backup_account') {
+            if (GDriveConfig.accessToken) {
+                Main_NativeConfirm(STR_BACKUP_ACCOUNT_REMOVE, '', function (yes) {
+                    if (yes) GDriveClean();
+                    Settings_DialogBackupSync();
+                });
+            } else {
+                Main_addEventListener('keydown', Settings_NativeBackupKey);
+                Settings_DialogAddBackupAccount();
+            }
+        } else {
+            Settings_NativeChoose(key, group.entries[key], function (offset) {
+                if (group.codecs) {
+                    Settings_CodecsPos = id;
+                    Settings_CodecsRightLeft(offset);
+                } else Settings_DialogRightLeftAfter(key, offset);
+                Settings_NativeGroup();
+            }, Settings_NativeGroup);
+        }
+    });
+}
+
+function Settings_NativeBackupKey(event) {
+    if (!Settings_BackupDialogExit(event)) return;
+    Main_removeEventListener('keydown', Settings_NativeBackupKey);
+    Settings_DialogBackupSync();
+}
+
+function Settings_NativeShowGroup(entries, title, codecs) {
+    var parts = Main_NativeText(title).split('\n');
+    Settings_NativeSection = {entries: entries, keys: Object.keys(entries), title: parts.shift() || STR_SETTINGS,
+        subtitle: parts.join(' ').trim(), codecs: codecs, restore: Settings_DialogRestoreBackupShowing};
+    Settings_NativeGroup();
+}
+
 var Settings_positions_length = 0;
 //Variable initialization end
 
-function Settings_init() {
+function Settings_init(restorePosition) {
+    if (Main_HasNativeDialogs()) {
+        Settings_cursorY = restorePosition || 0;
+        Settings_NativeActive = true;
+        if (Settings_NativeRoot()) return;
+        Settings_NativeActive = false;
+    }
     Main_addEventListener('keydown', Settings_handleKeyDown);
     ScreensObj_SetTopLable(STR_SETTINGS);
     Main_ShowElement('settings_holder');
@@ -914,16 +1032,31 @@ function Settings_init() {
 }
 
 function Settings_exit() {
+    if (Settings_NativeActive) {
+        Settings_NativeActive = false;
+        if (typeof GDrivePrompt !== 'undefined' && GDrivePrompt) {
+            GDriveClosePrompt();
+            Main_HideElement('backup_dialog');
+        }
+        Settings_NativeSection = null;
+        Settings_DialogRestoreBackupShowing = false;
+        Main_removeEventListener('keydown', Settings_NativeBackupKey);
+        Main_DismissNative();
+        if (SettingsColor_DialogisVisible()) {
+            SettingsColor_DialogColorsHide();
+            Main_removeEventListener('keydown', Settings_DialoghandleKeyDown);
+        }
+    }
     Settings_ScrollTableReset();
     Main_removeEventListener('keydown', Settings_handleKeyDown);
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
     Main_ShowElement('top_lable_etc');
     Settings_RemoveInputFocus();
     Main_HideElement('settings_holder');
 }
 
 function Settings_isVisible() {
-    return Main_isElementShowing('settings_holder');
+    return Settings_NativeActive || Main_isElementShowing('settings_holder');
 }
 
 // The order in Settings_SetSettings is the display order
@@ -947,7 +1080,11 @@ function Settings_SetSettings() {
     div += Settings_Content(key, Settings_value[key].values, STR_APP_LANG, STR_APP_LANG_SUMMARY);
 
     //Dialog settings
-    if (Main_IsOn_OSInterface && Android.ShowAppUpdates) div += Settings_Content('app_updates', [STR_ENTER_TO_OPEN], 'App updates', null);
+    if (Main_IsOn_OSInterface && Android.ShowAppUpdates) {
+        var debugBuild = typeof Android.IsDebugBuild === 'function' && Android.IsDebugBuild();
+        div += Settings_Content('app_updates', [debugBuild ? STR_DEBUG_UPDATES : STR_ENTER_TO_OPEN], 'App updates', debugBuild ? STR_DEBUG_UPDATES : null);
+        Settings_Descriptions.app_updates.disabled = debugBuild;
+    }
     div += Settings_Content('backup_sync', [STR_ENTER_TO_OPEN], STR_BACKUP_SYNC, null);
     div += Settings_Content('chat_opt', [STR_ENTER_TO_OPEN], STR_CHAT_OPTIONS, null);
     div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
@@ -1058,6 +1195,7 @@ function Settings_SetSettings() {
 }
 
 function Settings_Content(key, valuesArray, STR, STR_SUMMARY) {
+    Settings_Descriptions[key] = {title: STR, summary: STR_SUMMARY};
     Settings_value_keys.push(key);
     if (valuesArray) Settings_value[key].values = valuesArray;
 
@@ -1474,6 +1612,13 @@ function Settings_checkMature() {
             Main_OpenPassword();
         }
     } else if (!Main_values.Password_data) {
+        if (Settings_NativeActive) {
+            Main_NativeConfirm(STR_ENABLE_MATURE, STR_MATURE_PROTECT, function (yes) {
+                if (yes) Main_OpenPassword();
+                else Settings_NativeRoot();
+            });
+            return;
+        }
         Users_RemoveCursor = 0;
         Settings_isMature = true;
         Users_RemoveCursorSet();
@@ -1990,8 +2135,9 @@ function Settings_handleKeyDown(event) {
 }
 
 function Settings_KeyEnter(click) {
-    if (Settings_value_keys[Settings_cursorY] === 'app_updates') Android.ShowAppUpdates();
-    else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
+    if (Settings_value_keys[Settings_cursorY] === 'app_updates') {
+        if (!Settings_Descriptions.app_updates.disabled) Android.ShowAppUpdates();
+    } else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'blocked_codecs')) Settings_CodecsShow(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_extracodecs')) Settings_DialogShowExtraCodecs(click);
     else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_bitrate')) Settings_DialogShowBitrate(click);
@@ -2074,6 +2220,16 @@ function Settings_CodecsShow(click) {
 
             Settings_CodecsDialogSet = true;
         }
+    }
+
+    if (Settings_NativeActive) {
+        var entries = {};
+        Settings_CodecsValue.forEach(function (codec) {
+            entries[codec.nameType] = {title: codec.name + Settings_decoderType(codec.type) + Settings_decoderGetIsSW(codec),
+                summary: STR_MAX_RES + codec.maxresolution + ' · ' + STR_MAX_BIT + codec.maxbitrate + ' · ' + STR_MAX_LEVEL + codec.maxlevel};
+        });
+        Settings_NativeShowGroup(entries, STR_BLOCKED_CODEC + STR_BR + STR_CODEC_DIALOG_SUMMARY_3, true);
+        return;
     }
 
     if (Settings_CodecsValue.length) {
@@ -2860,6 +3016,7 @@ function Settings_DialogShowDpad(click) {
 
 function Settings_DialogShowUIOpt(click) {
     Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
+    Settings_value.language_flags.values = [STR_NO, STR_YES];
     Settings_value.large_prompt_text.values = [STR_NO, STR_YES];
     Settings_value.app_animations.values = [STR_NO, STR_YES];
     Settings_value.videos_animation.values = [STR_NO, STR_YES];
@@ -2901,9 +3058,9 @@ function Settings_DialogShowUIOpt(click) {
         },
         language_flags: {
             defaultValue: Settings_value.language_flags.defaultValue,
-            values: [STR_NO, STR_YES],
-            title: 'Language flags',
-            summary: 'Show flags for stream languages. Turn this off to show language codes instead.'
+            values: Settings_value.language_flags.values,
+            title: STR_NATIVE_FLAGS,
+            summary: STR_NATIVE_FLAGS_HELP
         },
         large_prompt_text: {
             defaultValue: Settings_value.large_prompt_text.defaultValue,
@@ -3545,7 +3702,9 @@ function Settings_DialogShow(obj, title, click) {
     for (var property in obj) {
         Settings_DialogValue.push(property);
         if (obj[property].keyenter) {
-            dialogRows += Settings_Content(property, [STR_ENTER_TO_OPEN], obj[property].title, obj[property].summary);
+            Settings_value[property].values = [STR_ENTER_TO_OPEN];
+            dialogRows += obj[property].summary ? Settings_DivOptionWithSummary(property, obj[property].title, obj[property].summary)
+                : Settings_DivOptionNoSummary(property, obj[property].title);
         } else {
             dialogRows += obj[property].summary
                 ? Settings_DivOptionWithSummary(property, obj[property].title, obj[property].summary, 73)
@@ -3565,6 +3724,11 @@ function Settings_DialogShow(obj, title, click) {
     );
 
     Settings_DialogPos = 0;
+    if (Settings_NativeActive) {
+        Main_removeEventListener('keydown', Settings_NativeBackupKey);
+        Settings_NativeShowGroup(obj, title, false);
+        return;
+    }
     Main_AddClass(Settings_DialogValue[0], 'settings_value_focus');
     Main_AddClass(Settings_DialogValue[0] + '_div', 'settings_div_focus');
     Settings_SetarrowsKey(Settings_DialogValue[0]);
@@ -3599,7 +3763,7 @@ function Settings_BackupDialogExit(event) {
         if (event.keyCode === KEY_ENTER || event.keyCode === KEY_RETURN || event.keyCode === KEY_KEYBOARD_BACKSPACE) {
             Main_HideElement('backup_dialog');
 
-            Main_clearTimeout(GDriveCheckCodeId);
+            GDriveClosePrompt();
 
             return true;
         }

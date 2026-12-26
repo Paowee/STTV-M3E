@@ -54,7 +54,7 @@ function es_ESLang() {
 
     STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
     STR_CHANNELS = 'Canales';
-    STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
+    STR_GOBACK_START = 'Volver a la pantalla anterior';
     STR_IS_OFFLINE = 'ha terminado';
     STR_CHECK_HOST = ', comprobación de host';
     STR_IS_SUB_ONLY = 'Este video solo está disponible para suscriptores.';
@@ -103,8 +103,8 @@ function es_ESLang() {
     STR_HR = 'Hr';
     STR_SOURCE = 'Fuente';
     STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
-    STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
-    STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
+    STR_CLOSE_THIS = 'Pulsa ↩ u OK para cerrar.';
+    STR_CLOSE_THIS3 = 'Presione ↩ o enter para cerrar esto.';
     STR_PLAYER = 'Relacionado al Reproductor:';
     STR_CHAT = 'Relacionado al Chat:';
     STR_CHAT_SHOW = 'Mostrar chat';
@@ -113,7 +113,7 @@ function es_ESLang() {
     STR_CONTROLS_MAIN_3 = 'Actualizar el contenido de la pantalla:';
     STR_CONTROLS_MAIN_4 = 'Salir de la aplicación: desde el panel lateral haga clic en salir';
     STR_CONTROLS_MAIN_5 = 'Forzar el cierre de la aplicación: Mantenga la tecla de retorno hasta que se cierre automáticamente';
-    STR_CONTROLS_MAIN_6 = 'Cambiar de pantalla: tecla de retorno y luego D-Pad arriba/abajo o' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
+    STR_CONTROLS_MAIN_6 = 'Cambiar de pantalla: tecla de retorno y luego D-Pad ↑/↓ o' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
     STR_CONTROLS_MAIN_10 =
         'Inicie una búsqueda: desde el panel lateral haga clic en buscar, escribiendo la búsqueda pulse la tecla Enter en el teclado virtual y elija una opción de búsqueda';
     STR_CONTROLS_MAIN_14 = 'Acerca de esta aplicación: en el panel lateral haga clic en Acerca de';
@@ -204,10 +204,20 @@ function es_ESLang() {
     STR_PLAY_ALL = 'Reproducir Todo';
     STR_AUTO_PLAY_NEXT = 'Reproducción automática del siguiente clip';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Volver al Menú principal';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Atrás o Izquierda para abrir la barra lateral';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back o %left para abrir la barra lateral';
+    STR_LIVE_HOLD_REFRESH = 'Mantén %x para actualizar';
+    STR_LIVE_HOLD_OPTIONS = 'Mantén %x para ver opciones de miniatura';
+    STR_ACTION_FOLLOW = 'Seguir';
+    STR_ACTION_UNFOLLOW = 'Dejar de seguir';
+    STR_FOLLOW_UNAVAILABLE = 'Estado de seguimiento no disponible';
+    STR_MANAGE_ACCOUNTS = 'Gestionar cuentas';
+    STR_DEBUG_UPDATES = 'Las actualizaciones no están disponibles en versiones de depuración';
+    STR_NATIVE_LICENSES = 'Licencias de código abierto';
+    STR_NATIVE_FLAGS = 'Banderas de idioma';
+    STR_NATIVE_FLAGS_HELP = 'Muestra banderas en lugar de códigos de idioma.';
     STR_SIDE_PANEL_REFRESH_HINT = 'Mantén Derecha para actualizar';
 
-    STR_HOLD_UP = 'Mantenga pulsado arriba';
+    STR_HOLD_UP = 'Mantén ↑ o pulsa 2';
 
     STR_VOD_DIALOG = 'Diálogo de inicio de VOD';
     STR_VOD_DIALOG_SUMMARY =
@@ -495,8 +505,8 @@ function es_ESLang() {
     STR_VOD_SEEK_MIN = 'Tiempo de paso mínimo (inicial)';
     STR_VOD_SEEK_MAX = 'Tiempo máximo de paso';
     STR_VOD_SEEK_TIME = 'Aumentar el tiempo de espera después de mantener';
-    STR_UP_LOCKED = 'pulse arriba para bloquear el valor del paso';
-    STR_LOCKED = 'bloqueado pulse arriba para cambiar';
+    STR_UP_LOCKED = 'pulse ↑ para bloquear el valor del paso';
+    STR_LOCKED = 'bloqueado pulse ↑ para cambiar';
     STR_IN_CHAT = 'En el chat';
     STR_IN_SHARED_CHAT = 'En Chat Compartido';
     STR_SHOW_IN_CHAT = 'Mostrar el total de usuarios conectados en la parte superior del chat o de los espectadores';

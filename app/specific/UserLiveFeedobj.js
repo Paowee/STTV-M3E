@@ -28,10 +28,15 @@ var UserLiveFeedobj_LivePos = 4;
 //User
 var UserLiveFeedobj_UserLivePos = 5;
 var UserLiveFeedobj_UserHistoryPos = 6;
-var UserLiveFeedobj_UserGamesPos = 7;
-var UserLiveFeedobj_UserAGamesPos = 8;
+// Keep slots 7 and 8 retired so persisted VOD positions remain valid.
 var UserLiveFeedobj_UserVodPos = 9;
 var UserLiveFeedobj_UserVodHistoryPos = 10;
+
+// Footer positions are compact. Playback state is indexed by the stable feed IDs above.
+var UserLiveFeedobj_Tabs = [
+    UserLiveFeedobj_GamesPos, UserLiveFeedobj_FeaturedPos, UserLiveFeedobj_CurrentGamePos, UserLiveFeedobj_LivePos,
+    UserLiveFeedobj_UserLivePos, UserLiveFeedobj_UserHistoryPos, UserLiveFeedobj_UserVodPos, UserLiveFeedobj_UserVodHistoryPos
+];
 
 var UserLiveFeedobj_FeedSort = [
     [null, 'viewersCount', 0], //0
@@ -204,7 +209,7 @@ function UserLiveFeedobj_HolderDiv(pos, text) {
 
 var UserLiveFeedobj_LiveFeedOldUserName = '';
 function UserLiveFeedobj_ShowFeed() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserLivePos - 1);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserLivePos);
 
     if (AddUser_UserIsSet()) {
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserLivePos, UserLiveFeedobj_LiveFeedOldUserName !== AddUser_UsernameArray[0].name);
@@ -262,7 +267,7 @@ function UserLiveFeedobj_HideHistory() {
 }
 
 function UserLiveFeedobj_ShowHistory() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserHistoryPos - 1);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserHistoryPos);
 
     if (AddUser_UserIsSet()) {
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserHistoryPos);
@@ -420,7 +425,7 @@ function UserLiveFeedobj_loadDataLiveSuccess(responseText) {
 }
 
 function UserLiveFeedobj_ShowLive() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_LivePos - 1);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_LivePos);
 
     UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_LivePos);
 }
@@ -482,7 +487,7 @@ function UserLiveFeedobj_loadDataFeaturedSuccess(resultObj) {
 }
 
 function UserLiveFeedobj_ShowFeatured() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_FeaturedPos - 1);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_FeaturedPos);
 
     UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_FeaturedPos);
 }
@@ -614,7 +619,7 @@ function UserLiveFeedobj_loadDataCurrentGameSuccess(responseText) {
 
 var UserLiveFeedobj_CurrentGameName = '';
 function UserLiveFeedobj_ShowCurrentGame() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_CurrentGamePos - 1);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_CurrentGamePos);
 
     UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_CurrentGamePos, !Main_A_equals_B_No_Case(UserLiveFeedobj_CurrentGameName, Play_data.data[18]));
 }
@@ -630,138 +635,6 @@ function UserLiveFeedobj_CurrentGameUpdateLastPositionGame() {
     UserLiveFeed_obj[UserLiveFeedobj_CurrentGamePos].LastPositionGame[Play_data.data[18]] = UserLiveFeed_FeedPosY[UserLiveFeedobj_CurrentGamePos];
 }
 //Current game end
-
-//User Games Start
-function UserLiveFeedobj_UserGames() {
-    if (!UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].loadingMore) UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserGamesPos);
-    UserLiveFeedobj_loadUserGames();
-}
-
-function UserLiveFeedobj_loadUserGames() {
-    UserLiveFeedobj_GamesFeedOldUserName = AddUser_UsernameArray[0].name;
-
-    FullxmlHttpGet(
-        PlayClip_BaseUrl,
-        Play_base_backup_headers_Array,
-        UserLiveFeedobj_loadDataUserGamesSuccess,
-        noop_fun,
-        UserLiveFeedobj_UserGamesPos,
-        UserLiveFeedobj_UserGamesPos, //checkResult
-        'POST', //Method, null for get
-        userGameQuery.replace('%x', AddUser_UsernameArray[0].id) //postMessage, null for get
-    );
-}
-
-function UserLiveFeedobj_loadDataUserGamesSuccess(resultObj) {
-    if (resultObj.status === 200) {
-        UserLiveFeedobj_loadDataBaseGamesSuccess(resultObj.responseText, UserLiveFeedobj_UserGamesPos, 'data');
-    } else {
-        UserLiveFeedobj_loadDataError(UserLiveFeedobj_UserGamesPos);
-    }
-}
-
-var UserLiveFeedobj_GamesFeedOldUserName = '';
-function UserLiveFeedobj_ShowUserGames() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserGamesPos - 1);
-
-    if (AddUser_UserIsSet()) {
-        UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserGamesPos, UserLiveFeedobj_GamesFeedOldUserName !== AddUser_UsernameArray[0].name);
-    }
-}
-
-function UserLiveFeedobj_HideUserGames() {
-    UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].div.classList.add('hide');
-}
-//User Games end
-
-//Current user a game Start
-var UserLiveFeedobj_CurrentUserAGameEnable = false;
-function UserLiveFeedobj_CurrentUserAGame(LoadAllLangForced) {
-    if (!UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].loadingMore) UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserAGamesPos);
-    UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].LoadAllLangForced = LoadAllLangForced;
-
-    UserLiveFeedobj_loadCurrentUserAGame();
-}
-
-function UserLiveFeedobj_loadCurrentUserAGame() {
-    UserLiveFeedobj_CurrentUserAGameName = UserLiveFeedobj_CurrentUserAGameIdEnter;
-
-    var game = UserLiveFeedobj_CurrentUserAGameIdEnter,
-        pos = UserLiveFeedobj_UserAGamesPos;
-
-    if (
-        game &&
-        !UserLiveFeed_itemsCount[pos] &&
-        !UserLiveFeed_obj[pos].isReloadScreen &&
-        !UserLiveFeed_obj[pos].LoadAllLangForced &&
-        UserLiveFeedobj_CheckBackupData(pos, game)
-    ) {
-        UserLiveFeedobj_oldGameDataLoad(pos, game);
-    } else {
-        if (!UserLiveFeed_itemsCount[pos] || UserLiveFeed_obj[pos].isReloadScreen) {
-            UserLiveFeedobj_backupStartObj(pos, game);
-
-            UserLiveFeed_obj[pos].data[game] = null;
-            UserLiveFeed_obj[pos].backup[game].cell = null;
-        }
-        var lang = Main_ContentLang !== '' && !UserLiveFeed_obj[pos].LoadAllLangForced ? '&language=' + Main_ContentLang : '';
-
-        var URL =
-            Main_helix_api +
-            'streams?game_id=' +
-            UserLiveFeedobj_CurrentUserAGameIdEnter +
-            '&first=' +
-            Main_ItemsLimitMax +
-            (UserLiveFeed_obj[pos].cursor ? '&after=' + UserLiveFeed_obj[pos].cursor : '') +
-            lang;
-
-        UserLiveFeedobj_BaseLoad(URL, UserLiveFeedobj_loadDataCurrentUserGameSuccess, true, pos);
-    }
-
-    UserLiveFeed_obj[pos].isReloadScreen = false;
-}
-
-function UserLiveFeedobj_CurrentUserGameCell(cell) {
-    return cell;
-}
-
-function UserLiveFeedobj_loadDataCurrentUserGameSuccess(responseText) {
-    UserLiveFeedobj_loadDataBaseLiveSuccess(responseText, UserLiveFeedobj_UserAGamesPos, UserLiveFeedobj_CurrentUserAGameName);
-}
-
-var UserLiveFeedobj_CurrentUserAGameName = '';
-var UserLiveFeedobj_CurrentUserAGameNameEnter = null;
-var UserLiveFeedobj_CurrentUserAGameIdEnter = null;
-function UserLiveFeedobj_ShowCurrentUserAGame() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserGamesPos - 1);
-
-    UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed = !Main_A_equals_B_No_Case(
-        UserLiveFeedobj_CurrentUserAGameName,
-        UserLiveFeedobj_CurrentUserAGameIdEnter
-    );
-
-    if (UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed || !UserLiveFeedobj_CurrentUserAGameIdEnter) {
-        Main_values.UserLiveFeed_LastPosition[UserLiveFeedobj_UserAGamesPos] = 0;
-    }
-
-    UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserAGamesPos, UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed);
-    Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_USER + STR_SPACE_HTML + STR_GAMES);
-    if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-}
-
-function UserLiveFeedobj_HideCurrentUserAGame() {
-    UserLiveFeed_CheckIfIsLiveSTop();
-    UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].div.classList.add('hide');
-
-    UserLiveFeedobj_CurrentUserAGameUpdateLastPositionGame();
-}
-
-function UserLiveFeedobj_CurrentUserAGameUpdateLastPositionGame() {
-    UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].LastPositionGame[UserLiveFeedobj_CurrentUserAGameIdEnter] =
-        UserLiveFeed_FeedPosY[UserLiveFeedobj_UserAGamesPos];
-}
-
-//Current user a game end
 
 //Games Start
 function UserLiveFeedobj_Games() {
@@ -805,7 +678,7 @@ function UserLiveFeedobj_loadDataGamesSuccess(resultObj) {
 }
 
 function UserLiveFeedobj_ShowGames() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_AGamesPos);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_GamesPos);
 
     UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_GamesPos);
 }
@@ -900,7 +773,7 @@ var UserLiveFeedobj_CurrentAGameName = '';
 var UserLiveFeedobj_CurrentAGameNameEnter = null;
 var UserLiveFeedobj_CurrentAGameIdEnter = null;
 function UserLiveFeedobj_ShowCurrentAGame() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_AGamesPos);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_GamesPos);
 
     UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].Game_changed = !Main_A_equals_B_No_Case(
         UserLiveFeedobj_CurrentAGameName,
@@ -936,21 +809,15 @@ function UserLiveFeedobj_SetBottomText(pos) {
     Play_HideWarningMidleDialog();
 
     var i = 0,
-        len = UserLiveFeedobj_MAX - 1;
+        len = UserLiveFeedobj_Tabs.length;
     for (i; i < len; i++) {
         Main_RemoveClass('feed_end_' + i, 'feed_end_name_focus');
     }
 
-    Main_AddClass('feed_end_' + pos, 'feed_end_name_focus');
-
-    len = UserLiveFeedobj_MAX - 2;
+    Main_AddClass('feed_end_' + UserLiveFeedobj_Tabs.indexOf(pos), 'feed_end_name_focus');
 
     Main_innerHTML('feed_end_0', UserLiveFeedobj_CurrentAGameEnable ? UserLiveFeedobj_CurrentAGameNameEnter : STR_GAMES);
     Main_innerHTML('feed_end_2', Play_data.data[3] !== '' ? Play_data.data[3] : STR_NO_GAME);
-    Main_innerHTML(
-        'feed_end_6',
-        UserLiveFeedobj_CurrentUserAGameEnable ? UserLiveFeedobj_CurrentUserAGameNameEnter : STR_USER + STR_SPACE_HTML + STR_GAMES
-    );
 
     if (Settings_Obj_default('hide_etc_help_text') === 1) {
         Main_RemoveClass('feed_end', 'opacity_zero');
@@ -988,7 +855,7 @@ function UserLiveFeedobj_CreateSideFeed(id, data) {
         UserLiveFeed_side_ids[1] +
         id +
         '" alt="" class="side_panel_channel_img" src="' +
-        data[9] +
+        (data[9] || IMG_404_LOGO) +
         '" onerror="this.onerror=null;this.src=\'' +
         IMG_404_LOGO +
         '\';"></div><div id="' +
@@ -1360,6 +1227,7 @@ function UserLiveFeed_loadDataSuccessEnd(response) {
     }
 
     Main_innerHTMLWithEle(Sidepannel_ScroolDoc, Sidepannel_Html);
+    Screens_LoadAvatars(-1, 0);
 
     UserLiveFeed_itemsCount[UserLiveFeedobj_UserLivePos] = itemsCount;
 
@@ -1416,7 +1284,7 @@ function UserLiveFeedobj_SetLastPosition(pos) {
 //User VOD Start
 var UserLiveFeedobj_VodFeedOldUserName = '';
 function UserLiveFeedobj_ShowUserVod() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodPos - 2);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodPos);
 
     if (AddUser_UserIsSet()) {
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserVodPos, UserLiveFeedobj_VodFeedOldUserName !== AddUser_UsernameArray[0].name);
@@ -1527,7 +1395,7 @@ function UserLiveFeedobj_loadDataBaseVodSuccess(responseText, pos) {
 
 //User VOD history
 function UserLiveFeedobj_ShowUserVodHistory() {
-    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodHistoryPos - 2);
+    UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodHistoryPos);
 
     if (AddUser_UserIsSet()) {
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserVodHistoryPos, true);
@@ -1733,7 +1601,7 @@ function UserLiveFeedobj_loadDataBaseLiveSuccessEnd(response, total, pos, itemsC
                     Screens_isNotBlocked(
                         mArray[14],
                         pos === UserLiveFeedobj_CurrentGamePos ? null : mArray[18],
-                        pos === UserLiveFeedobj_UserAGamesPos
+                        false
                     )
                 ) {
                     UserLiveFeed_idObject[pos][id] = itemsCount;
@@ -1831,11 +1699,7 @@ function UserLiveFeedobj_loadDataBaseGamesSuccess(responseText, pos, type) {
         total,
         hasData;
 
-    if (pos === UserLiveFeedobj_UserGamesPos) {
-        hasData = responseObj.data && responseObj.data.user && responseObj.data.user.followedGames && responseObj.data.user.followedGames.nodes;
-
-        response = hasData ? response.user.followedGames.nodes : [];
-    } else if (UserLiveFeed_obj[pos].isQuery) {
+    if (UserLiveFeed_obj[pos].isQuery) {
         hasData = responseObj.data && responseObj.data.games && responseObj.data.games.edges;
 
         if (hasData) {
@@ -1864,25 +1728,9 @@ function UserLiveFeedobj_loadDataGamesSuccessEnd(response, total, pos, itemsCoun
     var response_items = response.length,
         cell,
         game,
-        i = 0,
-        isUserGames = pos === UserLiveFeedobj_UserGamesPos;
+        i = 0;
 
     if (response_items) {
-        if (isUserGames) {
-            response.sort(function (a, b) {
-                if (!a || !b) {
-                    return 0;
-                }
-                if (a.displayName < b.displayName) {
-                    return -1;
-                }
-                if (a.displayName > b.displayName) {
-                    return 1;
-                }
-                return 0;
-            });
-        }
-
         for (i; i < response_items; i++) {
             cell = response[i];
             game = cell;
@@ -1890,7 +1738,7 @@ function UserLiveFeedobj_loadDataGamesSuccessEnd(response, total, pos, itemsCoun
                 continue;
             }
             var id_cell = game.id;
-            var isNotBlocked = Screens_isNotBlocked(null, id_cell, isUserGames);
+            var isNotBlocked = Screens_isNotBlocked(null, id_cell, false);
 
             if (!UserLiveFeed_idObject[pos].hasOwnProperty(id_cell) && isNotBlocked) {
                 UserLiveFeed_idObject[pos][id_cell] = itemsCount;

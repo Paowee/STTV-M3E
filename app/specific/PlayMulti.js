@@ -56,6 +56,8 @@ function Play_updateStreamInfoMultiValues(response, pos, ID) {
                 tempData[5] = Play_MultiArray[pos].data[5];
                 tempData[15] = Play_MultiArray[pos].data[15];
             }
+            tempData[9] = tempData[9] || Play_MultiArray[pos].data[9];
+            tempData[10] = Play_MultiArray[pos].data[10];
             Play_MultiArray[pos].data = tempData;
 
             if (!pos) {
@@ -759,7 +761,39 @@ function Play_MultiSetPanelInfo() {
 }
 
 var Play_MultiDialogPos = 0;
+var Play_MultiSession = 0;
+
+function Play_MultiChooseSlot(pos) {
+    Play_MultiDialogPos = pos;
+    Play_HideMultiDialog(Play_PreviewId);
+    Main_Set_history('live', Play_MultiArray[pos].data);
+    Play_MultiStartPrestart(pos);
+}
+
 function Play_MultiSetUpdateDialog(obj) {
+    if (Main_HasNativeDialogs()) {
+        var slots = Play_MultiArray.slice(0, 4);
+        Play_MultiSession = Main_NativeOpen({title: STR_REPLACE_MULTI, subtitle: obj[1], wide: true,
+            rows: slots.map(function (slot, id) {
+                return {id: id, label: (id + 1) + '   ' + slot.data[1], detail: Main_NativeText(slot.data[2])};
+            })}, function (id) {
+            Play_MultiSession = 0;
+            if (id < 0 || !Play_MultiEnable || !Play_MultiIsFull() || slots[id] !== Play_MultiArray[id] ||
+                !UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX) || UserLiveFeed_GetObj(UserLiveFeed_FeedPosX)[14] !== obj[14]) {
+                Play_HideMultiDialog();
+                return;
+            }
+            Play_MultiChooseSlot(id);
+        });
+        if (Play_MultiSession) {
+            if (Play_PreviewId) {
+                OSInterface_ReuseFeedPlayerPrepare(1);
+                UserLiveFeed_HideAfter();
+            } else UserLiveFeed_Hide();
+            Play_setHideMultiDialog();
+            return;
+        }
+    }
     var extraText = Play_Multi_MainBig ? '_big' : '';
 
     for (var i = 0; i < 4; i++) {
@@ -852,7 +886,7 @@ function Play_ShowMultiDialog() {
 }
 
 function Play_HideMultiDialog(preventClean) {
-    //return;
+    Play_MultiSession = Main_CloseNotice(Play_MultiSession);
     Main_HideElementWithEle(Play_MultiDialogElem);
     Play_clearHideMultiDialog();
     Play_MultiRemoveFocus();
@@ -860,7 +894,7 @@ function Play_HideMultiDialog(preventClean) {
 }
 
 function Play_MultiDialogVisible() {
-    return Main_isElementShowingWithEle(Play_MultiDialogElem);
+    return !!Play_MultiSession || Main_isElementShowingWithEle(Play_MultiDialogElem);
 }
 
 function Play_clearHideMultiDialog() {

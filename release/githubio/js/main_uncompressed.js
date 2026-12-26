@@ -208,6 +208,16 @@
         STR_CONTROLS_MAIN_5,
         STR_SIDE_PANEL_BACK_MAIN_MENU,
         STR_SIDE_PANEL_BACK_MAIN_MENU_HINT,
+        STR_LIVE_HOLD_REFRESH,
+        STR_LIVE_HOLD_OPTIONS,
+        STR_ACTION_FOLLOW,
+        STR_ACTION_UNFOLLOW,
+        STR_FOLLOW_UNAVAILABLE,
+        STR_MANAGE_ACCOUNTS,
+        STR_DEBUG_UPDATES,
+        STR_NATIVE_LICENSES,
+        STR_NATIVE_FLAGS,
+        STR_NATIVE_FLAGS_HELP,
         STR_SIDE_PANEL_REFRESH_HINT,
         STR_UP,
         STR_LIVE_FEED,
@@ -1005,9 +1015,9 @@
         STR_CONTROLS_MAIN_0 = DefaultControls(
             DefaultControlGroup(STR_CONTROLS, [
                 STR_SIDE_PANEL,
-                STR_USER_LIVE,
                 STR_CONTROLS_MAIN_2,
-                STR_CONTROLS_MAIN_3,
+                STR_LIVE_HOLD_REFRESH.replace('%x', '↑') + ' · ' + STR_LIVE_HOLD_OPTIONS.replace('%x', 'OK'),
+                STR_FOLLOWING + ' · ' + STR_SIDE_PANEL_REFRESH_HINT,
                 STR_CONTROLS_MAIN_4,
                 STR_CONTROLS_MAIN_5,
                 STR_CONTROLS_MAIN_6,
@@ -1079,9 +1089,9 @@
             STR_DIV_LINK +
             DefaultMakeLink('https://tinyurl.com/sttvdependency') +
             '</div></div>' +
-            STR_DIV_TITLE +
-            STR_CLOSE_THIS +
-            '</div>';
+            (Main_IsOn_OSInterface ? '' : STR_DIV_TITLE + STR_CLOSE_THIS + '</div><div>Press → for open-source licenses.</div>') +
+            STR_BR +
+            '<div>This app has been vibecoded by a Pigeon playing Phigros. Coo coo~</div>';
 
         STR_NOKUSER_WARNING = STR_NOKUSER_WARN + STR_NOKEY_GENERAL_WARN;
 
@@ -1196,7 +1206,7 @@
         STR_PLACEHOLDER_PASS = 'Enter your password…';
         STR_PLACEHOLDER_SEARCH = 'Search…';
         STR_CHANNELS = 'Channels';
-        STR_GOBACK_START = 'Press Back to return to the previous screen.';
+        STR_GOBACK_START = 'Return to the previous screen';
         STR_IS_OFFLINE = 'has ended';
         STR_CHECK_HOST = ', checking host';
         STR_IS_SUB_ONLY = 'This video is only available to subscribers';
@@ -1252,8 +1262,8 @@
         STR_HR = 'Hr';
         STR_SOURCE = 'Source';
         STR_TWITCH_TV = 'STTV Expressive';
-        STR_CLOSE_THIS = 'Press Back or OK to close.';
-        STR_CLOSE_THIS3 = 'Press Back or OK to close.';
+        STR_CLOSE_THIS = 'Press ↩ or OK to close.';
+        STR_CLOSE_THIS3 = 'Press ↩ or OK to close.';
         STR_PLAYER = 'Playback';
         STR_CHAT = 'Chat';
         STR_CHAT_SHOW = 'Show chat';
@@ -1261,7 +1271,7 @@
         STR_CONTROLS_MAIN_3 = 'Refresh the page.';
         STR_CONTROLS_MAIN_4 = 'Select Exit in the sidebar to close the app.';
         STR_CONTROLS_MAIN_5 = 'To force the app to close, hold Back.';
-        STR_CONTROLS_MAIN_6 = 'Press Back, then use Up or Down, ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Press ↩, then use ↑ or ↓, ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 = 'Open Search in the sidebar, enter a query, and press OK on the keyboard or select a search option.';
         STR_CONTROLS_MAIN_14 = 'Select About in the sidebar for app details.';
         STR_ABOUT_INFO_1 = 'STTV Expressive is a free Twitch client for Android TV.';
@@ -1275,10 +1285,10 @@
         STR_CONTROLS_PLAY_1 = 'Press OK to show player controls. When chat and the live feed are closed, you can also use the D-pad.';
         STR_CONTROLS_PLAY_2 = 'Press Back twice or press Stop to close the video.';
         STR_CONTROLS_PLAY_3 = 'Select Pause or Play in the player controls.';
-        STR_CONTROLS_PLAY_4 = 'Press Up to open the preview feed.';
+        STR_CONTROLS_PLAY_4 = 'Press ↑ to open the preview feed.';
         STR_CONTROLS_PLAY_5 = 'Select Quality in the player controls to change the video quality.';
         STR_CONTROLS_PLAY_6 = 'If playback freezes, select the current quality again.';
-        STR_CONTROLS_PLAY_7 = 'Press Down or 3 to toggle chat ' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Press ↓ or 3 to toggle chat ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 = 'Move chat with Left, Page Up, or Rewind (VODs and clips only) ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_9 = 'Resize chat with Right or Page Down ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_10 = 'Adjust chat background brightness in the player controls.';
@@ -1364,7 +1374,7 @@
         STR_CHAT_FONT = 'Chat Font Size';
         STR_VIDEOS_ANIMATION = 'Animated Video Thumbnails';
         STR_VIDEOS_ANIMATION_SUMMARY = 'Animate selected VOD and highlight thumbnails when a preview is available.';
-        STR_SIDE_PANEL = 'Press Left at the edge of the grid or press Back to open the sidebar.';
+        STR_SIDE_PANEL = 'Press ← at the edge of the grid or press ↩ to open the sidebar.';
         STR_SIZE = 'Size';
         STR_BRIGHTNESS = 'Brightness';
         STR_FORBIDDEN = 'This content is restricted in your region or only accessible via the official Twitch app.';
@@ -1394,10 +1404,20 @@
         STR_PLAY_ALL = 'Play All';
         STR_AUTO_PLAY_NEXT = 'Autoplay the next clip';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Back to main menu';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Back or Left to open sidebar';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back or %left to open sidebar';
+        STR_LIVE_HOLD_REFRESH = 'Hold %x to refresh';
+        STR_LIVE_HOLD_OPTIONS = 'Hold %x for thumbnail options';
+        STR_ACTION_FOLLOW = 'Follow';
+        STR_ACTION_UNFOLLOW = 'Unfollow';
+        STR_FOLLOW_UNAVAILABLE = 'Follow status unavailable';
+        STR_MANAGE_ACCOUNTS = 'Manage accounts';
+        STR_DEBUG_UPDATES = 'Updates unavailable in debug builds';
+        STR_NATIVE_LICENSES = 'Open-source licenses';
+        STR_NATIVE_FLAGS = 'Language flags';
+        STR_NATIVE_FLAGS_HELP = 'Show flags for stream languages. Turn this off to show language codes instead.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Hold Right to refresh';
         STR_UP = 'Press up';
-        STR_HOLD_UP = 'Hold Up or press 2';
+        STR_HOLD_UP = 'Hold ↑ or press 2';
         STR_LIVE_FEED = 'Live Feed';
         STR_OPEN_FOLLOWING_HINT = 'Press %x to open the Following tab';
         STR_VOD_DIALOG = 'Resume VODs';
@@ -1469,9 +1489,9 @@
         STR_PICTURE_CONTROLS1 = 'Press Up, select a live stream in the preview feed, then hold OK or press 1 for picture-in-picture.';
         STR_PICTURE_CONTROLS2 =
             'Select a preview to change the main stream. In picture-in-picture or 50/50 mode, hold OK or press 1 to replace the small or lower stream.';
-        STR_PICTURE_CONTROLS4 = 'Press Down to swap the two streams in picture-in-picture.';
-        STR_PICTURE_CONTROLS5 = 'Press Left to move the small video.';
-        STR_PICTURE_CONTROLS6 = 'Press Right to resize the small video.';
+        STR_PICTURE_CONTROLS4 = 'Press ↓ to swap the two streams in picture-in-picture.';
+        STR_PICTURE_CONTROLS5 = 'Press ← to move the small video.';
+        STR_PICTURE_CONTROLS6 = 'Press → to resize the small video.';
         STR_PICTURE_CONTROLS7 =
             'Select Audio source in the player controls. Use Left or Right in 50/50 or multistream mode, or Previous Track and Next Track in picture-in-picture.';
         STR_PICTURE_CONTROLS3 = 'Hold Down to hear all streams.';
@@ -1554,7 +1574,7 @@
         STR_MAX_LEVEL = 'Max level:';
         STR_MAX_INSTANCES = 'Max instances:';
         STR_UNKNOWN = 'Unknown';
-        STR_USER_LIVE = 'Press Left from the sidebar or press 3 to open your live feed.';
+        STR_USER_LIVE = 'Press ← from the sidebar or press 3 to open your live feed.';
         STR_PP_WORKAROUND = 'Compatibility mode for multiple streams and previews';
         STR_PP_WORKAROUND_SUMMARY = 'Try this if one video turns black when multiple streams are open. Leave it off if playback works normally.';
         STR_HISTORY_DISABLED = 'Watch history is turned off for this category.';
@@ -1610,13 +1630,13 @@
         STR_4_WAY_MULTI = '4-way multistream';
         STR_CONTROLS_MULTI_0 = 'Multistream controls';
         STR_CONTROLS_MULTI_1 = 'Buffering? Lower Small player bitrate in Settings.';
-        STR_CONTROLS_MULTI_2 = 'Press Up to add a stream from the feed.';
+        STR_CONTROLS_MULTI_2 = 'Press ↑ to add a stream from the feed.';
         STR_CONTROLS_MULTI_3 = 'When full, select a new stream, then one to replace.';
         STR_CONTROLS_MULTI_4 = 'Left or Right switches audio. Hold to hear all streams.';
         STR_CONTROLS_MULTI_5 = 'Press Back twice to exit multistream.';
         STR_CONTROLS_MULTI_6 = 'A fourth stream replaces this guide.';
         STR_PICTURE_LIVE_FEED =
-            'To start picture-in-picture, hold OK or press 1. Press Left to move the smaller video, Right to resize it, or Down to swap videos.';
+            'To start picture-in-picture, hold OK or press 1. Press ← to move the smaller video, → to resize it, or ↓ to swap videos.';
         STR_MULTI_TITLE = ', select a preview to open or replace a stream. Use Left or Right to switch audio.';
         STR_FEED_END_DIALOG = ', press Back to return to the top menu';
         STR_BACK_USER_GAMES = 'Press Back to return to';
@@ -1670,12 +1690,12 @@
             'Refresh other pages at the selected interval while the app is open. Turn this off if refreshing several pages slows down your TV.';
         STR_MAIN_WINDOW = 'Main video';
         STR_MULTI_MAIN_WINDOW = 'Multistream main video';
-        STR_MAIN_MULTI_BIG = 'Press Down, then Left or Right to change the main stream.';
+        STR_MAIN_MULTI_BIG = 'Press ↓, then ← or → to change the main stream.';
         STR_SOURCE_CHECK = 'Switch from Source to Auto if playback stalls';
         STR_SOURCE_CHECK_SUMMARY = 'If playback stalls at a fixed quality, the player switches to Auto and shows a notification.';
         STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
         STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
-        STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
+        STR_CONTROLS_MEDIA_FF = 'Press ← or → to rewind or fast-forward a VOD or clip.';
         STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
         STR_GIFT_SUB = 'has gifted you a sub!';
         STR_ANONYMOUS = 'Anonymous';
@@ -1763,7 +1783,7 @@
         STR_KEY_UP_TIMEOUT_SUMMARY = 'Choose how long to hold a button before the app recognizes a long press.';
         STR_CURRENT_THUMB_STYLE = 'Current focus style';
         STR_NEW_THUMB_STYLE = 'New focus style';
-        STR_COLOR_STYLE_TEXT = 'Press Up or Down to select an option. Press Back to close.';
+        STR_COLOR_STYLE_TEXT = 'Press ↑ or ↓ to select an option. Press ↩ to close.';
         STR_SHADOWS = 'Shadows';
         STR_SHADOWS_NONE = 'None';
         STR_SHADOWS_WHITE = 'White';
@@ -1796,8 +1816,8 @@
         STR_VOD_SEEK_MIN = 'Initial seek interval';
         STR_VOD_SEEK_MAX = 'Maximum seek interval';
         STR_VOD_SEEK_TIME = 'Increase the seek interval after holding for';
-        STR_UP_LOCKED = 'Press Up to lock the interval';
-        STR_LOCKED = 'Interval locked. Press Up to change it.';
+        STR_UP_LOCKED = 'Press ↑ to lock the interval';
+        STR_LOCKED = 'Interval locked. Press ↑ to change it.';
         STR_IN_CHAT = 'In Chat';
         STR_IN_SHARED_CHAT = 'in shared chat';
         STR_SHOW_IN_CHAT = 'Show the chat participant count or viewer count above chat';
@@ -1870,8 +1890,8 @@
 
         STR_MATURE_NO_CHANGES = 'Enter your password to change mature content settings.';
         STR_MATURE_PROTECT = 'Require a password to change mature content settings';
-        STR_MATURE_HELP_SET_PASS = 'Set a password and select Confirm. Press Back to cancel the change.';
-        STR_MATURE_HELP_CHECK_PASS = 'Enter your password and select Confirm. Press Back to cancel the change.';
+        STR_MATURE_HELP_SET_PASS = 'Set a password and select Confirm. Press ↩ to cancel the change.';
+        STR_MATURE_HELP_CHECK_PASS = 'Enter your password and select Confirm. Press ↩ to cancel the change.';
 
         STR_MATURE_DISABLED = 'Mature content is blocked.';
         STR_ENABLE_MATURE = 'Mature content';
@@ -2043,7 +2063,7 @@
 
         STR_PLACEHOLDER_SEARCH = 'Escriba su búsqueda ...';
         STR_CHANNELS = 'Canales';
-        STR_GOBACK_START = 'Volver a la pantalla anterior: tecla de retorno';
+        STR_GOBACK_START = 'Volver a la pantalla anterior';
         STR_IS_OFFLINE = 'ha terminado';
         STR_CHECK_HOST = ', comprobación de host';
         STR_IS_SUB_ONLY = 'Este video solo está disponible para suscriptores.';
@@ -2093,8 +2113,8 @@
         STR_HR = 'Hr';
         STR_SOURCE = 'Fuente';
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
-        STR_CLOSE_THIS = 'Presione Regresar o Enter para cerrar este.';
-        STR_CLOSE_THIS3 = 'Presione regresar o enter para cerrar esto.';
+        STR_CLOSE_THIS = 'Pulsa ↩ u OK para cerrar.';
+        STR_CLOSE_THIS3 = 'Presione ↩ o enter para cerrar esto.';
         STR_PLAYER = 'Relacionado al Reproductor:';
         STR_CHAT = 'Relacionado al Chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
@@ -2103,7 +2123,7 @@
         STR_CONTROLS_MAIN_3 = 'Actualizar el contenido de la pantalla:';
         STR_CONTROLS_MAIN_4 = 'Salir de la aplicación: desde el panel lateral haga clic en salir';
         STR_CONTROLS_MAIN_5 = 'Forzar el cierre de la aplicación: Mantenga la tecla de retorno hasta que se cierre automáticamente';
-        STR_CONTROLS_MAIN_6 = 'Cambiar de pantalla: tecla de retorno y luego D-Pad arriba/abajo o' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Cambiar de pantalla: tecla de retorno y luego D-Pad ↑/↓ o' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 =
             'Inicie una búsqueda: desde el panel lateral haga clic en buscar, escribiendo la búsqueda pulse la tecla Enter en el teclado virtual y elija una opción de búsqueda';
         STR_CONTROLS_MAIN_14 = 'Acerca de esta aplicación: en el panel lateral haga clic en Acerca de';
@@ -2194,10 +2214,20 @@
         STR_PLAY_ALL = 'Reproducir Todo';
         STR_AUTO_PLAY_NEXT = 'Reproducción automática del siguiente clip';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Volver al Menú principal';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Atrás o Izquierda para abrir la barra lateral';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back o %left para abrir la barra lateral';
+        STR_LIVE_HOLD_REFRESH = 'Mantén %x para actualizar';
+        STR_LIVE_HOLD_OPTIONS = 'Mantén %x para ver opciones de miniatura';
+        STR_ACTION_FOLLOW = 'Seguir';
+        STR_ACTION_UNFOLLOW = 'Dejar de seguir';
+        STR_FOLLOW_UNAVAILABLE = 'Estado de seguimiento no disponible';
+        STR_MANAGE_ACCOUNTS = 'Gestionar cuentas';
+        STR_DEBUG_UPDATES = 'Las actualizaciones no están disponibles en versiones de depuración';
+        STR_NATIVE_LICENSES = 'Licencias de código abierto';
+        STR_NATIVE_FLAGS = 'Banderas de idioma';
+        STR_NATIVE_FLAGS_HELP = 'Muestra banderas en lugar de códigos de idioma.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Mantén Derecha para actualizar';
 
-        STR_HOLD_UP = 'Mantenga pulsado arriba';
+        STR_HOLD_UP = 'Mantén ↑ o pulsa 2';
 
         STR_VOD_DIALOG = 'Diálogo de inicio de VOD';
         STR_VOD_DIALOG_SUMMARY =
@@ -2486,8 +2516,8 @@
         STR_VOD_SEEK_MIN = 'Tiempo de paso mínimo (inicial)';
         STR_VOD_SEEK_MAX = 'Tiempo máximo de paso';
         STR_VOD_SEEK_TIME = 'Aumentar el tiempo de espera después de mantener';
-        STR_UP_LOCKED = 'pulse arriba para bloquear el valor del paso';
-        STR_LOCKED = 'bloqueado pulse arriba para cambiar';
+        STR_UP_LOCKED = 'pulse ↑ para bloquear el valor del paso';
+        STR_LOCKED = 'bloqueado pulse ↑ para cambiar';
         STR_IN_CHAT = 'En el chat';
         STR_IN_SHARED_CHAT = 'En Chat Compartido';
         STR_SHOW_IN_CHAT = 'Mostrar el total de usuarios conectados en la parte superior del chat o de los espectadores';
@@ -2655,7 +2685,7 @@
         STR_PLACEHOLDER_PASS = 'Entrez votre mot de passe...';
         STR_PLACEHOLDER_SEARCH = 'Entrez votre recherche...';
         STR_CHANNELS = 'Chaînes';
-        STR_GOBACK_START = "Revenir à l'écran précédent : appuyez sur Retour";
+        STR_GOBACK_START = 'Revenir à l’écran précédent';
         STR_IS_OFFLINE = "s'est terminé";
         STR_CHECK_HOST = ", vérification de l'hôte";
         STR_IS_SUB_ONLY = 'Cette vidéo est réservée aux abonnés';
@@ -2709,8 +2739,8 @@
         STR_MIN = 'min';
         STR_MS = 'ms';
         STR_HR = 'h';
-        STR_CLOSE_THIS = 'Appuyez sur Retour ou OK pour fermer ceci';
-        STR_CLOSE_THIS3 = 'Appuyez sur Retour ou Entrée pour fermer.';
+        STR_CLOSE_THIS = 'Appuyez sur ↩ ou OK pour fermer.';
+        STR_CLOSE_THIS3 = 'Appuyez sur ↩ ou Entrée pour fermer.';
         STR_PLAYER = 'Lecteur :';
         STR_CHAT = 'Chat :';
         STR_CHAT_SHOW = 'Afficher le chat';
@@ -2737,10 +2767,10 @@
             "Afficher le panneau d'information : appuyez sur OK ou sur le pavé directionnel si le chat et le flux des chaînes en live ne sont pas affichés";
         STR_CONTROLS_PLAY_2 = 'Fermer la vidéo : appuyez deux fois sur Retour ou utilisez la touche média Stop';
         STR_CONTROLS_PLAY_3 = "Mettre en pause / reprendre une vidéo : ouvrez le panneau d'information et cliquez sur l'icône Pause";
-        STR_CONTROLS_PLAY_4 = "Afficher le flux d'aperçu : pavé directionnel Haut";
+        STR_CONTROLS_PLAY_4 = "Afficher le flux d'aperçu : pavé directionnel ↑";
         STR_CONTROLS_PLAY_5 = "Changer la qualité vidéo : choisissez l'option « Qualité » en bas du lecteur";
         STR_CONTROLS_PLAY_6 = "Forcer l'actualisation d'une vidéo (en cas de gel) : changez la qualité vidéo pour la même";
-        STR_CONTROLS_PLAY_7 = 'Afficher ou masquer le chat : pavé directionnel Bas ou touche 3 ' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Afficher ou masquer le chat : pavé directionnel ↓ ou touche 3 ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 =
             'Changer la position du chat : pavé directionnel Gauche, Pg haut ou touches de retour rapide (VOD et clips uniquement) ' +
             STR_CONTROLS_PLAY_0;
@@ -2830,7 +2860,7 @@
         STR_VIDEOS_ANIMATION = 'Vignettes vidéo animées';
         STR_VIDEOS_ANIMATION_SUMMARY =
             "Lorsqu'une VOD ou un temps fort est sélectionné, animer la vignette si une version animée est disponible (toutes les vidéos n'en ont pas).";
-        STR_SIDE_PANEL = 'Panneau latéral : pavé directionnel Gauche ou Retour';
+        STR_SIDE_PANEL = 'Panneau latéral : pavé directionnel ← ou ↩';
         STR_SIZE = 'Taille';
         STR_BRIGHTNESS = 'Luminosité';
         STR_FORBIDDEN = "Ce contenu est restreint dans votre région ou uniquement accessible via l'application officielle Twitch.";
@@ -2859,10 +2889,20 @@
         STR_PLAY_ALL = 'Tout lire';
         STR_AUTO_PLAY_NEXT = 'Lecture automatique du clip suivant';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Retour au menu principal';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Retour ou Gauche pour ouvrir le menu latéral';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back ou %left pour ouvrir le menu latéral';
+        STR_LIVE_HOLD_REFRESH = 'Maintenez %x pour actualiser';
+        STR_LIVE_HOLD_OPTIONS = 'Maintenez %x pour les options de miniature';
+        STR_ACTION_FOLLOW = 'Suivre';
+        STR_ACTION_UNFOLLOW = 'Ne plus suivre';
+        STR_FOLLOW_UNAVAILABLE = 'Statut de suivi indisponible';
+        STR_MANAGE_ACCOUNTS = 'Gérer les comptes';
+        STR_DEBUG_UPDATES = 'Mises à jour indisponibles en mode débogage';
+        STR_NATIVE_LICENSES = 'Licences libres';
+        STR_NATIVE_FLAGS = 'Drapeaux des langues';
+        STR_NATIVE_FLAGS_HELP = 'Afficher les drapeaux à la place des codes de langue.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Maintenez Droite pour actualiser';
         STR_UP = 'Appuyez sur Haut';
-        STR_HOLD_UP = 'Maintenez Haut ou la touche 2';
+        STR_HOLD_UP = 'Maintenez ↑ ou appuyez sur 2';
         STR_LIVE_FEED = 'Flux live';
         STR_VOD_DIALOG = 'Boîte de dialogue de démarrage VOD';
         STR_VOD_DIALOG_SUMMARY =
@@ -2937,7 +2977,7 @@
             "Changer le contenu vidéo : en mode multijoueur, cliquez toujours une fois depuis l'aperçu. En mode picture-in-picture ou 50/50, un simple clic met à jour la grande ou la vidéo du haut, et maintenir OK ou appuyer sur la touche 1 met à jour la petite ou la vidéo du bas";
         STR_PICTURE_CONTROLS4 =
             'Échanger le contenu entre les vidéos (picture-in-picture uniquement) : pavé directionnel Bas. Le grand devient petit et inversement';
-        STR_PICTURE_CONTROLS5 = 'Changer la position de la petite vidéo (picture-in-picture uniquement) : pavé directionnel Gauche';
+        STR_PICTURE_CONTROLS5 = 'Changer la position de la petite vidéo (picture-in-picture uniquement) : pavé directionnel ←';
         STR_PICTURE_CONTROLS6 = 'Changer la taille de la petite vidéo (picture-in-picture uniquement) : pavé directionnel Droit';
         STR_PICTURE_CONTROLS7 =
             "Changer la source audio : choisissez l'option « Source audio » en bas du lecteur. En 50/50 ou multistream, utilisez le pavé directionnel gauche/droite. En picture-in-picture, utilisez les touches média piste précédente/suivante";
@@ -3024,7 +3064,7 @@
         STR_MAX_LEVEL = 'Niveau max :';
         STR_MAX_INSTANCES = 'Instances max :';
         STR_UNKNOWN = 'Inconnu';
-        STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel Gauche depuis le panneau latéral ou touche 3 depuis n'importe où";
+        STR_USER_LIVE = "Panneau latéral lives utilisateur : pavé directionnel ← depuis le panneau latéral ou touche 3 depuis n'importe où";
         STR_PP_WORKAROUND = 'Solution multijoueur, PIP et mode aperçu';
         STR_PP_WORKAROUND_SUMMARY =
             "Sur certains appareils, il est nécessaire d'activer ceci pour que le mode multistream fonctionne correctement. Le problème est généralement qu'un des deux lecteurs reste en écran noir. Ne l'activez pas si vous n'avez pas de problème, car cela réduit la qualité d'image et les performances.";
@@ -3083,7 +3123,7 @@
         STR_CONTROLS_MULTI_0 = 'Aide multistream :';
         STR_CONTROLS_MULTI_1 =
             "Si vous avez des lags après l'activation du multistream, essayez de baisser la valeur du « Débit du petit lecteur » dans les paramètres ; une accumulation d'images sautées ou un buffering constant indique un débit trop élevé ou une connexion trop lente";
-        STR_CONTROLS_MULTI_2 = "Ajouter des streams : ouvrez le flux d'aperçu (touche Haut) et cliquez sur un live";
+        STR_CONTROLS_MULTI_2 = "Ajouter des streams : ouvrez le flux d'aperçu (touche ↑) et cliquez sur un live";
         STR_CONTROLS_MULTI_3 =
             "Remplacer des streams : une fois le multistream plein, choisissez-en un dans le flux d'aperçu et un à remplacer dans la boîte de dialogue";
         STR_CONTROLS_MULTI_4 =
@@ -3151,8 +3191,7 @@
             "Quand « Délai d'actualisation automatique » est défini et que ceci est activé, l'actualisation automatique se fait en arrière-plan (mais avec l'app visible, Android n'autorise pas un fonctionnement totalement libre en arrière-plan pour éviter de faire laguer d'autres apps). Quand l'écran n'est pas visible ou que vous revenez sur un écran où l'actualisation n'a pas eu lieu, attention : si l'app a trop d'écrans, l'actualisation automatique peut provoquer des lags aléatoires sur certains appareils d'entrée de gamme.";
         STR_MAIN_WINDOW = 'Vidéo principale';
         STR_MULTI_MAIN_WINDOW = 'Vidéo principale multistream';
-        STR_MAIN_MULTI_BIG =
-            STR_MULTI_MAIN_WINDOW + ' plus grande et chat : appuyez sur Bas puis utilisez Gauche/Droite pour changer la grande vidéo';
+        STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' plus grande et chat : appuyez sur ↓ puis utilisez ←/→ pour changer la grande vidéo';
         STR_SOURCE_CHECK = 'Changer automatiquement la qualité de Source à Auto quand le lecteur lag';
         STR_SOURCE_CHECK_SUMMARY =
             "Quand c'est activé et que vous n'êtes pas en Auto, le lecteur bascule en qualité Auto et vous avertit si le lecteur lag. Un lag est détecté quand le lecteur ne peut plus lire pendant quelques secondes (l'algorithme est plus complexe que le simple temps). Si vous lancez autre chose, la qualité repasse à l'origine.";
@@ -3301,8 +3340,8 @@
         STR_VOD_SEEK_MIN = 'Durée minimale (de départ) du pas';
         STR_VOD_SEEK_MAX = 'Durée maximale du pas';
         STR_VOD_SEEK_TIME = "Délai d'augmentation après un maintien de";
-        STR_UP_LOCKED = 'appuyez sur Haut pour verrouiller la valeur de pas';
-        STR_LOCKED = 'verrouillé, appuyez sur Haut pour changer';
+        STR_UP_LOCKED = 'appuyez sur ↑ pour verrouiller la valeur de pas';
+        STR_LOCKED = 'verrouillé, appuyez sur ↑ pour changer';
         STR_IN_CHAT = 'Dans le chat';
         STR_IN_SHARED_CHAT = 'Dans le chat partagé';
         STR_SHOW_IN_CHAT = "Afficher en haut du chat le total d'utilisateurs connectés ou de spectateurs";
@@ -3555,7 +3594,7 @@
         STR_SINCE = 'Desde';
         STR_PLACEHOLDER_SEARCH = 'Digite sua pesquisa ...';
         STR_CHANNELS = 'Canais';
-        STR_GOBACK_START = 'Voltar para a tela anterior: tecla de retorno';
+        STR_GOBACK_START = 'Voltar à tela anterior';
         STR_IS_OFFLINE = 'terminou';
         STR_CHECK_HOST = ', verificando host';
         STR_IS_SUB_ONLY = 'Este vídeo é disponível apenas para subs.';
@@ -3609,8 +3648,8 @@
         STR_HR = 'Hr';
         STR_SOURCE = 'Original';
         STR_TWITCH_TV = 'Cliente SmartTV para Twitch';
-        STR_CLOSE_THIS = 'Pressione Retornar ou Enter para fechar isto.';
-        STR_CLOSE_THIS3 = 'Pressione Retornar ou Enter para fechar.';
+        STR_CLOSE_THIS = 'Pressione ↩ ou OK para fechar.';
+        STR_CLOSE_THIS3 = 'Pressione ↩ ou Enter para fechar.';
         STR_PLAYER = 'Relacionado ao player:';
         STR_CHAT = 'Relacionado ao chat:';
         STR_CHAT_SHOW = 'Mostrar chat';
@@ -3619,7 +3658,7 @@
         STR_CONTROLS_MAIN_3 = 'Atualizar o conteúdo da tela:';
         STR_CONTROLS_MAIN_4 = 'Saia do aplicativo: no painel lateral, clique em sair';
         STR_CONTROLS_MAIN_5 = 'Forçar o fechamento do aplicativo: Segure a tecla Enter até forçar o fechamento automático';
-        STR_CONTROLS_MAIN_6 = 'Alternar tela: tecla de retorno e depois D-Pad para cima/para baixo ou' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Alternar tela: tecla de retorno e depois D-Pad para ↑/para ↓ ou' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 =
             'Iniciar uma pesquisa: no painel lateral clique em pesquisa, escrevendo a pesquisa pressione a tecla Enter no teclado virtual e escolha uma opção de pesquisa';
         STR_CONTROLS_MAIN_14 = 'Sobre este aplicativo: no painel lateral, clique em';
@@ -3635,10 +3674,10 @@
             'Mostrar painel de informações: Pressione a tecla Enter ou D-pad se o chat e o feed do canais ao vivo não estiverem sendo exibidos';
         STR_CONTROLS_PLAY_2 = 'Fechar o vídeo: pressione a tecla de retorno duas vezes ou a tecla de mídia Parar';
         STR_CONTROLS_PLAY_3 = 'Reproduzir/pausar um vídeo: abra o painel de informações e clique no símbolo de pausa';
-        STR_CONTROLS_PLAY_4 = 'Mostrar preview: D-pad para cima';
+        STR_CONTROLS_PLAY_4 = 'Mostrar preview: D-pad para ↑';
         STR_CONTROLS_PLAY_5 = 'Alterar a qualidade do vídeo: use os controles de qualidade da parte inferior do player';
         STR_CONTROLS_PLAY_6 = 'Forçar a atualização de um vídeo (caso ele congele): Altere a qualidade do vídeo para a mesma';
-        STR_CONTROLS_PLAY_7 = 'Mostrar ou ocultar o Chat: D-pad para baixo ou tecla número 3' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Mostrar ou ocultar o Chat: D-pad para ↓ ou tecla número 3' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 =
             'Alterar posição de chat: D-pad para a esquerda, PG para cima ou retroceder (apenas VOD e clipes)' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_9 = 'Alterar tamanho do chat: D-pad para a direita ou PG para baixo' + STR_CONTROLS_PLAY_0;
@@ -3729,7 +3768,7 @@
         STR_VIDEOS_ANIMATION = 'Miniaturas animadas de vídeos';
         STR_VIDEOS_ANIMATION_SUMMARY =
             'Quando um Vídeo ou destaque é selecionado a miniatura é animada se estiver disponível para aquele vídeo (nem todos os vídeos têm animação)';
-        STR_SIDE_PANEL = 'Painel lateral: D-pad para a esquerda ou tecla de retorno';
+        STR_SIDE_PANEL = 'Painel lateral: D-pad para a ← ou tecla de retorno';
         STR_SIZE = 'Tamanho';
         STR_BRIGHTNESS = 'Brilho';
         STR_FORBIDDEN = 'Conteúdo proibido, restrito à sua região ou a aplicativos oficiais do Twitch';
@@ -3759,10 +3798,20 @@
         STR_PLAY_ALL = 'Reproduzir tudo';
         STR_AUTO_PLAY_NEXT = 'Reproduzir automaticamente o próximo clipe';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Voltar ao menu principal';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Voltar ou Esquerda para abrir o menu lateral';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back ou %left para abrir o menu lateral';
+        STR_LIVE_HOLD_REFRESH = 'Segure %x para atualizar';
+        STR_LIVE_HOLD_OPTIONS = 'Segure %x para opções da miniatura';
+        STR_ACTION_FOLLOW = 'Seguir';
+        STR_ACTION_UNFOLLOW = 'Deixar de seguir';
+        STR_FOLLOW_UNAVAILABLE = 'Status de seguidor indisponível';
+        STR_MANAGE_ACCOUNTS = 'Gerenciar contas';
+        STR_DEBUG_UPDATES = 'Atualizações indisponíveis em versões de depuração';
+        STR_NATIVE_LICENSES = 'Licenças de código aberto';
+        STR_NATIVE_FLAGS = 'Bandeiras de idioma';
+        STR_NATIVE_FLAGS_HELP = 'Mostrar bandeiras em vez dos códigos de idioma.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Segure Direita para atualizar';
         STR_UP = 'Pressione para cima';
-        STR_HOLD_UP = 'Segure pra cima';
+        STR_HOLD_UP = 'Segure ↑ ou pressione 2';
         STR_LIVE_FEED = 'Live Feed';
         STR_VOD_DIALOG = 'Diálogo inicial de Vídeos';
         STR_VOD_DIALOG_SUMMARY =
@@ -3837,8 +3886,8 @@
         STR_PICTURE_CONTROLS2 =
             'Alterar um conteúdo de vídeo: a partir da preview do player, se estiver no modo multiplayer, clique sempre uma vez, Se em PP ou 50/50 um único clique atualizar o vídeo grande ou superior, segure a tecla Enter ou pressione a tecla 1 para atualizar o vídeo pequeno ou inferior';
         STR_PICTURE_CONTROLS4 = 'Alterar conteúdo entre vídeos (somente imagem sobre imagem): D-pad grande torna-se pequeno e vice-versa';
-        STR_PICTURE_CONTROLS5 = 'Alterar a posição do vídeo pequeno (somente Picture in picture): D-pad para a esquerda';
-        STR_PICTURE_CONTROLS6 = 'Alterar tamanho pequeno do vídeo (somente Picture in picture): D-pad à direita';
+        STR_PICTURE_CONTROLS5 = 'Alterar a posição do vídeo pequeno (somente Picture in picture): D-pad para a ←';
+        STR_PICTURE_CONTROLS6 = 'Alterar tamanho pequeno do vídeo (somente Picture in picture): D-pad à →';
         STR_PICTURE_CONTROLS7 =
             'Alterar fonte de áudio: Use os controles inferiores do reprodutor Fonte de áudio, se em 50/50 ou multistream use a tecla esquerda/direita se em PP use as teclas de mídia da faixa seguinte/anterior';
         STR_PICTURE_CONTROLS3 = 'Mudar a fonte de áudio para todos os vídeos: Mantenha a tecla para baixp pressionada.';
@@ -4060,8 +4109,7 @@
             'Quando esta opção está habilitada e você não está usando qualidade automática se o player estiver lento, ele mudará para qualidade automática e avisará sobre isso, um atraso do player é, por exemplo, quando o player não conseguiu reproduzir por mais de 15 segundos ( o algoritmo é mais complexo do que apenas o tempo, é claro), após essa mudança, o reprodutor voltará automaticamente à fonte quando você iniciar um novo fluxo de vod';
         STR_PLAYER_LAG = 'player está lento, qualidade alterada para "Modo automático"';
         STR_PLAYER_SOURCE = 'player está lento, qualidade diminuiu';
-        STR_CONTROLS_MEDIA_FF =
-            'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional direita/esquerda ou avançar/retroceder mídia';
+        STR_CONTROLS_MEDIA_FF = 'Avançar ou retroceder (apenas para VOD e Clips): use as teclas direcional →/← ou avançar/retroceder mídia';
         STR_VOD_MUTED =
             'Uma parte deste está silenciado porque contém conteúdo protegido por direitos autorais, a cor mais escura na barra de busca indica as partes';
         STR_GIFT_SUB = 'tem de presente um sub!';
@@ -4202,8 +4250,8 @@
         STR_VOD_SEEK_MIN = 'Tempo mínimo (inicial) de passo';
         STR_VOD_SEEK_MAX = 'Tempo máximo de passo';
         STR_VOD_SEEK_TIME = 'Aumentar o tempo limite após segurar por';
-        STR_UP_LOCKED = 'pressione para cima para bloquear o valor do passo';
-        STR_LOCKED = 'bloqueado pressione para cima para alterar';
+        STR_UP_LOCKED = 'pressione para ↑ para bloquear o valor do passo';
+        STR_LOCKED = 'bloqueado pressione para ↑ para alterar';
         STR_IN_CHAT = 'No chat';
         STR_IN_SHARED_CHAT = 'No Chat Compartilhado';
         STR_SHOW_IN_CHAT = 'Mostrar total de usuários no chat ou visualizações';
@@ -4437,7 +4485,7 @@
         STR_PLACEHOLDER_PASS = 'Введите ваш пароль...';
         STR_PLACEHOLDER_SEARCH = 'Введите ваш запрос...';
         STR_CHANNELS = 'Каналы';
-        STR_GOBACK_START = 'На пред. экран: кнопка назад';
+        STR_GOBACK_START = 'Вернуться на предыдущий экран';
         STR_IS_OFFLINE = 'закончился';
         STR_CHECK_HOST = ', проверка хоста';
         STR_IS_SUB_ONLY = 'Видео доступно только для подписчиков.';
@@ -4495,8 +4543,8 @@
         STR_HR = 'Ч';
         STR_SOURCE = 'Источник';
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
-        STR_CLOSE_THIS = 'Нажмите ОК или назад, чтобы закрыть это.';
-        STR_CLOSE_THIS3 = 'Нажмите Назад или Enter, чтобы закрыть это.';
+        STR_CLOSE_THIS = 'Нажмите ↩ или ОК, чтобы закрыть.';
+        STR_CLOSE_THIS3 = 'Нажмите ↩ или Enter, чтобы закрыть это.';
         STR_PLAYER = 'Плеер:';
         STR_CHAT = 'Чат:';
         STR_CHAT_SHOW = 'Показать чат';
@@ -4505,7 +4553,7 @@
         STR_CONTROLS_MAIN_3 = 'Обновить содержимое экрана:';
         STR_CONTROLS_MAIN_4 = 'Выход из приложения: на боковой панели нажмите Выход.';
         STR_CONTROLS_MAIN_5 = 'Принудительное закрытие приложения: удерживайте кнопку назад, пока оно не закроется автоматически';
-        STR_CONTROLS_MAIN_6 = 'Переключить экран: кнопка назад, затем D-Pad' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Переключить экран: кнопка ↩, затем D-Pad' + STR_KEY_UP_DOWN + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 =
             'Начать поиск: на боковой панели нажмите поиск, введите текст, нажмите кнопку ОК на виртуальной клавиатуре и выберите вариант поиска.';
         STR_CONTROLS_MAIN_14 = 'Об этом приложении: на боковой панели нажмите Описание';
@@ -4521,10 +4569,10 @@
         STR_CONTROLS_PLAY_1 = 'Показать информационную панель: нажмите кнопку ОК или кнопки D-pad, если чат и прямой эфир канала не отображаются';
         STR_CONTROLS_PLAY_2 = 'Закрыть видео: дважды нажмите кнопку назад или кнопку Стоп.';
         STR_CONTROLS_PLAY_3 = 'Плей/пауза видео: откройте информационную панель и нажмите символ паузы';
-        STR_CONTROLS_PLAY_4 = 'Показать ленту превью: D-pad вверх';
+        STR_CONTROLS_PLAY_4 = 'Показать ленту превью: D-pad ↑';
         STR_CONTROLS_PLAY_5 = 'Изменить качество видео: используйте нижний элемент управления плеером (Качество)';
         STR_CONTROLS_PLAY_6 = 'Принудительно обновить видео (если оно зависает): измените качество видео на такое же.';
-        STR_CONTROLS_PLAY_7 = 'Показать или скрыть чат: D-pad вниз или кнопка 3' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Показать или скрыть чат: D-pad ↓ или кнопка 3' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 = 'Изменить положение чата: D-pad влево, или перемотка назад (только видео и клипы)' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_9 = 'Изменить размер чата: D-pad вправо' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_10 = 'Изменение яркости фона чата: изменените в нижних элементах управления плеером';
@@ -4613,7 +4661,7 @@
         STR_VIDEOS_ANIMATION = 'Анимированные превью видео';
         STR_VIDEOS_ANIMATION_SUMMARY =
             'Анимировать превью, когда выбран хайлайт или видео, если для этого видео доступно анимированное превью (не во всех видео оно есть).';
-        STR_SIDE_PANEL = 'Боковая панель: D-Pad влево или кнопка назад';
+        STR_SIDE_PANEL = 'Боковая панель: D-Pad ← или кнопка ↩';
         STR_SIZE = 'Размер';
         STR_BRIGHTNESS = 'Яркость';
         STR_FORBIDDEN = 'Запрещенный контент, он ограничен вашим регионом или официальным приложением Twitch.';
@@ -4643,10 +4691,20 @@
         STR_PLAY_ALL = 'Воспроизвести все';
         STR_AUTO_PLAY_NEXT = 'Автовоспроизведение следующего клипа';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Назад в главное меню';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Назад или Влево — открыть боковую панель';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back или %left — открыть боковую панель';
+        STR_LIVE_HOLD_REFRESH = 'Удерживайте %x для обновления';
+        STR_LIVE_HOLD_OPTIONS = 'Удерживайте %x для настроек миниатюры';
+        STR_ACTION_FOLLOW = 'Отслеживать';
+        STR_ACTION_UNFOLLOW = 'Не отслеживать';
+        STR_FOLLOW_UNAVAILABLE = 'Статус отслеживания недоступен';
+        STR_MANAGE_ACCOUNTS = 'Управление аккаунтами';
+        STR_DEBUG_UPDATES = 'Обновления недоступны в отладочных сборках';
+        STR_NATIVE_LICENSES = 'Лицензии открытого ПО';
+        STR_NATIVE_FLAGS = 'Флаги языков';
+        STR_NATIVE_FLAGS_HELP = 'Показывать флаги вместо кодов языков трансляций.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Удерживайте Вправо для обновления';
         STR_UP = 'Нажмите вверх';
-        STR_HOLD_UP = 'Ужерживайте вверх';
+        STR_HOLD_UP = 'Удерживайте ↑ или нажмите 2';
         STR_LIVE_FEED = 'Акт. каналы';
         STR_VOD_DIALOG = 'Диалог запуска Видео';
         STR_VOD_DIALOG_SUMMARY =
@@ -4723,10 +4781,9 @@
         STR_PICTURE_CONTROLS2 =
             'Изменение видеоконтента: из предпросмотра плеера, если в режиме мультистрима всегда одно нажатие. Если на КвК или 50/50 одним нажатием обновляется большое или верхнее видео. Удерживайте кнопку ОК или нажмите 1, чтобы обновить маленькое или нижнее видео';
         STR_PICTURE_CONTROLS3 = 'Сменить аудио источник для всех видео: зажать D-pad вниз';
-        STR_PICTURE_CONTROLS4 =
-            'Изменение содержимого между видео (только картинка в картинке): D-pad вниз (большой становится маленьким и наоборот)';
-        STR_PICTURE_CONTROLS5 = 'Изменение положения малого видео (только картинка в картинке): D-pad влево';
-        STR_PICTURE_CONTROLS6 = 'Изменение размера малого видео (только картинка в картинке): D-pad вправо';
+        STR_PICTURE_CONTROLS4 = 'Изменение содержимого между видео (только картинка в картинке): D-pad ↓ (большой становится маленьким и наоборот)';
+        STR_PICTURE_CONTROLS5 = 'Изменение положения малого видео (только картинка в картинке): D-pad ←';
+        STR_PICTURE_CONTROLS6 = 'Изменение размера малого видео (только картинка в картинке): D-pad →';
         STR_PICTURE_CONTROLS7 =
             'Изменить источник звука: используйте нижний элемент (Источник звука). Если в режиме 50/50 или мультистриме, используйте левую/правую кнопки. Если на КвК, используйте кнопки мультимедиа следующей/предыдущей дорожки.';
         STR_PICTURE_CONTROLS8 =
@@ -4811,7 +4868,7 @@
         STR_MAX_LEVEL = 'Макс. уровень:';
         STR_MAX_INSTANCES = 'Макс. экземпляры:';
         STR_UNKNOWN = 'Неизвестно';
-        STR_USER_LIVE = 'Боковая панель Акт.каналы: на боковой панели D-pad влево или из любого места кнопка 3';
+        STR_USER_LIVE = 'Боковая панель Акт.каналы: на боковой панели D-pad ← или из любого места кнопка 3';
         STR_PP_WORKAROUND = 'Обходной путь для многопользовательского режима, PP и режима предварительного просмотра';
         STR_PP_WORKAROUND_SUMMARY =
             'Для некоторых устройств необходимо включить эту настройку, чтобы многопользовательский режим работал корректно. Обычно проблема заключается в том, что один из плееров отображает чёрный экран. Не включайте эту опцию, если нет проблем, так как она может снизить качество изображения и производительность.';
@@ -4872,12 +4929,12 @@
         STR_CONTROLS_MULTI_0 = 'Мультистрим подсказки';
         STR_CONTROLS_MULTI_1 =
             'Если зависает мультистрим, снизьте «битрейт малого плеера» в настройках. Пропущенные кадры или постоянная буферизация указывают на слишком высокий битрейт или медленный интернет.';
-        STR_CONTROLS_MULTI_2 = 'Добавить стрим: вверх и выберете стрим.';
+        STR_CONTROLS_MULTI_2 = 'Добавить стрим: ↑ и выберете стрим.';
         STR_CONTROLS_MULTI_3 = 'Заменить стрим: вверх, выберете стрим и выберите один для замены в диалоговом окне.';
         STR_CONTROLS_MULTI_4 = 'Изменить источник звука: D-pad вправо/влево, удерживайте вниз для включения звука всех стримов.';
         STR_CONTROLS_MULTI_5 = 'Выход из мультистрима: дважды на кнопку назад.';
         STR_CONTROLS_MULTI_6 = 'Чтобы скрыть это, откройте 4 стрима';
-        STR_PICTURE_LIVE_FEED = 'КвК: Удерживайте ОК. (Влево для перемещения, Вправо для изм. размера или Вниз для изм. видео)';
+        STR_PICTURE_LIVE_FEED = 'КвК: Удерживайте ОК. (← для перемещения, → для изм. размера или ↓ для изм. видео)';
         STR_MULTI_TITLE = ', Нажмите на превью, чтобы открыть или заменить поток, используйте D-pad влево/вправо, чтобы изменить источник звука.';
         STR_FEED_END_DIALOG = ', Нажмите Назад, чтобы вернуться в главное меню';
         STR_BACK_USER_GAMES = 'Нажмите назад, чтобы вернуться к';
@@ -4938,13 +4995,13 @@
             'Когда установлен и включен параметр «тайм-аут автообновления», автообновление будет происходить в фоновом режиме (но когда приложение отображается, Android не позволяет неограниченно запускать в фоновом режиме, чтобы избежать проблем с другими приложениями). Когда вы вернетесь к экрану, на котором раньше обновление не запускалось, имейте в виду, что в приложении слишком много экранов. Когда этот параметр включен, автообновление может вызвать случайные лаги на некоторых слабых устройствах.';
         STR_MAIN_WINDOW = 'Основное видео';
         STR_MULTI_MAIN_WINDOW = 'Основное видео мультистрима';
-        STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' и чат: нажмите вниз, затем используйте влево/вправо, чтобы изменить.';
+        STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' и чат: нажмите ↓, затем используйте ←/→, чтобы изменить.';
         STR_SOURCE_CHECK = 'Авто изменение качества плеера с источника на авто, когда проигрыватель отстает';
         STR_SOURCE_CHECK_SUMMARY =
             'Когда эта опция включена, и вы не используете авто качество плеера, если плеер не может воспроизвести более 15 секунд он переключится на авто качество и предупредит об этом. После этого изменения плеер автоматически вернется к источнику, когда вы включите новый стрим или видео';
         STR_PLAYER_LAG = 'Плеер тормозит, качество изменено на"Авто режим"';
         STR_PLAYER_SOURCE = 'Плеер тормозит, качество снижено';
-        STR_CONTROLS_MEDIA_FF = 'Перемотка (только для видео и клипов): используйте D-pad вправо/влево или кнопки для быстрой перемотки вперед/назад';
+        STR_CONTROLS_MEDIA_FF = 'Перемотка (только для видео и клипов): используйте D-pad →/← или кнопки для быстрой перемотки вперед/↩';
         STR_VOD_MUTED =
             'Часть звука отключена, поскольку содержит контент, защищенный авторским правом, более темный цвет на панели поиска указывает эти на части';
         STR_GIFT_SUB = 'подарил вам подписку!';
@@ -5041,7 +5098,7 @@
             'Как долго вам нужно удерживать кнопку для действия удержания, действия обновляют экран, показывают параметры эскизов и т.д.';
         STR_CURRENT_THUMB_STYLE = 'Текущий стиль';
         STR_NEW_THUMB_STYLE = 'Новый стиль';
-        STR_COLOR_STYLE_TEXT = 'Нажмите вверх/вниз, чтобы выбрать. Нажмите назад, чтобы выйти.';
+        STR_COLOR_STYLE_TEXT = 'Нажмите ↑/↓, чтобы выбрать. Нажмите ↩, чтобы выйти.';
         STR_SHADOWS = 'Оттенок';
         STR_SHADOWS_NONE = 'Без цвета';
         STR_SHADOWS_WHITE = 'Белый';
@@ -5088,8 +5145,8 @@
         STR_VOD_SEEK_MIN = 'Минимальное (стартовое) время шага';
         STR_VOD_SEEK_MAX = 'Максимальное время шага';
         STR_VOD_SEEK_TIME = 'Увеличить тайм-аут после удержания в течение';
-        STR_UP_LOCKED = 'нажмите вверх, чтобы зафиксировать значение шага';
-        STR_LOCKED = 'заблокировано нажмите вверх, чтобы изменить';
+        STR_UP_LOCKED = 'нажмите ↑, чтобы зафиксировать значение шага';
+        STR_LOCKED = 'заблокировано нажмите ↑, чтобы изменить';
         STR_IN_CHAT = 'В чате';
         STR_IN_SHARED_CHAT = 'В общем чате';
         STR_SHOW_IN_CHAT = 'Показывать общее количество пользователей или зрителей поверх чата';
@@ -5344,7 +5401,7 @@
         STR_PLACEHOLDER_PASS = 'Şifrenizi girin...';
         STR_PLACEHOLDER_SEARCH = 'Aramanızı girin...';
         STR_CHANNELS = 'Kanallar';
-        STR_GOBACK_START = 'Önceki ekrana dön: Geri tuşuna bas';
+        STR_GOBACK_START = 'Önceki ekrana dön';
         STR_IS_OFFLINE = 'sona erdi';
         STR_CHECK_HOST = ', host kontrol ediliyor';
         STR_IS_SUB_ONLY = 'Bu video yalnızca abonelere açıktır';
@@ -5402,8 +5459,8 @@
         STR_HR = 'Sa';
         STR_SOURCE = 'Kaynak';
         STR_TWITCH_TV = 'Twitch için SmartTV İstemcisi';
-        STR_CLOSE_THIS = 'Kapatmak için geri veya enter tuşuna basın';
-        STR_CLOSE_THIS3 = 'Kapatmak için geri veya enter tuşuna basın';
+        STR_CLOSE_THIS = 'Kapatmak için ↩ veya OK tuşuna basın.';
+        STR_CLOSE_THIS3 = 'Kapatmak için ↩ veya enter tuşuna basın';
         STR_PLAYER = 'Oynatıcı ile ilgili:';
         STR_CHAT = 'Sohbet ile ilgili:';
         STR_CHAT_SHOW = 'Sohbeti göster';
@@ -5412,7 +5469,7 @@
         STR_CONTROLS_MAIN_3 = 'Ekran içeriğini yenile:';
         STR_CONTROLS_MAIN_4 = 'Uygulamadan çık: Yan paneldeki çıkışa tıklayın';
         STR_CONTROLS_MAIN_5 = 'Uygulamayı kapanmaya zorla: Otomatik olarak kapanana kadar geri tuşunu basılı tutun';
-        STR_CONTROLS_MAIN_6 = 'Ekranları değiştir: Geri tuşuna, ardından yukarı/aşağı D-Pad veya ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Ekranları değiştir: ↩ tuşuna, ardından ↑/↓ D-Pad veya ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 =
             "Arama başlat: Yan panelde ara'ya tıklayın, sorgunuzu yazın ve sanal klavyede enter'a basın, ardından arama seçeneklerinden birini seçin";
         STR_CONTROLS_MAIN_14 = "Bu uygulama hakkında: Yan paneldeki hakkında'ya tıklayın";
@@ -5428,10 +5485,10 @@
         STR_CONTROLS_PLAY_1 = 'Bilgi panelini göster: Sohbet ve canlı kanal akışı görünmüyorsa enter veya D-pad tuşlarına basın';
         STR_CONTROLS_PLAY_2 = 'Videoyu kapat: İki kez geri tuşuna veya durdurma medya tuşuna basın';
         STR_CONTROLS_PLAY_3 = 'Bir videoyu duraklat/oynat: Bilgi panelini açın ve duraklatma simgesine tıklayın';
-        STR_CONTROLS_PLAY_4 = 'Önizleme akışını göster: Yukarı D-pad';
+        STR_CONTROLS_PLAY_4 = 'Önizleme akışını göster: ↑ D-pad';
         STR_CONTROLS_PLAY_5 = "Video kalitesini değiştir: Oynatıcının altındaki 'Kalite' seçeneğini seçin";
         STR_CONTROLS_PLAY_6 = 'Bir videoyu yenilemeye zorla (donması durumunda): Video kalitesini aynı değere değiştirin';
-        STR_CONTROLS_PLAY_7 = 'Sohbeti göster veya gizle: Aşağı D-pad veya 3 tuşu ' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Sohbeti göster veya gizle: ↓ D-pad veya 3 tuşu ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 =
             'Sohbet konumunu değiştir: Sol D-pad, PG yukarı veya geri sarma tuşları (yalnızca VODlar ve klipler) ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_9 = 'Sohbet boyutunu değiştir: Sağ D-pad, PG aşağı ' + STR_CONTROLS_PLAY_0;
@@ -5523,7 +5580,7 @@
         STR_VIDEOS_ANIMATION = 'Animasyonlu Video Küçük Resimleri';
         STR_VIDEOS_ANIMATION_SUMMARY =
             'Bir VOD veya öne çıkan seçildiğinde, animasyonlu bir sürüm mevcutsa küçük resmi canlandırın (not: tüm videolarda yoktur).';
-        STR_SIDE_PANEL = 'Yan panel: Sol D-pad veya geri tuşuna basın';
+        STR_SIDE_PANEL = 'Yan panel: ← D-pad veya ↩ tuşuna basın';
         STR_SIZE = 'Boyut';
         STR_BRIGHTNESS = 'Parlaklık';
         STR_FORBIDDEN = 'Bu içerik bölgenizde kısıtlanmıştır veya yalnızca resmi Twitch uygulaması aracılığıyla erişilebilir.';
@@ -5553,10 +5610,20 @@
         STR_PLAY_ALL = 'Tümünü Oynat';
         STR_AUTO_PLAY_NEXT = 'Sıradaki klibi otomatik oynat';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Ana menüye geri dön';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Kenar çubuğu için Geri veya Sol';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Kenar çubuğu için %back veya %left';
+        STR_LIVE_HOLD_REFRESH = 'Yenilemek için %x tuşunu basılı tutun';
+        STR_LIVE_HOLD_OPTIONS = 'Küçük resim seçenekleri için %x tuşunu basılı tutun';
+        STR_ACTION_FOLLOW = 'Takip et';
+        STR_ACTION_UNFOLLOW = 'Takibi bırak';
+        STR_FOLLOW_UNAVAILABLE = 'Takip durumu alınamadı';
+        STR_MANAGE_ACCOUNTS = 'Hesapları yönet';
+        STR_DEBUG_UPDATES = 'Hata ayıklama sürümlerinde güncellemeler kullanılamaz';
+        STR_NATIVE_LICENSES = 'Açık kaynak lisansları';
+        STR_NATIVE_FLAGS = 'Dil bayrakları';
+        STR_NATIVE_FLAGS_HELP = 'Yayın dili kodları yerine bayrakları göster.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Yenilemek için Sağ tuşunu basılı tutun';
         STR_UP = 'Yukarı tuşuna bas';
-        STR_HOLD_UP = 'YUKARI tuşunu veya 2 tuşunu basılı tut';
+        STR_HOLD_UP = '↑ tuşunu basılı tutun veya 2’ye basın';
         STR_LIVE_FEED = 'Canlı Akış';
         STR_VOD_DIALOG = 'VOD başlangıç penceresi';
         STR_VOD_DIALOG_SUMMARY =
@@ -5632,9 +5699,9 @@
             'Resim içinde resim modunu etkinleştir: Bir video oynatırken yukarı tuşuna basın. Önizleme akışını göstermek için bir yayın seçin, ardından başlatmak için enter tuşunu basılı tutun veya 1 tuşuna basın';
         STR_PICTURE_CONTROLS2 =
             'Video içeriğini değiştir: Çok oyunculu moddaysa, her zaman oynatıcı önizlemesinden tek tıklayın. Resim içinde resim veya 50/50 modundaysa, tek bir tıklama büyük veya üst videoyu günceller; enter tuşunu basılı tutmak veya 1 tuşuna basmak ise küçük veya alt videoyu günceller';
-        STR_PICTURE_CONTROLS4 = 'Videolar arasında içeriği değiştir (sadece resim içinde resim): Aşağı D-pad. Büyük küçük olur ve tam tersi';
-        STR_PICTURE_CONTROLS5 = 'Küçük video konumunu değiştir (sadece resim içinde resim): Sol D-pad';
-        STR_PICTURE_CONTROLS6 = 'Küçük video boyutunu değiştir (sadece resim içinde resim): Sağ D-pad';
+        STR_PICTURE_CONTROLS4 = 'Videolar arasında içeriği değiştir (sadece resim içinde resim): ↓ D-pad. Büyük küçük olur ve tam tersi';
+        STR_PICTURE_CONTROLS5 = 'Küçük video konumunu değiştir (sadece resim içinde resim): ← D-pad';
+        STR_PICTURE_CONTROLS6 = 'Küçük video boyutunu değiştir (sadece resim içinde resim): → D-pad';
         STR_PICTURE_CONTROLS7 =
             "Ses kaynağını değiştir: Oynatıcının altındaki 'Ses kaynağı' seçeneğini seçin. 50/50 veya çoklu yayın modundaysa, sol/sağ D-pad'i kullanın. Resim içinde resim modundaysa, önceki/sonraki parça medya tuşlarını kullanın";
         STR_PICTURE_CONTROLS3 = 'Tüm videolar için ses kaynağını değiştir: Aşağı D-pad tuşunu basılı tutun.';
@@ -5720,7 +5787,7 @@
         STR_MAX_LEVEL = 'Maks seviye:';
         STR_MAX_INSTANCES = 'Maks örnek sayısı:';
         STR_UNKNOWN = 'Bilinmiyor';
-        STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden Sol D-pad veya herhangi bir yerden 3 tuşu';
+        STR_USER_LIVE = 'Kullanıcı canlı yan paneli: Yan panelden ← D-pad veya herhangi bir yerden 3 tuşu';
         STR_PP_WORKAROUND = 'Çoklu oyuncu, RİR ve önizleme modu geçici çözümü';
         STR_PP_WORKAROUND_SUMMARY =
             'Bazı cihazlarda, çoklu oyuncu modunun düzgün çalışması için bunu etkinleştirmek gerekir. Sorun genellikle iki oynatıcıdan birinin siyah ekran olmasıdır. Sorun yaşamıyorsanız etkinleştirmeyin, çünkü bu daha düşük görüntü kalitesine ve zayıf performansa neden olur.';
@@ -5779,7 +5846,7 @@
         STR_CONTROLS_MULTI_0 = 'Çoklu yayın yardımı:';
         STR_CONTROLS_MULTI_1 =
             "Çoklu yayını etkinleştirdikten sonra gecikme sorunları yaşıyorsanız, ayarlarda 'Küçük oynatıcı bit hızı' değerini düşürmeyi deneyin; atlanan karelerin birikmesi veya sürekli arabelleğe alma, çok yüksek bit hızının veya çok yavaş internetin bir göstergesidir";
-        STR_CONTROLS_MULTI_2 = 'Yayın ekle: önizleme akışını yukarı tuşuyla açın ve bir canlı yayına tıklayın';
+        STR_CONTROLS_MULTI_2 = 'Yayın ekle: önizleme akışını ↑ tuşuyla açın ve bir canlı yayına tıklayın';
         STR_CONTROLS_MULTI_3 =
             'Yayınları değiştir: çoklu yayın dolduktan sonra, önizleme akışından birini seçin ve iletişim kutusundan değiştirmek için birini seçin';
         STR_CONTROLS_MULTI_4 =
@@ -5988,8 +6055,8 @@
         STR_VOD_SEEK_MIN = 'Minimum (başlangıç) adım süresi';
         STR_VOD_SEEK_MAX = 'Maksimum adım süresi';
         STR_VOD_SEEK_TIME = 'Şu süreyle basılı tuttuktan sonra artış zaman aşımı';
-        STR_UP_LOCKED = 'adım değerini kilitlemek için yukarı basın';
-        STR_LOCKED = 'kilitlendi, değiştirmek için yukarı basın';
+        STR_UP_LOCKED = 'adım değerini kilitlemek için ↑ basın';
+        STR_LOCKED = 'kilitlendi, değiştirmek için ↑ basın';
         STR_IN_CHAT = 'Sohbette';
         STR_IN_SHARED_CHAT = 'Paylaşılan Sohbette';
         STR_SHOW_IN_CHAT = 'Sohbetin veya izleyicilerin üstünde toplam giriş yapmış kullanıcı sayısını göster';
@@ -6252,7 +6319,7 @@
         STR_PLACEHOLDER_PASS = 'Потрібен ваш пароль';
         STR_PLACEHOLDER_SEARCH = 'Що будемо шукати?';
         STR_CHANNELS = 'Канали';
-        STR_GOBACK_START = 'Натисніть назад для повернення до пепереднього розділу';
+        STR_GOBACK_START = 'Повернутися на попередній екран';
         STR_IS_OFFLINE = 'завершив трансляцію';
         STR_CHECK_HOST = ', перевірка хоста';
         STR_IS_SUB_ONLY = 'Відео доступне лише для підписників';
@@ -6309,8 +6376,8 @@
         STR_HR = 'год';
         STR_SOURCE = 'Джерело';
         STR_TWITCH_TV = 'SmartTV Client для Twitch';
-        STR_CLOSE_THIS = 'Натисніть ОК або назад, щоб закрити';
-        STR_CLOSE_THIS3 = 'Натисніть Назад або Enter, щоб закрити.';
+        STR_CLOSE_THIS = 'Натисніть ↩ або ОК, щоб закрити.';
+        STR_CLOSE_THIS3 = 'Натисніть ↩ або Enter, щоб закрити.';
         STR_PLAYER = 'Що стосується плнєру:';
         STR_CHAT = 'Що стосується чату:';
         STR_CHAT_SHOW = 'Показати чат';
@@ -6318,7 +6385,7 @@
         STR_CONTROLS_MAIN_3 = 'Оновлення вмісту екрана:';
         STR_CONTROLS_MAIN_4 = 'Вихід з програми: натисніть "Вихід" у бічній панелі';
         STR_CONTROLS_MAIN_5 = 'Примусове завершення програми: утримуйте назад, поки не закриється';
-        STR_CONTROLS_MAIN_6 = 'Перемикання розділів: натисніть назад, потім D-Pad вгору/вниз або ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
+        STR_CONTROLS_MAIN_6 = 'Перемикання розділів: натисніть ↩, потім D-Pad ↑/↓ або ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
         STR_CONTROLS_MAIN_10 = 'Пошук: у бічній панелі натисніть "Пошук", введіть запит і натисніть ОК на клавіатурі';
         STR_CONTROLS_MAIN_14 = 'Про програму: натисніть "Про програму" в бічній панелі';
         STR_ABOUT_INFO_1 = 'Це неофіційний клієнт Twitch для Android TV, безкоштовний для всіх.';
@@ -6332,10 +6399,10 @@
         STR_CONTROLS_PLAY_1 = 'Показати інформаційну панель: натисніть ОК або D-pad, якщо чат або стрічка не відображається';
         STR_CONTROLS_PLAY_2 = 'Закрити відео: двічі натисніть назад або клавішу зупинки';
         STR_CONTROLS_PLAY_3 = 'Пауза/відтворення відео: відкрийте інформаційну панель і натисніть іконку паузи';
-        STR_CONTROLS_PLAY_4 = 'Показати стрічку перегляду: D-pad вгору';
+        STR_CONTROLS_PLAY_4 = 'Показати стрічку перегляду: D-pad ↑';
         STR_CONTROLS_PLAY_5 = "Змінити якість відео: оберіть 'Якість' внизу програвача";
         STR_CONTROLS_PLAY_6 = 'Примусово оновити відео (якщо зависло): змініть якість на ту ж саму';
-        STR_CONTROLS_PLAY_7 = 'Показати або приховати чат: D-pad вниз або клавіша 3 ' + STR_CONTROLS_PLAY_0;
+        STR_CONTROLS_PLAY_7 = 'Показати або приховати чат: D-pad ↓ або клавіша 3 ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_8 = 'Змінити позицію чату: D-pad вліво, Page Up або клавіші перемотки назад (тільки для VOD/кліпів) ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_9 = 'Змінити розмір чату: D-pad вправо, Page Down ' + STR_CONTROLS_PLAY_0;
         STR_CONTROLS_PLAY_10 = 'Змінити яскравість фону чату: внизу програвача в елементах керування';
@@ -6421,7 +6488,7 @@
         STR_VIDEOS_ANIMATION = 'Анімовані мініатюри відео';
         STR_VIDEOS_ANIMATION_SUMMARY =
             'Якщо для VOD або запису доступна анімована мініатюра — вона буде показана. Зверніть увагу, що не всі відео мають анімацію.';
-        STR_SIDE_PANEL = 'Бічна панель: натисніть D-pad вліво або назад';
+        STR_SIDE_PANEL = 'Бічна панель: натисніть D-pad ← або ↩';
         STR_SIZE = 'Розмір';
         STR_BRIGHTNESS = 'Яскравість';
         STR_FORBIDDEN = 'Цей контент обмежений у вашому регіоні або доступний лише через офіційний додаток Twitch.';
@@ -6451,10 +6518,20 @@
         STR_PLAY_ALL = 'Відтворити все';
         STR_AUTO_PLAY_NEXT = 'Автоматично відтворювати наступний кліп';
         STR_SIDE_PANEL_BACK_MAIN_MENU = 'Назад на головну';
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Назад або Ліворуч — відкрити бічну панель';
+        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back або %left — відкрити бічну панель';
+        STR_LIVE_HOLD_REFRESH = 'Утримуйте %x для оновлення';
+        STR_LIVE_HOLD_OPTIONS = 'Утримуйте %x для параметрів мініатюри';
+        STR_ACTION_FOLLOW = 'Відстежувати';
+        STR_ACTION_UNFOLLOW = 'Не відстежувати';
+        STR_FOLLOW_UNAVAILABLE = 'Статус відстеження недоступний';
+        STR_MANAGE_ACCOUNTS = 'Керування обліковими записами';
+        STR_DEBUG_UPDATES = 'Оновлення недоступні в налагоджувальних збірках';
+        STR_NATIVE_LICENSES = 'Ліцензії відкритого ПЗ';
+        STR_NATIVE_FLAGS = 'Прапори мов';
+        STR_NATIVE_FLAGS_HELP = 'Показувати прапори замість кодів мов трансляцій.';
         STR_SIDE_PANEL_REFRESH_HINT = 'Утримуйте Праворуч для оновлення';
         STR_UP = 'Натисніть вгору';
-        STR_HOLD_UP = 'Утримуйте вгору або клавішу 2';
+        STR_HOLD_UP = 'Утримуйте ↑ або натисніть 2';
         STR_LIVE_FEED = 'Зараз в ефірі';
         STR_VOD_DIALOG = 'Діалог старту VOD';
         STR_VOD_DIALOG_SUMMARY =
@@ -6531,9 +6608,9 @@
             'Увімкнути режим картинка-в-картинці: натисніть вгору під час перегляду відео. Щоб показати стрічку попереднього перегляду, оберіть стрім, потім утримуйте ОК або натисніть клавішу 1 для запуску';
         STR_PICTURE_CONTROLS2 =
             'Змінити відео: у мультиплеєрі клацайте лише один раз на попередньому перегляді. У режимі картинка-в-картинці або 50/50 один клік змінює велике або верхнє відео, утримання ОК або клавіша 1 змінює мале або нижнє';
-        STR_PICTURE_CONTROLS4 = 'Поміняти відео місцями (тільки картинка-в-картинці): D-pad вниз. Велике стає малим і навпаки';
-        STR_PICTURE_CONTROLS5 = 'Змінити позицію малого відео (тільки картинка-в-картинці): D-pad вліво';
-        STR_PICTURE_CONTROLS6 = 'Змінити розмір малого відео (тільки картинка-в-картинці): D-pad вправо';
+        STR_PICTURE_CONTROLS4 = 'Поміняти відео місцями (тільки картинка-в-картинці): D-pad ↓. Велике стає малим і навпаки';
+        STR_PICTURE_CONTROLS5 = 'Змінити позицію малого відео (тільки картинка-в-картинці): D-pad ←';
+        STR_PICTURE_CONTROLS6 = 'Змінити розмір малого відео (тільки картинка-в-картинці): D-pad →';
         STR_PICTURE_CONTROLS7 =
             "Змінити джерело звуку: внизу плеєра виберіть 'Джерело звуку'. У 50/50 або мультистрімі — D-pad вліво/вправо. У картинка-в-картинці — клавіші наступний/попередній трек";
         STR_PICTURE_CONTROLS3 = 'Змінити джерело звуку для всіх відео: утримуйте D-pad вниз';
@@ -6615,7 +6692,7 @@
         STR_MAX_LEVEL = 'Макс. рівень:';
         STR_MAX_INSTANCES = 'Макс. кількість інстансів:';
         STR_UNKNOWN = 'Невідомо';
-        STR_USER_LIVE = 'Користувач в ефірі: D-pad вліво з бічної панелі або клавіша 3 з будь-якого місця';
+        STR_USER_LIVE = 'Користувач в ефірі: D-pad ← з бічної панелі або клавіша 3 з будь-якого місця';
         STR_PP_WORKAROUND = 'Обхід для мультиплеєра, картинка-в-картинці та режиму попереднього перегляду';
         STR_PP_WORKAROUND_SUMMARY =
             'Для деяких пристроїв це необхідно для правильної роботи мультиплеєра. Інакше один із плеєрів може бути чорним екраном. Не вмикайте, якщо немає проблем — це знизить якість та продуктивність.';
@@ -6672,7 +6749,7 @@
         STR_CONTROLS_MULTI_0 = 'Допомога мультистріму:';
         STR_CONTROLS_MULTI_1 =
             "Якщо виникають лаги при мультистрімі — зменшіть 'Бітрейт малого плеєра'. Постійна буферизація — ознака занадто великого бітрейту або повільного інтернету.";
-        STR_CONTROLS_MULTI_2 = 'Додати стріми: відкрити стрічку попереднього перегляду (клавіша вгору), потім натиснути на трансляцію';
+        STR_CONTROLS_MULTI_2 = 'Додати стріми: відкрити стрічку попереднього перегляду (клавіша ↑), потім натиснути на трансляцію';
         STR_CONTROLS_MULTI_3 = 'Замінити стріми: коли всі плеєри зайняті — вибрати новий з попереднього перегляду, потім вибрати, який замінити';
         STR_CONTROLS_MULTI_4 =
             'Змінити джерело звуку: D-pad ліворуч/праворуч або медіаклавіші наступний/попередній. Утримуйте — щоб змінити для всіх відео';
@@ -6736,13 +6813,13 @@
             'Якщо активовано таймер автооновлення та ця опція — оновлення виконується з відкритим додатком у фоновому режимі. Android не дозволяє повноцінну роботу у фоні, щоб уникнути навантаження. На слабких пристроях при великій кількості екранів можливі лаги.';
         STR_MAIN_WINDOW = 'Основне відео';
         STR_MULTI_MAIN_WINDOW = 'Основне відео у мультистрімі';
-        STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' більше + чат: натисніть вниз, потім вліво/вправо для зміни великого відео';
+        STR_MAIN_MULTI_BIG = STR_MULTI_MAIN_WINDOW + ' більше + чат: натисніть ↓, потім ←/→ для зміни великого відео';
         STR_SOURCE_CHECK = 'Автоматично перемикати якість із Source на Auto при лагах';
         STR_SOURCE_CHECK_SUMMARY =
             'При увімкненні, якщо не використовується авто-якість і плеєр лагає — якість перемикається на Auto. Лаг — це коли плеєр не відтворює кілька секунд. При запуску іншого відео — повертається до попередньої якості.';
         STR_PLAYER_LAG = "Плеєр лагає, якість змінено на 'Авто'";
         STR_PLAYER_SOURCE = 'Плеєр лагає, якість знижено';
-        STR_CONTROLS_MEDIA_FF = 'Перемотка (лише для VOD і кліпів): D-pad вліво/вправо або клавіші перемотки';
+        STR_CONTROLS_MEDIA_FF = 'Перемотка (лише для VOD і кліпів): D-pad ←/→ або клавіші перемотки';
         STR_VOD_MUTED = 'Частина цього відео приглушена через авторські права, позначено затемненням на прогрес-барі';
         STR_GIFT_SUB = 'подарував(ла) вам підписку!';
         STR_ANONYMOUS = 'Анонім';
@@ -6837,7 +6914,7 @@
         STR_KEY_UP_TIMEOUT_SUMMARY = 'Скільки часу потрібно утримувати клавішу, щоб спрацювала дія — оновлення, перегляд опцій мініатюри тощо.';
         STR_CURRENT_THUMB_STYLE = 'Поточний стиль фокусування';
         STR_NEW_THUMB_STYLE = 'Новий стиль фокусування';
-        STR_COLOR_STYLE_TEXT = 'Натисніть вгору/вниз для вибору опції, назад — для виходу, ОК для підтвердження змін';
+        STR_COLOR_STYLE_TEXT = 'Натисніть ↑/↓ для вибору опції, ↩ — для виходу, ОК для підтвердження змін';
         STR_SHADOWS = 'Тіні';
         STR_SHADOWS_NONE = 'Без тіней';
         STR_SHADOWS_WHITE = 'Білі';
@@ -6884,8 +6961,8 @@
         STR_VOD_SEEK_MIN = 'Мінімальний (початковий) крок';
         STR_VOD_SEEK_MAX = 'Максимальний крок';
         STR_VOD_SEEK_TIME = 'Час до збільшення кроку при утриманні';
-        STR_UP_LOCKED = 'натисніть вгору для фіксації значення';
-        STR_LOCKED = 'зафіксовано, натисніть вгору для зміни';
+        STR_UP_LOCKED = 'натисніть ↑ для фіксації значення';
+        STR_LOCKED = 'зафіксовано, натисніть ↑ для зміни';
         STR_IN_CHAT = 'У чаті';
         STR_IN_SHARED_CHAT = 'У спільному чаті';
         STR_SHOW_IN_CHAT = 'Показувати кількість користувачів над чатом або глядачами';
@@ -7411,41 +7488,61 @@
         WebVersion: 'March 17 2026',
         changelog: [
             {
-                title: 'March 17 2026',
+                title: 'About and browsing fixes',
                 changes: [
-                    "Allow devices running android 7.0 and older to run the app again (5.0 and up only), GitHub update they encryption done on the application page, the new encryption wasn't supported by old devices."
+                    'About groups app and device details above the credits and keeps the sign-off in the scrollable area.',
+                    'History now matches Live, Videos and Clips. Cards keep the watched date and resume time below the title.',
+                    'Channel names stay visible beside the timer on Videos and Clips.',
+                    'Centered the controls above History and Blocked. Empty lists keep focus on those controls and hide thumbnail options.'
                 ]
             },
             {
-                title: 'January 27 2026',
-                changes: ['Add more fast forward speeds', 'General performance improvements and bug fixes']
-            },
-            {
-                title: 'Version December 30',
-                changes: ['Add French application language by @UnicodeApocalypse', 'General performance improvements and bug fixes']
-            },
-            {
-                title: 'Version June 17',
-                changes: ['Add Turkish application language by @G-35']
-            },
-            {
-                title: 'Version June 13',
+                title: '3.0.405 · Final WebView UI update',
                 changes: [
-                    'Added Sync across devices, Backup, and Restore using Google Drive',
-                    'Sync across devices is disabled by default. It is recommended to enable it only if you use the app on multiple devices with the same Google Drive account',
-                    'Notifications: Added background notification support for Android 11 and above. This uses a simplified single-line text notification while running in the background',
-                    'Chat VOD: Improved chat synchronization when starting playback. For VODs of an ongoing live stream, there was a chance the chat could take a long time to load and/or sync',
-                    'Player: Added rewind button for live streams. This plays the VOD of the current live (when available) stream starting from the most recent point',
-                    'User Live Feed (accessed by pressing Up on the player): Live history now shows the last 100 watched channels that are Live',
-                    'User Live Feed (accessed by pressing Up on the player): Re-added the User VODs section',
-                    'Player: Removed buffer settings since they no longer provide any benefit in the current player version',
-                    'Updated Ukrainian language translation by @sladkOy',
-                    'General performance improvements and bug fixes'
+                    'This is the last version to improve the WebView interface. The WebView build is frozen at 3.0.405.',
+                    'Future interface work will focus on the native Android TV app.',
+                    'Added a personal sign-off at the bottom of About.'
                 ]
             },
             {
-                title: 'Version June 07',
-                changes: ['Add Ukraine application language by @sladkOy']
+                title: 'Home and navigation',
+                changes: [
+                    'Live opens with Front Page picks and adds live streams without duplicates. Signed-in recommendations now appear here too.',
+                    'The sidebar moves the page as it expands. Its icons stay centered when you collapse it.',
+                    'Open Following from the sidebar. Press ← to return to the sidebar or hold → to refresh.',
+                    'Compact headers show your location and remote shortcuts. The clock uses Google Sans Flex.',
+                    'On browsing grids, hold ↑ to refresh or hold OK for thumbnail options. Tap OK to open the selection.'
+                ]
+            },
+            {
+                title: 'Cards and previews',
+                changes: [
+                    'Videos and Clips now use the Live card layout, with durations and watched progress in place of live indicators.',
+                    'Profile photos use rounded squares. Missing photos load in batches, including repeat appearances by one creator.',
+                    'Clips clears its loading indicator when results arrive, even with the sidebar open. Incomplete results are handled safely.',
+                    'Thumbnail-size previews follow the image bounds on shorter rows. Rounded corners and inset edges keep the focus outline visible.',
+                    'Live previews retain the live badge, viewer count and uptime. End notices stay inside the preview.'
+                ]
+            },
+            {
+                title: 'Menus and playback',
+                changes: [
+                    'Find Following channels, My Channel, History and Blocked in the User Menu. Select your profile to manage accounts.',
+                    'Back from View Channel returns directly to the previous screen.',
+                    'Settings, About, Controls, Exit and thumbnail options use Android dialogs. Focus transitions respect the animation setting.',
+                    'Choose time ranges, video sorting and history options, confirm deletion or adjust thumbnail colors with RGB sliders.',
+                    'Removed User Games from the player feed. Games remains available, and Live History now leads directly to User VOD.',
+                    'Resume a video, choose an end-of-playback action or replace a multistream slot with the remote.',
+                    'Updated player and navigation icons. License links now appear after the credits.'
+                ]
+            },
+            {
+                title: 'Accounts and settings',
+                changes: [
+                    'Android dialogs guide account pairing and Google Drive backup. Canceling dismisses the prompt and stops polling.',
+                    'The optional mature content password uses a masked Android prompt. Language flags shows translated Yes and No choices.',
+                    'Debug builds skip automatic updates and disable manual update checks. Release builds keep the usual updater.'
+                ]
             }
         ]
     };
@@ -8179,7 +8276,10 @@
     var AddUser_Username = null;
     //Variable initialization end
 
+    var AddUser_Prompt = 0;
+    var AddUser_Attempt = 0;
     function AddUser_init() {
+        AddUser_Attempt++;
         Main_values.Main_Go = Main_addUser;
         ScreensObj_SetTopLable(STR_USER_ADD);
         Main_HideElement('controls_div');
@@ -8191,6 +8291,8 @@
     }
 
     function AddUser_exit() {
+        AddUser_Attempt++;
+        AddUser_Prompt = Main_CloseNotice(AddUser_Prompt);
         if (AddUser_UsernameArray.length > 0) Main_values.Main_Go = Main_values.Main_Before;
         else Main_values.Main_Go = Main_values.Main_Before !== Main_Users ? Main_values.Main_Before : Main_Live;
 
@@ -8231,23 +8333,18 @@
     }
 
     function AddUser_getCode() {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+        if (!AddUser_IsInUserScreen()) return;
         AddUser_DeviceCode = null;
         var theUrl = AddCode_Url + 'device?scopes=' + encodeURIComponent(AddCode_Scopes.join(' ')) + '&client_id=' + AddCode_backup_client_id;
 
-        FullxmlHttpGet(theUrl, null, AddUser_getCodeSuccess, AddUser_getCodeError, 0, 0, 'POST', null);
+        FullxmlHttpGet(theUrl, null, AddUser_getCodeSuccess, AddUser_getCodeError, AddUser_Attempt, 0, 'POST', null);
     }
 
     var AddUser_DeviceCode = null;
     var AddUser_DeviceCodeTimeout = 5;
-    function AddUser_getCodeSuccess(resultObj) {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+    function AddUser_getCodeSuccess(resultObj, attempt) {
+        if (attempt !== AddUser_Attempt) return;
+        if (!AddUser_IsInUserScreen()) return;
 
         if (resultObj.status === 200) {
             var data = JSON.parse(resultObj.responseText);
@@ -8262,8 +8359,16 @@
 
             AddUser_DeviceCode = data.device_code;
 
-            Main_innerHTML('add_user_text', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
-            Main_ShowElement('add_user_text_holder');
+            // The TV displays only the same public instructions as the browser.
+            var instructions = STR_ADD_USER_TEXT.replace('%site', data.verification_uri).replace('%code', data.user_code);
+            AddUser_Prompt = Main_NativeNotice(STR_USER_ADD, instructions, STR_CANCEL, function () {
+                AddUser_Prompt = 0;
+                if (AddUser_IsInUserScreen()) AddUser_handleKeyBack();
+            });
+            if (!AddUser_Prompt) {
+                Main_innerHTML('add_user_text', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
+                Main_ShowElement('add_user_text_holder');
+            }
             Main_HideLoadDialog();
             AddUser_getCodeCheck(AddUser_DeviceCodeTimeout);
         } else {
@@ -8276,19 +8381,19 @@
     // }
 
     function AddUser_getCodeError() {
+        if (!AddUser_IsInUserScreen()) return;
+        var attempt = AddUser_Attempt;
+        AddUser_Prompt = Main_CloseNotice(AddUser_Prompt);
         Main_HideLoadDialog();
         Main_showWarningDialog(STR_ADD_ERROR, 7500, true, 'error');
         Main_setTimeout(function () {
-            AddUser_handleKeyBack();
+            if (attempt === AddUser_Attempt && AddUser_IsInUserScreen()) AddUser_handleKeyBack();
         }, 3000);
     }
 
     var AddUser_getCodeCheckId;
     function AddUser_getCodeCheck(counter) {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+        if (!AddUser_IsInUserScreen()) return;
 
         if (counter) {
             Main_textContent('add_user_text_counter', STR_ADD_USER_TEXT_COUNTER.replace('%d', counter));
@@ -8307,10 +8412,7 @@
     }
 
     function AddUser_getDeviceCode() {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+        if (!AddUser_IsInUserScreen()) return;
 
         AddUser_getDeviceCodeToken = null;
         var theUrl =
@@ -8322,15 +8424,13 @@
             '&device_code=' +
             AddUser_DeviceCode;
 
-        FullxmlHttpGet(theUrl, null, AddUser_getDeviceCodeSuccess, AddUser_getCodeError, 0, 0, 'POST', null);
+        FullxmlHttpGet(theUrl, null, AddUser_getDeviceCodeSuccess, AddUser_getCodeError, AddUser_Attempt, 0, 'POST', null);
     }
 
     var AddUser_getDeviceCodeToken;
-    function AddUser_getDeviceCodeSuccess(resultObj) {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+    function AddUser_getDeviceCodeSuccess(resultObj, attempt) {
+        if (attempt !== AddUser_Attempt) return;
+        if (!AddUser_IsInUserScreen()) return;
 
         var data;
         if (resultObj.status === 200) {
@@ -8350,10 +8450,7 @@
     }
 
     function AddUser_getUserToken() {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+        if (!AddUser_IsInUserScreen()) return;
 
         var header = [
             [clientIdHeader, AddCode_backup_client_id],
@@ -8362,14 +8459,12 @@
 
         var theUrl = Main_helix_api + 'users';
 
-        FullxmlHttpGet(theUrl, header, AddUser_getUserTokenSuccess, noop_fun, 0, 0, null, null);
+        FullxmlHttpGet(theUrl, header, AddUser_getUserTokenSuccess, noop_fun, AddUser_Attempt, 0, null, null);
     }
 
-    function AddUser_getUserTokenSuccess(resultObj) {
-        if (!AddUser_IsInUserScreen()) {
-            AddUser_handleKeyBack();
-            return;
-        }
+    function AddUser_getUserTokenSuccess(resultObj, attempt) {
+        if (attempt !== AddUser_Attempt) return;
+        if (!AddUser_IsInUserScreen()) return;
 
         if (resultObj.status === 200) {
             AddUser_SaveNewUser(resultObj.responseText);
@@ -9794,11 +9889,32 @@
      */
     /* Modified for STTV Expressive by Paowee on 2026-12-19. */
 
-    function GDriveStart() {
-        GDriveGetCodes(GDriveGetCodesSuccess, noop_fun, 0, 0);
+    var GDrivePrompt = 0;
+    var GDriveAttempt = 0;
+
+    function GDriveClosePrompt() {
+        GDriveAttempt++;
+        Main_clearTimeout(GDriveCheckCodeId);
+        GDrivePrompt = Main_CloseNotice(GDrivePrompt);
     }
 
-    function GDriveGetCodesSuccess(obj) {
+    function GDriveShowPrompt(text, close) {
+        if (!Settings_NativeActive || !Main_isElementShowing('backup_dialog')) return;
+        GDrivePrompt = Main_CloseNotice(GDrivePrompt);
+        GDrivePrompt = Main_NativeNotice(STR_BACKUP_ACCOUNT_ADD, text, close ? STR_CLOSE : STR_CANCEL, function () {
+            GDrivePrompt = 0;
+            if (Settings_NativeActive) Settings_NativeBackupKey({keyCode: KEY_RETURN});
+        });
+    }
+
+    function GDriveStart() {
+        GDriveClosePrompt();
+        GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_BODY);
+        GDriveGetCodes(GDriveGetCodesSuccess, noop_fun, GDriveAttempt, 0);
+    }
+
+    function GDriveGetCodesSuccess(obj, attempt) {
+        if (attempt !== GDriveAttempt) return;
         if (obj.status === 200) {
             var data = JSON.parse(obj.responseText);
             GDriveDeviceCode = data.device_code;
@@ -9807,10 +9923,13 @@
             var urlDiv = STR_DIV_LINK + DefaultMakeLink(data.verification_url) + '</div>',
                 codeDiv = STR_BR + STR_BR + data.user_code.replace(/-/g, '') + STR_BR + STR_BR;
 
-            Main_innerHTML('backup_body', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
+            if (Settings_NativeActive) {
+                GDriveShowPrompt(STR_ADD_USER_TEXT.replace('%site', data.verification_url).replace('%code', data.user_code));
+            } else Main_innerHTML('backup_body', STR_ADD_USER_TEXT.replace('%site', urlDiv).replace('%code', codeDiv));
             GDriveCheckCode(GDriveDeviceCodeTimeout);
         } else {
-            Main_innerHTML('backup_body', obj.responseText);
+            Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL);
+            GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL, true);
         }
     }
 
@@ -9827,11 +9946,12 @@
             );
         } else {
             Main_textContent('backup_body_checking', STR_ADD_USER_TEXT_COUNTER_NOW);
-            GDriveCheckDeviceCode(GDriveDeviceCodeSuccess, noop_fun, 0, 0);
+            GDriveCheckDeviceCode(GDriveDeviceCodeSuccess, noop_fun, GDriveAttempt, 0);
         }
     }
 
-    function GDriveDeviceCodeSuccess(obj) {
+    function GDriveDeviceCodeSuccess(obj, attempt) {
+        if (attempt !== GDriveAttempt) return;
         if (obj.status === 200) {
             GDriveSave(JSON.parse(obj.responseText));
         } else if (obj.status === 428) {
@@ -9840,7 +9960,8 @@
         } else {
             //authorization_fail
             Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL);
-            Main_textContent('backup_body_checking', obj.responseText);
+            Main_textContent('backup_body_checking', '');
+            GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_FAIL, true);
         }
     }
 
@@ -9851,6 +9972,7 @@
         GDriveSetHeader();
         GDriveSetExpires(obj);
 
+        GDriveShowPrompt(STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS);
         Main_textContent('backup_body', STR_BACKUP_ACCOUNT_DIALOG_CODE_SUCCESS);
         Main_textContent('backup_body_checking', '');
         Main_textContent('backup_end_info', '');
@@ -9869,6 +9991,7 @@
 
     function GDriveBackupAndSync() {
         if (!GDriveCanDoBackup()) {
+            GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
             return;
         }
 
@@ -9877,10 +10000,11 @@
             return;
         }
 
-        GDriveDownloadBackupFile(GDriveBackupAndSyncSuccess, noop_fun, 0, 0);
+        GDriveDownloadBackupFile(GDriveBackupAndSyncSuccess, noop_fun, GDriveAttempt, 0);
     }
 
-    function GDriveBackupAndSyncSuccess(obj) {
+    function GDriveBackupAndSyncSuccess(obj, attempt) {
+        if (attempt !== GDriveAttempt) return;
         GDriveBackupAndSyncValidate(obj);
     }
 
@@ -9889,10 +10013,11 @@
         if (obj.status === 200) {
             GDriveBackupAndSyncValidateBackup = JSON.parse(obj.responseText);
 
+            GDriveClosePrompt();
             Main_HideElement('backup_dialog');
             Settings_DialogShowRestoreBackup(!Main_IsOn_OSInterface);
         } else {
-            console.log('GDriveDoBackupSuccess fail', obj);
+            GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
             Main_textContent('backup_body', STR_BACKUP_RESTORE_FAIL);
             Main_textContent('backup_end_info', STR_CLOSE_THIS);
         }
@@ -9923,14 +10048,16 @@
     }
 
     function GDriveBackupAndSyncGetFileInfo() {
-        GDriveGetFileByName(GDriveBackupAndSyncGetFileInfoSuccess, noop_fun, 0, 0);
+        GDriveGetFileByName(GDriveBackupAndSyncGetFileInfoSuccess, noop_fun, GDriveAttempt, 0);
     }
 
-    function GDriveBackupAndSyncGetFileInfoSuccess(obj) {
+    function GDriveBackupAndSyncGetFileInfoSuccess(obj, attempt) {
+        if (attempt !== GDriveAttempt) return;
         if (obj.status === 200) {
             GDriveSaveFileInfo(obj);
         } else {
-            console.log('GDriveGetFileInfoSuccess fail', obj.responseText);
+            GDriveShowPrompt(STR_BACKUP_RESTORE_FAIL, true);
+            return;
         }
 
         if (GDriveConfig.fileID) {
@@ -9944,6 +10071,7 @@
             Main_textContent('backup_body_checking', '');
             Main_textContent('backup_end_info', STR_CLOSE_THIS);
             GDrivePreventClose = false;
+            GDriveShowPrompt(Main_NativeText(STR_BACKUP_NO_BACKUP_FOUND + extraSummary), true);
         }
     }
     /* Modified for STTV Expressive by Paowee on 2026-12-17. */
@@ -10523,7 +10651,6 @@
                     } else if (Screens_IsInUse(Main_values.Main_Go)) {
                         Screens_ThumbOptionStart(Main_values.Main_Go, true);
                     }
-                    Screens_handleKeyUpIsClear = true;
                 } else if (Main_values.Main_Go === Main_ChannelContent) {
                     ChannelContent_handleKeyBakc();
                 } else if (Main_values.Main_Go === Main_addUser) {
@@ -10738,28 +10865,14 @@
                 } else if (Main_A_includes_B(id, 'scene2_click') && previewShowing) {
                     UserLiveFeed_Hide();
                 } else if (Main_A_includes_B(id, 'feed_end_') && previewShowing) {
-                    pos = parseInt(id.split('_')[2]) + 1;
-
-                    if (isNaN(pos)) {
-                        // console.log('feed_end_ ' + pos + ' dsd ' + id.split('_'));
+                    pos = UserLiveFeedobj_Tabs[parseInt(id.split('_')[2])];
+                    if (
+                        pos === undefined ||
+                        (pos > UserLiveFeedobj_LivePos && !AddUser_UserIsSet()) ||
+                        (pos === UserLiveFeedobj_UserVodPos && !AddUser_UsernameArray[0].access_token)
+                    )
                         return;
-                    }
-
-                    if (pos > UserLiveFeedobj_UserGamesPos) {
-                        pos++;
-                    } else if (pos === UserLiveFeedobj_GamesPos) {
-                        pos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
-                    } else if (pos === UserLiveFeedobj_UserGamesPos) {
-                        pos = UserLiveFeedobj_CurrentUserAGameEnable ? 8 : 7;
-                    }
-
-                    if (pos !== UserLiveFeedobj_AGamesPos || pos !== UserLiveFeedobj_UserAGamesPos) {
-                        Main_AddClass('icon_feed_back', 'opacity_zero');
-                    }
-
-                    UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-                    UserLiveFeed_FeedPosX = pos;
-                    UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
+                    UserLiveFeed_SelectTab(pos);
                 } else if (Main_A_includes_B(id, 'icon_feed_back') && previewShowing) {
                     UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                 } else if (Play_isEndDialogVisible()) {
@@ -11396,6 +11509,9 @@
     }
 
     function ChannelContent_exit() {
+        Main_clearTimeout(ChannelContent_KeyEnterID);
+        Main_removeEventListener('keyup', ChannelContent_handleKeyUp);
+        window.removeEventListener('blur', ChannelContent_handleKeyUpClear);
         Main_RestoreTopLabel();
         Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
         Main_HideElement('channel_content_scroll');
@@ -11811,13 +11927,14 @@
     }
 
     function ChannelContent_handleKeyUp(e) {
-        if (e.keyCode === KEY_ENTER) {
+        if (e.keyCode === KEY_UP) {
             ChannelContent_handleKeyUpClear();
-            if (!ChannelContent_clear) ChannelContent_keyEnter();
+            if (!ChannelContent_clear) ChannelContent_keyUpDown();
         }
     }
 
     function ChannelContent_handleKeyUpClear() {
+        window.removeEventListener('blur', ChannelContent_handleKeyUpClear);
         Main_clearTimeout(ChannelContent_KeyEnterID);
         Main_removeEventListener('keyup', ChannelContent_handleKeyUp);
         Main_addEventListener('keydown', ChannelContent_handleKeyDown);
@@ -11846,6 +11963,16 @@
             ChannelContent_exit();
             Sidepannel_SetDefaultLabels();
             Main_values.Main_selectedChannel_id = '';
+            if (Users_ChannelOrigin && [Main_ChannelContent, Main_ChannelVod, Main_ChannelClip].indexOf(Main_values.Main_Go) !== -1) {
+                Main_values.Main_selectedChannel_id = Users_ChannelOrigin.id;
+                Main_values.Main_selectedChannel = Users_ChannelOrigin.name;
+                Main_values.Main_selectedChannelDisplayname = Users_ChannelOrigin.display;
+                Main_values.Main_selectedChannelLogo = Users_ChannelOrigin.logo;
+                Main_values.Main_BeforeChannel = Users_ChannelOrigin.before;
+                Main_values.My_channel = Users_ChannelOrigin.own;
+                ChannelContent_UserChannels = Users_ChannelOrigin.followed;
+            }
+            Users_ChannelOrigin = null;
             Main_SwitchScreen();
         }
     }
@@ -11880,6 +12007,13 @@
                 }
                 break;
             case KEY_UP:
+                if (event.repeat) break;
+                Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
+                Main_addEventListener('keyup', ChannelContent_handleKeyUp);
+                window.addEventListener('blur', ChannelContent_handleKeyUpClear);
+                ChannelContent_clear = false;
+                ChannelContent_KeyEnterID = Main_setTimeout(ChannelContent_Refresh, 450, ChannelContent_KeyEnterID);
+                break;
             case KEY_DOWN:
                 ChannelContent_keyUpDown();
                 break;
@@ -11891,13 +12025,8 @@
             case KEY_PLAY:
             case KEY_PLAYPAUSE:
             case KEY_KEYBOARD_SPACE:
-                ChannelContent_keyEnter();
-                break;
             case KEY_ENTER:
-                Main_removeEventListener('keydown', ChannelContent_handleKeyDown);
-                Main_addEventListener('keyup', ChannelContent_handleKeyUp);
-                ChannelContent_clear = false;
-                ChannelContent_KeyEnterID = Main_setTimeout(ChannelContent_Refresh, Screens_KeyUptimeout, ChannelContent_KeyEnterID);
+                if (!event.repeat) ChannelContent_keyEnter();
                 break;
             case KEY_2:
                 ChannelContent_Refresh();
@@ -11947,7 +12076,7 @@
         var img = Main_getElementById(Main_ChannelContent + ChannelContent_Ids[0]);
         var Rect = img.parentElement.getBoundingClientRect();
 
-        OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4, ChannelContent_DataObj);
+        OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4, ChannelContent_DataObj, Rect.height);
 
         if (Main_IsOn_OSInterface) Main_AddClassWithEle(img, 'opacity_zero');
     }
@@ -12017,7 +12146,8 @@
                         Rect.left,
                         window.innerHeight,
                         1,
-                        StreamInfo
+                        StreamInfo,
+                        Rect.height
                     );
 
                     Main_AddClassWithEle(img, 'opacity_zero');
@@ -16457,6 +16587,8 @@
                         Play_UpdateDuration: Play_UpdateDuration,
                         PlayExtra_End: PlayExtra_End,
                         Play_MultiEnd: Play_MultiEnd,
+                        Main_NativeResult: Main_NativeResult,
+                        Play_NativeEndMoved: Play_NativeEndMoved,
                         Play_CheckIfIsLiveClean: Play_CheckIfIsLiveClean,
                         UserLiveFeed_CheckIfIsLiveResult: UserLiveFeed_CheckIfIsLiveResult,
                         Sidepannel_CheckIfIsLiveResult: Sidepannel_CheckIfIsLiveResult,
@@ -16790,9 +16922,7 @@
 
     function Main_SetStringsMain() {
         //set top bar labels
-        Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
-
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
 
         if (Main_IsOn_OSInterface) UserLiveFeed_SetFeedPicText();
         else UserLiveFeed_Unset();
@@ -16815,8 +16945,14 @@
         Main_textContent('play_dialog_exit_text', STR_EXIT_AGAIN);
 
         Main_textContent('following_title', STR_FOLLOWING);
-        Main_textContent('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU_HINT);
-        Main_textContent('side_panel_feed_refresh', STR_SIDE_PANEL_REFRESH_HINT);
+        Main_innerHTML(
+            'side_panel_back_main_menu',
+            STR_SIDE_PANEL_BACK_MAIN_MENU_HINT.replace('%back', '<span class="remote_key">↩</span>').replace(
+                '%left',
+                '<span class="remote_key">←</span>'
+            )
+        );
+        Main_innerHTML('side_panel_feed_refresh', STR_LIVE_HOLD_REFRESH.replace('%x', '<span class="remote_key">→</span>'));
 
         Main_textContent('password_view', STR_VIEW);
         Main_textContent('password_save', STR_CONFIRM);
@@ -16836,10 +16972,7 @@
         Main_innerHTML('dialog_controls_text', STR_CONTROLS_MAIN_0);
         Main_innerHTML('dialog_controls_player_text', STR_CONTROLS_PLAYER_0);
         Main_textContent('side_panel_warn_text', STR_NO + STR_LIVE_CHANNELS);
-        Main_innerHTML(
-            'side_panel_movel_top_text',
-            STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>')
-        );
+        Main_innerHTML('side_panel_movel_top_text', STR_OPEN_FOLLOWING_HINT.replace('%x', '<span class="remote_key">OK</span>'));
 
         Main_textContent('dialog_period_text', STR_SWITCH_CLIP);
         Main_innerHTML('dialog_period_1', Main_Periods[0]);
@@ -16910,8 +17043,8 @@
         Main_innerHTML('feed_end_3', STR_LIVE);
         Main_innerHTML('feed_end_4', STR_USER + STR_SPACE_HTML + STR_LIVE);
         Main_innerHTML('feed_end_5', STR_LIVE + STR_SPACE_HTML + STR_HISTORY);
-        Main_innerHTML('feed_end_7', STR_USER + STR_SPACE_HTML + 'VOD');
-        Main_innerHTML('feed_end_8', 'VOD ' + STR_HISTORY);
+        Main_innerHTML('feed_end_6', STR_USER + STR_SPACE_HTML + 'VOD');
+        Main_innerHTML('feed_end_7', 'VOD ' + STR_HISTORY);
         Main_innerHTML('icon_feed_back', STR_SPACE_HTML);
     }
 
@@ -17020,6 +17153,140 @@
         else Main_HideElement('dialog_loading');
     }
 
+    // Dialogs send only presentation data to Android. Keep callbacks and account state in this WebView.
+    var Main_NativeSession = 0;
+    var Main_NativePending = null;
+
+    function Main_HasNativeDialogs() {
+        return Main_IsOn_OSInterface && typeof Android.ShowActionDialog === 'function';
+    }
+
+    function Main_NativeOpen(menu, callback) {
+        if (Main_NativePending || !Main_HasNativeDialogs()) return 0;
+        menu.animate = Settings_Obj_default('app_animations') === 1;
+        menu.large = Settings_Obj_default('large_prompt_text') === 1;
+        var session = ++Main_NativeSession;
+        if (!OSInterface_ShowActionDialog(session, menu)) return 0;
+        Main_NativePending = {session: session, callback: callback, rows: menu.rows};
+        return session;
+    }
+
+    function Main_NativeResult(session, id, index) {
+        var pending = Main_NativePending;
+        if (!pending || session !== pending.session) return;
+        Main_NativePending = null;
+        var row = pending.rows.filter(function (item) {
+            return item.id === id;
+        })[0];
+        if (!row || row.enabled === false || (row.values && (index !== Math.floor(index) || index < 0 || index >= row.values.length))) id = -1;
+        pending.callback(id, index, session);
+    }
+
+    function Main_DismissNative() {
+        if (!Main_NativePending) return;
+        var session = Main_NativePending.session;
+        Main_NativePending = null;
+        OSInterface_DismissActionDialog(session);
+    }
+
+    function Main_NativeText(value) {
+        return String(value === undefined || value === null ? '' : value)
+            .replace(/<br\s*\/?>|<\/div>|<\/li>/gi, '\n')
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/g, ' ')
+            .replace(/&amp;/g, '&')
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+
+    function Main_NativeNotice(title, message, button, done) {
+        return Main_NativeOpen(
+            {
+                title: title,
+                secure: true,
+                focus: 1,
+                rows: [
+                    {id: 0, info: true, enabled: false, label: message},
+                    {id: 1, label: button}
+                ]
+            },
+            done
+        );
+    }
+
+    function Main_CloseNotice(session) {
+        if (session && Main_NativePending && Main_NativePending.session === session) Main_DismissNative();
+        return 0;
+    }
+
+    function Main_NativeConfirm(title, subtitle, done) {
+        return Main_NativeOpen(
+            {
+                title: title,
+                subtitle: subtitle,
+                rows: [
+                    {id: 0, label: STR_CANCEL},
+                    {id: 1, label: STR_CONFIRM}
+                ]
+            },
+            function (id) {
+                done(id === 1);
+            }
+        );
+    }
+
+    function Main_NativeRead(title, body, done) {
+        return Main_NativeOpen({title: title, subtitle: '↑ ↓   ·   ' + STR_CLOSE_THIS, body: body, rows: []}, done);
+    }
+
+    function Main_NativeControls(id, done) {
+        var parts = Main_getElementById(id).querySelectorAll('.controls_list > div, .controls_list li');
+        var lines = [];
+        for (var i = 0; i < parts.length; i++) {
+            var item = parts[i];
+            lines.push((item.tagName === 'LI' ? '•  ' : '\n') + Main_NativeText(item.innerHTML));
+        }
+        return Main_NativeRead(STR_CONTROLS, lines.join('\n\n').trim(), done);
+    }
+
+    function Main_NativeAbout(focus) {
+        var items = [STR_ABOUT, STR_CHANGELOG, STR_NATIVE_LICENSES];
+        return Main_NativeOpen(
+            {
+                title: STR_TWITCH_TV,
+                subtitle: Main_IsOn_OSInterfaceVersion,
+                focus: focus,
+                rows: items.map(function (name, id) {
+                    return {id: id, label: name};
+                })
+            },
+            function (id) {
+                if (id < 0) return Main_SwitchScreen(false, true);
+                function read(body) {
+                    Main_NativeRead(items[id], body, function () {
+                        Main_NativeAbout(id);
+                    });
+                }
+                if (id === 0) {
+                    Main_AboutDialogUpdateTime();
+                    read(Main_NativeText(Main_getElementById('dialog_about_text').innerHTML));
+                } else if (id === 1) {
+                    read(
+                        version.changelog
+                            .map(function (section) {
+                                return section.title + '\n\n•  ' + section.changes.join('\n\n•  ');
+                            })
+                            .join('\n\n\n')
+                    );
+                } else Main_ShowLicenses(read);
+            }
+        );
+    }
+
     function Main_clearExitDialog() {
         Main_clearTimeout(Main_ExitDialogID);
     }
@@ -17029,6 +17296,23 @@
     }
 
     function Main_showExitDialog() {
+        if (
+            Main_NativeOpen(
+                {
+                    title: STR_EXIT_MESSAGE,
+                    rows: [
+                        {id: 0, label: STR_CANCEL},
+                        {id: 1, label: STR_MINIMIZE},
+                        {id: 2, label: STR_CLOSE}
+                    ]
+                },
+                function (id) {
+                    if (id !== 2) Main_SwitchScreen(false, true);
+                    if (id === 1 || id === 2) OSInterface_mclose(id === 2);
+                }
+            )
+        )
+            return;
         Main_setExitDialog();
         Main_ShowElement('main_dialog_exit');
         Main_PreventClick(true, Main_ExitDialog, true);
@@ -17102,6 +17386,10 @@
     }
 
     function Main_showAboutDialog(removeEventListener, addEventListener) {
+        if (Main_HasNativeDialogs() && Main_NativeAbout(0)) {
+            Main_removeEventListener('keydown', removeEventListener);
+            return;
+        }
         Main_removeEventListener('keydown', removeEventListener);
         Main_addEventListener('keydown', addEventListener);
 
@@ -17114,12 +17402,39 @@
         Main_ShowElementWithEle(Main_about_dialog_div);
     }
 
-    function Main_ShowLicenses() {
-        Main_AddClass('dialog_about_text', 'hideimp');
-        Main_RemoveClass('dialog_licenses', 'hideimp');
+    // Only format our Markdown notices. Keep the bundled license texts verbatim.
+    function Main_FormatNotice(source) {
+        var links = [];
+        var body = source
+            .replace(/^#{1,3} +(.+)$/gm, function (_, heading) {
+                return heading.toUpperCase();
+            })
+            .replace(/\[([^\]\n]+)\]\(([^)\n]+)\)/g, function (_, label, url) {
+                var index = links.indexOf(url);
+                if (index < 0) index = links.push(url) - 1;
+                return label + ' [' + (index + 1) + ']';
+            });
+        return (
+            body.trim() +
+            (links.length
+                ? '\n\n' +
+                  links
+                      .map(function (url, i) {
+                          return '[' + (i + 1) + ']  ' + url;
+                      })
+                      .join('\n')
+                : '')
+        );
+    }
+
+    function Main_ShowLicenses(read) {
+        if (!read) {
+            Main_AddClass('dialog_about_text', 'hideimp');
+            Main_RemoveClass('dialog_licenses', 'hideimp');
+        }
         var list = Main_getElementById('dialog_licenses').querySelector('.controls_list');
         list.scrollTop = 0;
-        if (list.textContent) return;
+        if (list.textContent) return read ? read(list.textContent) : undefined;
 
         var apk = window.location.hostname === 'appassets.androidplatform.net';
         var files = [
@@ -17130,11 +17445,12 @@
         ];
         function next() {
             var file = files.shift();
-            if (!file) return;
+            if (!file) return read ? read(list.textContent) : undefined;
             var request = new XMLHttpRequest();
             request.open('GET', (apk ? '' : '../') + file);
             request.onloadend = function () {
-                list.textContent += (request.status === 200 ? request.responseText : 'Could not load ' + file) + '\n\n';
+                var body = request.status === 200 ? request.responseText : 'Could not load ' + file;
+                list.textContent += (file.slice(-3) === '.md' ? Main_FormatNotice(body) : body) + '\n\n';
                 next();
             };
             request.send();
@@ -17150,12 +17466,12 @@
         return Main_isElementShowingWithEle(Main_about_dialog_div);
     }
 
-    function Main_showSettings() {
+    function Main_showSettings(restorePosition) {
         Main_HideControlsDialog();
         Main_HideWarningDialog();
         Main_ExitCurrent(Main_values.Main_Go);
         Main_CounterDialogRst();
-        Settings_init();
+        Settings_init(restorePosition);
     }
 
     function Main_ScrollControls(id, key) {
@@ -17166,6 +17482,15 @@
     }
 
     function Main_showControlsDialog(removeEventListener, addEventListener) {
+        if (
+            Main_HasNativeDialogs() &&
+            Main_NativeControls('dialog_controls_text', function () {
+                Main_SwitchScreen(false, true);
+            })
+        ) {
+            Main_removeEventListener('keydown', removeEventListener);
+            return;
+        }
         Main_removeEventListener('keydown', removeEventListener);
         Main_addEventListener('keydown', addEventListener);
         Main_HideAboutDialog();
@@ -17240,7 +17565,7 @@
     }
 
     function Main_SwitchScreen(removekey, preventRefresh) {
-        Main_body.classList.remove('browse_tabs', 'browse_scrolled');
+        Main_body.classList.remove('browse_tabs', 'browse_scrolled', 'empty_collection');
         //Main_Log('Main_SwitchScreen removekey ' + removekey + ' Main_Go ' + Main_values.Main_Go);
 
         Main_HideWarningDialog();
@@ -17286,6 +17611,7 @@
 
     function Main_OpenPassword() {
         Settings_cursorYBackup = Settings_cursorY;
+        Main_values.Main_BeforePassword = Main_values.Main_Go;
         Main_ExitCurrent(Main_values.Main_Go);
         Main_values.Main_Go = Main_Password;
         Main_HideWarningDialog();
@@ -17315,16 +17641,16 @@
     function Main_ExitCurrent(ExitCurrent) {
         //Main_Log('Main_ExitCurrent ' + ExitCurrent);
         if (ScreenObj[ExitCurrent] && ScreenObj[ExitCurrent].exit_fun) ScreenObj[ExitCurrent].exit_fun();
-        if (Main_isElementShowing('settings_holder')) Settings_exit();
+        if (Settings_isVisible()) Settings_exit();
     }
 
     function Main_RestoreTopLabel() {
-        Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_innerHTML('label_refresh', STR_LIVE_HOLD_REFRESH.replace('%x', '<span class="remote_key">↑</span>'));
+        Main_innerHTML('label_thumb', STR_LIVE_HOLD_OPTIONS.replace('%x', '<span class="remote_key">OK</span>'));
     }
 
     function Main_cleanTopLabel() {
-        Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+        Main_innerHTML('label_thumb', '<span class="remote_key">↩</span> ' + STR_GOBACK);
     }
 
     function Main_checkVersion() {
@@ -17364,8 +17690,7 @@
                 '</div>' +
                 STR_BR +
                 '<span id="about_runningtime"></span>' +
-                STR_ABOUT_INFO_0 +
-                '<div>Press Right for open-source licenses.</div>'
+                STR_ABOUT_INFO_0
         );
 
         Main_RunningTime = new Date().getTime();
@@ -17533,8 +17858,12 @@
         historyPos.forceVod = true;
 
         var doc = Main_getElementById(Main_CheckBroadcastIDoc);
-        doc.childNodes[0].classList.add('hideimp');
-        doc.childNodes[2].classList.remove('hideimp');
+        if (doc) {
+            var card = doc.closest('.stream_thumbnail_live');
+            if (card) card.classList.add('history_vod');
+            doc.childNodes[0].classList.add('hideimp');
+            doc.childNodes[2].classList.remove('hideimp');
+        }
 
         Main_OPenAsVod(historyPos);
     }
@@ -17965,7 +18294,6 @@
 
     function Main_ReloadScreen() {
         //Main_Log('Main_ReloadScreen ' + Main_values.Main_Go);
-        Screens_clear = true;
         ChannelContent_clear = true;
 
         if (Main_values.Main_Go !== Main_ChannelContent) {
@@ -19076,7 +19404,8 @@
 
         if (Main_isElementShowing('backup_dialog')) {
             Main_HideElement('backup_dialog');
-            Main_clearTimeout(GDriveCheckCodeId);
+            GDriveClosePrompt();
+            if (Settings_NativeActive) Settings_DialogBackupSync();
         }
 
         var UserIsSet = AddUser_UserHasToken();
@@ -19538,6 +19867,24 @@
     //In order to port this web app to some other OS one must port some of this OSInterface function
     //If a function is Android specific, the feature that it provides may only be needed on a Android device
     //Check what the function does and if the new OS provides the function make a new one or find a way to adapt
+
+    function OSInterface_ShowActionDialog(session, menu) {
+        if (!Main_IsOn_OSInterface || typeof Android.ShowActionDialog !== 'function') return false;
+        try {
+            Android.ShowActionDialog(session, JSON.stringify(menu));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function OSInterface_UpdateActionRow(session, id, label, enabled) {
+        if (Main_IsOn_OSInterface && typeof Android.UpdateActionRow === 'function') Android.UpdateActionRow(session, id, label, enabled);
+    }
+
+    function OSInterface_DismissActionDialog(session) {
+        if (Main_IsOn_OSInterface && typeof Android.DismissActionDialog === 'function') Android.DismissActionDialog(session);
+    }
 
     //public void StopNotificationService()
     //Android specific: true
@@ -20296,6 +20643,14 @@
     //resumePosition = the postion to start the vod
     //Android specific: true
     //Start MultiStream at position
+    function OSInterface_PreviewLabel(stream) {
+        return stream ? (stream[8] ? STR_RERUN : STR_LIVE).trim().toUpperCase() : '';
+    }
+
+    function OSInterface_PreviewViewers(stream) {
+        return stream && stream[4] !== null && stream[4] !== undefined ? String(stream[4]) : '';
+    }
+
     function OSInterface_PreviewStartedAt(stream) {
         if (!stream || stream[8] || !stream[12]) return 0;
         var startedAt = new Date(stream[12]).getTime();
@@ -20305,7 +20660,16 @@
     function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, isVod, stream) {
         mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-        Android.StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, Boolean(isVod), isVod ? 0 : OSInterface_PreviewStartedAt(stream));
+        Android.StartFeedPlayer(
+            uri,
+            mainPlaylistString,
+            position,
+            resumePosition,
+            Boolean(isVod),
+            isVod ? '' : OSInterface_PreviewLabel(stream),
+            isVod ? '' : OSInterface_PreviewViewers(stream),
+            isVod ? 0 : OSInterface_PreviewStartedAt(stream)
+        );
     }
 
     //public void StartFeedPlayer(String uri, String mainPlaylistString, , int top, int right, int bottom, int left)
@@ -20316,7 +20680,13 @@
     function OSInterface_StartSidePanelPlayer(uri, mainPlaylistString, stream) {
         mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-        Android.StartSidePanelPlayer(uri, mainPlaylistString, OSInterface_PreviewStartedAt(stream));
+        Android.StartSidePanelPlayer(
+            uri,
+            mainPlaylistString,
+            OSInterface_PreviewLabel(stream),
+            OSInterface_PreviewViewers(stream),
+            OSInterface_PreviewStartedAt(stream)
+        );
     }
 
     //public void SetPlayerViewSidePanel(int bottom, int web_height)
@@ -20346,7 +20716,7 @@
     //who_called 1 live 2 vod 3 clip
     //Android specific: true
     //Start MultiStream at position
-    function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called, stream) {
+    function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called, stream, height) {
         if (who_called === 1 || who_called === 2) {
             mainPlaylistString = Play_FixQualities(mainPlaylistString);
         }
@@ -20359,8 +20729,11 @@
             right,
             left,
             parseInt(web_height),
+            height || 0,
             who_called,
             Settings_Obj_default('preview_screen_sizes') === 1,
+            who_called === 1 ? OSInterface_PreviewLabel(stream) : '',
+            who_called === 1 ? OSInterface_PreviewViewers(stream) : '',
             who_called === 1 ? OSInterface_PreviewStartedAt(stream) : 0
         );
     }
@@ -20372,15 +20745,18 @@
     //who_called 1 live 2 vod 3 clip
     //Android specific: true
     //Start MultiStream at position
-    function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called, stream) {
+    function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called, stream, height) {
         if (Main_IsOn_OSInterface)
             Android.ScreenPlayerRestore(
                 bottom,
                 right,
                 left,
                 parseInt(web_height),
+                height || 0,
                 who_called,
                 Settings_Obj_default('preview_screen_sizes') === 1,
+                OSInterface_PreviewLabel(stream),
+                OSInterface_PreviewViewers(stream),
                 OSInterface_PreviewStartedAt(stream)
             );
     }
@@ -20404,7 +20780,12 @@
     //Android specific: true
     //restores the main player as side panel player
     function OSInterface_SidePanelPlayerRestore(stream) {
-        if (Main_IsOn_OSInterface) Android.SidePanelPlayerRestore(OSInterface_PreviewStartedAt(stream));
+        if (Main_IsOn_OSInterface)
+            Android.SidePanelPlayerRestore(
+                OSInterface_PreviewLabel(stream),
+                OSInterface_PreviewViewers(stream),
+                OSInterface_PreviewStartedAt(stream)
+            );
     }
 
     //public void SetFeedPosition(int position)
@@ -20677,18 +21058,44 @@
         Main_HideWarningDialog();
         ScreensObj_SetTopLable(STR_SETTINGS, STR_ENABLE_MATURE);
         Main_HideElement('label_refresh');
-        Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+        Main_cleanTopLabel();
 
         Main_textContent('password_help', Settings_enable_matureBackup ? STR_MATURE_HELP_CHECK_PASS : STR_MATURE_HELP_SET_PASS);
 
         Main_innerHTML('label_last_refresh', '');
         Main_PasswordInput = Main_getElementById('password_input');
         Main_PasswordInput.placeholder = STR_PLACEHOLDER_PASS;
+        if (Main_HasNativeDialogs() && window.location.href === 'https://appassets.androidplatform.net/assets/index.html') {
+            Password_NativeInput();
+            return;
+        }
         Main_ShowElement('password_scroll');
         Password_cursorY = 0;
         Password_cursorX = 0;
         Password_refreshInputFocusTools();
         Password_inputFocus();
+    }
+
+    function Password_NativeInput() {
+        if (Main_values.Main_Go !== Main_Password) return;
+        var value = window.prompt(
+            'sttv.mature',
+            JSON.stringify({
+                title: STR_ENABLE_MATURE,
+                help: Settings_enable_matureBackup ? STR_MATURE_HELP_CHECK_PASS : STR_MATURE_HELP_SET_PASS,
+                hint: STR_PLACEHOLDER_PASS,
+                confirm: STR_CONFIRM,
+                cancel: STR_CANCEL,
+                animate: Settings_Obj_default('app_animations') === 1,
+                large: Settings_Obj_default('large_prompt_text') === 1
+            })
+        );
+        if (value === null) return Password_exitWarning();
+        Password_cursorY = 1;
+        Password_cursorX = 1;
+        Main_PasswordInput.value = value;
+        Password_KeyEnter();
+        Main_PasswordInput.value = '';
     }
 
     function Password_exitWarning() {
@@ -20702,13 +21109,14 @@
         Main_removeEventListener('keydown', Password_handleKeyDown);
         Password_refreshInputFocusTools();
         Main_values.Main_Go = Main_values.Main_BeforePassword;
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
         Main_ShowElement('label_refresh');
         Main_PasswordInput.value = '';
         Main_HideElement('password_scroll');
         Main_PasswordInput.type = 'password';
 
-        Main_showSettings();
+        Main_showSettings(Settings_cursorYBackup);
+        if (Settings_NativeActive) return;
         Settings_RemoveInputFocus();
         Settings_cursorY = Settings_cursorYBackup;
         Settings_inputFocus(Settings_cursorY);
@@ -20822,13 +21230,20 @@
                         Password_showWarning(STR_PASS_MATURE_ENABLED, 5000);
                     }
                 } else {
-                    Password_showWarning(STR_SEARCH_EMPTY, 1000);
+                    Password_showWarning(STR_PLACEHOLDER_PASS, 1000);
                 }
             }
         }
     }
 
     function Password_showWarning(warning, time) {
+        if (Main_values.Main_Go === Main_Password && Main_HasNativeDialogs() && !Main_isElementShowing('password_scroll')) {
+            Main_NativeConfirm(STR_ENABLE_MATURE, Main_NativeText(warning), function (retry) {
+                if (retry) Password_NativeInput();
+                else Password_exitWarning();
+            });
+            return;
+        }
         Main_showWarningDialog(warning, 0, false, warning === STR_PASS_MATURE_ENABLED ? 'success' : 'warning');
 
         Main_setTimeout(function () {
@@ -21524,6 +21939,8 @@
                 tempData[5] = Play_data.data[5];
                 tempData[15] = Play_data.data[15];
             }
+            tempData[9] = tempData[9] || Play_data.data[9];
+            tempData[10] = Play_data.data[10];
             Play_data.data = tempData;
 
             Play_UpdateMainStreamDiv();
@@ -21707,6 +22124,8 @@
                         tempData[5] = PlayExtra_data.data[5];
                         tempData[15] = PlayExtra_data.data[15];
                     }
+                    tempData[9] = tempData[9] || PlayExtra_data.data[9];
+                    tempData[10] = PlayExtra_data.data[10];
                     PlayExtra_data.data = tempData;
 
                     PlayExtra_UpdatePanel();
@@ -24062,8 +24481,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     Play_EndTextClear();
 
                     if (!Play_EndFocus) {
-                        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
-                            UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
+                        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                         else {
                             Play_EndFocus = true;
                             UserLiveFeed_FeedRemoveFocus(UserLiveFeed_FeedPosX);
@@ -24077,8 +24495,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 } else if (Play_isPanelShowing()) {
                     PlayClip_hidePanel();
                 } else if (UserLiveFeed_isPreviewShowing() && !Play_isEndDialogVisible()) {
-                    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos)
-                        UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
+                    if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                     else {
                         UserLiveFeed_Hide();
                     }
@@ -24844,6 +25261,48 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
+    var Play_EndSession = 0;
+
+    function Play_NativeEndMoved(session) {
+        if (!Play_EndSession || session !== Play_EndSession || !Play_isEndDialogVisible()) return;
+        Play_EndTextClear();
+        OSInterface_UpdateActionRow(session, 7, STR_LIVE_FEED, true);
+    }
+
+    function Play_NativeEnd(type) {
+        if (!Main_HasNativeDialogs() || Play_EndSession) return;
+        var actions = ['next', 'replay', 'live', 'vod', 'channel', 'game'];
+        var rows = [];
+        actions.forEach(function (action, id) {
+            var pos = id - 1;
+            var item = Main_getElementById('dialog_end_' + pos);
+            if (!item || item.style.display === 'none' || item.classList.contains('hide')) return;
+            var label = Main_getElementById('dialog_end_' + action + '_text_' + pos).textContent;
+            if (label) rows.push({id: id, label: label});
+        });
+        rows.push({id: 7, label: STR_LIVE_FEED, icon: 'following'});
+        Play_EndSession = Main_NativeOpen(
+            {title: Main_NativeText(Play_DialogEndText), rows: rows, endMenu: true, focus: Play_EndCounter + 1, wide: true},
+            function (id, index, session) {
+                if (session !== Play_EndSession) return;
+                Play_EndSession = 0;
+                if (!Play_isEndDialogVisible()) return;
+                Play_EndTextClear();
+                if (id < 0) {
+                    if (type === 3 && Settings_Obj_default('single_clickExit')) PlayClip_Exit();
+                    else Play_KeyReturn(type === 2);
+                } else if (id === 7) {
+                    Play_EndDialogUpDown(1);
+                } else {
+                    Play_EndIconsRemoveFocus();
+                    Play_EndCounter = id - 1;
+                    Play_EndIconsAddFocus();
+                    Play_EndDialogPressed(type);
+                }
+            }
+        );
+    }
+
     function Play_showEndDialog(PlayVodClip) {
         UserLiveFeed_SetHoldUp();
         Play_EndFocus = true;
@@ -24867,12 +25326,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_EndCheckPreview(PlayVodClip);
 
         Main_ShowElementWithEle(Play_EndDialogElem);
+        Play_NativeEnd(PlayVodClip);
 
         Main_values.Play_WasPlaying = 0;
         Main_SaveValues();
     }
 
     function Play_HideEndDialog() {
+        Play_EndSession = Main_CloseNotice(Play_EndSession);
         Play_EndFocus = false;
         Main_HideElementWithEle(Play_EndDialogElem);
         Play_EndTextClear();
@@ -24940,9 +25401,19 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         );
 
         if (Play_isEndDialogVisible()) {
+            if (Play_EndSession) {
+                var autoNext = PlayVodClip === 3 && PlayClip_HasNext && (PlayClip_All || Settings_Obj_default('clip_autoPlayNext'));
+                OSInterface_UpdateActionRow(
+                    Play_EndSession,
+                    7,
+                    STR_LIVE_FEED + '   ·   ' + Main_NativeText(autoNext ? STR_PLAY_NEXT_IN : STR_STREAM_END) + ' ' + Play_EndTextCounter,
+                    true
+                );
+            }
             Play_EndTextCounter--;
 
             if (Play_EndTextCounter === -1) {
+                Play_EndSession = Main_CloseNotice(Play_EndSession);
                 Main_innerHTML('dialog_end_stream_text', Play_DialogEndText + STR_BR + STR_STREAM_END + '0...');
                 Play_CleanHideExit();
                 Play_hideChat();
@@ -25625,7 +26096,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Play_EndTextClear();
 
             if (!Play_EndFocus) {
-                if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
+                if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
                     UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
                 } else {
                     Play_EndFocus = true;
@@ -25640,7 +26111,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         } else if (Play_MultiDialogVisible()) {
             Play_HideMultiDialog();
         } else if (UserLiveFeed_isPreviewShowing() && !Play_isEndDialogVisible()) {
-            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos || UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
+            if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos) {
                 UserLiveFeed_KeyEnter(UserLiveFeed_FeedPosX);
             } else UserLiveFeed_Hide();
         } else if (Play_isPanelShowing() && !Play_isVodDialogVisible()) {
@@ -26134,9 +26605,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     Play_setHidePanel();
                 } else if (Play_MultiDialogVisible()) {
-                    Play_HideMultiDialog(Play_PreviewId);
-                    Main_Set_history('live', Play_MultiArray[Play_MultiDialogPos].data); //save before we change
-                    Play_MultiStartPrestart(Play_MultiDialogPos);
+                    Play_MultiChooseSlot(Play_MultiDialogPos);
                 } else if (UserLiveFeed_isPreviewShowing()) {
                     if (UserLiveFeed_DataObj[UserLiveFeed_FeedPosX][UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]].image) {
                         UserLiveFeed_OpenBanner();
@@ -28421,7 +28890,29 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         PlayVod_showPanel(false);
         Main_textContentWithEle(Play_info_quality, '');
         Main_innerHTML('dialog_vod_saved_text', STR_FROM + Play_timeMs(PlayVod_VodOffset * 1000));
-        Main_ShowElement('dialog_vod_start');
+        var vod = Main_values.ChannelVod_vodId;
+        Play_NativeVodSession = Main_NativeOpen(
+            {
+                title: STR_VIDEOS,
+                subtitle: isFromVod ? STR_VOD_HISTORY : STR_VOD_HISTORY_FORM_LIVE,
+                rows: [
+                    {id: 0, label: Main_NativeText(STR_FROM + Play_timeMs(PlayVod_VodOffset * 1000))},
+                    {id: 1, label: Main_NativeText(STR_FROM_START)}
+                ]
+            },
+            function (id, index, session) {
+                if (Play_NativeVodSession !== session) return;
+                Play_NativeVodSession = 0;
+                if (Main_values.ChannelVod_vodId !== vod) return;
+                if (id >= 0) PlayVod_DialogPressed(id === 1);
+                else {
+                    Play_HideVodDialog();
+                    PlayVod_PreshutdownStream(false);
+                    Play_exitMain();
+                }
+            }
+        );
+        if (!Play_NativeVodSession) Main_ShowElement('dialog_vod_start');
     }
 
     var Play_BottonIcons_Pause;
@@ -28854,6 +29345,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var Play_controlsEventListener;
     function Play_showControlsDialog(removeEventListener) {
+        if (
+            Main_HasNativeDialogs() &&
+            Main_NativeControls('dialog_controls_player_text', function () {
+                if (!Main_isScene1DocVisible()) Main_addEventListener('keydown', removeEventListener);
+            })
+        ) {
+            Main_removeEventListener('keydown', removeEventListener);
+            return;
+        }
         Main_clearAllPlayerEvents();
 
         Play_controlsEventListener = removeEventListener;
@@ -29764,6 +30264,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     tempData[5] = Play_MultiArray[pos].data[5];
                     tempData[15] = Play_MultiArray[pos].data[15];
                 }
+                tempData[9] = tempData[9] || Play_MultiArray[pos].data[9];
+                tempData[10] = Play_MultiArray[pos].data[10];
                 Play_MultiArray[pos].data = tempData;
 
                 if (!pos) {
@@ -30467,7 +30969,52 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     var Play_MultiDialogPos = 0;
+    var Play_MultiSession = 0;
+
+    function Play_MultiChooseSlot(pos) {
+        Play_MultiDialogPos = pos;
+        Play_HideMultiDialog(Play_PreviewId);
+        Main_Set_history('live', Play_MultiArray[pos].data);
+        Play_MultiStartPrestart(pos);
+    }
+
     function Play_MultiSetUpdateDialog(obj) {
+        if (Main_HasNativeDialogs()) {
+            var slots = Play_MultiArray.slice(0, 4);
+            Play_MultiSession = Main_NativeOpen(
+                {
+                    title: STR_REPLACE_MULTI,
+                    subtitle: obj[1],
+                    wide: true,
+                    rows: slots.map(function (slot, id) {
+                        return {id: id, label: id + 1 + '   ' + slot.data[1], detail: Main_NativeText(slot.data[2])};
+                    })
+                },
+                function (id) {
+                    Play_MultiSession = 0;
+                    if (
+                        id < 0 ||
+                        !Play_MultiEnable ||
+                        !Play_MultiIsFull() ||
+                        slots[id] !== Play_MultiArray[id] ||
+                        !UserLiveFeed_ObjNotNull(UserLiveFeed_FeedPosX) ||
+                        UserLiveFeed_GetObj(UserLiveFeed_FeedPosX)[14] !== obj[14]
+                    ) {
+                        Play_HideMultiDialog();
+                        return;
+                    }
+                    Play_MultiChooseSlot(id);
+                }
+            );
+            if (Play_MultiSession) {
+                if (Play_PreviewId) {
+                    OSInterface_ReuseFeedPlayerPrepare(1);
+                    UserLiveFeed_HideAfter();
+                } else UserLiveFeed_Hide();
+                Play_setHideMultiDialog();
+                return;
+            }
+        }
         var extraText = Play_Multi_MainBig ? '_big' : '';
 
         for (var i = 0; i < 4; i++) {
@@ -30563,7 +31110,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_HideMultiDialog(preventClean) {
-        //return;
+        Play_MultiSession = Main_CloseNotice(Play_MultiSession);
         Main_HideElementWithEle(Play_MultiDialogElem);
         Play_clearHideMultiDialog();
         Play_MultiRemoveFocus();
@@ -30571,7 +31118,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_MultiDialogVisible() {
-        return Main_isElementShowingWithEle(Play_MultiDialogElem);
+        return !!Play_MultiSession || Main_isElementShowingWithEle(Play_MultiDialogElem);
     }
 
     function Play_clearHideMultiDialog() {
@@ -31528,7 +32075,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     var Play_HideVodDialogId;
+    var Play_NativeVodSession = 0;
     function Play_HideVodDialog() {
+        if (Play_NativeVodSession && Main_NativePending && Play_NativeVodSession === Main_NativePending.session) Main_DismissNative();
+        Play_NativeVodSession = 0;
         PlayVod_hidePanel();
         Main_HideElement('dialog_vod_start');
         PlayVod_IconsResetFocus();
@@ -31542,7 +32092,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Play_isVodDialogVisible() {
-        return Main_isElementShowing('dialog_vod_start');
+        return !!Play_NativeVodSession || Main_isElementShowing('dialog_vod_start');
     }
 
     function PlayVod_IconsResetFocus() {
@@ -32539,8 +33089,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     //Variable initialization
     var ScreenObj = {};
-    var Screens_clear = false;
-    var Screens_KeyEnterID;
     var Screens_DialogHideTimout = 10000;
     var Screens_KeyUptimeout = 250;
     var Screens_ScrollAnimationTimeout = 300; //Same time as animate_height_transition
@@ -32602,7 +33150,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         for (var property in ScreenObj) {
             ScreenObj[property].key_fun = Screens_handleKeyDown.bind(null, ScreenObj[property].screen);
-            ScreenObj[property].key_up = Screens_handleKeyUp.bind(null, ScreenObj[property].screen);
             ScreenObj[property].key_thumb = Screens_ThumbOptionhandleKeyDown.bind(null, ScreenObj[property].screen);
             ScreenObj[property].key_hist = Screens_histhandleKeyDown.bind(null, ScreenObj[property].screen);
             ScreenObj[property].key_histdelete = Screens_histDeleteKeyDown.bind(null, ScreenObj[property].screen);
@@ -32797,12 +33344,25 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Screens_init(key, preventRefresh) {
         if (key === Main_Featured || key === Main_ForYou) key = Main_Live;
-        var browseTabs = [Main_Live, Main_games, Main_Vod, Main_Clip, Main_UserLive, Main_usergames, Main_UserVod, Main_UserChannels];
-        Main_body.classList.remove('browse_scrolled');
+        var browseTabs = [
+            Main_Live,
+            Main_games,
+            Main_Vod,
+            Main_Clip,
+            Main_UserLive,
+            Main_usergames,
+            Main_UserVod,
+            Main_UserChannels,
+            Main_HistoryLive,
+            Main_HistoryVod,
+            Main_HistoryClip
+        ];
+        Main_body.classList.remove('browse_scrolled', 'empty_collection');
         Main_body.classList.toggle('browse_tabs', browseTabs.indexOf(key) !== -1);
         //Main_Log('Screens_init ' + ScreenObj[key].screen);
         Main_values.Main_Go = key; //Sidepannel, playclip, Main_updateClock Screens_Isfocused Main_CheckStop use this var
         ScreenObj[key].label_init();
+        Main_RestoreTopLabel();
 
         if (Main_isScene1DocVisible() && !Sidepannel_isShowingUserLive() && !Sidepannel_isShowingMenus()) {
             Main_addEventListener('keydown', ScreenObj[key].key_fun);
@@ -32847,7 +33407,13 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_exit(key) {
-        if (key === Main_values.Main_Go) Main_body.classList.remove('browse_tabs', 'browse_scrolled');
+        if (Screens_GridPress && Screens_GridPress.key === key) Screens_ClearGridPress();
+        if (Screens_NativeOptions && Screens_NativeOptions.key === key) {
+            Main_DismissNative();
+            Screens_NativeOptions = null;
+            Screens_ThumbOption_CheckFollow_ID = 0;
+        }
+        if (key === Main_values.Main_Go) Main_body.classList.remove('browse_tabs', 'browse_scrolled', 'empty_collection');
         //Main_Log('Screens_exit ' + ScreenObj[key].screen);
 
         if (ScreenObj[key].label_exit) ScreenObj[key].label_exit();
@@ -32865,7 +33431,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Main_date_Ms = new Date().getTime();
         Main_empty(ScreenObj[key].table);
-        if (key === Main_values.Main_Go) Main_body.classList.remove('browse_scrolled');
+        if (key === Main_values.Main_Go) Main_body.classList.remove('browse_scrolled', 'empty_collection');
         ScreenObj[key].ScrollDoc.style.transform = '';
         ScreenObj[key].lastRefresh = new Date().getTime();
         Screens_SetLastRefresh(key);
@@ -33067,9 +33633,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             ScreenObj[key].isRefreshing = false;
             Screens_Some_Screen_Is_Refreshing = false;
 
+            if (!Main_FirstRun && key === Main_values.Main_Go && Main_isScene1DocVisible()) Main_HideLoadDialog();
             if (Screens_IsInUse(key)) {
-                if (!Main_FirstRun) Main_HideLoadDialog();
-
                 if (ScreenObj[key].HasSwitches) {
                     ScreenObj[key].addSwitches();
                 }
@@ -33175,6 +33740,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 }
             }
         }
+        if (
+            response_items &&
+            (Screens_BrowseLive(key) || Screens_BrowseRecording(key) || (ScreenObj[key].screenType === 4 && key !== Main_Blocked))
+        ) {
+            Screens_LoadAvatars(key, currentRowId);
+        }
         ScreenObj[key].emptyContent = !ScreenObj[key].itemsCount && !ScreenObj[key].status;
 
         //TODO  improve this it may cause loops in case API bugs out
@@ -33250,7 +33821,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             idArray[1] +
             id +
             '" alt="" class="stream_img_channels" src="' +
-            valuesArray[2] +
+            (valuesArray[2] || ScreenObj[key].img_404) +
             '" onerror="this.onerror=null;this.src=\'' +
             ScreenObj[key].img_404 +
             '\';"></div>' +
@@ -33302,6 +33873,60 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         );
     }
 
+    function Screens_BrowseRecording(key) {
+        return key === Main_Clip || key === Main_Vod || key === Main_UserVod || key === Main_HistoryClip || key === Main_HistoryVod;
+    }
+
+    function Screens_WatchedCaption(when, until, target) {
+        if (!when) return '';
+        return (
+            '<div class="stream_info_live history_watched">' +
+            STR_WATCHED +
+            Main_videoCreatedAtWithHM(when) +
+            STR_SPACE_HTML +
+            STR_UNTIL +
+            '<span' +
+            (target ? ' id="' + target + '"' : '') +
+            '>' +
+            until +
+            '</span></div>'
+        );
+    }
+
+    function Screens_RecordingCaption(ids, id, data, clip, when, until) {
+        var name = data[clip ? 4 : 1] || data[6] || '';
+        var duration = Play_timeS(data[clip ? 1 : 11]);
+        if (clip && (until === null || until === undefined || until > data[1])) until = data[1];
+        var meta = [data[3], data[clip ? 16 : 2], data[clip ? 14 : 4] + Main_GetViewsStrings(data[13])].filter(Boolean);
+        return (
+            '<div class="stream_thumbnail_live_text_holder browse_caption recording_caption">' +
+            Screens_BrowseAvatar(name) +
+            '<div class="stream_text_holder"><div class="recording_heading">' +
+            '<div id="' +
+            ids[2] +
+            id +
+            '" class="stream_info_live_name">' +
+            name +
+            '</div>' +
+            '<span class="stream_info_live recording_duration" id="' +
+            ids[8] +
+            id +
+            '">' +
+            duration +
+            '</span>' +
+            Main_LanguageBadge(data[clip ? 11 : 5]) +
+            '</div>' +
+            '<div class="stream_info_live_title">' +
+            data[10] +
+            '</div>' +
+            '<div class="stream_info_live recording_meta">' +
+            meta.join(' \u00b7 ') +
+            '</div>' +
+            (when ? Screens_WatchedCaption(when, Play_timeS(until), clip ? '' : ids[9] + id) : '') +
+            '</div></div>'
+        );
+    }
+
     function Screens_createCellClip(id, idArray, valuesArray, key, Extra_when, Extra_until) {
         var playing = valuesArray[3] && valuesArray[3] !== '' ? STR_PLAYING + valuesArray[3] : '';
         ScreenObj[key].DataObj[id] = valuesArray;
@@ -33327,47 +33952,40 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             id +
             '" class="vod_watched" style="width: ' +
             (Main_history_Watched_Obj[valuesArray[7]] ? Main_history_Watched_Obj[valuesArray[7]] : 0) +
-            '%;"></div></div><div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
-            idArray[2] +
-            id +
-            '" class="stream_info_live_name" style="width: 61%; display: inline-block;">' +
-            valuesArray[4] +
-            '</div><div class="stream_info_live" style="width:38%; float: right; text-align: right; display: inline-block;">' +
-            '<span id="' +
-            idArray[8] +
-            id +
-            '">' +
-            Play_timeS(valuesArray[1]) +
-            '</span>' +
-            STR_SPACE_HTML +
-            '<span>' +
-            Main_LanguageBadge(valuesArray[11]) +
-            '</span></div></div><div class="' +
-            (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
-            '">' +
-            valuesArray[10] +
-            '</div>' +
-            '<div class="stream_info_live">' +
-            playing +
-            '</div>' +
-            '<div style="line-height: 1.3ch;"><div class="stream_info_live" style="width: auto; display: inline-block;">' +
-            STR_CREATED_AT +
-            valuesArray[16] +
-            ',' +
-            STR_SPACE_HTML +
-            valuesArray[14] +
-            Main_GetViewsStrings(valuesArray[13]) +
-            '</div></div>' +
-            (Extra_when
-                ? '<div class="stream_info_live">' +
-                  STR_WATCHED +
-                  Main_videoCreatedAtWithHM(Extra_when) +
+            '%;"></div></div>' +
+            (Screens_BrowseRecording(key)
+                ? Screens_RecordingCaption(idArray, id, valuesArray, true, Extra_when, Extra_until)
+                : '<div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
+                  idArray[2] +
+                  id +
+                  '" class="stream_info_live_name" style="width: 61%; display: inline-block;">' +
+                  valuesArray[4] +
+                  '</div><div class="stream_info_live" style="width:38%; float: right; text-align: right; display: inline-block;">' +
+                  '<span id="' +
+                  idArray[8] +
+                  id +
+                  '">' +
+                  Play_timeS(valuesArray[1]) +
+                  '</span>' +
                   STR_SPACE_HTML +
-                  STR_UNTIL +
-                  Play_timeS(Extra_until < valuesArray[1] ? Extra_until : valuesArray[1]) +
-                  '</div>'
-                : '') +
-            '</div></div></div></div></div>'
+                  '<span>' +
+                  Main_LanguageBadge(valuesArray[11]) +
+                  '</span></div></div><div class="stream_info_live_title">' +
+                  valuesArray[10] +
+                  '</div>' +
+                  '<div class="stream_info_live">' +
+                  playing +
+                  '</div>' +
+                  '<div style="line-height: 1.3ch;"><div class="stream_info_live" style="width: auto; display: inline-block;">' +
+                  STR_CREATED_AT +
+                  valuesArray[16] +
+                  ',' +
+                  STR_SPACE_HTML +
+                  valuesArray[14] +
+                  Main_GetViewsStrings(valuesArray[13]) +
+                  '</div></div>' +
+                  '</div></div>') +
+            '</div></div>'
         );
     }
 
@@ -33402,52 +34020,125 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             id +
             '" class="vod_watched" style="width: ' +
             (Main_history_Watched_Obj[valuesArray[7]] ? Main_history_Watched_Obj[valuesArray[7]] : 0) +
-            '%;"></div></div><div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
-            idArray[2] +
-            id +
-            '" class="stream_info_live_name" style="width: 46%; display: inline-block;">' +
-            valuesArray[1] +
-            '</div><div class="stream_info_live" style="width:53%; float: right; text-align: right; display: inline-block;">' +
-            '<span id="' +
-            idArray[8] +
-            id +
-            '">' +
-            Play_timeS(valuesArray[11]) +
-            '</span>' +
-            STR_SPACE_HTML +
-            '<span>' +
-            Main_LanguageBadge(valuesArray[5]) +
-            '</span></div></div><div class="' +
-            (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
-            '">' +
-            valuesArray[10] +
-            '</div>' +
-            '<div class="stream_info_live">' +
-            (valuesArray[3] !== '' && valuesArray[3] !== null ? STR_STARTED + STR_PLAYING + valuesArray[3] : '') +
-            '</div>' +
-            '<div style="line-height: 1.3ch;"><div class="stream_info_live" style="width: auto; display: inline-block;">' +
-            STR_STREAM_ON +
-            valuesArray[2] +
-            ',' +
-            STR_SPACE_HTML +
-            valuesArray[4] +
-            Main_GetViewsStrings(valuesArray[13]) +
-            '</div></div>' +
-            (Extra_when
-                ? '<div class="stream_info_live">' +
-                  STR_WATCHED +
-                  Main_videoCreatedAtWithHM(Extra_when) +
-                  STR_SPACE_HTML +
-                  STR_UNTIL +
-                  '<span id="' +
-                  idArray[9] +
+            '%;"></div></div>' +
+            (Screens_BrowseRecording(key)
+                ? Screens_RecordingCaption(idArray, id, valuesArray, false, Extra_when, Extra_until)
+                : '<div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
+                  idArray[2] +
                   id +
-                  '" >' +
-                  Play_timeS(Extra_until) +
-                  '</span></div>'
-                : '') +
-            '</div></div></div></div>'
+                  '" class="stream_info_live_name" style="width: 46%; display: inline-block;">' +
+                  valuesArray[1] +
+                  '</div><div class="stream_info_live" style="width:53%; float: right; text-align: right; display: inline-block;">' +
+                  '<span id="' +
+                  idArray[8] +
+                  id +
+                  '">' +
+                  Play_timeS(valuesArray[11]) +
+                  '</span>' +
+                  STR_SPACE_HTML +
+                  '<span>' +
+                  Main_LanguageBadge(valuesArray[5]) +
+                  '</span></div></div><div class="stream_info_live_title">' +
+                  valuesArray[10] +
+                  '</div>' +
+                  '<div class="stream_info_live">' +
+                  (valuesArray[3] !== '' && valuesArray[3] !== null ? STR_STARTED + STR_PLAYING + valuesArray[3] : '') +
+                  '</div>' +
+                  '<div style="line-height: 1.3ch;"><div class="stream_info_live" style="width: auto; display: inline-block;">' +
+                  STR_STREAM_ON +
+                  valuesArray[2] +
+                  ',' +
+                  STR_SPACE_HTML +
+                  valuesArray[4] +
+                  Main_GetViewsStrings(valuesArray[13]) +
+                  '</div></div>' +
+                  '</div></div>') +
+            '</div></div>'
         );
+    }
+
+    // Helix streams omit profile pictures. Resolve only missing pictures on cards we actually built.
+    // Results may arrive out of order or after a refresh, account switch or block removed the card.
+    var Screens_AvatarBatches = {};
+    var Screens_AvatarSequence = 0;
+
+    function Screens_LoadAvatars(key, firstRow) {
+        var drawer = key === -1,
+            screen = drawer ? null : ScreenObj[key];
+        var data = drawer ? UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos] : screen.DataObj;
+        var channelCard = !drawer && screen.screenType === 4;
+        var recording = !drawer && (screen.screenType === 1 || screen.screenType === 2);
+        var idIndex = channelCard ? 1 : recording && screen.screenType === 2 ? 2 : 14;
+        var missing = Object.create(null);
+        function collect(slot) {
+            var item = data[slot];
+            if (!item || item.image || (!recording && item[channelCard ? 2 : 9])) return;
+            var id = item[idIndex];
+            if (/^[0-9]+$/.test(id)) (missing[id] || (missing[id] = [])).push(slot);
+        }
+        if (drawer) Object.keys(data).forEach(collect);
+        else {
+            for (var y = firstRow; y <= screen.row_id; y++) {
+                for (var x = 0; x < screen.ColumnsCount; x++) collect(y + '_' + x);
+            }
+        }
+        var ids = Object.keys(missing);
+        while (ids.length) {
+            var batch = ids.splice(0, 100),
+                seq = ++Screens_AvatarSequence;
+            Screens_AvatarBatches[seq] = {data: data, ids: batch, slots: missing, channelCard: channelCard, recording: recording, idIndex: idIndex};
+            BaseXmlHttpGet(Main_helix_api + 'users?id=' + batch.join('&id='), Screens_AvatarsReady, Screens_AvatarsFailed, key, seq, true);
+        }
+    }
+
+    function Screens_AvatarsFailed(key, seq) {
+        delete Screens_AvatarBatches[seq];
+    }
+
+    function Screens_AvatarsReady(response, key, seq) {
+        var batch = Screens_AvatarBatches[seq],
+            payload;
+        delete Screens_AvatarBatches[seq];
+        if (!batch) return;
+        var drawer = key === -1,
+            screen = drawer ? null : ScreenObj[key];
+        if (batch.data !== (drawer ? UserLiveFeed_DataObj[UserLiveFeedobj_UserLivePos] : screen.DataObj)) return;
+        try {
+            payload = JSON.parse(response);
+        } catch (e) {
+            return;
+        }
+        if (!payload || !Array.isArray(payload.data)) return;
+        payload.data.forEach(function (user) {
+            if (!user || batch.ids.indexOf(String(user.id)) === -1 || !/^https:\/\/[^"'<>\s]+$/.test(user.profile_image_url || '')) return;
+            batch.slots[user.id].forEach(function (slot) {
+                var data = batch.data[slot],
+                    image,
+                    cell;
+                if (!data || String(data[batch.idIndex]) !== String(user.id)) return;
+                if (!batch.recording) data[batch.channelCard ? 2 : 9] = user.profile_image_url;
+                if (drawer) image = Main_getElementById(UserLiveFeed_side_ids[1] + slot);
+                else {
+                    var pos = slot.split('_'),
+                        row = screen.Cells[pos[0]];
+                    cell = row && row.children[pos[1]];
+                    if (!cell || cell.id !== screen.ids[3] + slot) return;
+                    if (batch.channelCard) image = cell.querySelector('.stream_img_channels');
+                    else {
+                        var avatar = cell.querySelector('.browse_avatar');
+                        if (!avatar || avatar.childElementCount) return;
+                        image = document.createElement('img');
+                        image.alt = '';
+                        image.loading = 'lazy';
+                        image.onerror = function () {
+                            this.style.display = 'none';
+                        };
+                        avatar.appendChild(image);
+                    }
+                }
+                if (image) image.src = user.profile_image_url;
+            });
+        });
     }
 
     // Prefer the existing channel image. Helix stream results can omit it.
@@ -33464,7 +34155,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_BrowseLive(key) {
-        return key === Main_Live || key === Main_Featured || key === Main_UserLive;
+        return key === Main_Live || key === Main_Featured || key === Main_UserLive || key === Main_HistoryLive;
     }
 
     function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra_vodimg, force_VOD) {
@@ -33493,7 +34184,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             '" onerror="this.onerror=null;this.src=\'' +
             ScreenObj[key].img_404 +
             '\';" >' +
-            (browse
+            (browse && !force_VOD
                 ? '<span class="browse_live">' +
                   (valuesArray[8] ? STR_RERUN : STR_LIVE) +
                   '</span>' +
@@ -33530,9 +34221,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             (ishosting ? 0 : 33) +
             '%; float: right; text-align: right; display: inline-block;">' +
             Main_LanguageBadge(valuesArray[5]) +
-            '</div></div><div class="' +
-            (Extra_when ? 'stream_info_live_title_single_line' : 'stream_info_live_title') +
-            '" id="' +
+            '</div></div><div class="stream_info_live_title" id="' +
             idArray[11] +
             id +
             '" >' +
@@ -33551,19 +34240,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 ? ''
                 : '<span id="' + idArray[10] + id + '">' + valuesArray[4] + STR_SPACE_HTML + Main_GetViewerStrings(valuesArray[13]) + '</span>') +
             '</div>' +
-            (Extra_when
-                ? '<div class="stream_info_live">' +
-                  STR_WATCHED +
-                  Main_videoCreatedAtWithHM(Extra_when) +
-                  STR_SPACE_HTML +
-                  STR_UNTIL +
-                  '<span id="' +
-                  idArray[7] +
-                  id +
-                  '" >' +
-                  Play_timeMs(Extra_when - new Date(valuesArray[12]).getTime()) +
-                  '</span></div>'
-                : '') +
+            (Extra_when ? Screens_WatchedCaption(Extra_when, Play_timeMs(Extra_when - new Date(valuesArray[12]).getTime()), idArray[7] + id) : '') +
             '</div></div></div></div>'
         );
     }
@@ -33649,8 +34326,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                 Screens_loadDataSuccessFinishEnd();
             } else {
+                // The grid owns the spinner even while a modal or the rail owns D-pad focus.
+                if (key === Main_values.Main_Go && Main_isScene1DocVisible()) Main_HideLoadDialog();
                 Screens_addFocus(true, key);
-                if (Screens_IsInUse(key)) Main_HideLoadDialog();
             }
 
             Main_SaveValuesWithTimeout();
@@ -33804,7 +34482,20 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         //Main_Log('Screens_loadDataSuccessFinishEnd');
     }
 
+    // Empty collections use a banner at 0_0 for layout. Only the action row accepts focus.
+    function Screens_EmptyCollection(screen) {
+        return !!((screen.isHistory || screen.isBlocked) && screen.DataObj['0_0'] && screen.DataObj['0_0'].empty);
+    }
+
     function Screens_addFocus(forceScroll, key) {
+        var emptyCollection = Screens_EmptyCollection(ScreenObj[key]);
+        if (key === Main_values.Main_Go) Main_body.classList.toggle('empty_collection', emptyCollection);
+        if (emptyCollection) {
+            ScreenObj[key].posY = -1;
+            Screens_addFocusFollow(key);
+            return;
+        }
+
         if (ScreenObj[key].emptyContent) {
             if (ScreenObj[key].HasSwitches) {
                 ScreenObj[key].posY = -1;
@@ -33943,7 +34634,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Screens_UpdatePlaybackTimeStart(key);
         }
 
-        OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, ScreenObj[key].screenType + 1, Screens_GetObj(key));
+        OSInterface_ScreenPlayerRestore(
+            Rect.bottom,
+            Rect.right,
+            Rect.left,
+            window.innerHeight,
+            ScreenObj[key].screenType + 1,
+            Screens_GetObj(key),
+            Rect.height
+        );
 
         Screens_ClearAnimation(key);
 
@@ -34130,7 +34829,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                         Rect.left,
                         window.innerHeight,
                         who_called,
-                        StreamInfo
+                        StreamInfo,
+                        Rect.height
                     );
 
                     Screens_ClearAnimation(x);
@@ -34631,7 +35331,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_KeyUpDown(y, key) {
-        if (!ScreenObj[key].FirstRunEnd) return;
+        if (!ScreenObj[key].FirstRunEnd || Screens_EmptyCollection(ScreenObj[key])) return;
 
         //TODO improve this
         if (ScreenObj[key].HasSwitches && !ScreenObj[key].posY && y === -1 && !ScreenObj[key].emptyContent) {
@@ -34708,39 +35408,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    var Screens_handleKeyUpIsClear = false;
-
-    function Screens_handleKeyUp(key, e) {
-        //Main_Log('Screens_handleKeyUp e.keyCode ' + e.keyCode + ' key ' + key);
-
-        if (e.keyCode === KEY_ENTER) {
-            Screens_handleKeyUpClear(key);
-            if (!Screens_clear) {
-                ScreenObj[key].key_play();
-            }
-        } else if (e.keyCode === KEY_LEFT) {
-            Screens_ThumbOptionCanKeyLeft = true;
-
-            Main_clearTimeout(Screens_KeyEnterID);
-            Main_removeEventListener('keyup', ScreenObj[key].key_up);
-
-            if (!Screens_clear) {
-                if (!ScreenObj[key].posX) Screens_OpenSidePanel(false, key);
-                else {
-                    Screens_KeyLeftRight(-1, ScreenObj[key].ColumnsCount - 1, key);
-                    Main_addEventListener('keydown', ScreenObj[key].key_fun);
-                }
-            }
-        }
-        Screens_handleKeyUpIsClear = true;
-    }
-
-    function Screens_handleKeyUpClear(key) {
-        Main_clearTimeout(Screens_KeyEnterID);
-        Main_removeEventListener('keyup', ScreenObj[key].key_up);
-        Main_addEventListener('keydown', ScreenObj[key].key_fun);
-    }
-
     function Screens_handleKeyUpAnimationFast() {
         Screens_ChangeFocusAnimationFast = false;
         Sidepannel_ChangeFocusAnimationFast = false;
@@ -34782,11 +35449,60 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
-    function Screens_handleKeyDown(key, event) {
-        //Main_Log('Screens_handleKeyDown ' + event.keyCode + ' key ' + key);
-        if (Main_CantClick()) return;
+    // Resolve a tap on release. A hold consumes the entire press, including remote repeats.
+    var Screens_GridPress = null;
 
+    function Screens_ClearGridPress() {
+        if (!Screens_GridPress) return;
+        Main_clearTimeout(Screens_GridPress.timer);
+        Main_removeEventListener('keyup', Screens_GridRelease);
+        window.removeEventListener('blur', Screens_ClearGridPress);
+        Screens_GridPress = null;
+    }
+
+    function Screens_GridRelease(event) {
+        var press = Screens_GridPress;
+        if (!press || press.code !== event.keyCode) return;
+        var key = press.key;
+        Screens_ClearGridPress();
+        if (press.handled || !Screens_IsInUse(key)) return;
+        if (press.code === KEY_UP) Screens_KeyUpDownClick(key, -1);
+        else if (press.code === KEY_ENTER) ScreenObj[key].key_play();
+        else if (!ScreenObj[key].posX) Screens_OpenSidePanel(false, key);
+        else Screens_KeyLeftRight(-1, ScreenObj[key].ColumnsCount - 1, key);
+    }
+
+    function Screens_GridKeyDown(key, event) {
+        var code = event.keyCode;
+        if (code !== KEY_UP && code !== KEY_ENTER && code !== KEY_LEFT) return false;
+        if (event.preventDefault) event.preventDefault();
+        if (event.repeat) return true;
+
+        var press = {code: code, key: key};
+        Screens_GridPress = press;
+        Main_addEventListener('keyup', Screens_GridRelease);
+        window.addEventListener('blur', Screens_ClearGridPress);
+        if (code !== KEY_LEFT) {
+            press.timer = Main_setTimeout(function () {
+                if (press !== Screens_GridPress || !Screens_IsInUse(key)) return;
+                press.handled = true;
+                if (code === KEY_UP) Main_ReloadScreen();
+                else if (Screens_ObjNotNull(key)) {
+                    Screens_ThumbOptionStart(key);
+                }
+            }, 450);
+        }
+        return true;
+    }
+
+    function Screens_handleKeyDown(key, event) {
+        if (Screens_GridPress || Screens_NativeOptions) {
+            if (event.preventDefault) event.preventDefault();
+            return;
+        }
+        if (Main_CantClick()) return;
         Main_keyClickDelayStart();
+        if (Screens_GridKeyDown(key, event)) return;
 
         switch (event.keyCode) {
             case KEY_MEDIA_REWIND:
@@ -34843,27 +35559,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 ScreenObj[key].IsOpen = 0;
                 ScreenObj[key].key_exit();
                 break;
-            case KEY_LEFT:
-                Screens_ThumbOptionCanKeyLeft = false;
-                Screens_handleKeyUpIsClear = false;
-                Screens_clear = false;
-
-                Main_removeEventListener('keydown', ScreenObj[key].key_fun);
-                Main_addEventListener('keyup', ScreenObj[key].key_up);
-
-                Screens_KeyEnterID = Main_setTimeout(
-                    function () {
-                        Screens_ThumbOptionStart(key);
-                    },
-                    Screens_KeyUptimeout,
-                    Screens_KeyEnterID
-                );
-                break;
             case KEY_RIGHT:
                 Screens_keyRight(key);
-                break;
-            case KEY_UP:
-                Screens_KeyUpDownClick(key, -1);
                 break;
             case KEY_DOWN:
                 Screens_KeyUpDownClick(key, 1);
@@ -34875,12 +35572,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             case KEY_KEYBOARD_SPACE:
             case KEY_MEDIA_PREVIOUS:
                 ScreenObj[key].key_play();
-                break;
-            case KEY_ENTER:
-                Main_removeEventListener('keydown', ScreenObj[key].key_fun);
-                Main_addEventListener('keyup', ScreenObj[key].key_up);
-                Screens_clear = false;
-                Screens_KeyEnterID = Main_setTimeout(Main_ReloadScreen, Screens_KeyUptimeout, Screens_KeyEnterID);
                 break;
             case KEY_MEDIA_NEXT:
             case KEY_NUMPAD_2:
@@ -34966,7 +35657,48 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Screens_PeriodDialogID;
     var Screens_PeriodDialogPos = 0;
 
+    function Screens_NativeSelection(key, title, values, current, apply) {
+        var screen = ScreenObj[key];
+        return Main_NativeOpen(
+            {
+                title: title,
+                focus: current,
+                rows: values.map(function (label, id) {
+                    return {id: id, label: Main_NativeText(label), selected: id === current};
+                })
+            },
+            function (id) {
+                if (id >= 0 && id !== current && Main_values.Main_Go === key && ScreenObj[key] === screen) apply(id);
+            }
+        );
+    }
+
+    function Screens_NativeVodSwitch(screen, type) {
+        return Screens_NativeSelection(
+            screen.screen,
+            type ? STR_SWITCH_VOD : STR_SWITCH_TYPE,
+            type ? [STR_VODS, STR_HIGHLIGHTS] : [STR_RECENT.slice(2), STR_VIWES.slice(2)],
+            type ? Number(screen.highlight) : screen.periodPos - 1,
+            function (id) {
+                if (type) {
+                    screen.highlight = id === 1;
+                    Main_setItem(screen.highlightSTR, String(screen.highlight));
+                } else screen.periodPos = id + 1;
+                screen.SetPeriod();
+                if (screen.screen === Main_AGameVod) screen.isReloadScreen = true;
+                Screens_StartLoad(screen.screen);
+                if (screen.screen === Main_AGameVod) ScreensObj_gameCheckAndBackup(screen.screen);
+            }
+        );
+    }
+
     function Screens_PeriodStart(key) {
+        if (
+            Screens_NativeSelection(key, STR_SWITCH_CLIP, Main_Periods, ScreenObj[key].periodPos - 1, function (id) {
+                Screens_ApplyPeriod(key, id + 1);
+            })
+        )
+            return;
         Screens_setPeriodDialog(key);
         Main_ShowElement('dialog_period');
         Main_removeEventListener('keydown', ScreenObj[key].key_fun);
@@ -35007,8 +35739,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Screens_PeriodhandleKeyEnter(key) {
         Screens_PeriodDialogHide(key);
-        if (ScreenObj[key].periodPos !== Screens_PeriodDialogPos) {
-            ScreenObj[key].periodPos = Screens_PeriodDialogPos;
+        Screens_ApplyPeriod(key, Screens_PeriodDialogPos);
+    }
+
+    function Screens_ApplyPeriod(key, pos) {
+        if (ScreenObj[key].periodPos !== pos) {
+            ScreenObj[key].periodPos = pos;
             ScreenObj[key].SetPeriod();
             ScreenObj[key].isReloadScreen = true;
             Screens_StartLoad(key);
@@ -35051,90 +35787,52 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var Screens_ThumbOptionSpecial;
 
-    // function Screens_OffSetStart(key, click) {
-    //     ScreenObj[key].OffSetPos = ScreenObj[key].extraoffset / 100;
-    //     Screens_setOffSetDialog(key);
-    //     Main_textContent('dialog_OffSet_text_end', click ? STR_THUMB_OPTIONS_CLICK : STR_THUMB_OPTIONS_KEY);
-    //     Main_ShowElement('dialog_OffSet');
-    //     Main_removeEventListener('keydown', ScreenObj[key].key_fun);
-    //     Main_addEventListener('keydown', ScreenObj[key].key_offset);
-    // }
-
-    // function Screens_setOffSetDialog(key) {
-    //     Screens_OffSetAddFocus(ScreenObj[key].OffSetPos * 100);
-    // }
-
-    // function Screens_OffSetDialogHide(key) {
-    //     Main_removeEventListener('keydown', ScreenObj[key].key_offset);
-    //     Main_addEventListener('keydown', ScreenObj[key].key_fun);
-    //     Main_HideElement('dialog_OffSet');
-    // }
-
-    // function Screens_OffSetAddFocus(pos) {
-    //     Main_textContent('dialog_OffSet_val', pos);
-    //     var maxValue = 5000;
-
-    //     if (pos > 0 && pos < maxValue) {
-    //         Main_getElementById('dialog_OffSet_left').style.opacity = '1';
-    //         Main_getElementById('dialog_OffSet_right').style.opacity = '1';
-    //     } else if (pos === maxValue) {
-    //         Main_getElementById('dialog_OffSet_left').style.opacity = '1';
-    //         Main_getElementById('dialog_OffSet_right').style.opacity = '0.2';
-    //     } else {
-    //         Main_getElementById('dialog_OffSet_left').style.opacity = '0.2';
-    //         Main_getElementById('dialog_OffSet_right').style.opacity = '1';
-    //     }
-    // }
-
-    // function Screens_OffSethandleKeyRight(key) {
-    //     ScreenObj[key].OffSetPos++;
-    //     if (ScreenObj[key].OffSetPos > 50) ScreenObj[key].OffSetPos = 50;
-    //     Screens_OffSetAddFocus(ScreenObj[key].OffSetPos * 100);
-    // }
-
-    // function Screens_OffSethandleKeyLeft(key) {
-    //     ScreenObj[key].OffSetPos--;
-    //     if (ScreenObj[key].OffSetPos < 0) ScreenObj[key].OffSetPos = 0;
-    //     Screens_OffSetAddFocus(ScreenObj[key].OffSetPos * 100);
-    // }
-
-    // function Screens_OffSethandleKeyEnter(key) {
-    //     Screens_OffSetDialogHide(key);
-    //     if (ScreenObj[key].extraoffset !== ScreenObj[key].OffSetPos) {
-    //         ScreenObj[key].extraoffset = ScreenObj[key].OffSetPos * 100;
-    //         ScreenObj[key].SetPeriod();
-    //         Screens_StartLoad(key);
-    //     }
-    // }
-
-    // function Screens_OffSethandleKeyDown(key, event) {
-    //     //Main_Log('ScreenObj[key].key_offset ' + event.keyCode);
-
-    //     switch (event.keyCode) {
-    //         case KEY_KEYBOARD_BACKSPACE:
-    //         case KEY_RETURN:
-    //             Screens_OffSetDialogHide(key);
-    //             break;
-    //         case KEY_LEFT:
-    //             Screens_OffSethandleKeyLeft(key);
-    //             break;
-    //         case KEY_RIGHT:
-    //             Screens_OffSethandleKeyRight(key);
-    //             break;
-    //         case KEY_PLAY:
-    //         case KEY_PAUSE:
-    //         case KEY_PLAYPAUSE:
-    //         case KEY_KEYBOARD_SPACE:
-    //         case KEY_ENTER:
-    //             Screens_OffSethandleKeyEnter(key);
-    //             break;
-    //         default:
-    //             break;
-    //     }
-    // }
+    function Screens_NativeHistory(key, focus) {
+        var screen = ScreenObj[key];
+        var rows = screen.histArrays.map(function (values, id) {
+            return {
+                id: id,
+                label: Main_getElementById('dialog_hist_setting_name_' + id).textContent,
+                detail: id === 2 ? '' : Main_NativeText(values[screen.histPosX[id]])
+            };
+        });
+        return Main_NativeOpen({title: Main_getElementById('dialog_hist_text').textContent, focus: focus, rows: rows}, function (id) {
+            if (id < 0 || Main_values.Main_Go !== key || ScreenObj[key] !== screen) return;
+            if (id === 2) {
+                Screens_DeleteDialogAll = true;
+                Screens_showDeleteDialog(STR_DELETE_SURE + screen.history_Type() + STR_SPACE_HTML + STR_HISTORY + '?', key);
+                return;
+            }
+            var current = screen.histPosX[id];
+            Main_NativeOpen(
+                {
+                    title: rows[id].label,
+                    focus: current,
+                    rows: screen.histArrays[id].map(function (value, index) {
+                        return {id: index, label: Main_NativeText(value), selected: index === current};
+                    })
+                },
+                function (index) {
+                    if (Main_values.Main_Go !== key || ScreenObj[key] !== screen) return;
+                    if (index >= 0 && index !== current) {
+                        screen.histPosX[id] = index;
+                        Main_setItem(screen.histPosXName, JSON.stringify(screen.histPosX));
+                        if (id === 0) {
+                            screen.label_init();
+                            Main_RestoreTopLabel();
+                            Main_ReloadScreen();
+                            return;
+                        }
+                    }
+                    Screens_NativeHistory(key, id);
+                }
+            );
+        });
+    }
 
     function Screens_histStart(key, click) {
         ScreenObj[key].sethistDialog();
+        if (Screens_NativeHistory(key, 0)) return;
         Main_textContent('dialog_hist_text_end', click ? STR_THUMB_OPTIONS_CLICK : STR_THUMB_OPTIONS_KEY);
         Main_ShowElement('dialog_hist_setting');
         Main_removeEventListener('keydown', ScreenObj[key].key_fun);
@@ -35156,6 +35854,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Screens_showDeleteDialog(STR_DELETE_SURE + ScreenObj[key].history_Type() + STR_SPACE_HTML + STR_HISTORY + '?', key);
             } else if (ScreenObj[key].histPosX[0] !== ScreenObj[key].histPosXTemp[0]) {
                 ScreenObj[key].label_init();
+                Main_RestoreTopLabel();
                 Main_ReloadScreen();
             }
         } else {
@@ -35167,6 +35866,22 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_showDeleteDialog(text, key) {
+        var all = Screens_DeleteDialogAll;
+        var account = AddUser_UsernameArray[0];
+        var item = !all && Screens_values_Play_data[7];
+        if (
+            Main_NativeConfirm(
+                all ? STR_DELETE_HISTORY : STR_DELETE_FROM_HISTORY,
+                all ? Main_NativeText(text) : Main_NativeText(text.split(STR_BR).slice(2, 5).join(' - ')),
+                function (yes) {
+                    if (Main_values.Main_Go !== key || !account || account !== AddUser_UsernameArray[0]) return;
+                    if (yes && all === Screens_DeleteDialogAll && (all || (Screens_values_Play_data && item === Screens_values_Play_data[7]))) {
+                        Screens_histDelete(key);
+                    } else Screens_LoadPreview(key);
+                }
+            )
+        )
+            return;
         Main_innerHTML('main_dialog_remove', text);
         Main_ShowElementWithEle(Screens_dialog_thumb_delete_div);
         Main_removeEventListener('keydown', ScreenObj[key].key_fun);
@@ -35545,10 +36260,111 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var Screens_ThumbOptionPosY = 0;
 
+    var Screens_NativeOptions = null;
+
+    function Screens_OptionIdentity(type, data) {
+        if (type === 3) return data[3];
+        if (type === 4) return data[1];
+        return String(type === 2 ? data[2] : data[14]) + '/' + data[7];
+    }
+
+    function Screens_ShowNativeOptions(key) {
+        if (!Main_HasNativeDialogs()) return false;
+        var data = Screens_values_Play_data,
+            screen = ScreenObj[key],
+            type = screen.screenType,
+            isItem = screen.posY >= 0 && data.length > 0,
+            rows = [],
+            title = STR_THUMB_OPTIONS,
+            subtitle = '',
+            signedIn = AddUser_IsUserSet(),
+            channel = type === 4 ? data[1] : type === 2 ? data[2] : data[14],
+            game = type === 3 ? data[3] : type === 1 ? data[16] : data[18],
+            history = Main_History.indexOf(key) !== -1;
+
+        function choice(id, label) {
+            rows.push({id: id, label: label, index: Screens_ThumbOptionPosXArrays[id], values: Screens_ThumbOptionArrays[id].map(Main_NativeText)});
+        }
+
+        if (isItem) {
+            title = (type === 4 ? data[3] : type === 2 ? data[4] : data[1]) || title;
+            subtitle = type === 0 ? data[2] : type < 3 ? Main_NativeText(data[10]) : STR_THUMB_OPTIONS;
+            if (type !== 3 && channel) {
+                rows.push({id: 0, label: STR_OPEN_CHANNEL});
+                if (AddUser_UserHasToken()) rows.push({id: 2, label: STR_CHECK_FOLLOW, enabled: false});
+                if (type < 3) rows.push({id: 9, label: STR_VIDEOS}, {id: 10, label: STR_CLIPS});
+            }
+            if (type !== 4 && game) rows.push({id: 1, label: STR_OPEN_GAME});
+            if (signedIn) {
+                if (type !== 3 && channel) rows.push({id: 3, label: Main_getElementById('dialog_thumb_opt_setting_name_3').textContent});
+                if (type !== 4 && game) rows.push({id: 4, label: Main_getElementById('dialog_thumb_opt_setting_name_4').textContent});
+            }
+        }
+        if (signedIn) choice(5, STR_BLOCK_OVERWRITE);
+        if (screen.setTODialog && screen.histPosXName) {
+            screen.setTODialog(true);
+            choice(6, Main_getElementById(Screens_ThumbFollowHistory).textContent);
+        }
+        choice(7, STR_CONTENT_LANG);
+        choice(8, STR_GO_TO);
+        if (isItem && history) rows.push({id: 11, label: STR_DELETE_FROM_HISTORY});
+        rows.push({id: -1, label: STR_CANCEL});
+
+        var session = Main_NativeOpen({title: title, subtitle: subtitle, rows: rows}, Screens_NativeOptionsResult);
+        if (!session) return false;
+        Screens_NativeOptions = {
+            session: session,
+            key: key,
+            type: type,
+            rows: rows,
+            item: Screens_OptionIdentity(type, data),
+            account: signedIn ? AddUser_UsernameArray[0].id : null
+        };
+        Main_removeEventListener('keydown', screen.key_fun);
+        Screens_ClearGridPress();
+        return true;
+    }
+
+    function Screens_NativeOptionsResult(id, index, session) {
+        var menu = Screens_NativeOptions;
+        if (!menu || session !== menu.session) return;
+        Screens_NativeOptions = null;
+        Screens_ThumbOption_CheckFollow_ID = 0;
+        var key = menu.key,
+            screen = ScreenObj[key];
+        if (Main_values.Main_Go !== key) return;
+        Main_addEventListener('keydown', screen.key_fun);
+
+        if (
+            id < 0 ||
+            screen.screenType !== menu.type ||
+            (screen.posY >= 0 && !Screens_ObjNotNull(key)) ||
+            Screens_OptionIdentity(menu.type, Screens_GetObj(key)) !== menu.item ||
+            (AddUser_IsUserSet() ? AddUser_UsernameArray[0].id : null) !== menu.account
+        ) {
+            Screens_LoadPreview(key);
+            return;
+        }
+        if ((id === 1 && menu.type === 3) || (id === 0 && menu.type === 4)) {
+            screen.key_play();
+        } else if (id === 9 || id === 10) {
+            Screens_OpenChannel(key, id === 9 ? Main_ChannelVod : Main_ChannelClip);
+        } else if (id === 2) {
+            if (Screens_canFollow && AddUser_UserHasToken()) Screens_FollowUnfollow(key);
+            Screens_LoadPreview(key);
+        } else {
+            if (id >= 5 && id <= 8) Screens_ThumbOptionPosXArrays[id] = index;
+            // The legacy history confirmation handler reserves -1 for removing one item.
+            Screens_ThumbOptionPosY = id === 11 ? -1 : id;
+            Screens_ThumbOptionDialogHide(true, key);
+        }
+    }
+
     function Screens_ThumbOptionStart(key, click) {
         var obj_id = ScreenObj[key].posY + '_' + ScreenObj[key].posX;
 
-        Screens_ThumbOptionSpecial = ScreenObj[key].histPosXName ? false : true;
+        if (Screens_NativeOptions || Screens_EmptyCollection(ScreenObj[key]) || (ScreenObj[key].posY >= 0 && !Screens_ObjNotNull(key))) return;
+        Screens_ThumbOptionSpecial = !ScreenObj[key].histPosXName;
 
         if (ScreenObj[key].posY === -1 || ScreenObj[key].DataObj[obj_id].image) {
             Screens_ThumbOptionSpecial = true;
@@ -35560,10 +36376,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_RemoveClass(ScreenObj[key].ids[1] + ScreenObj[key].posY + '_' + ScreenObj[key].posX, 'opacity_zero');
         }
 
-        Screens_clear = true;
-
         Screens_ThumbOptionSetArrowArray(key);
         Screens_ThumbOptionStringSet(key);
+        if (Screens_ShowNativeOptions(key)) return;
 
         if (Screens_ThumbOptionSpecial) {
             Screens_ThumbOptionPosY = ScreenObj[key].histPosXName ? Screens_ThumbOptionSpecialDefPos : Screens_ThumbOptionSpecialDefPosElse;
@@ -35642,9 +36457,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_canFollow = false;
         Screens_values_Play_data = Screens_GetObj(key);
         Screens_ThumbOption_CheckFollow_ID = 0;
-        //Screens_ThumbOption_Follow_ID = 0;
+        Screens_ThumbOption_Follow_ID = 0;
 
-        if (AddUser_UserIsSet() && Screens_values_Play_data && Screens_values_Play_data.length) {
+        if (ScreenObj[key].screenType !== 3 && AddUser_UserHasToken() && Screens_values_Play_data && Screens_values_Play_data.length) {
             Screens_ThumbOption_CheckFollow(Screens_values_Play_data, key);
             Main_textContent(Screens_ThumbFollowCheckName, STR_CHECK_FOLLOW);
         } else {
@@ -35774,11 +36589,21 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_ThumbOption_RequestCheckFollowFail(key, ID) {
-        if (Screens_ThumbOption_CheckFollow_ID === ID) Screens_ThumbOption_RequestCheckFollowEnd(key, false);
+        if (Screens_ThumbOption_CheckFollow_ID !== ID) return;
+        if (Screens_NativeOptions) {
+            Screens_ThumbOption_CheckFollow_ID = 0;
+            OSInterface_UpdateActionRow(Screens_NativeOptions.session, 2, STR_FOLLOW_UNAVAILABLE, false);
+        } else Screens_ThumbOption_RequestCheckFollowEnd(key, false);
     }
 
     function Screens_ThumbOption_RequestCheckFollowEnd(key, FollowState) {
         Screens_canFollow = true;
+        if (Screens_NativeOptions) {
+            Screens_NativeOptions.rows.forEach(function (row) {
+                if (row.id === 2) row.enabled = true;
+            });
+            OSInterface_UpdateActionRow(Screens_NativeOptions.session, 2, FollowState ? STR_ACTION_UNFOLLOW : STR_ACTION_FOLLOW, true);
+        }
         Screens_ThumbOption_UpdateFollow(key, FollowState);
         Screens_ThumbOption_CheckFollow_ID = 0;
     }
@@ -35807,8 +36632,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         return Main_getItemJson(ScreenObj[key].histPosXName, [0, 0, 0])[1];
     }
 
-    var Screens_ThumbOptionCanKeyLeft = true;
     function Screens_ThumbOptionhandleKeyDown(key, event) {
+        if (event.keyCode === KEY_ENTER && (event.repeat || Screens_GridPress)) return;
         //Main_Log('Screens_ThumbOptionhandleKeyDown ' + event.keyCode);
 
         switch (event.keyCode) {
@@ -35837,8 +36662,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_ThumbOptionhandleKeyLeft() {
-        if (!Screens_ThumbOptionCanKeyLeft) return;
-
         if (Screens_ThumbOptionPosY > 2) {
             Screens_ThumbOptionPosXArrays[Screens_ThumbOptionPosY]--;
 
@@ -35851,8 +36674,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Screens_ThumbOptionhandleKeyRight() {
-        if (!Screens_handleKeyUpIsClear) return;
-
         if (Screens_ThumbOptionPosY > Screens_ThumbOptionSpecialDefPos - 2) {
             Screens_ThumbOptionPosXArrays[Screens_ThumbOptionPosY]++;
 
@@ -36513,7 +37334,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_ReStartScreens();
     }
 
-    function Screens_OpenChannel(key) {
+    function Screens_OpenChannel(key, target) {
         if (!Main_values.Main_BeforeChannelisSet && Main_values.Main_Go !== Main_ChannelVod && Main_values.Main_Go !== Main_ChannelClip) {
             Main_values.Main_BeforeChannel =
                 Main_values.Main_BeforeAgameisSet && Main_values.Main_Go !== Main_aGame ? Main_values.Main_BeforeAgame : Main_values.Main_Go;
@@ -36535,7 +37356,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_values.Main_selectedChannel = Screens_values_Play_data[6];
 
         Main_ExitCurrent(Main_values.Main_Go);
-        Main_values.Main_Go = Main_ChannelContent;
+        Main_values.Main_Go = target || Main_ChannelContent;
         Main_ReStartScreens();
     }
 
@@ -36570,10 +37391,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Screens_ThumbOptionScreens = [STR_LIVE, STR_GAMES, STR_VODS, STR_CLIPS];
 
         if (AddUser_UserIsSet()) {
-            Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_LIVE);
-            Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_GAMES);
-            Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_VIDEOS);
-            Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_CHANNELS);
+            Screens_ThumbOptionScreens.push(STR_USER_CHANNEL);
             Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_HISTORY);
             Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_BLOCKED);
         }
@@ -36608,18 +37426,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
         Screens_ThumbOptionPosXArrays = [0, 0, 0, 0, 0, Main_values.OverwriteBlock, historyType, Settings_Obj_default('content_lang'), 0];
 
-        Screens_ThumbOptionGOTO = [
-            Main_Live,
-            Main_games,
-            Main_Vod,
-            Main_Clip,
-            Main_UserLive,
-            Main_usergames,
-            Main_UserVod,
-            Main_UserChannels,
-            Main_History[Main_values.HistoryPos],
-            Main_Blocked
-        ];
+        Screens_ThumbOptionGOTO = [Main_Live, Main_games, Main_Vod, Main_Clip, Main_UserChannels, Main_History[Main_values.HistoryPos], Main_Blocked];
     }
 
     function Screens_SetLastRefresh(key) {
@@ -36664,6 +37471,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     //TODO add screen.isInuse prop to adress this fun use
     function Screens_IsInUse(key) {
         return (
+            !Main_NativePending &&
             key === Main_values.Main_Go &&
             Main_isScene1DocVisible() &&
             !Sidepannel_isShowingUserLive() &&
@@ -37203,7 +38011,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 if (hasFullBackup) {
                     this.RestoreBackupScreen(game);
                     Screens_addFocus(true, this.screen);
-                    if (Screens_IsInUse(this.screen)) Main_HideLoadDialog();
+                    if (this.screen === Main_values.Main_Go && Main_isScene1DocVisible()) Main_HideLoadDialog();
                 } else {
                     this.loadDataSuccess();
                 }
@@ -37952,6 +38760,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     if (this.posY === -1) {
                         if (this.posX === 0) {
+                            if (Screens_NativeVodSwitch(this, true)) return;
                             this.highlight = !this.highlight;
                             this.SetPeriod();
                             Screens_StartLoad(this.screen);
@@ -38014,7 +38823,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 },
                 label_init: function () {
                     Main_values.Search_isSearching = true;
-                    Main_cleanTopLabel();
                     if (this.lastData !== Main_values.Search_data) this.status = false;
                     this.lastData = Main_values.Search_data;
                     Sidepannel_SetTopOpacity(this.screen);
@@ -38101,11 +38909,13 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     if (this.posY === -1) {
                         if (this.posX === 0) {
+                            if (Screens_NativeVodSwitch(this, true)) return;
                             this.highlight = !this.highlight;
                             this.SetPeriod();
                             Screens_StartLoad(this.screen);
                             Main_setItem(this.highlightSTR, this.highlight ? 'true' : 'false');
                         } else if (this.posX === 1) {
+                            if (Screens_NativeVodSwitch(this, false)) return;
                             this.periodPos++;
                             if (this.periodPos > this.periodMaxPos) this.periodPos = 1;
                             this.SetPeriod();
@@ -38136,8 +38946,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     }
 
                     this.lastselectedChannel = Main_values.Main_selectedChannel_id;
-                    Main_cleanTopLabel();
-                    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
                     this.SetPeriod();
                 },
                 SetPeriod: function () {
@@ -38228,6 +39036,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     if (this.posY === -1) {
                         if (this.posX === 0) {
+                            if (Screens_NativeVodSwitch(this, true)) return;
                             this.highlight = !this.highlight;
                             this.SetPeriod();
                             this.isReloadScreen = true;
@@ -38309,11 +39118,13 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     if (this.posY === -1) {
                         if (this.posX === 0) {
+                            if (Screens_NativeVodSwitch(this, true)) return;
                             this.highlight = !this.highlight;
                             this.SetPeriod();
                             Screens_StartLoad(this.screen);
                             Main_setItem(this.highlightSTR, this.highlight ? 'true' : 'false');
                         } else {
+                            if (Screens_NativeVodSwitch(this, false)) return;
                             this.periodPos++;
                             if (this.periodPos > this.periodMaxPos) this.periodPos = 1;
                             this.SetPeriod();
@@ -38633,7 +39444,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 },
                 label_init: function () {
                     Main_values.Search_isSearching = true;
-                    Main_cleanTopLabel();
                     if (this.lastData !== Main_values.Search_data) this.status = false;
                     this.lastData = Main_values.Search_data;
                     Sidepannel_SetTopOpacity(this.screen);
@@ -38743,12 +39553,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 label_init: function () {
                     ScreensObj_TopLableAgameInit(this.screen);
 
-                    if (Main_values.Search_isSearching) {
-                        //Reset label as the app may be restoring from background
-                        Main_cleanTopLabel();
-                    } else {
-                        Main_values.gameSelected_IdOld = null;
-                    }
+                    if (!Main_values.Search_isSearching) Main_values.gameSelected_IdOld = null;
 
                     if (Main_values.Main_gameSelected) {
                         ScreensObj_SetTopLable(Main_values.Main_gameSelected, STR_LIVE);
@@ -38907,12 +39712,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         ScreenObj[key].concatenate = function (responseObj) {
             var hasData = responseObj.data && responseObj.data.games;
 
-            if (hasData) {
-                this.data = ScreensObj_FormatTopClipVod(responseObj.data.games.edges, 'clips');
-                this.loadDataSuccess();
-            }
-
             this.loadingData = false;
+            if (!hasData || !Array.isArray(responseObj.data.games.edges)) return Screens_loadDataFail(this.screen);
+            this.data = ScreensObj_FormatTopClipVod(responseObj.data.games.edges, 'clips');
+            this.loadDataSuccess();
         };
 
         ScreenObj[key].period = ['LAST_DAY', 'LAST_WEEK', 'LAST_MONTH', 'ALL_TIME'];
@@ -38952,9 +39755,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     if (!Main_values.Search_isSearching && Main_values.Main_selectedChannel_id) ChannelContent_RestoreChannelValue();
                     if (Main_values.Main_selectedChannel_id !== this.lastselectedChannel) this.status = false;
 
-                    Main_cleanTopLabel();
                     this.SetPeriod();
-                    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
                     this.lastselectedChannel = Main_values.Main_selectedChannel_id;
                 },
                 label_exit: Main_RestoreTopLabel
@@ -39141,7 +39942,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     ScreensObj_SetTopLable(STR_USER, STR_FOLLOW_GAMES);
                 },
                 label_exit: function () {
-                    Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
+                    Main_RestoreTopLabel();
                 }
             },
             Base_obj
@@ -39203,7 +40004,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 label_init: function () {
                     if (!Main_values.gameSelected_IdOld) Main_values.gameSelected_IdOld = Main_values.Main_gameSelected_id;
                     Main_values.Search_isSearching = true;
-                    Main_cleanTopLabel();
                     if (this.lastData !== Main_values.Search_data) this.status = false;
                     this.lastData = Main_values.Search_data;
                     Sidepannel_SetTopOpacity(this.screen);
@@ -39360,7 +40160,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 },
                 label_init: function () {
                     Main_values.Search_isSearching = true;
-                    Main_cleanTopLabel();
                     if (this.lastData !== Main_values.Search_data) this.status = false;
                     this.lastData = Main_values.Search_data;
                     Sidepannel_SetTopOpacity(this.screen);
@@ -39452,7 +40251,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     ScreensObj_TopLableUserInit(this.screen);
                     ScreensObj_SetTopLable(
                         STR_USER,
-                        STR_HISTORY + STR_SPACE_HTML + STR_LIVE + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                        STR_HISTORY + ' \u00b7 ' + STR_LIVE + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                     );
                 },
                 history_Type: function () {
@@ -39558,7 +40357,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     ScreensObj_SetTopLable(
                         STR_USER,
-                        STR_HISTORY + STR_SPACE_HTML + STR_VIDEOS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                        STR_HISTORY + ' \u00b7 ' + STR_VIDEOS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                     );
                 },
                 key_play: function (click) {
@@ -39647,7 +40446,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                     ScreensObj_SetTopLable(
                         STR_USER,
-                        STR_HISTORY + STR_SPACE_HTML + STR_CLIPS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                        STR_HISTORY + ' \u00b7 ' + STR_CLIPS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                     );
                 },
                 key_play: function (click) {
@@ -39727,10 +40526,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 label_init: function () {
                     ScreensObj_CheckUser(this.screen);
                     ScreensObj_TopLableUserInit(this.screen);
-                    var mainTitle = 'Blocked',
+                    var mainTitle = STR_BLOCKED,
                         extraInfoType = this.isGame ? STR_GAMES : STR_CHANNELS,
                         extraInfoSort = this.sortByDate ? STR_BLOCK_SORT_DATE : STR_BLOCK_SORT_NAME,
-                        extraInfo = extraInfoType + STR_SPACE_HTML + extraInfoSort;
+                        extraInfo = extraInfoType + ' \u00b7 ' + extraInfoSort;
 
                     ScreensObj_SetTopLable(mainTitle, extraInfo);
                 },
@@ -39750,9 +40549,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 addSwitches: function () {
                     this.SwitchesIcons[0] = this.isGame ? 'filmstrip' : 'gamepad';
                     var screen = STR_USER_MAKE_ONE + STR_SPACE_HTML + (this.isGame ? STR_CHANNELS : STR_GAMES),
-                        sorting = STR_USER_MAKE_ONE + STR_SPACE_HTML + (this.sortByDate ? STR_BLOCK_SORT_NAME : STR_BLOCK_SORT_DATE);
+                        sorting = this.sortByDate ? STR_BLOCK_SORT_NAME : STR_BLOCK_SORT_DATE;
 
-                    ScreensObj_addSwitches([STR_SPACE_HTML + screen, STR_SPACE_HTML + sorting], this.screen, '0.4em');
+                    ScreensObj_addSwitches([STR_SPACE_HTML + screen, STR_SPACE_HTML + sorting], this.screen);
                 },
                 blockedSort: function () {
                     if (this.sortByDate) {
@@ -39854,25 +40653,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         ScreenObj[key].Set_Scroll();
     }
 
-    function ScreensObj_addSwitches(StringsArray, key, padding) {
+    function ScreensObj_addSwitches(StringsArray, key) {
         ScreenObj[key].TopRowCreated = true;
         ScreenObj[key].row = document.createElement('div');
-        if (
-            ScreenObj[key].SwitchesIcons &&
-            (key === Main_Clip ||
-                key === Main_Vod ||
-                key === Main_UserVod ||
-                key === Main_ChannelClip ||
-                key === Main_ChannelVod ||
-                key === Main_AGameClip ||
-                key === Main_AGameVod)
-        ) {
-            ScreenObj[key].row.className = 'browse_actions';
-        }
-
-        if (padding) {
-            ScreenObj[key].row.style.paddingBottom = padding;
-        }
+        ScreenObj[key].row.className = 'browse_actions';
 
         var thumbfollow,
             div,
@@ -39905,7 +40689,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         ScreenObj[key].BannerCreated = true;
 
         var id = ScreenObj[key].row_id + '_0',
-            idArray = ScreenObj[key].ids;
+            idArray = ScreenObj[key].ids,
+            icon = ScreenObj[key].isHistory ? 'history' : ScreenObj[key].isBlocked ? (ScreenObj[key].isGame ? 'gamepad' : 'user') : 'videocamera';
 
         ScreenObj[key].row = Screens_createRow(key);
         ScreenObj[key].Cells[ScreenObj[key].row_id] = ScreenObj[key].row;
@@ -39925,7 +40710,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             (ScreenObj[key].screenType === 3 || ScreenObj[key].screenType === 4 ? ' style="width: 95.75%;"' : '') +
             '><div class="banner_img_holder">' +
             (obj.empty
-                ? '<i id="' + idArray[1] + id + '" class="icon icon-videocamera"></i>'
+                ? '<i id="' + idArray[1] + id + '" class="icon icon-' + icon + '"></i>'
                 : '<img id="' +
                   idArray[1] +
                   id +
@@ -39973,8 +40758,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_values.Main_OldGameSelected = Main_values.Main_gameSelected_id;
         }
 
-        Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
-        Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
+        Main_RestoreTopLabel();
 
         if (
             !Main_A_equals_B_No_Case(Main_values.Main_OldGameSelected, Main_values.Main_gameSelected_id) ||
@@ -40014,7 +40798,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         ScreensObj_gameCheckAndBackup(key);
 
         ScreenObj[key].gameSelected_Id = Main_values.Main_gameSelected_id;
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
     }
 
     function ScreensObj_TopLableUserInit(key) {
@@ -40076,7 +40860,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             cell.user_login, //6
             cell.id ? cell.id.toString() : '', //7 broadcast id
             Main_is_rerun(cell.type), //8
-            logo ? logo : null, //9
+            logo || cell.profile_image_url || null, //9
             partner ? partner : null, //10
             Play_streamLiveAt(cell.started_at), //11
             cell.started_at, //12
@@ -40147,7 +40931,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 cell.video ? cell.video.id : null, //8
                 cell.videoOffsetSeconds, //9
                 twemoji.parse(cell.title), //10
-                '[' + cell.language.toUpperCase() + ']', //11
+                cell.language ? '[' + cell.language.toUpperCase() + ']' : '', //11
                 cell.created_at, //12
                 cell.viewCount, //13
                 Main_formatNumber(cell.viewCount), //14
@@ -40186,7 +40970,13 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             return [cell.login, cell.id, cell.profileImageURL, cell.displayName, cell.roles.isPartner, cell.stream];
         }
 
-        return [cell.broadcaster_login, cell.id, cell.thumbnail_url, cell.display_name, null];
+        return [
+            cell.broadcaster_login || cell.login,
+            cell.id || cell.broadcaster_id,
+            cell.profile_image_url || cell.thumbnail_url,
+            cell.display_name || cell.broadcaster_name,
+            null
+        ];
     }
 
     function ScreensObj_ClipGetPeriod(periodPos) {
@@ -40333,7 +41123,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             retArray = [];
 
         for (i; i < i_length; i++) {
-            if (!data[i].node[type]) {
+            if (!data[i] || !data[i].node || !data[i].node[type] || !Array.isArray(data[i].node[type].edges)) {
                 continue;
             }
 
@@ -40344,7 +41134,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             j = 0;
 
             for (j; j < j_length; j++) {
-                node = nodes_array[j].node;
+                node = nodes_array[j] && nodes_array[j].node;
+                if (!node) continue;
                 node.game_id = game_id;
                 node.game_name = game_name;
                 retArray.push(node);
@@ -40433,6 +41224,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Main_innerHTML(ScreenObj[key].ids[12] + id, tempData[3] !== '' ? (Screens_BrowseLive(key) ? '' : STR_PLAYING) + tempData[3] : '');
         }
         if (data[14] === tempData[14]) {
+            tempData[9] = tempData[9] || data[9];
+            tempData[10] = data[10];
             ScreenObj[key].DataObj[id] = tempData;
         }
     }
@@ -40581,7 +41374,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Sidepannel_SetTopOpacity(Main_Search);
         Main_HideWarningDialog();
         Main_HideElement('label_refresh');
-        Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+        Main_cleanTopLabel();
         Main_innerHTML('label_last_refresh', '');
         Main_SearchInput = Main_getElementById('search_input');
         Main_SearchInput.placeholder = STR_PLACEHOLDER_SEARCH;
@@ -40600,7 +41393,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_values.Main_Go = OpenSearchBefore ? OpenSearchBefore : Main_values.Main_BeforeSearch;
         OpenSearchBefore = null;
 
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
         Main_ShowElement('label_refresh');
         Main_SearchInput.value = '';
         Main_HideElement('search_scroll');
@@ -41677,10 +42470,148 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     var Settings_value_keys = [];
+    var Settings_Descriptions = {};
+    var Settings_NativeActive = false;
+    var Settings_NativeSection = null;
+    var Settings_NativeFocus = 0;
+
+    function Settings_NativeRows(keys, descriptions) {
+        return keys.map(function (key, id) {
+            var entry = descriptions[key],
+                setting = Settings_value[key];
+            if (key === 'app_updates' && entry.disabled) return {id: id, label: entry.title, detail: entry.summary, enabled: false};
+            var action = entry.keyenter || (setting.values.length === 1 && setting.values[0] === STR_ENTER_TO_OPEN);
+            return {
+                id: id,
+                label: Main_NativeText(entry.title) + (action ? '    ›' : '    ·    ' + Main_NativeText(Settings_Obj_values(key))),
+                detail: Main_NativeText(entry.summary)
+            };
+        });
+    }
+
+    // Select a value explicitly. Back discards the pending selection without touching the stored value.
+    function Settings_NativeChoose(key, entry, apply, back) {
+        var current = Settings_Obj_default(key);
+        var rows = Settings_value[key].values.map(function (value, id) {
+            return {id: id, label: (current === id ? '✓   ' : '') + Main_NativeText(value), selected: current === id};
+        });
+        Main_NativeOpen({title: Main_NativeText(entry.title), subtitle: Main_NativeText(entry.summary), focus: current, rows: rows}, function (id) {
+            if (id >= 0 && id !== current && id < rows.length) apply(id - current);
+            else back();
+        });
+    }
+
+    function Settings_NativeRoot() {
+        Settings_NativeSection = null;
+        var keys = Settings_value_keys.slice(0, Settings_positions_length);
+        var rows = Settings_NativeRows(keys, Settings_Descriptions);
+        return Main_NativeOpen({title: STR_SETTINGS, rows: rows, focus: Settings_cursorY, wide: true}, function (id) {
+            if (id < 0) {
+                Settings_exit();
+                Main_SwitchScreen();
+                return;
+            }
+            Settings_cursorY = id;
+            Settings_NativeFocus = 0;
+            var key = keys[id];
+            if (Settings_value[key].values.length > 1) {
+                Settings_NativeChoose(
+                    key,
+                    Settings_Descriptions[key],
+                    function (offset) {
+                        Settings_value[key].defaultValue += offset;
+                        Settings_ChangeSettings(id);
+                        if (Settings_NativeActive && !Main_NativePending) Settings_NativeRoot();
+                    },
+                    Settings_NativeRoot
+                );
+            } else {
+                if (key === 'app_updates') Settings_NativeRoot();
+                Settings_KeyEnter();
+            }
+        });
+    }
+
+    function Settings_NativeGroup() {
+        var group = Settings_NativeSection;
+        if (!group || !Settings_NativeActive) return;
+        var keys = group.keys.filter(function (key) {
+            return group.restore || Settings_Obj_default('sync_enabled') || ['sync_users', 'sync_history', 'sync_settings'].indexOf(key) === -1;
+        });
+        var rows = Settings_NativeRows(keys, group.entries);
+        if (group.restore) rows.push({id: keys.length, label: STR_CONFIRM});
+        if (!rows.length) return Settings_NativeRoot();
+        Main_NativeOpen({title: group.title, subtitle: group.subtitle, rows: rows, wide: true, focus: Settings_NativeFocus}, function (id) {
+            if (id < 0) {
+                Settings_DialogRestoreBackupShowing = false;
+                Settings_NativeRoot();
+                return;
+            }
+            if (group.restore && id === keys.length) {
+                Settings_DialogRestoreBackupShowingCheck();
+                Settings_NativeRoot();
+                return;
+            }
+            Settings_NativeFocus = id;
+            var key = keys[id];
+            if (key === 'thumb_background') {
+                SettingsColor_DialogColorsShow();
+            } else if (key === 'backup_account') {
+                if (GDriveConfig.accessToken) {
+                    Main_NativeConfirm(STR_BACKUP_ACCOUNT_REMOVE, '', function (yes) {
+                        if (yes) GDriveClean();
+                        Settings_DialogBackupSync();
+                    });
+                } else {
+                    Main_addEventListener('keydown', Settings_NativeBackupKey);
+                    Settings_DialogAddBackupAccount();
+                }
+            } else {
+                Settings_NativeChoose(
+                    key,
+                    group.entries[key],
+                    function (offset) {
+                        if (group.codecs) {
+                            Settings_CodecsPos = id;
+                            Settings_CodecsRightLeft(offset);
+                        } else Settings_DialogRightLeftAfter(key, offset);
+                        Settings_NativeGroup();
+                    },
+                    Settings_NativeGroup
+                );
+            }
+        });
+    }
+
+    function Settings_NativeBackupKey(event) {
+        if (!Settings_BackupDialogExit(event)) return;
+        Main_removeEventListener('keydown', Settings_NativeBackupKey);
+        Settings_DialogBackupSync();
+    }
+
+    function Settings_NativeShowGroup(entries, title, codecs) {
+        var parts = Main_NativeText(title).split('\n');
+        Settings_NativeSection = {
+            entries: entries,
+            keys: Object.keys(entries),
+            title: parts.shift() || STR_SETTINGS,
+            subtitle: parts.join(' ').trim(),
+            codecs: codecs,
+            restore: Settings_DialogRestoreBackupShowing
+        };
+        Settings_NativeGroup();
+    }
+
     var Settings_positions_length = 0;
     //Variable initialization end
 
-    function Settings_init() {
+    function Settings_init(restorePosition) {
+        if (Main_HasNativeDialogs()) {
+            Settings_cursorY = restorePosition || 0;
+            Settings_NativeActive = true;
+            if (Settings_NativeRoot()) return;
+            Settings_NativeActive = false;
+        }
         Main_addEventListener('keydown', Settings_handleKeyDown);
         ScreensObj_SetTopLable(STR_SETTINGS);
         Main_ShowElement('settings_holder');
@@ -41691,16 +42622,31 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_exit() {
+        if (Settings_NativeActive) {
+            Settings_NativeActive = false;
+            if (typeof GDrivePrompt !== 'undefined' && GDrivePrompt) {
+                GDriveClosePrompt();
+                Main_HideElement('backup_dialog');
+            }
+            Settings_NativeSection = null;
+            Settings_DialogRestoreBackupShowing = false;
+            Main_removeEventListener('keydown', Settings_NativeBackupKey);
+            Main_DismissNative();
+            if (SettingsColor_DialogisVisible()) {
+                SettingsColor_DialogColorsHide();
+                Main_removeEventListener('keydown', Settings_DialoghandleKeyDown);
+            }
+        }
         Settings_ScrollTableReset();
         Main_removeEventListener('keydown', Settings_handleKeyDown);
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
         Main_ShowElement('top_lable_etc');
         Settings_RemoveInputFocus();
         Main_HideElement('settings_holder');
     }
 
     function Settings_isVisible() {
-        return Main_isElementShowing('settings_holder');
+        return Settings_NativeActive || Main_isElementShowing('settings_holder');
     }
 
     // The order in Settings_SetSettings is the display order
@@ -41724,7 +42670,16 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         div += Settings_Content(key, Settings_value[key].values, STR_APP_LANG, STR_APP_LANG_SUMMARY);
 
         //Dialog settings
-        if (Main_IsOn_OSInterface && Android.ShowAppUpdates) div += Settings_Content('app_updates', [STR_ENTER_TO_OPEN], 'App updates', null);
+        if (Main_IsOn_OSInterface && Android.ShowAppUpdates) {
+            var debugBuild = typeof Android.IsDebugBuild === 'function' && Android.IsDebugBuild();
+            div += Settings_Content(
+                'app_updates',
+                [debugBuild ? STR_DEBUG_UPDATES : STR_ENTER_TO_OPEN],
+                'App updates',
+                debugBuild ? STR_DEBUG_UPDATES : null
+            );
+            Settings_Descriptions.app_updates.disabled = debugBuild;
+        }
         div += Settings_Content('backup_sync', [STR_ENTER_TO_OPEN], STR_BACKUP_SYNC, null);
         div += Settings_Content('chat_opt', [STR_ENTER_TO_OPEN], STR_CHAT_OPTIONS, null);
         div += Settings_Content('ui_opt', [STR_ENTER_TO_OPEN], STR_UI_SETTINGS, null);
@@ -41840,6 +42795,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_Content(key, valuesArray, STR, STR_SUMMARY) {
+        Settings_Descriptions[key] = {title: STR, summary: STR_SUMMARY};
         Settings_value_keys.push(key);
         if (valuesArray) Settings_value[key].values = valuesArray;
 
@@ -42256,6 +43212,13 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 Main_OpenPassword();
             }
         } else if (!Main_values.Password_data) {
+            if (Settings_NativeActive) {
+                Main_NativeConfirm(STR_ENABLE_MATURE, STR_MATURE_PROTECT, function (yes) {
+                    if (yes) Main_OpenPassword();
+                    else Settings_NativeRoot();
+                });
+                return;
+            }
             Users_RemoveCursor = 0;
             Settings_isMature = true;
             Users_RemoveCursorSet();
@@ -42772,8 +43735,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Settings_KeyEnter(click) {
-        if (Settings_value_keys[Settings_cursorY] === 'app_updates') Android.ShowAppUpdates();
-        else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
+        if (Settings_value_keys[Settings_cursorY] === 'app_updates') {
+            if (!Settings_Descriptions.app_updates.disabled) Android.ShowAppUpdates();
+        } else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'playerend_opt')) Settings_PlayerEnd(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'blocked_codecs')) Settings_CodecsShow(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_extracodecs')) Settings_DialogShowExtraCodecs(click);
         else if (Main_A_includes_B(Settings_value_keys[Settings_cursorY], 'player_bitrate')) Settings_DialogShowBitrate(click);
@@ -42857,6 +43821,18 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
                 Settings_CodecsDialogSet = true;
             }
+        }
+
+        if (Settings_NativeActive) {
+            var entries = {};
+            Settings_CodecsValue.forEach(function (codec) {
+                entries[codec.nameType] = {
+                    title: codec.name + Settings_decoderType(codec.type) + Settings_decoderGetIsSW(codec),
+                    summary: STR_MAX_RES + codec.maxresolution + ' · ' + STR_MAX_BIT + codec.maxbitrate + ' · ' + STR_MAX_LEVEL + codec.maxlevel
+                };
+            });
+            Settings_NativeShowGroup(entries, STR_BLOCKED_CODEC + STR_BR + STR_CODEC_DIALOG_SUMMARY_3, true);
+            return;
         }
 
         if (Settings_CodecsValue.length) {
@@ -43643,6 +44619,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     function Settings_DialogShowUIOpt(click) {
         Settings_value.clock_style.values[3] = STR_CLOCK_SYSTEM;
+        Settings_value.language_flags.values = [STR_NO, STR_YES];
         Settings_value.large_prompt_text.values = [STR_NO, STR_YES];
         Settings_value.app_animations.values = [STR_NO, STR_YES];
         Settings_value.videos_animation.values = [STR_NO, STR_YES];
@@ -43684,9 +44661,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             },
             language_flags: {
                 defaultValue: Settings_value.language_flags.defaultValue,
-                values: [STR_NO, STR_YES],
-                title: 'Language flags',
-                summary: 'Show flags for stream languages. Turn this off to show language codes instead.'
+                values: Settings_value.language_flags.values,
+                title: STR_NATIVE_FLAGS,
+                summary: STR_NATIVE_FLAGS_HELP
             },
             large_prompt_text: {
                 defaultValue: Settings_value.large_prompt_text.defaultValue,
@@ -44328,7 +45305,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         for (var property in obj) {
             Settings_DialogValue.push(property);
             if (obj[property].keyenter) {
-                dialogRows += Settings_Content(property, [STR_ENTER_TO_OPEN], obj[property].title, obj[property].summary);
+                Settings_value[property].values = [STR_ENTER_TO_OPEN];
+                dialogRows += obj[property].summary
+                    ? Settings_DivOptionWithSummary(property, obj[property].title, obj[property].summary)
+                    : Settings_DivOptionNoSummary(property, obj[property].title);
             } else {
                 dialogRows += obj[property].summary
                     ? Settings_DivOptionWithSummary(property, obj[property].title, obj[property].summary, 73)
@@ -44348,6 +45328,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         );
 
         Settings_DialogPos = 0;
+        if (Settings_NativeActive) {
+            Main_removeEventListener('keydown', Settings_NativeBackupKey);
+            Settings_NativeShowGroup(obj, title, false);
+            return;
+        }
         Main_AddClass(Settings_DialogValue[0], 'settings_value_focus');
         Main_AddClass(Settings_DialogValue[0] + '_div', 'settings_div_focus');
         Settings_SetarrowsKey(Settings_DialogValue[0]);
@@ -44382,7 +45367,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             if (event.keyCode === KEY_ENTER || event.keyCode === KEY_RETURN || event.keyCode === KEY_KEYBOARD_BACKSPACE) {
                 Main_HideElement('backup_dialog');
 
-                Main_clearTimeout(GDriveCheckCodeId);
+                GDriveClosePrompt();
 
                 return true;
             }
@@ -44640,7 +45625,73 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var SettingsColor_ColorTemp;
     var SettingsColor_RBG_temp;
 
+    function SettingsColor_Pack(rgb, i) {
+        return (rgb[0][i] << 16) | (rgb[1][i] << 8) | rgb[2][i];
+    }
+
+    function SettingsColor_NativeStyles(focus) {
+        var rows = STR_STYLES_ARRAY.split(',').map(function (label, id) {
+            return {
+                id: id,
+                label: label,
+                selected: id === SettingsColor_DefaultColorsPos,
+                swatch: SettingsColor_Pack(SettingsColor_ColorExtrackRGB(SettingsColor_DefaultColors[id]), 0)
+            };
+        });
+        return Main_NativeOpen({title: STR_COLORS, rows: rows, focus: focus}, function (id) {
+            if (!Settings_NativeActive) return;
+            if (id === 1) return SettingsColor_NativeCustom(SettingsColor_ColorExtrackRGB(SettingsColor_DefaultColors[1]), 0);
+            if (id >= 0) SettingsColor_NativeApply(id);
+            Settings_NativeGroup();
+        });
+    }
+
+    function SettingsColor_NativeApply(pos, rgb) {
+        SettingsColor_SetColorsObj();
+        SettingsColor_ColorsObj[SettingsColor_ColorsObjStyles].pos = pos;
+        if (rgb) {
+            for (var i = 0; i < 3; i++) SettingsColor_ColorsObj[SettingsColor_ColorsObjR + i].pos = rgb[i];
+        }
+        SettingsColor_CollorApply();
+    }
+
+    function SettingsColor_NativeCustom(rgb, focus) {
+        var rows = STR_COLOR_ARRAY.split(',').map(function (label, id) {
+            return {id: id, label: label, swatch: SettingsColor_Pack(rgb, id)};
+        });
+        rows.push({id: 4, label: STR_APPLY});
+        Main_NativeOpen({title: STR_COLORS, rows: rows, focus: focus}, function (id) {
+            if (!Settings_NativeActive) return;
+            if (id < 0) return SettingsColor_NativeStyles(1);
+            if (id === 4) {
+                SettingsColor_NativeApply(1, rgb);
+                return Settings_NativeGroup();
+            }
+            Main_NativeOpen(
+                {
+                    title: rows[id].label,
+                    rgb: rows[id].swatch,
+                    focus: -2,
+                    rows: [
+                        {id: 0, label: STR_CONFIRM},
+                        {id: 1, label: STR_CANCEL}
+                    ]
+                },
+                function (button, color) {
+                    if (!Settings_NativeActive) return;
+                    if (button === 0 && color >= 0 && color <= 16777215) {
+                        rgb[0][id] = (color >> 16) & 255;
+                        rgb[1][id] = (color >> 8) & 255;
+                        rgb[2][id] = color & 255;
+                    }
+                    SettingsColor_NativeCustom(rgb, id);
+                }
+            );
+        });
+    }
+
     function SettingsColor_DialogColorsShow() {
+        if (Settings_NativeActive && SettingsColor_NativeStyles(SettingsColor_DefaultColorsPos)) return;
         if (!SettingsColor_canvasDivContext) SettingsColor_DialogColorsStart();
 
         Main_ShowElement('dialog_color');
@@ -44657,8 +45708,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function SettingsColor_DialogColorsHide() {
         Main_HideElement('dialog_color');
         Main_removeEventListener('keydown', SettingsColor_DialogColorKeyDown);
-        Main_addEventListener('keydown', Settings_DialoghandleKeyDown);
         SettingsColor_ColorsObj[SettingsColor_canvasPosY].removefocus();
+        if (Settings_NativeActive) Settings_NativeGroup();
+        else Main_addEventListener('keydown', Settings_DialoghandleKeyDown);
     }
 
     function SettingsColor_DialogisVisible() {
@@ -45412,7 +46464,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_isShowingUserLiveSide() {
-        return !Main_A_includes_B(Sidepannel_SidepannelDoc.className, 'side_panel_hide');
+        return !Sidepannel_IsMain && !Main_A_includes_B(Sidepannel_SidepannelDoc.className, 'side_panel_hide');
     }
 
     function Sidepannel_GetObj() {
@@ -45740,6 +46792,12 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_KeyEnter() {
+        if (Main_HasNativeDialogs() && AddUser_UserIsSet() && (Sidepannel_Sidepannel_Pos === 0 || Sidepannel_Sidepannel_Pos === 2)) {
+            Sidepannel_Hide();
+            if (Sidepannel_Sidepannel_Pos === 0) Users_NativeAccounts(0);
+            else Users_NativeMenu();
+            return;
+        }
         if (Main_values.Sidepannel_IsUser) {
             Sidepannel_KeyEnterUser();
             return;
@@ -45869,10 +46927,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Main_textContent('drawer_following_count', ready ? String(Sidepannel_GetSize()) : '');
     }
 
-    function Sidepannel_StartMain() {
+    function Sidepannel_StartMain(keepFollowing) {
         Sidepannel_UpdateFollowingCount();
         Main_body.style.setProperty('--drawer-shift', Sidepannel_MovelDiv.offsetWidth - Sidepannel_FixDiv.offsetWidth + 'px');
-        Sidepannel_Hidecenefeed();
+        if (!keepFollowing) Sidepannel_Hidecenefeed();
         Sidepannel_IsMain = true;
         Main_AddClassWithEle(Main_body, 'drawer_open');
         Sidepannel_MovelDiv.style.transform = 'translateX(' + Sidepannel_FixdefaultMargin + '%)';
@@ -45927,6 +46985,14 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             Sidepannel_Sidepannel_Pos = Sidepannel_Pos_Screens[Main_Go];
         }
 
+        if (
+            Main_HasNativeDialogs() &&
+            ([Main_UserLive, Main_usergames, Main_UserVod, Main_UserChannels, Main_Blocked].indexOf(Main_Go) !== -1 ||
+                Main_History.indexOf(Main_Go) !== -1 ||
+                (Main_Go === Main_ChannelContent && Main_values.My_channel))
+        ) {
+            Sidepannel_Sidepannel_Pos = 2;
+        }
         Sidepannel_UnSetTopOpacity();
 
         if (Sidepannel_Sidepannel_Pos && Sidepannel_Sidepannel_Pos < 10) {
@@ -45974,6 +47040,11 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_SetUserLabels() {
+        if (Main_HasNativeDialogs()) {
+            Sidepannel_SetDefaultLabels();
+            Sidepannel_Sidepannel_Pos = 2;
+            return;
+        }
         Main_values.Sidepannel_IsUser = true;
         Main_ShowElement('side_panel_movel_new_5');
         Main_ShowElement('side_panel_new_5');
@@ -46013,6 +47084,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_SetDefaultLabels() {
+        if (Main_HasNativeDialogs()) Main_values.Sidepannel_IsUser = false;
         Main_ShowElement('side_panel_movel_new_14');
         Main_ShowElement('side_panel_new_14');
         Main_textContent('drawer_following_label', STR_FOLLOWING);
@@ -46056,7 +47128,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_SetUserLabel(text) {
-        Main_innerHTML('side_panel_movel_new_0', '<span>' + text + '</span><span class="drawer_account_hint">' + STR_USER_EXTRAS + '</span>');
+        Main_innerHTML('side_panel_movel_new_0', '<span>' + text + '</span><span class="drawer_account_hint">' + STR_MANAGE_ACCOUNTS + '</span>');
     }
 
     function Sidepannel_SetIcons(div, icon, extra_style) {
@@ -46101,11 +47173,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function Sidepannel_userLiveKeyRight() {
-        Sidepannel_HideEle(false, true);
-        Sidepannel_Hidecenefeed();
-        Main_AddClassWithEle(Sidepannel_ThumbDoc, 'opacity_zero');
+        // Move focus to the drawer without exposing the browsing screen beneath Following.
+        Sidepannel_ReleaseRefresh();
+        Sidepannel_CheckIfIsLiveSTop();
+        if (Sidepannel_ObjNotNull()) {
+            Sidepannel_UpdateThumbDoc.src = Sidepannel_GetObj()[0].replace('{width}x{height}', Main_SidePannelSize) + Main_randomImg;
+        }
         Main_removeEventListener('keydown', Sidepannel_handleKeyDown);
-        Sidepannel_StartMain();
+        Sidepannel_SelectFollowing();
+        Sidepannel_StartMain(true);
     }
 
     function Sidepannel_userLiveKeyEnter() {
@@ -46208,8 +47284,18 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
+    function Sidepannel_SelectFollowing() {
+        if (Main_values.Sidepannel_IsUser) {
+            Main_values.Sidepannel_IsUser = false;
+            Sidepannel_SetDefaultLabels();
+        }
+        Sidepannel_Sidepannel_Pos = 14;
+    }
+
     function Sidepannel_OpenFollowing() {
         if (AddUser_UserHasToken()) {
+            Sidepannel_RemoveFocusMain();
+            Sidepannel_SelectFollowing();
             Main_removeEventListener('keydown', Sidepannel_handleKeyDownMain);
             Sidepannel_StartFeed();
         } else {
@@ -46237,6 +47323,10 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             case KEY_KEYBOARD_BACKSPACE:
             case KEY_RETURN:
             case KEY_RIGHT:
+                if (Main_body.classList.contains('following_open') && AddUser_UserHasToken()) {
+                    Sidepannel_OpenFollowing();
+                    break;
+                }
                 Sidepannel_Hide();
                 Main_SwitchScreen();
                 break;
@@ -46434,21 +47524,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_UserHistoryPos].div = Main_getElementById('user_live_history_scroll');
         UserLiveFeed_obj[UserLiveFeedobj_UserHistoryPos].Screen = 'preview_user_live_history';
 
-        //User a game
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].success = UserLiveFeedobj_loadDataCurrentUserGameSuccess;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].load = UserLiveFeedobj_CurrentUserAGame;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].show = UserLiveFeedobj_ShowCurrentUserAGame;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].hide = UserLiveFeedobj_HideCurrentUserAGame;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].div = Main_getElementById('user_agames_scroll');
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].StreamType = 'data';
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].cell = UserLiveFeedobj_CurrentAGameCell;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].HasMore = true;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Screen = 'preview_user_agame';
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].LastPositionGame = {};
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].useHelix = true;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].UpdateLastPositionGame = UserLiveFeedobj_CurrentUserAGameUpdateLastPositionGame;
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].hasAllLang = true;
-
         //a game
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].success = UserLiveFeedobj_loadDataCurrentAGameSuccess;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].load = UserLiveFeedobj_CurrentAGame;
@@ -46456,7 +47531,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].hide = UserLiveFeedobj_HideCurrentAGame;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].div = Main_getElementById('agame_feed_scroll');
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].StreamType = 'data';
-        UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].cell = UserLiveFeedobj_CurrentUserGameCell;
+        UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].cell = UserLiveFeedobj_CurrentAGameCell;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].HasMore = true;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].Screen = 'preview_agame';
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].CheckContentLang = 1;
@@ -46464,18 +47539,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].UpdateLastPositionGame = UserLiveFeedobj_CurrentAGameUpdateLastPositionGame;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].cursor = null;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].hasAllLang = true;
-
-        //User Games
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].success = UserLiveFeedobj_loadDataUserGamesSuccess;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].load = UserLiveFeedobj_UserGames;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].show = UserLiveFeedobj_ShowUserGames;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].hide = UserLiveFeedobj_HideUserGames;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].div = Main_getElementById('user_games_scroll');
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].IsGame = true;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].checkPreview = false;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].HasMore = true;
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].useHelix = true;
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].Screen = 'preview_user_games';
 
         //Games
         UserLiveFeed_obj[UserLiveFeedobj_GamesPos].success = UserLiveFeedobj_loadDataGamesSuccess;
@@ -47130,107 +48194,40 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
     }
 
+    function UserLiveFeed_SelectTab(pos) {
+        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
+        if (pos === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) pos = UserLiveFeedobj_AGamesPos;
+        if (pos !== UserLiveFeedobj_AGamesPos) Main_AddClass('icon_feed_back', 'opacity_zero');
+        UserLiveFeed_FeedPosX = pos;
+        UserLiveFeed_obj[pos].show();
+    }
+
     function UserLiveFeed_KeyUpDown(Adder) {
         UserLiveFeed_ResetFeedId();
+        var tabs = UserLiveFeedobj_Tabs;
+        var signedIn = AddUser_UserIsSet();
+        var count = signedIn ? tabs.length : tabs.indexOf(UserLiveFeedobj_LivePos) + 1;
+        var current = UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos ? UserLiveFeedobj_GamesPos : UserLiveFeed_FeedPosX;
+        var index = tabs.indexOf(current);
+        var next;
+        do {
+            index += Adder;
+            if (index < 0 || index >= count) {
+                index = Adder > 0 ? 0 : count - 1;
+                if (!signedIn) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
+            }
+            next = tabs[index];
+        } while (
+            (next === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3]) ||
+            (next === UserLiveFeedobj_UserVodPos && !AddUser_UsernameArray[0].access_token)
+        );
 
-        var NextPos = UserLiveFeed_FeedPosX + Adder,
-            userSet = AddUser_UserIsSet();
-
-        if (NextPos > (userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user)) {
-            NextPos = UserLiveFeedobj_CurrentAGameEnable ? 0 : 1;
-            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-        } else if (NextPos < (UserLiveFeedobj_CurrentAGameEnable ? 0 : 1)) {
-            NextPos = userSet ? UserLiveFeedobj_MAX : UserLiveFeedobj_MAX_No_user;
-            if (!userSet) Play_showWarningMiddleDialog(STR_NOKUSER_WARNING, 1000);
-        }
-
-        //If current game is empty, skip current game screen
-        if (NextPos === UserLiveFeedobj_CurrentGamePos && !Play_data.data[3] && Play_data.data[3] === '') {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user games skip one as next is user a game
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && Adder === 1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user vod and user a game is not enable skip one as next is user a game
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && !UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in user a game and user a game is enable skip one as next is user games
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserAGamesPos && UserLiveFeedobj_CurrentUserAGameEnable && Adder === -1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        //If in a game skip one as next is featured
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_AGamesPos && Adder === 1) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-        UserLiveFeed_FeedPosX = NextPos;
-
-        if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserGamesPos && UserLiveFeedobj_CurrentUserAGameEnable) {
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-            return;
-        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_GamesPos && UserLiveFeedobj_CurrentAGameEnable) {
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_AGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-            return;
-        } else if (UserLiveFeed_FeedPosX === UserLiveFeedobj_UserVodPos && (!userSet || !AddUser_UsernameArray[0].access_token)) {
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = NextPos;
-            UserLiveFeed_KeyUpDown(Adder);
-            return;
-        }
-
-        Main_AddClass('icon_feed_back', 'opacity_zero');
-        UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-
+        UserLiveFeed_SelectTab(next);
         GDriveBackup();
     }
 
     function UserLiveFeed_KeyEnter(pos) {
-        if (pos === UserLiveFeedobj_UserGamesPos) {
-            if (UserLiveFeed_ObjNotNull(pos)) {
-                UserLiveFeedobj_CurrentUserAGameNameEnter = UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]][0];
-                UserLiveFeedobj_CurrentUserAGameIdEnter = UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]][2];
-            }
-
-            if (!UserLiveFeed_ObjNotNull(pos) || Main_A_equals_B(UserLiveFeedobj_CurrentUserAGameNameEnter, '')) {
-                Play_showWarningMiddleDialog(STR_NO_GAME, 1000);
-                return;
-            }
-
-            UserLiveFeedobj_CurrentUserAGameEnable = true;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_UserAGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-        } else if (pos === UserLiveFeedobj_UserAGamesPos) {
-            Main_AddClass('icon_feed_back', 'opacity_zero');
-            UserLiveFeedobj_CurrentUserAGameEnable = false;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].hide();
-            UserLiveFeed_FeedPosX = UserLiveFeedobj_UserGamesPos;
-            UserLiveFeed_obj[UserLiveFeed_FeedPosX].show();
-        } else if (pos === UserLiveFeedobj_GamesPos) {
+        if (pos === UserLiveFeedobj_GamesPos) {
             if (UserLiveFeed_ObjNotNull(pos)) {
                 UserLiveFeedobj_CurrentAGameNameEnter = UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]][0];
                 UserLiveFeedobj_CurrentAGameIdEnter = UserLiveFeed_DataObj[pos][UserLiveFeed_FeedPosY[pos]][2];
@@ -47287,8 +48284,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function UserLiveFeed_CheckIsLive(pos) {
         return (
             pos === UserLiveFeedobj_GamesPos ||
-            pos === UserLiveFeedobj_UserGamesPos ||
-            pos > UserLiveFeedobj_UserAGamesPos ||
+            pos >= UserLiveFeedobj_UserVodPos ||
             Main_isStopped ||
             !UserLiveFeed_isPreviewShowing() ||
             pos !== UserLiveFeed_FeedPosX ||
@@ -47358,10 +48354,21 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     //User
     var UserLiveFeedobj_UserLivePos = 5;
     var UserLiveFeedobj_UserHistoryPos = 6;
-    var UserLiveFeedobj_UserGamesPos = 7;
-    var UserLiveFeedobj_UserAGamesPos = 8;
+    // Keep slots 7 and 8 retired so persisted VOD positions remain valid.
     var UserLiveFeedobj_UserVodPos = 9;
     var UserLiveFeedobj_UserVodHistoryPos = 10;
+
+    // Footer positions are compact. Playback state is indexed by the stable feed IDs above.
+    var UserLiveFeedobj_Tabs = [
+        UserLiveFeedobj_GamesPos,
+        UserLiveFeedobj_FeaturedPos,
+        UserLiveFeedobj_CurrentGamePos,
+        UserLiveFeedobj_LivePos,
+        UserLiveFeedobj_UserLivePos,
+        UserLiveFeedobj_UserHistoryPos,
+        UserLiveFeedobj_UserVodPos,
+        UserLiveFeedobj_UserVodHistoryPos
+    ];
 
     var UserLiveFeedobj_FeedSort = [
         [null, 'viewersCount', 0], //0
@@ -47534,7 +48541,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var UserLiveFeedobj_LiveFeedOldUserName = '';
     function UserLiveFeedobj_ShowFeed() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserLivePos - 1);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserLivePos);
 
         if (AddUser_UserIsSet()) {
             UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserLivePos, UserLiveFeedobj_LiveFeedOldUserName !== AddUser_UsernameArray[0].name);
@@ -47592,7 +48599,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_ShowHistory() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserHistoryPos - 1);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserHistoryPos);
 
         if (AddUser_UserIsSet()) {
             UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserHistoryPos);
@@ -47752,7 +48759,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_ShowLive() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_LivePos - 1);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_LivePos);
 
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_LivePos);
     }
@@ -47814,7 +48821,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_ShowFeatured() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_FeaturedPos - 1);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_FeaturedPos);
 
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_FeaturedPos);
     }
@@ -47946,7 +48953,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     var UserLiveFeedobj_CurrentGameName = '';
     function UserLiveFeedobj_ShowCurrentGame() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_CurrentGamePos - 1);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_CurrentGamePos);
 
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_CurrentGamePos, !Main_A_equals_B_No_Case(UserLiveFeedobj_CurrentGameName, Play_data.data[18]));
     }
@@ -47962,138 +48969,6 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         UserLiveFeed_obj[UserLiveFeedobj_CurrentGamePos].LastPositionGame[Play_data.data[18]] = UserLiveFeed_FeedPosY[UserLiveFeedobj_CurrentGamePos];
     }
     //Current game end
-
-    //User Games Start
-    function UserLiveFeedobj_UserGames() {
-        if (!UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].loadingMore) UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserGamesPos);
-        UserLiveFeedobj_loadUserGames();
-    }
-
-    function UserLiveFeedobj_loadUserGames() {
-        UserLiveFeedobj_GamesFeedOldUserName = AddUser_UsernameArray[0].name;
-
-        FullxmlHttpGet(
-            PlayClip_BaseUrl,
-            Play_base_backup_headers_Array,
-            UserLiveFeedobj_loadDataUserGamesSuccess,
-            noop_fun,
-            UserLiveFeedobj_UserGamesPos,
-            UserLiveFeedobj_UserGamesPos, //checkResult
-            'POST', //Method, null for get
-            userGameQuery.replace('%x', AddUser_UsernameArray[0].id) //postMessage, null for get
-        );
-    }
-
-    function UserLiveFeedobj_loadDataUserGamesSuccess(resultObj) {
-        if (resultObj.status === 200) {
-            UserLiveFeedobj_loadDataBaseGamesSuccess(resultObj.responseText, UserLiveFeedobj_UserGamesPos, 'data');
-        } else {
-            UserLiveFeedobj_loadDataError(UserLiveFeedobj_UserGamesPos);
-        }
-    }
-
-    var UserLiveFeedobj_GamesFeedOldUserName = '';
-    function UserLiveFeedobj_ShowUserGames() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserGamesPos - 1);
-
-        if (AddUser_UserIsSet()) {
-            UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserGamesPos, UserLiveFeedobj_GamesFeedOldUserName !== AddUser_UsernameArray[0].name);
-        }
-    }
-
-    function UserLiveFeedobj_HideUserGames() {
-        UserLiveFeed_obj[UserLiveFeedobj_UserGamesPos].div.classList.add('hide');
-    }
-    //User Games end
-
-    //Current user a game Start
-    var UserLiveFeedobj_CurrentUserAGameEnable = false;
-    function UserLiveFeedobj_CurrentUserAGame(LoadAllLangForced) {
-        if (!UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].loadingMore) UserLiveFeedobj_StartDefault(UserLiveFeedobj_UserAGamesPos);
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].LoadAllLangForced = LoadAllLangForced;
-
-        UserLiveFeedobj_loadCurrentUserAGame();
-    }
-
-    function UserLiveFeedobj_loadCurrentUserAGame() {
-        UserLiveFeedobj_CurrentUserAGameName = UserLiveFeedobj_CurrentUserAGameIdEnter;
-
-        var game = UserLiveFeedobj_CurrentUserAGameIdEnter,
-            pos = UserLiveFeedobj_UserAGamesPos;
-
-        if (
-            game &&
-            !UserLiveFeed_itemsCount[pos] &&
-            !UserLiveFeed_obj[pos].isReloadScreen &&
-            !UserLiveFeed_obj[pos].LoadAllLangForced &&
-            UserLiveFeedobj_CheckBackupData(pos, game)
-        ) {
-            UserLiveFeedobj_oldGameDataLoad(pos, game);
-        } else {
-            if (!UserLiveFeed_itemsCount[pos] || UserLiveFeed_obj[pos].isReloadScreen) {
-                UserLiveFeedobj_backupStartObj(pos, game);
-
-                UserLiveFeed_obj[pos].data[game] = null;
-                UserLiveFeed_obj[pos].backup[game].cell = null;
-            }
-            var lang = Main_ContentLang !== '' && !UserLiveFeed_obj[pos].LoadAllLangForced ? '&language=' + Main_ContentLang : '';
-
-            var URL =
-                Main_helix_api +
-                'streams?game_id=' +
-                UserLiveFeedobj_CurrentUserAGameIdEnter +
-                '&first=' +
-                Main_ItemsLimitMax +
-                (UserLiveFeed_obj[pos].cursor ? '&after=' + UserLiveFeed_obj[pos].cursor : '') +
-                lang;
-
-            UserLiveFeedobj_BaseLoad(URL, UserLiveFeedobj_loadDataCurrentUserGameSuccess, true, pos);
-        }
-
-        UserLiveFeed_obj[pos].isReloadScreen = false;
-    }
-
-    function UserLiveFeedobj_CurrentUserGameCell(cell) {
-        return cell;
-    }
-
-    function UserLiveFeedobj_loadDataCurrentUserGameSuccess(responseText) {
-        UserLiveFeedobj_loadDataBaseLiveSuccess(responseText, UserLiveFeedobj_UserAGamesPos, UserLiveFeedobj_CurrentUserAGameName);
-    }
-
-    var UserLiveFeedobj_CurrentUserAGameName = '';
-    var UserLiveFeedobj_CurrentUserAGameNameEnter = null;
-    var UserLiveFeedobj_CurrentUserAGameIdEnter = null;
-    function UserLiveFeedobj_ShowCurrentUserAGame() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserGamesPos - 1);
-
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed = !Main_A_equals_B_No_Case(
-            UserLiveFeedobj_CurrentUserAGameName,
-            UserLiveFeedobj_CurrentUserAGameIdEnter
-        );
-
-        if (UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed || !UserLiveFeedobj_CurrentUserAGameIdEnter) {
-            Main_values.UserLiveFeed_LastPosition[UserLiveFeedobj_UserAGamesPos] = 0;
-        }
-
-        UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserAGamesPos, UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].Game_changed);
-        Main_IconLoad('icon_feed_back', 'icon-arrow-left', STR_BACK_USER_GAMES + STR_USER + STR_SPACE_HTML + STR_GAMES);
-        if (!Settings_Obj_default('hide_etc_help_text')) Main_RemoveClass('icon_feed_back', 'opacity_zero');
-    }
-
-    function UserLiveFeedobj_HideCurrentUserAGame() {
-        UserLiveFeed_CheckIfIsLiveSTop();
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].div.classList.add('hide');
-
-        UserLiveFeedobj_CurrentUserAGameUpdateLastPositionGame();
-    }
-
-    function UserLiveFeedobj_CurrentUserAGameUpdateLastPositionGame() {
-        UserLiveFeed_obj[UserLiveFeedobj_UserAGamesPos].LastPositionGame[UserLiveFeedobj_CurrentUserAGameIdEnter] =
-            UserLiveFeed_FeedPosY[UserLiveFeedobj_UserAGamesPos];
-    }
-
-    //Current user a game end
 
     //Games Start
     function UserLiveFeedobj_Games() {
@@ -48139,7 +49014,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     }
 
     function UserLiveFeedobj_ShowGames() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_AGamesPos);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_GamesPos);
 
         UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_GamesPos);
     }
@@ -48234,7 +49109,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var UserLiveFeedobj_CurrentAGameNameEnter = null;
     var UserLiveFeedobj_CurrentAGameIdEnter = null;
     function UserLiveFeedobj_ShowCurrentAGame() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_AGamesPos);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_GamesPos);
 
         UserLiveFeed_obj[UserLiveFeedobj_AGamesPos].Game_changed = !Main_A_equals_B_No_Case(
             UserLiveFeedobj_CurrentAGameName,
@@ -48270,21 +49145,15 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_HideWarningMidleDialog();
 
         var i = 0,
-            len = UserLiveFeedobj_MAX - 1;
+            len = UserLiveFeedobj_Tabs.length;
         for (i; i < len; i++) {
             Main_RemoveClass('feed_end_' + i, 'feed_end_name_focus');
         }
 
-        Main_AddClass('feed_end_' + pos, 'feed_end_name_focus');
-
-        len = UserLiveFeedobj_MAX - 2;
+        Main_AddClass('feed_end_' + UserLiveFeedobj_Tabs.indexOf(pos), 'feed_end_name_focus');
 
         Main_innerHTML('feed_end_0', UserLiveFeedobj_CurrentAGameEnable ? UserLiveFeedobj_CurrentAGameNameEnter : STR_GAMES);
         Main_innerHTML('feed_end_2', Play_data.data[3] !== '' ? Play_data.data[3] : STR_NO_GAME);
-        Main_innerHTML(
-            'feed_end_6',
-            UserLiveFeedobj_CurrentUserAGameEnable ? UserLiveFeedobj_CurrentUserAGameNameEnter : STR_USER + STR_SPACE_HTML + STR_GAMES
-        );
 
         if (Settings_Obj_default('hide_etc_help_text') === 1) {
             Main_RemoveClass('feed_end', 'opacity_zero');
@@ -48322,7 +49191,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             UserLiveFeed_side_ids[1] +
             id +
             '" alt="" class="side_panel_channel_img" src="' +
-            data[9] +
+            (data[9] || IMG_404_LOGO) +
             '" onerror="this.onerror=null;this.src=\'' +
             IMG_404_LOGO +
             '\';"></div><div id="' +
@@ -48696,6 +49565,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         }
 
         Main_innerHTMLWithEle(Sidepannel_ScroolDoc, Sidepannel_Html);
+        Screens_LoadAvatars(-1, 0);
 
         UserLiveFeed_itemsCount[UserLiveFeedobj_UserLivePos] = itemsCount;
 
@@ -48752,7 +49622,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     //User VOD Start
     var UserLiveFeedobj_VodFeedOldUserName = '';
     function UserLiveFeedobj_ShowUserVod() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodPos - 2);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodPos);
 
         if (AddUser_UserIsSet()) {
             UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserVodPos, UserLiveFeedobj_VodFeedOldUserName !== AddUser_UsernameArray[0].name);
@@ -48868,7 +49738,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
 
     //User VOD history
     function UserLiveFeedobj_ShowUserVodHistory() {
-        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodHistoryPos - 2);
+        UserLiveFeedobj_SetBottomText(UserLiveFeedobj_UserVodHistoryPos);
 
         if (AddUser_UserIsSet()) {
             UserLiveFeedobj_ShowFeedCheck(UserLiveFeedobj_UserVodHistoryPos, true);
@@ -49069,14 +49939,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                 if (!UserLiveFeed_idObject[pos][id] && (isFeatured || isHistory || ScreensObj_CheckIsMature(stream))) {
                     mArray = isFeatured || isHistory ? ScreensObj_LiveQueryCellArray(stream) : ScreensObj_LiveCellArray(stream);
 
-                    if (
-                        isHistory ||
-                        Screens_isNotBlocked(
-                            mArray[14],
-                            pos === UserLiveFeedobj_CurrentGamePos ? null : mArray[18],
-                            pos === UserLiveFeedobj_UserAGamesPos
-                        )
-                    ) {
+                    if (isHistory || Screens_isNotBlocked(mArray[14], pos === UserLiveFeedobj_CurrentGamePos ? null : mArray[18], false)) {
                         UserLiveFeed_idObject[pos][id] = itemsCount;
                         UserLiveFeed_cell[pos][itemsCount] = UserLiveFeedobj_CreatFeed(pos, itemsCount, pos + '_' + itemsCount, mArray);
                         itemsCount++;
@@ -49172,11 +50035,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
             total,
             hasData;
 
-        if (pos === UserLiveFeedobj_UserGamesPos) {
-            hasData = responseObj.data && responseObj.data.user && responseObj.data.user.followedGames && responseObj.data.user.followedGames.nodes;
-
-            response = hasData ? response.user.followedGames.nodes : [];
-        } else if (UserLiveFeed_obj[pos].isQuery) {
+        if (UserLiveFeed_obj[pos].isQuery) {
             hasData = responseObj.data && responseObj.data.games && responseObj.data.games.edges;
 
             if (hasData) {
@@ -49205,25 +50064,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         var response_items = response.length,
             cell,
             game,
-            i = 0,
-            isUserGames = pos === UserLiveFeedobj_UserGamesPos;
+            i = 0;
 
         if (response_items) {
-            if (isUserGames) {
-                response.sort(function (a, b) {
-                    if (!a || !b) {
-                        return 0;
-                    }
-                    if (a.displayName < b.displayName) {
-                        return -1;
-                    }
-                    if (a.displayName > b.displayName) {
-                        return 1;
-                    }
-                    return 0;
-                });
-            }
-
             for (i; i < response_items; i++) {
                 cell = response[i];
                 game = cell;
@@ -49231,7 +50074,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
                     continue;
                 }
                 var id_cell = game.id;
-                var isNotBlocked = Screens_isNotBlocked(null, id_cell, isUserGames);
+                var isNotBlocked = Screens_isNotBlocked(null, id_cell, false);
 
                 if (!UserLiveFeed_idObject[pos].hasOwnProperty(id_cell) && isNotBlocked) {
                     UserLiveFeed_idObject[pos][id_cell] = itemsCount;
@@ -49318,7 +50161,113 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     var Users_Lang = '';
     //Variable initialization end
 
+    function Users_NativeMenu() {
+        var account = AddUser_UsernameArray[0],
+            origin = Main_values.Main_Go;
+        var rows = [
+            {id: 0, label: STR_USER_CHANNEL, icon: 'following', enabled: AddUser_UserHasToken()},
+            {id: 1, label: STR_USER_MY_CHANNEL, icon: 'channel'},
+            {id: 2, label: STR_HISTORY, icon: 'history'},
+            {id: 3, label: STR_BLOCKED, icon: 'blocked'}
+        ];
+        var focus = Main_History.indexOf(origin) !== -1 ? 2 : origin === Main_Blocked ? 3 : Main_values.My_channel || !AddUser_UserHasToken() ? 1 : 0;
+        Main_NativeOpen({title: STR_USER_MENU, subtitle: account.display_name || account.name, rows: rows, focus: focus}, function (id) {
+            if (id < 0 || !AddUser_UserIsSet() || account.id !== AddUser_UsernameArray[0].id || origin !== Main_values.Main_Go) {
+                Main_SwitchScreen(false, true);
+            } else if (id === 1) Users_ViewChannel(account);
+            else if (id === 2) Sidepannel_Go(Main_History[Main_values.HistoryPos]);
+            else if (id === 3) Sidepannel_Go(Main_Blocked);
+            else if (AddUser_UserHasToken()) Sidepannel_Go(Main_UserChannels);
+            else Main_SwitchScreen(false, true);
+        });
+    }
+
+    // Preserve the previous channel context too, including a nested Videos or Clips screen.
+    var Users_ChannelOrigin = null;
+
+    function Users_ViewChannel(account) {
+        var origin = Main_values.Main_Go;
+        if (origin === Main_ChannelContent && Main_values.Main_selectedChannel_id === account.id) {
+            Main_SwitchScreen(false, true);
+            return;
+        }
+        Users_ChannelOrigin = null;
+        if ([Main_ChannelContent, Main_ChannelVod, Main_ChannelClip].indexOf(origin) !== -1) {
+            Users_ChannelOrigin = {
+                id: Main_values.Main_selectedChannel_id,
+                name: Main_values.Main_selectedChannel,
+                display: Main_values.Main_selectedChannelDisplayname,
+                logo: Main_values.Main_selectedChannelLogo,
+                before: Main_values.Main_BeforeChannel,
+                own: Main_values.My_channel,
+                followed: ChannelContent_UserChannels
+            };
+        }
+        Main_ExitCurrent(origin);
+        Main_values.Main_BeforeChannel = origin;
+        Main_values.Main_BeforeChannelisSet = true;
+        Main_values.Main_selectedChannel_id = account.id;
+        Main_values.Main_selectedChannelDisplayname = account.display_name || account.name;
+        Main_values.Main_selectedChannel = account.name;
+        Main_values.Main_selectedChannelLogo = account.logo || '';
+        Main_values.Main_Go = Main_ChannelContent;
+        Main_values.My_channel = true;
+        AddCode_IsFollowing = false;
+        ChannelContent_UserChannels = false;
+        Main_SwitchScreen();
+    }
+
+    function Users_NativeAccounts(focus) {
+        var accounts = AddUser_UsernameArray.slice();
+        var rows = accounts.map(function (account, index) {
+            return {id: index, icon: 'account', label: account.display_name || account.name, selected: !index, detail: !index ? STR_MAIN_USER : ''};
+        });
+        rows.push({id: accounts.length, icon: 'add', label: STR_USER_ADD});
+        Main_NativeOpen({title: STR_MANAGE_ACCOUNTS, rows: rows, focus: focus}, function (id) {
+            if (id < 0) {
+                Main_SwitchScreen(false, true);
+            } else if (id === accounts.length) {
+                Users_beforeUser = Main_values.Main_Go;
+                Main_ExitCurrent(Users_beforeUser);
+                Main_values.Main_Before = Main_Users;
+                AddUser_init();
+            } else Users_NativeActions(accounts[id]);
+        });
+    }
+
+    function Users_NativeActions(account) {
+        var pos = AddUser_UserFindPos(account.id);
+        if (pos < 0) return Users_NativeAccounts(0);
+        var rows = [{id: 1, icon: 'channel', label: STR_OPEN_CHANNEL}];
+        if (pos) rows.unshift({id: 0, icon: 'account', label: STR_USER_MAKE_ONE + ' ' + account.display_name});
+        rows.push({id: 2, icon: 'blocked', label: STR_USER_REMOVE});
+        Main_NativeOpen({title: account.display_name || account.name, rows: rows}, function (id) {
+            var current = AddUser_UserFindPos(account.id);
+            if (id < 0 || current < 0) Users_NativeAccounts(pos);
+            else if (id === 1) Users_ViewChannel(AddUser_UsernameArray[current]);
+            else if (id === 0 && current > 0) {
+                AddUser_UserMakeOne(current, true);
+                Main_SwitchScreen();
+            } else if (id === 2) {
+                Main_NativeConfirm(STR_REMOVE_USER, account.display_name || account.name, function (yes) {
+                    var index = AddUser_UserFindPos(account.id);
+                    if (!yes || index < 0) return Users_NativeAccounts(pos);
+                    AddUser_removeUser(index, true);
+                    if (!AddUser_UserIsSet()) Sidepannel_Go(Main_Live);
+                    else Users_NativeAccounts(0);
+                });
+            } else Users_NativeAccounts(0);
+        });
+    }
+
     function Users_init() {
+        if (Main_HasNativeDialogs()) {
+            var origin = Main_values.Main_Before === Main_Users ? Users_beforeUser : Main_values.Main_Before;
+            Main_values.Main_Go = !AddUser_UserIsSet() || origin === Main_Users || origin === Main_addUser || !ScreenObj[origin] ? Main_Live : origin;
+            Main_SwitchScreen();
+            if (AddUser_UserIsSet()) Users_NativeAccounts(0);
+            return;
+        }
         if (!Users_ids) {
             Users_ids = [
                 Main_Users + '_thumbdiv_', //0
@@ -49343,7 +50292,7 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         //Main_Log('Users_init');
 
         if (Main_values.Main_Before !== Main_Users) Users_beforeUser = Main_values.Main_Before;
-        Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+        Main_cleanTopLabel();
         Main_IconLoad('label_refresh', 'icon-user', STR_USER_TOP_LABEL);
         Main_innerHTML('label_last_refresh', '');
 
@@ -49364,10 +50313,9 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
     function Users_exit() {
         //Main_Log('Users_exit');
 
-        Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+        Main_RestoreTopLabel();
         Main_removeEventListener('keydown', Users_handleKeyDown);
         Main_HideElement(Users_ids[5]);
-        Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
     }
 
     function Users_StartLoad() {
@@ -50870,6 +51818,8 @@ https://video-weaver.sao03.hls.ttvnw.net/v1/playlist/C.m3u8 09:36:20.90
         Play_UpdateDuration: Play_UpdateDuration,
         PlayExtra_End: PlayExtra_End,
         Play_MultiEnd: Play_MultiEnd,
+        Main_NativeResult: Main_NativeResult,
+        Play_NativeEndMoved: Play_NativeEndMoved,
         Play_CheckIfIsLiveClean: Play_CheckIfIsLiveClean,
         UserLiveFeed_CheckIfIsLiveResult: UserLiveFeed_CheckIfIsLiveResult,
         Sidepannel_CheckIfIsLiveResult: Sidepannel_CheckIfIsLiveResult,

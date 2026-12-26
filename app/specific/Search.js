@@ -30,7 +30,7 @@ function Search_init() {
     Sidepannel_SetTopOpacity(Main_Search);
     Main_HideWarningDialog();
     Main_HideElement('label_refresh');
-    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
+    Main_cleanTopLabel();
     Main_innerHTML('label_last_refresh', '');
     Main_SearchInput = Main_getElementById('search_input');
     Main_SearchInput.placeholder = STR_PLACEHOLDER_SEARCH;
@@ -49,7 +49,7 @@ function Search_exit() {
     Main_values.Main_Go = OpenSearchBefore ? OpenSearchBefore : Main_values.Main_BeforeSearch;
     OpenSearchBefore = null;
 
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
     Main_ShowElement('label_refresh');
     Main_SearchInput.value = '';
     Main_HideElement('search_scroll');

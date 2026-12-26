@@ -933,7 +933,10 @@ function PlayVod_SaveVodIds(time) {
 }
 
 var Play_HideVodDialogId;
+var Play_NativeVodSession = 0;
 function Play_HideVodDialog() {
+    if (Play_NativeVodSession && Main_NativePending && Play_NativeVodSession === Main_NativePending.session) Main_DismissNative();
+    Play_NativeVodSession = 0;
     PlayVod_hidePanel();
     Main_HideElement('dialog_vod_start');
     PlayVod_IconsResetFocus();
@@ -947,7 +950,7 @@ function Play_HideVodDialog() {
 }
 
 function Play_isVodDialogVisible() {
-    return Main_isElementShowing('dialog_vod_start');
+    return !!Play_NativeVodSession || Main_isElementShowing('dialog_vod_start');
 }
 
 function PlayVod_IconsResetFocus() {

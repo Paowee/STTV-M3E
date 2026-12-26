@@ -597,6 +597,8 @@ function Play_updateStreamInfoEnd(response) {
             tempData[5] = Play_data.data[5];
             tempData[15] = Play_data.data[15];
         }
+        tempData[9] = tempData[9] || Play_data.data[9];
+        tempData[10] = Play_data.data[10];
         Play_data.data = tempData;
 
         Play_UpdateMainStreamDiv();
@@ -778,6 +780,8 @@ function Play_updateStreamInfoValues(response, Is_play, ID) {
                     tempData[5] = PlayExtra_data.data[5];
                     tempData[15] = PlayExtra_data.data[15];
                 }
+                tempData[9] = tempData[9] || PlayExtra_data.data[9];
+                tempData[10] = PlayExtra_data.data[10];
                 PlayExtra_data.data = tempData;
 
                 PlayExtra_UpdatePanel();

@@ -59,7 +59,7 @@ function en_USLang() {
     STR_PLACEHOLDER_PASS = 'Enter your password…';
     STR_PLACEHOLDER_SEARCH = 'Search…';
     STR_CHANNELS = 'Channels';
-    STR_GOBACK_START = 'Press Back to return to the previous screen.';
+    STR_GOBACK_START = 'Return to the previous screen';
     STR_IS_OFFLINE = 'has ended';
     STR_CHECK_HOST = ', checking host';
     STR_IS_SUB_ONLY = 'This video is only available to subscribers';
@@ -116,8 +116,8 @@ function en_USLang() {
     STR_HR = 'Hr';
     STR_SOURCE = 'Source';
     STR_TWITCH_TV = 'STTV Expressive';
-    STR_CLOSE_THIS = 'Press Back or OK to close.';
-    STR_CLOSE_THIS3 = 'Press Back or OK to close.';
+    STR_CLOSE_THIS = 'Press ↩ or OK to close.';
+    STR_CLOSE_THIS3 = 'Press ↩ or OK to close.';
     STR_PLAYER = 'Playback';
     STR_CHAT = 'Chat';
     STR_CHAT_SHOW = 'Show chat';
@@ -125,7 +125,7 @@ function en_USLang() {
     STR_CONTROLS_MAIN_3 = 'Refresh the page.';
     STR_CONTROLS_MAIN_4 = 'Select Exit in the sidebar to close the app.';
     STR_CONTROLS_MAIN_5 = 'To force the app to close, hold Back.';
-    STR_CONTROLS_MAIN_6 = 'Press Back, then use Up or Down, ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
+    STR_CONTROLS_MAIN_6 = 'Press ↩, then use ↑ or ↓, ' + STR_KEY_UP_DOWN + ' ' + STR_KEY_MEDIA_FF;
     STR_CONTROLS_MAIN_10 =
         'Open Search in the sidebar, enter a query, and press OK on the keyboard or select a search option.';
     STR_CONTROLS_MAIN_14 = 'Select About in the sidebar for app details.';
@@ -141,10 +141,10 @@ function en_USLang() {
     STR_CONTROLS_PLAY_1 = 'Press OK to show player controls. When chat and the live feed are closed, you can also use the D-pad.';
     STR_CONTROLS_PLAY_2 = 'Press Back twice or press Stop to close the video.';
     STR_CONTROLS_PLAY_3 = 'Select Pause or Play in the player controls.';
-    STR_CONTROLS_PLAY_4 = 'Press Up to open the preview feed.';
+    STR_CONTROLS_PLAY_4 = 'Press ↑ to open the preview feed.';
     STR_CONTROLS_PLAY_5 = 'Select Quality in the player controls to change the video quality.';
     STR_CONTROLS_PLAY_6 = 'If playback freezes, select the current quality again.';
-    STR_CONTROLS_PLAY_7 = 'Press Down or 3 to toggle chat ' + STR_CONTROLS_PLAY_0;
+    STR_CONTROLS_PLAY_7 = 'Press ↓ or 3 to toggle chat ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_8 = 'Move chat with Left, Page Up, or Rewind (VODs and clips only) ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_9 = 'Resize chat with Right or Page Down ' + STR_CONTROLS_PLAY_0;
     STR_CONTROLS_PLAY_10 = 'Adjust chat background brightness in the player controls.';
@@ -235,7 +235,7 @@ function en_USLang() {
     STR_VIDEOS_ANIMATION = 'Animated Video Thumbnails';
     STR_VIDEOS_ANIMATION_SUMMARY =
         'Animate selected VOD and highlight thumbnails when a preview is available.';
-    STR_SIDE_PANEL = 'Press Left at the edge of the grid or press Back to open the sidebar.';
+    STR_SIDE_PANEL = 'Press ← at the edge of the grid or press ↩ to open the sidebar.';
     STR_SIZE = 'Size';
     STR_BRIGHTNESS = 'Brightness';
     STR_FORBIDDEN = 'This content is restricted in your region or only accessible via the official Twitch app.';
@@ -265,10 +265,20 @@ function en_USLang() {
     STR_PLAY_ALL = 'Play All';
     STR_AUTO_PLAY_NEXT = 'Autoplay the next clip';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Back to main menu';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Back or Left to open sidebar';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = '%back or %left to open sidebar';
+    STR_LIVE_HOLD_REFRESH = 'Hold %x to refresh';
+    STR_LIVE_HOLD_OPTIONS = 'Hold %x for thumbnail options';
+    STR_ACTION_FOLLOW = 'Follow';
+    STR_ACTION_UNFOLLOW = 'Unfollow';
+    STR_FOLLOW_UNAVAILABLE = 'Follow status unavailable';
+    STR_MANAGE_ACCOUNTS = 'Manage accounts';
+    STR_DEBUG_UPDATES = 'Updates unavailable in debug builds';
+    STR_NATIVE_LICENSES = 'Open-source licenses';
+    STR_NATIVE_FLAGS = 'Language flags';
+    STR_NATIVE_FLAGS_HELP = 'Show flags for stream languages. Turn this off to show language codes instead.';
     STR_SIDE_PANEL_REFRESH_HINT = 'Hold Right to refresh';
     STR_UP = 'Press up';
-    STR_HOLD_UP = 'Hold Up or press 2';
+    STR_HOLD_UP = 'Hold ↑ or press 2';
     STR_LIVE_FEED = 'Live Feed';
     STR_OPEN_FOLLOWING_HINT = 'Press %x to open the Following tab';
     STR_VOD_DIALOG = 'Resume VODs';
@@ -346,9 +356,9 @@ function en_USLang() {
         'Press Up, select a live stream in the preview feed, then hold OK or press 1 for picture-in-picture.';
     STR_PICTURE_CONTROLS2 =
         'Select a preview to change the main stream. In picture-in-picture or 50/50 mode, hold OK or press 1 to replace the small or lower stream.';
-    STR_PICTURE_CONTROLS4 = 'Press Down to swap the two streams in picture-in-picture.';
-    STR_PICTURE_CONTROLS5 = 'Press Left to move the small video.';
-    STR_PICTURE_CONTROLS6 = 'Press Right to resize the small video.';
+    STR_PICTURE_CONTROLS4 = 'Press ↓ to swap the two streams in picture-in-picture.';
+    STR_PICTURE_CONTROLS5 = 'Press ← to move the small video.';
+    STR_PICTURE_CONTROLS6 = 'Press → to resize the small video.';
     STR_PICTURE_CONTROLS7 =
         'Select Audio source in the player controls. Use Left or Right in 50/50 or multistream mode, or Previous Track and Next Track in picture-in-picture.';
     STR_PICTURE_CONTROLS3 = 'Hold Down to hear all streams.';
@@ -435,7 +445,7 @@ function en_USLang() {
     STR_MAX_LEVEL = 'Max level:';
     STR_MAX_INSTANCES = 'Max instances:';
     STR_UNKNOWN = 'Unknown';
-    STR_USER_LIVE = 'Press Left from the sidebar or press 3 to open your live feed.';
+    STR_USER_LIVE = 'Press ← from the sidebar or press 3 to open your live feed.';
     STR_PP_WORKAROUND = 'Compatibility mode for multiple streams and previews';
     STR_PP_WORKAROUND_SUMMARY =
         'Try this if one video turns black when multiple streams are open. Leave it off if playback works normally.';
@@ -493,12 +503,12 @@ function en_USLang() {
     STR_4_WAY_MULTI = '4-way multistream';
     STR_CONTROLS_MULTI_0 = 'Multistream controls';
     STR_CONTROLS_MULTI_1 = 'Buffering? Lower Small player bitrate in Settings.';
-    STR_CONTROLS_MULTI_2 = 'Press Up to add a stream from the feed.';
+    STR_CONTROLS_MULTI_2 = 'Press ↑ to add a stream from the feed.';
     STR_CONTROLS_MULTI_3 = 'When full, select a new stream, then one to replace.';
     STR_CONTROLS_MULTI_4 = 'Left or Right switches audio. Hold to hear all streams.';
     STR_CONTROLS_MULTI_5 = 'Press Back twice to exit multistream.';
     STR_CONTROLS_MULTI_6 = 'A fourth stream replaces this guide.';
-    STR_PICTURE_LIVE_FEED = 'To start picture-in-picture, hold OK or press 1. Press Left to move the smaller video, Right to resize it, or Down to swap videos.';
+    STR_PICTURE_LIVE_FEED = 'To start picture-in-picture, hold OK or press 1. Press ← to move the smaller video, → to resize it, or ↓ to swap videos.';
     STR_MULTI_TITLE = ', select a preview to open or replace a stream. Use Left or Right to switch audio.';
     STR_FEED_END_DIALOG = ', press Back to return to the top menu';
     STR_BACK_USER_GAMES = 'Press Back to return to';
@@ -556,13 +566,13 @@ function en_USLang() {
         'Refresh other pages at the selected interval while the app is open. Turn this off if refreshing several pages slows down your TV.';
     STR_MAIN_WINDOW = 'Main video';
     STR_MULTI_MAIN_WINDOW = 'Multistream main video';
-    STR_MAIN_MULTI_BIG = 'Press Down, then Left or Right to change the main stream.';
+    STR_MAIN_MULTI_BIG = 'Press ↓, then ← or → to change the main stream.';
     STR_SOURCE_CHECK = 'Switch from Source to Auto if playback stalls';
     STR_SOURCE_CHECK_SUMMARY =
         'If playback stalls at a fixed quality, the player switches to Auto and shows a notification.';
     STR_PLAYER_LAG = 'Playback stalled. Quality switched to Auto.';
     STR_PLAYER_SOURCE = 'Playback stalled. Video quality was reduced.';
-    STR_CONTROLS_MEDIA_FF = 'Press Left or Right to rewind or fast-forward a VOD or clip.';
+    STR_CONTROLS_MEDIA_FF = 'Press ← or → to rewind or fast-forward a VOD or clip.';
     STR_VOD_MUTED = 'Dark sections of the timeline mark audio muted for copyright reasons.';
     STR_GIFT_SUB = 'has gifted you a sub!';
     STR_ANONYMOUS = 'Anonymous';
@@ -658,7 +668,7 @@ function en_USLang() {
         'Choose how long to hold a button before the app recognizes a long press.';
     STR_CURRENT_THUMB_STYLE = 'Current focus style';
     STR_NEW_THUMB_STYLE = 'New focus style';
-    STR_COLOR_STYLE_TEXT = 'Press Up or Down to select an option. Press Back to close.';
+    STR_COLOR_STYLE_TEXT = 'Press ↑ or ↓ to select an option. Press ↩ to close.';
     STR_SHADOWS = 'Shadows';
     STR_SHADOWS_NONE = 'None';
     STR_SHADOWS_WHITE = 'White';
@@ -688,8 +698,8 @@ function en_USLang() {
     STR_VOD_SEEK_MIN = 'Initial seek interval';
     STR_VOD_SEEK_MAX = 'Maximum seek interval';
     STR_VOD_SEEK_TIME = 'Increase the seek interval after holding for';
-    STR_UP_LOCKED = 'Press Up to lock the interval';
-    STR_LOCKED = 'Interval locked. Press Up to change it.';
+    STR_UP_LOCKED = 'Press ↑ to lock the interval';
+    STR_LOCKED = 'Interval locked. Press ↑ to change it.';
     STR_IN_CHAT = 'In Chat';
     STR_IN_SHARED_CHAT = 'in shared chat';
     STR_SHOW_IN_CHAT = 'Show the chat participant count or viewer count above chat';
@@ -769,8 +779,8 @@ function en_USLang() {
 
     STR_MATURE_NO_CHANGES = 'Enter your password to change mature content settings.';
     STR_MATURE_PROTECT = 'Require a password to change mature content settings';
-    STR_MATURE_HELP_SET_PASS = 'Set a password and select Confirm. Press Back to cancel the change.';
-    STR_MATURE_HELP_CHECK_PASS = 'Enter your password and select Confirm. Press Back to cancel the change.';
+    STR_MATURE_HELP_SET_PASS = 'Set a password and select Confirm. Press ↩ to cancel the change.';
+    STR_MATURE_HELP_CHECK_PASS = 'Enter your password and select Confirm. Press ↩ to cancel the change.';
 
     STR_MATURE_DISABLED = 'Mature content is blocked.';
     STR_ENABLE_MATURE = 'Mature content';

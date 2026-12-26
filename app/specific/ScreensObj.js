@@ -316,7 +316,7 @@ function ScreensObj_StartAllVars() {
             if (hasFullBackup) {
                 this.RestoreBackupScreen(game);
                 Screens_addFocus(true, this.screen);
-                if (Screens_IsInUse(this.screen)) Main_HideLoadDialog();
+                if (this.screen === Main_values.Main_Go && Main_isScene1DocVisible()) Main_HideLoadDialog();
             } else {
                 this.loadDataSuccess();
             }
@@ -1061,6 +1061,7 @@ function ScreensObj_InitVod() {
 
                 if (this.posY === -1) {
                     if (this.posX === 0) {
+                        if (Screens_NativeVodSwitch(this, true)) return;
                         this.highlight = !this.highlight;
                         this.SetPeriod();
                         Screens_StartLoad(this.screen);
@@ -1123,7 +1124,6 @@ function ScreensObj_InitSearchVod() {
             },
             label_init: function () {
                 Main_values.Search_isSearching = true;
-                Main_cleanTopLabel();
                 if (this.lastData !== Main_values.Search_data) this.status = false;
                 this.lastData = Main_values.Search_data;
                 Sidepannel_SetTopOpacity(this.screen);
@@ -1209,11 +1209,13 @@ function ScreensObj_InitChannelVod() {
 
                 if (this.posY === -1) {
                     if (this.posX === 0) {
+                        if (Screens_NativeVodSwitch(this, true)) return;
                         this.highlight = !this.highlight;
                         this.SetPeriod();
                         Screens_StartLoad(this.screen);
                         Main_setItem(this.highlightSTR, this.highlight ? 'true' : 'false');
                     } else if (this.posX === 1) {
+                        if (Screens_NativeVodSwitch(this, false)) return;
                         this.periodPos++;
                         if (this.periodPos > this.periodMaxPos) this.periodPos = 1;
                         this.SetPeriod();
@@ -1244,8 +1246,6 @@ function ScreensObj_InitChannelVod() {
                 }
 
                 this.lastselectedChannel = Main_values.Main_selectedChannel_id;
-                Main_cleanTopLabel();
-                Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
                 this.SetPeriod();
             },
             SetPeriod: function () {
@@ -1336,6 +1336,7 @@ function ScreensObj_InitAGameVod() {
 
                 if (this.posY === -1) {
                     if (this.posX === 0) {
+                        if (Screens_NativeVodSwitch(this, true)) return;
                         this.highlight = !this.highlight;
                         this.SetPeriod();
                         this.isReloadScreen = true;
@@ -1417,11 +1418,13 @@ function ScreensObj_InitUserVod() {
 
                 if (this.posY === -1) {
                     if (this.posX === 0) {
+                        if (Screens_NativeVodSwitch(this, true)) return;
                         this.highlight = !this.highlight;
                         this.SetPeriod();
                         Screens_StartLoad(this.screen);
                         Main_setItem(this.highlightSTR, this.highlight ? 'true' : 'false');
                     } else {
+                        if (Screens_NativeVodSwitch(this, false)) return;
                         this.periodPos++;
                         if (this.periodPos > this.periodMaxPos) this.periodPos = 1;
                         this.SetPeriod();
@@ -1720,7 +1723,6 @@ function ScreensObj_InitSearchLive() {
             },
             label_init: function () {
                 Main_values.Search_isSearching = true;
-                Main_cleanTopLabel();
                 if (this.lastData !== Main_values.Search_data) this.status = false;
                 this.lastData = Main_values.Search_data;
                 Sidepannel_SetTopOpacity(this.screen);
@@ -1830,12 +1832,7 @@ function ScreensObj_InitAGame() {
             label_init: function () {
                 ScreensObj_TopLableAgameInit(this.screen);
 
-                if (Main_values.Search_isSearching) {
-                    //Reset label as the app may be restoring from background
-                    Main_cleanTopLabel();
-                } else {
-                    Main_values.gameSelected_IdOld = null;
-                }
+                if (!Main_values.Search_isSearching) Main_values.gameSelected_IdOld = null;
 
                 if (Main_values.Main_gameSelected) {
                     ScreensObj_SetTopLable(Main_values.Main_gameSelected, STR_LIVE);
@@ -1994,12 +1991,10 @@ function ScreensObj_InitClip() {
     ScreenObj[key].concatenate = function (responseObj) {
         var hasData = responseObj.data && responseObj.data.games;
 
-        if (hasData) {
-            this.data = ScreensObj_FormatTopClipVod(responseObj.data.games.edges, 'clips');
-            this.loadDataSuccess();
-        }
-
         this.loadingData = false;
+        if (!hasData || !Array.isArray(responseObj.data.games.edges)) return Screens_loadDataFail(this.screen);
+        this.data = ScreensObj_FormatTopClipVod(responseObj.data.games.edges, 'clips');
+        this.loadDataSuccess();
     };
 
     ScreenObj[key].period = ['LAST_DAY', 'LAST_WEEK', 'LAST_MONTH', 'ALL_TIME'];
@@ -2036,9 +2031,7 @@ function ScreensObj_InitChannelClip() {
                 if (!Main_values.Search_isSearching && Main_values.Main_selectedChannel_id) ChannelContent_RestoreChannelValue();
                 if (Main_values.Main_selectedChannel_id !== this.lastselectedChannel) this.status = false;
 
-                Main_cleanTopLabel();
                 this.SetPeriod();
-                Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
                 this.lastselectedChannel = Main_values.Main_selectedChannel_id;
             },
             label_exit: Main_RestoreTopLabel
@@ -2225,7 +2218,7 @@ function ScreensObj_InitUserGames() {
                 ScreensObj_SetTopLable(STR_USER, STR_FOLLOW_GAMES);
             },
             label_exit: function () {
-                Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
+                Main_RestoreTopLabel();
             }
         },
         Base_obj
@@ -2286,7 +2279,6 @@ function ScreensObj_InitSearchGames() {
             label_init: function () {
                 if (!Main_values.gameSelected_IdOld) Main_values.gameSelected_IdOld = Main_values.Main_gameSelected_id;
                 Main_values.Search_isSearching = true;
-                Main_cleanTopLabel();
                 if (this.lastData !== Main_values.Search_data) this.status = false;
                 this.lastData = Main_values.Search_data;
                 Sidepannel_SetTopOpacity(this.screen);
@@ -2439,7 +2431,6 @@ function ScreensObj_InitSearchChannels() {
             },
             label_init: function () {
                 Main_values.Search_isSearching = true;
-                Main_cleanTopLabel();
                 if (this.lastData !== Main_values.Search_data) this.status = false;
                 this.lastData = Main_values.Search_data;
                 Sidepannel_SetTopOpacity(this.screen);
@@ -2527,7 +2518,7 @@ function ScreensObj_HistoryLive() {
                 ScreensObj_TopLableUserInit(this.screen);
                 ScreensObj_SetTopLable(
                     STR_USER,
-                    STR_HISTORY + STR_SPACE_HTML + STR_LIVE + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                    STR_HISTORY + ' \u00b7 ' + STR_LIVE + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                 );
             },
             history_Type: function () {
@@ -2633,7 +2624,7 @@ function ScreensObj_HistoryVod() {
 
                 ScreensObj_SetTopLable(
                     STR_USER,
-                    STR_HISTORY + STR_SPACE_HTML + STR_VIDEOS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                    STR_HISTORY + ' \u00b7 ' + STR_VIDEOS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                 );
             },
             key_play: function (click) {
@@ -2722,7 +2713,7 @@ function ScreensObj_HistoryClip() {
 
                 ScreensObj_SetTopLable(
                     STR_USER,
-                    STR_HISTORY + STR_SPACE_HTML + STR_CLIPS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
+                    STR_HISTORY + ' \u00b7 ' + STR_CLIPS + STR_SPACE_HTML + '(' + this.sorting[this.histPosX[0]] + ')'
                 );
             },
             key_play: function (click) {
@@ -2802,10 +2793,10 @@ function ScreensObj_Blocked() {
             label_init: function () {
                 ScreensObj_CheckUser(this.screen);
                 ScreensObj_TopLableUserInit(this.screen);
-                var mainTitle = 'Blocked',
+                var mainTitle = STR_BLOCKED,
                     extraInfoType = this.isGame ? STR_GAMES : STR_CHANNELS,
                     extraInfoSort = this.sortByDate ? STR_BLOCK_SORT_DATE : STR_BLOCK_SORT_NAME,
-                    extraInfo = extraInfoType + STR_SPACE_HTML + extraInfoSort;
+                    extraInfo = extraInfoType + ' \u00b7 ' + extraInfoSort;
 
                 ScreensObj_SetTopLable(mainTitle, extraInfo);
             },
@@ -2825,9 +2816,9 @@ function ScreensObj_Blocked() {
             addSwitches: function () {
                 this.SwitchesIcons[0] = this.isGame ? 'filmstrip' : 'gamepad';
                 var screen = STR_USER_MAKE_ONE + STR_SPACE_HTML + (this.isGame ? STR_CHANNELS : STR_GAMES),
-                    sorting = STR_USER_MAKE_ONE + STR_SPACE_HTML + (this.sortByDate ? STR_BLOCK_SORT_NAME : STR_BLOCK_SORT_DATE);
+                    sorting = this.sortByDate ? STR_BLOCK_SORT_NAME : STR_BLOCK_SORT_DATE;
 
-                ScreensObj_addSwitches([STR_SPACE_HTML + screen, STR_SPACE_HTML + sorting], this.screen, '0.4em');
+                ScreensObj_addSwitches([STR_SPACE_HTML + screen, STR_SPACE_HTML + sorting], this.screen);
             },
             blockedSort: function () {
                 if (this.sortByDate) {
@@ -2929,17 +2920,10 @@ function ScreensObj_Blocked() {
     ScreenObj[key].Set_Scroll();
 }
 
-function ScreensObj_addSwitches(StringsArray, key, padding) {
+function ScreensObj_addSwitches(StringsArray, key) {
     ScreenObj[key].TopRowCreated = true;
     ScreenObj[key].row = document.createElement('div');
-    if (ScreenObj[key].SwitchesIcons && (key === Main_Clip || key === Main_Vod || key === Main_UserVod ||
-        key === Main_ChannelClip || key === Main_ChannelVod || key === Main_AGameClip || key === Main_AGameVod)) {
-        ScreenObj[key].row.className = 'browse_actions';
-    }
-
-    if (padding) {
-        ScreenObj[key].row.style.paddingBottom = padding;
-    }
+    ScreenObj[key].row.className = 'browse_actions';
 
     var thumbfollow,
         div,
@@ -2972,7 +2956,8 @@ function ScreensObj_addBanner(obj, key, forceAdd) {
     ScreenObj[key].BannerCreated = true;
 
     var id = ScreenObj[key].row_id + '_0',
-        idArray = ScreenObj[key].ids;
+        idArray = ScreenObj[key].ids,
+        icon = ScreenObj[key].isHistory ? 'history' : ScreenObj[key].isBlocked ? (ScreenObj[key].isGame ? 'gamepad' : 'user') : 'videocamera';
 
     ScreenObj[key].row = Screens_createRow(key);
     ScreenObj[key].Cells[ScreenObj[key].row_id] = ScreenObj[key].row;
@@ -2992,7 +2977,7 @@ function ScreensObj_addBanner(obj, key, forceAdd) {
         (ScreenObj[key].screenType === 3 || ScreenObj[key].screenType === 4 ? ' style="width: 95.75%;"' : '') +
         '><div class="banner_img_holder">' +
         (obj.empty
-            ? '<i id="' + idArray[1] + id + '" class="icon icon-videocamera"></i>'
+            ? '<i id="' + idArray[1] + id + '" class="icon icon-' + icon + '"></i>'
             : '<img id="' + idArray[1] + id + '" class="banner_img" alt="" src="' + obj.image +
               '" onerror="this.onerror=null;this.src=\'' + ScreenObj[key].img_404 + '\';" >') +
         '</div><div class="banner_text_holder"><div style="text-align: center;" class="stream_text_holder">' +
@@ -3034,8 +3019,7 @@ function ScreensObj_TopLableAgameInit(key) {
         Main_values.Main_OldGameSelected = Main_values.Main_gameSelected_id;
     }
 
-    Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
-    Main_IconLoad('label_refresh', 'icon-refresh', STR_REFRESH + ':' + STR_GUIDE);
+    Main_RestoreTopLabel();
 
     if (
         !Main_A_equals_B_No_Case(Main_values.Main_OldGameSelected, Main_values.Main_gameSelected_id) ||
@@ -3075,7 +3059,7 @@ function ScreensObj_TopLableAgameExit(key) {
     ScreensObj_gameCheckAndBackup(key);
 
     ScreenObj[key].gameSelected_Id = Main_values.Main_gameSelected_id;
-    Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
+    Main_RestoreTopLabel();
 }
 
 function ScreensObj_TopLableUserInit(key) {
@@ -3137,7 +3121,7 @@ function ScreensObj_LiveCellArray(cell, logo, partner) {
         cell.user_login, //6
         cell.id ? cell.id.toString() : '', //7 broadcast id
         Main_is_rerun(cell.type), //8
-        logo ? logo : null, //9
+        logo || cell.profile_image_url || null, //9
         partner ? partner : null, //10
         Play_streamLiveAt(cell.started_at), //11
         cell.started_at, //12
@@ -3208,7 +3192,7 @@ function ScreensObj_ClipCellArray(cell, isQuery, game_name) {
             cell.video ? cell.video.id : null, //8
             cell.videoOffsetSeconds, //9
             twemoji.parse(cell.title), //10
-            '[' + cell.language.toUpperCase() + ']', //11
+            cell.language ? '[' + cell.language.toUpperCase() + ']' : '', //11
             cell.created_at, //12
             cell.viewCount, //13
             Main_formatNumber(cell.viewCount), //14
@@ -3247,7 +3231,7 @@ function ScreensObj_ChannelCellArray(cell, isQuery) {
         return [cell.login, cell.id, cell.profileImageURL, cell.displayName, cell.roles.isPartner, cell.stream];
     }
 
-    return [cell.broadcaster_login, cell.id, cell.thumbnail_url, cell.display_name, null];
+    return [cell.broadcaster_login || cell.login, cell.id || cell.broadcaster_id, cell.profile_image_url || cell.thumbnail_url, cell.display_name || cell.broadcaster_name, null];
 }
 
 function ScreensObj_ClipGetPeriod(periodPos) {
@@ -3394,7 +3378,7 @@ function ScreensObj_FormatTopClipVod(data, type) {
         retArray = [];
 
     for (i; i < i_length; i++) {
-        if (!data[i].node[type]) {
+        if (!data[i] || !data[i].node || !data[i].node[type] || !Array.isArray(data[i].node[type].edges)) {
             continue;
         }
 
@@ -3405,7 +3389,8 @@ function ScreensObj_FormatTopClipVod(data, type) {
         j = 0;
 
         for (j; j < j_length; j++) {
-            node = nodes_array[j].node;
+            node = nodes_array[j] && nodes_array[j].node;
+            if (!node) continue;
             node.game_id = game_id;
             node.game_name = game_name;
             retArray.push(node);
@@ -3491,6 +3476,8 @@ function ScreensObj_ThumbInfoUpdate(obj, checkResult, check_1, check_2, check_3)
         Main_innerHTML(ScreenObj[key].ids[12] + id, tempData[3] !== '' ? (Screens_BrowseLive(key) ? '' : STR_PLAYING) + tempData[3] : '');
     }
     if (data[14] === tempData[14]) {
+        tempData[9] = tempData[9] || data[9];
+        tempData[10] = data[10];
         ScreenObj[key].DataObj[id] = tempData;
     }
 }
