@@ -402,7 +402,6 @@
 
             .stream_thumbnail_user_icon_holder {
                 width: 14.5%;
-                transform: translateY(-11%);
                 padding: 1%;
                 padding-top: 0.8%;
                 padding-bottom: 0;
@@ -1625,34 +1624,6 @@
                 max-width: 77%;
             }
 
-            .top_lable {
-                text-align: center;
-                width: 100%;
-                color: #ffffff;
-                font-size: 130%;
-                font-weight: bold;
-                position: absolute;
-                /* 1vh offset to hide content that may show benhide it*/
-                top: 1vh;
-            }
-
-            .topbar {
-                position: absolute;
-                margin-left: 4.75%;
-                width: 95.24%;
-                background: rgba(0, 0, 0, 1);
-                /* 1vh offset to hide content that may show benhide it*/
-                height: 5.35%;
-                transform: translateY(-1vh);
-            }
-
-            .controls_div {
-                float: left;
-                padding-left: 0.5%;
-                /* 1vh offset to hide content that may show benhide it*/
-                padding-top: calc(1vh + 0.2%);
-            }
-
             .top_clock {
                 position: absolute;
                 right: 2vh;
@@ -2789,7 +2760,7 @@
                     </div>
                     <div id="channel_content_scroll" class="screen_holder_switch hide">
                         <div id="stream_table_channel_content" class="streams_div" style="cursor: default">
-                            <div>
+                            <div class="browse_actions channel_actions">
                                 <div id="channel_content_celly_0" class="stream_cell_period">
                                     <div id="channel_content_thumbdivy_0" class="stream_thumbnail_channel_vod">
                                         <div id="channel_content_titley_0" class="stream_channel_follow_game"></div>
@@ -2946,8 +2917,8 @@
                 <div id="clock_holder" class="top_clock hide">
                     <div id="label_clock" class="icon_top_label" style="text-align: right"></div>
                 </div>
-                <div id="topbar" class="topbar">
-                    <div id="top_lable" class="top_lable"></div>
+                <div id="topbar" class="topbar menu_header">
+                    <div id="top_lable" class="top_lable"><span id="menu_title"></span><span id="menu_section"></span></div>
                     <button id="button_full_screen" class="hide">
                         <div id="button_full_screen_text" style="opacity: 0; color: #ffffff; display: inline-block"></div>
                         <div id="button_full_screen_icon_contaner" style="display: inline-block; transform: translateY(-50%)">
@@ -2957,12 +2928,12 @@
                     <div class="top_clock" style="top: 1.75ch">
                         <div class="icon_top_label"></div>
                     </div>
-                    <div id="controls_div" class="controls_div">
-                        <div id="top_lable_etc" class="show_pointer" style="line-height: 1vh">
-                            <div id="label_refresh" class="icon_top_label" style="display: inline-block"></div>
-                            <div id="label_last_refresh" class="icon_top_label" style="display: inline-block; transform: translateY(10%)"></div>
+                    <div id="controls_div" class="controls_div menu_hints">
+                        <div id="top_lable_etc" class="show_pointer">
+                            <div id="label_refresh" class="icon_top_label"></div>
+                            <div id="label_last_refresh" class="hide"></div>
                         </div>
-                        <div id="label_thumb" class="icon_top_label show_pointer" style="margin-top: 1%"></div>
+                        <div id="label_thumb" class="icon_top_label show_pointer"></div>
                     </div>
                 </div>
                 <div id="side_panel_new_holder" class="hide side_panel_new_holder">
@@ -2987,6 +2958,9 @@
                             </div>
                             <div id="side_panel_movel_new_2" class="side_panel_new_icons_text_holder"></div>
                             <div id="side_panel_movel_new_3" class="side_panel_new_icons_text_holder"></div>
+                            <div id="side_panel_movel_new_14" class="side_panel_new_icons_text_holder">
+                                <span id="drawer_following_label"></span><span id="drawer_following_count"></span>
+                            </div>
                             <div id="side_panel_movel_new_4" class="side_panel_new_icons_text_holder"></div>
                             <div id="side_panel_movel_new_5" class="side_panel_new_icons_text_holder"></div>
                             <div id="side_panel_movel_new_6" class="side_panel_new_icons_text_holder"></div>
@@ -3033,6 +3007,9 @@
                             <div id="side_panel_new_3" class="side_panel_new_icons">
                                 <i id="icon_side_panel_new_3" class="icon icon-play side_panel_new_icons_pad"></i>
                             </div>
+                            <div id="side_panel_new_14" class="side_panel_new_icons">
+                                <i id="icon_side_panel_new_14" class="icon icon-heart side_panel_new_icons_pad"></i>
+                            </div>
                             <div id="side_panel_new_4" class="side_panel_new_icons"></div>
                             <div id="side_panel_new_5" class="side_panel_new_icons"></div>
                             <div id="side_panel_new_6" class="side_panel_new_icons"></div>
@@ -3049,6 +3026,13 @@
                             class="side_panel_fix_bottom avoidclicks"
                             style="width: 30%; background-color: #000000; pointer-events: none"
                         ></div>
+                    </div>
+                </div>
+                <div id="following_header" class="menu_header">
+                    <div id="following_title" class="top_lable"></div>
+                    <div id="side_panel_row_0" class="menu_hints">
+                        <span id="side_panel_back_main_menu"></span>
+                        <span id="side_panel_feed_refresh"></span>
                     </div>
                 </div>
                 <div id="scenefeed" class="feed_screen_new">
@@ -3088,7 +3072,6 @@
                                     <div id="feed_thumb_title" class="side_panel_feed_thumb_title_text"></div>
                                     <div id="feed_thumb_game" class="side_panel_feed_thumb_text"></div>
                                     <div class="side_panel_feed_thumb_text">
-                                        <span id="feed_thumb_since"></span>
                                         <span id="feed_thumb_views"></span>
                                     </div>
                                 </div>
@@ -3104,34 +3087,6 @@
                                         <path pathLength="94" d="M24 4 A20 20 0 1 1 16.64 5.4" />
                                         <use xlink:href="#loading_ring" />
                                     </svg>
-                                </div>
-                                <div id="side_panel_row_0">
-                                    <div
-                                        id="side_panel_cell0_0"
-                                        style="
-                                            width: 100%;
-                                            display: inline-block;
-                                            padding: 1%;
-                                            position: absolute;
-                                            top: 20%;
-                                            font-size: 150%;
-                                            margin-left: 3.5%;
-                                        "
-                                    >
-                                        <div>
-                                            <i class="sidepanel_heart icon icon-heart" style="color: #6441a4"></i>
-                                        </div>
-                                    </div>
-                                    <div id="side_panel_cell0_1">
-                                        <div id="side_panel_thumbdiv0_0" class="side_panel_div">
-                                            <div id="side_panel_feed_1" class="side_panel_feed_top">
-                                                <span id="side_panel_back_main_menu"></span>
-                                            </div>
-                                            <div id="side_panel_feed_2" class="side_panel_feed_top">
-                                                <span id="side_panel_feed_refresh"></span>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div id="side_panel_new_row_1">
                                     <div id="side_panel_holder" class="side_panel_holder_ani"></div>

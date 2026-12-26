@@ -66,7 +66,7 @@ function Users_init() {
 
     Main_values.Main_Go = Main_Users;
     Main_HideWarningDialog();
-    ScreensObj_SetTopLable(STR_MAIN_USER, '&middot; ' + AddUser_UsernameArray[0].display_name);
+    ScreensObj_SetTopLable(STR_MAIN_USER, AddUser_UsernameArray[0].display_name);
     Main_addEventListener('keydown', Users_handleKeyDown);
 
     if (Main_CheckAccessibilityVisible()) Main_CheckAccessibilitySet();

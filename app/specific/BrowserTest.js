@@ -593,11 +593,9 @@ function BrowserTestFun() {
                 var sidepannel_pos = parseInt(idArray[4]);
                 Sidepannel_RemoveFocusMain();
                 Sidepannel_Sidepannel_Pos = sidepannel_pos;
-                if (sidepannel_pos === 2) Sidepannel_AddFocusMain();
+                if (sidepannel_pos === 2 || sidepannel_pos === 14) Sidepannel_AddFocusMain();
 
                 Sidepannel_KeyEnter();
-            } else if (Main_A_includes_B(id, 'side_panel_top_text_empty')) {
-                Sidepannel_MainKeyLeft();
             } else if (Main_A_includes_B(id, 'side_panel_back_main_menu')) {
                 Sidepannel_userLiveKeyRight();
             }

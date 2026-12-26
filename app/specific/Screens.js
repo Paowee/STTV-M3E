@@ -40,7 +40,7 @@ function Screens_InitScreens() {
 
     //Live screens
     ScreensObj_InitLive();
-    ScreensObj_InitForYou();
+    ScreenObj[Main_ForYou] = ScreenObj[Main_Live]; // Saved screen IDs from earlier versions.
     ScreensObj_InitFeatured();
     ScreensObj_InitAGame();
     //Live user screens
@@ -156,7 +156,7 @@ function Screens_assign() {
 //Variable initialization end
 
 function Screens_DefaultHome() {
-    return AddUser_UserHasToken() ? Main_ForYou : Main_Live;
+    return Main_Live;
 }
 
 function Screens_first_init() {
@@ -278,6 +278,11 @@ function Screens_first_init() {
 }
 
 function Screens_init(key, preventRefresh) {
+    if (key === Main_Featured || key === Main_ForYou) key = Main_Live;
+    var browseTabs = [Main_Live, Main_games, Main_Vod, Main_Clip,
+        Main_UserLive, Main_usergames, Main_UserVod, Main_UserChannels];
+    Main_body.classList.remove('browse_scrolled');
+    Main_body.classList.toggle('browse_tabs', browseTabs.indexOf(key) !== -1);
     //Main_Log('Screens_init ' + ScreenObj[key].screen);
     Main_values.Main_Go = key; //Sidepannel, playclip, Main_updateClock Screens_Isfocused Main_CheckStop use this var
     ScreenObj[key].label_init();
@@ -325,6 +330,7 @@ function Screens_needsRefresh(key, preventRefresh) {
 }
 
 function Screens_exit(key) {
+    if (key === Main_values.Main_Go) Main_body.classList.remove('browse_tabs', 'browse_scrolled');
     //Main_Log('Screens_exit ' + ScreenObj[key].screen);
 
     if (ScreenObj[key].label_exit) ScreenObj[key].label_exit();
@@ -342,6 +348,7 @@ function Screens_StartLoad(key) {
 
     Main_date_Ms = new Date().getTime();
     Main_empty(ScreenObj[key].table);
+    if (key === Main_values.Main_Go) Main_body.classList.remove('browse_scrolled');
     ScreenObj[key].ScrollDoc.style.transform = '';
     ScreenObj[key].lastRefresh = new Date().getTime();
     Screens_SetLastRefresh(key);
@@ -437,17 +444,63 @@ function Screens_loadDataRequest(key) {
             HeadersArray = ScreenObj[key].HeadersArray;
         }
 
+        var firstLive = key === Main_Live && !ScreenObj[key].data && !ScreenObj[key].cursor;
+        if (firstLive) Screens_RequestFrontPage();
         FullxmlHttpGet(
             ScreenObj[key].url + (ScreenObj[key].useHelix || ScreenObj[key].isQuery ? '' : Main_TwitchV5Flag),
             HeadersArray,
-            Screens_HttpResultStatus,
+            firstLive ? Screens_LiveResult : Screens_HttpResultStatus,
             noop_fun,
             key,
-            key,
+            firstLive ? Screens_LiveGeneration : key,
             Method, //Method, null for get
             PostString
         );
     }
+}
+
+// Fetch both sources concurrently. Never reorder cards after focus is established.
+var Screens_LiveGeneration = 0;
+var Screens_LivePending;
+
+function Screens_RequestFrontPage() {
+    var featured = ScreenObj[Main_Featured];
+    featured.LoadAllLangForced = ScreenObj[Main_Live].LoadAllLangForced;
+    featured.set_url();
+    Screens_LiveGeneration++;
+    Screens_LivePending = {generation: Screens_LiveGeneration, rows: null};
+    FullxmlHttpGet(PlayClip_BaseUrl, Play_base_backup_headers_Array, Screens_FrontPageResult, noop_fun,
+        Main_Live, Screens_LiveGeneration, 'POST', featured.post);
+}
+
+function Screens_FrontPageResult(result, key, generation) {
+    var pending = Screens_LivePending;
+    if (!pending || pending.generation !== Number(generation)) return;
+    var data;
+    try {
+        if (result.status === 200) data = JSON.parse(result.responseText).data;
+    } catch (error) {
+        data = null;
+    }
+    pending.rows = data && Array.isArray(data.featuredStreams) ? data.featuredStreams : [];
+    if (pending.live) Screens_FinishLive(pending);
+}
+
+function Screens_LiveResult(result, key, generation) {
+    var pending = Screens_LivePending;
+    if (!pending || pending.generation !== Number(generation)) return;
+    pending.live = result;
+    if (pending.rows || result.status !== 200) Screens_FinishLive(pending);
+    else pending.timer = Main_setTimeout(function () { Screens_FinishLive(pending); }, 1200);
+}
+
+function Screens_FinishLive(pending) {
+    if (pending !== Screens_LivePending) return;
+    Main_clearTimeout(pending.timer);
+    Screens_LivePending = null;
+    ScreenObj[Main_Live].frontRows = pending.rows || [];
+    ScreenObj[Main_Live].seenChannels = Object.create(null);
+    Screens_HttpResultStatus(pending.live, Main_Live);
 }
 
 function Screens_HttpResultStatus(resultObj, key) {
@@ -862,10 +915,23 @@ function Screens_createCellVod(id, idArray, valuesArray, key, Extra_when, Extra_
     );
 }
 
+// Prefer the existing channel image. Helix stream results can omit it.
+function Screens_BrowseAvatar(name, logo) {
+    var initial = String(name || '?').trim().charAt(0).toUpperCase().replace(/[<>&]/g, '?');
+    var photo = /^https:\/\/[^"'<>\s]+$/.test(logo || '')
+        ? '<img alt="" loading="lazy" src="' + logo + '" onerror="this.style.display=\'none\'">' : '';
+    return '<span class="browse_avatar">' + initial + photo + '</span>';
+}
+
+function Screens_BrowseLive(key) {
+    return key === Main_Live || key === Main_Featured || key === Main_UserLive;
+}
+
 function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra_vodimg, force_VOD) {
     if (!valuesArray[1]) valuesArray[1] = valuesArray[6];
 
-    var ishosting = valuesArray[16],
+    var browse = Screens_BrowseLive(key),
+        ishosting = valuesArray[16],
         image = force_VOD ? Extra_vodimg : valuesArray[0].replace('{width}x{height}', Main_VideoSize) + Main_randomImg;
 
     ScreenObj[key].DataObj[id] = valuesArray;
@@ -886,7 +952,13 @@ function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra
         image +
         '" onerror="this.onerror=null;this.src=\'' +
         ScreenObj[key].img_404 +
-        '\';" ></div><div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
+        '\';" >' +
+        (browse ? '<span class="browse_live">' + (valuesArray[8] ? STR_RERUN : STR_LIVE) + '</span>' +
+            '<span class="browse_viewers"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12Q12 -4 23 12Q12 28 1 12M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg>' +
+            '<span id="' + idArray[10] + id + '">' + valuesArray[4] + '</span></span>' : '') +
+        '</div><div class="stream_thumbnail_live_text_holder' + (browse ? ' browse_caption' : '') + '">' +
+        (browse ? Screens_BrowseAvatar(valuesArray[1], valuesArray[9]) : '') +
+        '<div class="stream_text_holder"><div style="line-height: 1.6ch;"><div id="' +
         idArray[2] +
         id +
         '" class="stream_info_live_name" style="width:' +
@@ -919,26 +991,14 @@ function Screens_createCellLive(id, idArray, valuesArray, key, Extra_when, Extra
         idArray[12] +
         id +
         '" >' +
-        (valuesArray[3] !== '' ? STR_PLAYING + valuesArray[3] : '') +
+        (valuesArray[3] ? (browse ? '' : STR_PLAYING) + valuesArray[3] : '') +
         '</div><div id="' +
         idArray[4] +
         id +
-        '" class="stream_info_live"><span id="' +
-        idArray[9] +
-        id +
-        '" >' +
-        STR_SINCE +
-        valuesArray[11] +
-        '</span><span id="' +
-        idArray[10] +
-        id +
-        '" >' +
-        STR_SPACE_HTML +
-        STR_FOR +
-        valuesArray[4] +
-        STR_SPACE_HTML +
-        Main_GetViewerStrings(valuesArray[13]) +
-        '</span></div>' +
+        '" class="stream_info_live">' +
+        (browse ? '' : '<span id="' + idArray[10] + id + '">' +
+            valuesArray[4] + STR_SPACE_HTML + Main_GetViewerStrings(valuesArray[13]) + '</span>') +
+        '</div>' +
         (Extra_when
             ? '<div class="stream_info_live">' +
               STR_WATCHED +
@@ -1328,7 +1388,7 @@ function Screens_LoadPreviewRestore(key) {
         Screens_UpdatePlaybackTimeStart(key);
     }
 
-    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, ScreenObj[key].screenType + 1);
+    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, ScreenObj[key].screenType + 1, Screens_GetObj(key));
 
     Screens_ClearAnimation(key);
 
@@ -1512,7 +1572,8 @@ function Screens_LoadPreviewResult(StreamData, x, y) {
                     Rect.right,
                     Rect.left,
                     window.innerHeight,
-                    who_called
+                    who_called,
+                    StreamInfo
                 );
 
                 Screens_ClearAnimation(x);
@@ -1558,8 +1619,9 @@ function Screens_LoadPreviewResultError(UserIsSet, StreamInfo, StreamDataObj, x)
 
 function Screens_LoadPreviewWarn(ErrorText, x, time) {
     Play_CheckIfIsLiveCleanEnd();
-    Main_RemoveClass(ScreenObj[x].ids[1] + ScreenObj[x].posY + '_' + ScreenObj[x].posX, 'opacity_zero');
-    Main_showWarningDialog(ErrorText, time, false, 'error');
+    var image = Main_getElementById(ScreenObj[x].ids[1] + ScreenObj[x].posY + '_' + ScreenObj[x].posX);
+    Main_RemoveClassWithEle(image, 'opacity_zero');
+    Play_ShowPreviewNotice(image, ErrorText, time);
 }
 
 function Screens_addrowAnimated(y, y_plus, y_plus_offset, for_in, for_out, for_offset, eleRemovePos, down, key) {
@@ -1842,7 +1904,6 @@ function Screens_addrowEnd(forceScroll, key) {
             }
         }
     } else if (!ScreenObj[key].screenType && Screens_ObjNotNull(key)) {
-        Screens_UpdateSince(key);
         ScreensObj_updateThumbInfo(key);
     }
 
@@ -1850,46 +1911,6 @@ function Screens_addrowEnd(forceScroll, key) {
 
     if (key === Main_values.Main_Go && !Settings_isVisible())
         Main_CounterDialog(ScreenObj[key].posX, ScreenObj[key].posY, ScreenObj[key].ColumnsCount, ScreenObj[key].itemsCount);
-}
-
-var Screens_UpdateSinceId;
-function Screens_UpdateSince(key) {
-    var id = ScreenObj[key].posY + '_' + ScreenObj[key].posX;
-
-    if (
-        Main_isStopped ||
-        !Screens_IsInUse(key) ||
-        !Screens_IsDivFocused(key) ||
-        !ScreenObj[key].Cells[ScreenObj[key].posY] ||
-        ScreenObj[key].DataObj[id].image
-    ) {
-        return;
-    }
-
-    if (Screens_ObjNotNull(key)) {
-        var data = Screens_GetObj(key);
-
-        if (ScreenObj[key].screen === Main_HistoryLive) {
-            var index = Main_history_Exist('live', data[7]);
-            if (index > -1) {
-                var ArrayPos = Main_values_History_data[AddUser_UsernameArray[0].id].live[index];
-
-                if (!ArrayPos.forceVod) {
-                    Main_textContent(ScreenObj[key].ids[9] + id, STR_SINCE + Play_streamLiveAtWitDate(new Date().getTime(), data[12]));
-                }
-            }
-        } else {
-            Main_textContent(ScreenObj[key].ids[9] + id, STR_SINCE + Play_streamLiveAtWitDate(new Date().getTime(), data[12]));
-        }
-    }
-
-    Screens_UpdateSinceId = Main_setTimeout(
-        function () {
-            Screens_UpdateSince(key);
-        },
-        1000,
-        Screens_UpdateSinceId
-    );
 }
 
 function Screens_UpdateLiveHistoryUntil(Vod_Id, time) {
@@ -1987,6 +2008,9 @@ function Screens_addFocusVideo(forceScroll, key) {
                 //We didn't reach the bottom yet
                 ScreenObj[key].ScrollDoc.style.transform = 'translateY(-' + ScreenObj[key].offsettop + 'em)';
         }
+    }
+    if (key === Main_values.Main_Go) {
+        Main_body.classList.toggle('browse_scrolled', !!ScreenObj[key].tableDoc.querySelector('.browse_actions') && !!ScreenObj[key].ScrollDoc.style.transform);
     }
 }
 
@@ -2224,9 +2248,9 @@ function Screens_handleKeyDown(key, event) {
                         Sidepannel_Go(Main_UserLive);
                     } else {
                         ScreenObj[key].IsOpen = Main_games;
-                        Sidepannel_Go(Main_Featured);
+                        Sidepannel_Go(Main_Live);
                     }
-                } else Sidepannel_Go(ScreenObj[key].key_pgUp === Main_ForYou && !AddUser_UserHasToken() ? Main_Clip : ScreenObj[key].key_pgUp);
+                } else Sidepannel_Go(ScreenObj[key].key_pgUp);
             }
             break;
         case KEY_MEDIA_FAST_FORWARD:
@@ -2250,7 +2274,7 @@ function Screens_handleKeyDown(key, event) {
                         ScreenObj[key].IsOpen = Main_games;
                         Sidepannel_Go(Main_Vod);
                     }
-                } else Sidepannel_Go(ScreenObj[key].key_pgDown === Main_ForYou && !AddUser_UserHasToken() ? Main_Live : ScreenObj[key].key_pgDown);
+                } else Sidepannel_Go(ScreenObj[key].key_pgDown);
             }
             break;
         case KEY_KEYBOARD_BACKSPACE:
@@ -3840,7 +3864,7 @@ function Screens_FollowRequestEnd(key, FollowState) {
 }
 
 function Screens_OpenScreen() {
-    if (Screens_ThumbOptionPosXArrays[Screens_ThumbOptionPosY] === 8 && AddUser_UserIsSet() && !AddUser_UsernameArray[0].access_token) {
+    if (Screens_ThumbOptionGOTO[Screens_ThumbOptionPosXArrays[Screens_ThumbOptionPosY]] === Main_UserChannels && AddUser_UserIsSet() && !AddUser_UsernameArray[0].access_token) {
         Main_showWarningDialog(STR_NOKEY_VIDEO_WARN, 2000);
         return;
     }
@@ -3973,7 +3997,7 @@ var Screens_ThumbOptionGOTO = [];
 var Screens_ThumbOptionLanguagesTitles = [];
 
 function Screens_ThumbOptionSetArrowArray(key) {
-    Screens_ThumbOptionScreens = [STR_LIVE, STR_FEATURED, STR_GAMES, STR_VODS, STR_CLIPS];
+    Screens_ThumbOptionScreens = [STR_LIVE, STR_GAMES, STR_VODS, STR_CLIPS];
 
     if (AddUser_UserIsSet()) {
         Screens_ThumbOptionScreens.push(STR_USER + STR_SPACE_HTML + STR_LIVE);
@@ -4006,7 +4030,6 @@ function Screens_ThumbOptionSetArrowArray(key) {
 
     Screens_ThumbOptionGOTO = [
         Main_Live,
-        Main_Featured,
         Main_games,
         Main_Vod,
         Main_Clip,

@@ -41,7 +41,7 @@ function tr_TRLang() {
     STR_SEARCH_EMPTY = 'Boş bir arama terimi girdiniz';
     STR_SWITCH = 'Ekranı değiştir';
     STR_SWITCH_VOD = 'Değiştir: VODlar veya öne çıkanlar';
-    STR_SWITCH_CLIP = 'Değiştir: Periyot (24s, 7g, 30g, tümü)';
+    STR_SWITCH_CLIP = 'Dönem';
     STR_GO_TO = 'Ekrana git';
     STR_FOR_YOU = 'Senin için';
     STR_USER = 'Kullanıcı';
@@ -264,6 +264,8 @@ function tr_TRLang() {
     STR_PLAY_ALL = 'Tümünü Oynat';
     STR_AUTO_PLAY_NEXT = 'Sıradaki klibi otomatik oynat';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Ana menüye geri dön';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Kenar çubuğu için Geri veya Sol';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Yenilemek için Sağ tuşunu basılı tutun';
     STR_UP = 'Yukarı tuşuna bas';
     STR_HOLD_UP = 'YUKARI tuşunu veya 2 tuşunu basılı tut';
     STR_LIVE_FEED = 'Canlı Akış';

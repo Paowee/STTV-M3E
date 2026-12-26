@@ -554,10 +554,9 @@ function Main_SetStringsMain() {
 function Main_SetStringsSecondary() {
     Main_textContent('play_dialog_exit_text', STR_EXIT_AGAIN);
 
-    Main_innerHTML(
-        'side_panel_back_main_menu',
-        STR_SIDE_PANEL_BACK_MAIN_MENU_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-right"></i></span>')
-    );
+    Main_textContent('following_title', STR_FOLLOWING);
+    Main_textContent('side_panel_back_main_menu', STR_SIDE_PANEL_BACK_MAIN_MENU_HINT);
+    Main_textContent('side_panel_feed_refresh', STR_SIDE_PANEL_REFRESH_HINT);
 
     Main_textContent('password_view', STR_VIEW);
     Main_textContent('password_save', STR_CONFIRM);
@@ -958,7 +957,7 @@ function Main_ReStartScreens(preventRefresh) {
         }
 
         if (Play_PreviewId) {
-            OSInterface_SidePanelPlayerRestore();
+            OSInterface_SidePanelPlayerRestore(Sidepannel_ObjNotNull() ? Sidepannel_GetObj() : null);
         }
 
         Sidepannel_AddFocusLiveFeed(true);
@@ -970,6 +969,7 @@ function Main_ReStartScreens(preventRefresh) {
 }
 
 function Main_SwitchScreen(removekey, preventRefresh) {
+    Main_body.classList.remove('browse_tabs', 'browse_scrolled');
     //Main_Log('Main_SwitchScreen removekey ' + removekey + ' Main_Go ' + Main_values.Main_Go);
 
     Main_HideWarningDialog();
@@ -3107,7 +3107,7 @@ function Main_onNewIntentGetScreen(obj) {
             if (UserIsSet) goTo = Main_UserLive;
             break;
         case 3:
-            goTo = Main_Featured;
+            goTo = Main_Live;
             break;
         case 4:
             goTo = Main_games;

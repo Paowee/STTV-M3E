@@ -38,11 +38,9 @@ var Sidepannel_Html;
 var Sidepannel_scenefeed;
 var Sidepannel_SidepannelDoc;
 var Sidepannel_SidepannelInnerDoc;
-var Sidepannel_SidepannelRow_0;
 var Sidepannel_SidepannelLoadingDialog;
 var Sidepannel_UpdateThumbDoc;
 var Sidepannel_ThumbDoc;
-var Sidepannel_LastRefreshDiv;
 var Sidepannel_PosCounter;
 
 var Sidepannel_ChangeFocusAnimationFinished = true;
@@ -52,18 +50,18 @@ var Sidepannel_Positions = {};
 var Sidepannel_AnimationTimeout = 200; //Same value as side_panel_holder_ani
 
 function Sidepannel_AddFocusMain() {
-    if (Sidepannel_Sidepannel_Pos < 10) Main_AddClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
+    if (Sidepannel_Sidepannel_Pos < 10 || Sidepannel_Sidepannel_Pos === 14) Main_AddClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
     Main_AddClass(
         'side_panel_movel_new_' + Sidepannel_Sidepannel_Pos,
-        Sidepannel_Sidepannel_Pos < 8 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
+        Sidepannel_Sidepannel_Pos < 10 || Sidepannel_Sidepannel_Pos === 14 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
     );
 }
 
 function Sidepannel_RemoveFocusMain() {
-    if (Sidepannel_Sidepannel_Pos < 10) Main_RemoveClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
+    if (Sidepannel_Sidepannel_Pos < 10 || Sidepannel_Sidepannel_Pos === 14) Main_RemoveClass('side_panel_new_' + Sidepannel_Sidepannel_Pos, 'drawer_icon_focus');
     Main_RemoveClass(
         'side_panel_movel_new_' + Sidepannel_Sidepannel_Pos,
-        Sidepannel_Sidepannel_Pos < 8 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
+        Sidepannel_Sidepannel_Pos < 10 || Sidepannel_Sidepannel_Pos === 14 ? 'side_panel_new_icons_text' : 'side_panel_new_icons_text_botton'
     );
 }
 
@@ -146,7 +144,6 @@ var Sidepannel_UpdateThumbDivQuality;
 var Sidepannel_UpdateThumbDivTitle;
 var Sidepannel_UpdateThumbDivGame;
 var Sidepannel_UpdateThumbDivViews;
-var Sidepannel_UpdateThumbDivSince;
 var Sidepannel_UpdateThumbDivThumb;
 
 function Sidepannel_UpdateThumbDiv() {
@@ -163,24 +160,10 @@ function Sidepannel_UpdateThumbDiv() {
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivQuality, Main_LanguageBadge(info[5]));
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivTitle, Main_ReplaceLargeFont(twemoji.parse(info[2])));
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivGame, info[3] !== '' ? STR_PLAYING + info[3] : '');
-        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, STR_FOR + info[4] + STR_SPACE_HTML + Main_GetViewerStrings(info[13]));
+        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, info[4] + STR_SPACE_HTML + Main_GetViewerStrings(info[13]));
         Play_LoadLogo(Sidepannel_UpdateThumbDivThumb, info[9]);
-        Sidepannel_UpdateSince();
         Sidepannel_updateThumbInfo(info);
     }
-}
-
-var Sidepannel_UpdateSinceId;
-function Sidepannel_UpdateSince() {
-    if (!Sidepannel_isShowingUserLive() || Main_isStopped) return;
-
-    if (Sidepannel_ObjNotNull() && !UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
-        var info = Sidepannel_GetObj();
-
-        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivSince, STR_SINCE + Play_streamLiveAtWitDate(new Date().getTime(), info[12]));
-    }
-
-    Sidepannel_UpdateSinceId = Main_setTimeout(Sidepannel_UpdateSince, 1000, Sidepannel_UpdateSinceId);
 }
 
 function Sidepannel_updateThumbInfo(obj) {
@@ -224,7 +207,7 @@ function Sidepannel_ThumbInfoUpdate(obj, checkResult) {
     }
 
     if (data[13] !== tempData[13]) {
-        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, STR_FOR + tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
+        Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivViews, tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
     }
     if (data[2] !== tempData[2]) {
         Main_innerHTMLWithEle(Sidepannel_UpdateThumbDivTitle, Main_ReplaceLargeFont(twemoji.parse(tempData[2])));
@@ -258,7 +241,6 @@ function Sidepannel_UpdateThumb() {
 
 function Sidepannel_CheckIfIsLiveSTop(PreventCleanQualities) {
     Main_clearTimeout(Sidepannel_CheckIfIsLiveStartId);
-    Main_clearTimeout(Sidepannel_UpdateSinceId);
 
     if (Main_IsOn_OSInterface && !PreventCleanQualities) {
         OSInterface_ClearSidePanelPlayer();
@@ -317,7 +299,7 @@ function Sidepannel_CheckIfIsLiveResult(StreamData, x, y) {
                     Sidepannel_SetPlayerViewSidePanel();
                 }
 
-                OSInterface_StartSidePanelPlayer(Play_PreviewURL, Play_PreviewResponseText);
+                OSInterface_StartSidePanelPlayer(Play_PreviewURL, Play_PreviewResponseText, StreamInfo);
 
                 Sidepannel_UpdateThumbDoc.src = IMG_404_BANNER;
             } else {
@@ -342,7 +324,7 @@ function Sidepannel_CheckIfIsLiveWarn(ErroText, time) {
     OSInterface_ClearSidePanelPlayer();
     Play_CheckIfIsLiveCleanEnd();
     Sidepannel_UpdateThumbDiv();
-    Sidepannel_showWarningDialog(ErroText, time);
+    Play_ShowPreviewNotice(Sidepannel_UpdateThumbDoc, ErroText, time);
 }
 
 var Sidepannel_showWarningDialogId;
@@ -356,7 +338,7 @@ function Sidepannel_showWarningDialog(text, timeout) {
 }
 
 function Sidepannel_HideWarningDialog() {
-    Main_clearTimeout(Main_setHistoryItemId);
+    Main_clearTimeout(Sidepannel_showWarningDialogId);
     Main_HideElement('sidepannel_dialog_warning');
 }
 
@@ -475,7 +457,12 @@ function Sidepannel_KeyEnter() {
         return;
     }
 
-    if (Sidepannel_Sidepannel_Pos !== 2 && !(Sidepannel_Sidepannel_Pos === 3 && !AddUser_UserHasToken())) {
+    if (Sidepannel_Sidepannel_Pos === 14) {
+        Sidepannel_OpenFollowing();
+        return;
+    }
+
+    if (Sidepannel_Sidepannel_Pos !== 2) {
         Sidepannel_Hide();
     }
 
@@ -486,11 +473,7 @@ function Sidepannel_KeyEnter() {
         } else {
             Main_showWarningDialog(STR_USER_MENU_NO_USER, 5000);
         }
-    } else if (Sidepannel_Sidepannel_Pos === 3) {
-        if (AddUser_UserHasToken()) Sidepannel_Go(Main_ForYou);
-        else Main_showWarningDialog(STR_FOR_YOU_NO_USER, 5000);
     } else if (Sidepannel_Sidepannel_Pos === 4) Sidepannel_Go(Main_Live);
-    else if (Sidepannel_Sidepannel_Pos === 5) Sidepannel_Go(Main_Featured);
     else if (Sidepannel_Sidepannel_Pos === 6) Sidepannel_Go(Main_games);
     else if (Sidepannel_Sidepannel_Pos === 7) Sidepannel_Go(Main_Vod);
     else if (Sidepannel_Sidepannel_Pos === 8) Sidepannel_Go(Main_Clip);
@@ -513,7 +496,7 @@ function Sidepannel_Go(GoTo) {
 function Sidepannel_Start(callback, forceFeed) {
     Sidepannel_Callback = callback;
     Main_removeEventListener('keydown', Sidepannel_Callback);
-    if (!Sidepannel_IsMain || forceFeed) {
+    if (forceFeed) {
         if (AddUser_UserHasToken()) {
             Sidepannel_StartFeed();
         } else {
@@ -531,11 +514,11 @@ function Sidepannel_StartFeed() {
     Main_RemoveClassWithEle(Sidepannel_SidepannelDoc, 'side_panel_hide');
     Main_RemoveClassWithEle(Sidepannel_SidepannelDoc, 'side_panel_hide_full');
     Main_RemoveClassWithEle(Sidepannel_SidepannelInnerDoc, 'side_panel_inner_hide');
-    Main_RemoveClassWithEle(Sidepannel_SidepannelRow_0, 'opacity_zero');
     Main_RemoveClassWithEle(Sidepannel_SidepannelLoadingDialog, 'side_panel_dialog_hide');
 
+    Sidepannel_HideMain();
+    Main_AddClassWithEle(Main_body, 'following_open');
     Sidepannel_ShowFeed();
-    Sidepannel_HideMain(true);
 }
 
 function Sidepannel_ShowFeed() {
@@ -572,6 +555,7 @@ function Sidepannel_Showscenefeed() {
 }
 
 function Sidepannel_Hidecenefeed() {
+    Main_RemoveClassWithEle(Main_body, 'following_open');
     Main_RemoveClassWithEle(Sidepannel_scenefeed, Screens_SettingDoAnimations ? 'scenefeed_background' : 'scenefeed_background_no_ani');
     Main_AddClassWithEle(Sidepannel_scenefeed, 'feed_screen_input');
 }
@@ -583,14 +567,19 @@ function Sidepannel_SetLastRefresh() {
 }
 
 function Sidepannel_SetLastRefreshUpDiv(date) {
-    Main_innerHTMLWithEle(
-        Sidepannel_LastRefreshDiv,
-        STR_SIDE_PANEL_REFRESH_HINT.replace('%x', '<span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span>')
-    );
     Sidepannel_PosCounter.setAttribute('data-refresh', STR_LAST_REFRESH + Play_timeDay(date));
 }
 
+function Sidepannel_UpdateFollowingCount() {
+    var pos = UserLiveFeedobj_UserLivePos;
+    var ready = AddUser_UserHasToken() && UserLiveFeedobj_LiveFeedOldUserName === AddUser_UsernameArray[0].name &&
+        UserLiveFeed_lastRefresh[pos] && !UserLiveFeed_loadingData[pos] && UserLiveFeed_status[pos];
+    Main_textContent('drawer_following_count', ready ? String(Sidepannel_GetSize()) : '');
+}
+
 function Sidepannel_StartMain() {
+    Sidepannel_UpdateFollowingCount();
+    Main_body.style.setProperty('--drawer-shift', (Sidepannel_MovelDiv.offsetWidth - Sidepannel_FixDiv.offsetWidth) + 'px');
     Sidepannel_Hidecenefeed();
     Sidepannel_IsMain = true;
     Main_AddClassWithEle(Main_body, 'drawer_open');
@@ -631,12 +620,12 @@ function Sidepannel_Hide(PreventCleanQualities) {
 }
 
 function Sidepannel_HideEle(PreventCleanQualities, full) {
+    Sidepannel_ReleaseRefresh();
     Sidepannel_RemoveFocusFeed(PreventCleanQualities);
 
     if (!PreventCleanQualities) {
         Main_AddClassWithEle(Sidepannel_SidepannelDoc, full ? 'side_panel_hide_full' : 'side_panel_hide');
         Main_AddClassWithEle(Sidepannel_SidepannelInnerDoc, 'side_panel_inner_hide');
-        Main_AddClassWithEle(Sidepannel_SidepannelRow_0, 'opacity_zero');
         Main_AddClassWithEle(Sidepannel_SidepannelLoadingDialog, 'side_panel_dialog_hide');
     }
 }
@@ -658,7 +647,7 @@ var Sidepannel_Pos_Screens = [
     1, //Main_Search 0
     4, //Main_Live 1
     0, //Main_Users 2
-    5, //Main_Featured 3
+    4, //Legacy Front Page links now open Live
     6, //Main_games 4
     7, //Main_Vod 5
     8, //Main_Clip 6
@@ -682,7 +671,7 @@ var Sidepannel_Pos_Screens = [
     3, //Main_AGameClip 24
     9, //Main_AGameClip 25
     1, // Main_SearchVod 26
-    3 // Main_ForYou 27
+    4 // Legacy For You opens Live
 ];
 
 function Sidepannel_UnSetTopOpacity() {
@@ -694,6 +683,12 @@ function Sidepannel_UnSetTopOpacity() {
 
 function Sidepannel_SetUserLabels() {
     Main_values.Sidepannel_IsUser = true;
+    Main_ShowElement('side_panel_movel_new_5');
+    Main_ShowElement('side_panel_new_5');
+    Main_ShowElement('side_panel_movel_new_3');
+    Main_ShowElement('side_panel_new_3');
+    Main_HideElement('side_panel_movel_new_14');
+    Main_HideElement('side_panel_new_14');
 
     Main_innerHTML('side_panel_movel_user_text', STR_SPACE_HTML + STR_USER_MENU + STR_SPACE_HTML);
     Main_ShowElement('side_panel_movel_user_text_holder');
@@ -718,14 +713,17 @@ function Sidepannel_SetUserLabels() {
     Main_innerHTML('side_panel_movel_new_8', STR_HISTORY);
     Main_innerHTML('side_panel_movel_new_9', STR_BLOCKED);
 
-    Sidepannel_SetIcons('side_panel_new_2', 'arrow-left', 'font-size: 115%; position: relative; top: 2%;');
+    Sidepannel_SetIcons('side_panel_new_2', 'arrow-left', 'font-size: 115%;');
     Sidepannel_SetIcons('side_panel_new_4', 'gamepad', 'font-size: 115%;');
     Sidepannel_SetIcons('side_panel_new_5', 'movie-play');
     Sidepannel_SetIcons('side_panel_new_6', 'filmstrip');
-    Sidepannel_SetIcons('side_panel_new_7', 'user', 'font-size: 115%; position: relative; top: 2%;');
+    Sidepannel_SetIcons('side_panel_new_7', 'user', 'font-size: 115%;');
 }
 
 function Sidepannel_SetDefaultLabels() {
+    Main_ShowElement('side_panel_movel_new_14');
+    Main_ShowElement('side_panel_new_14');
+    Main_textContent('drawer_following_label', STR_FOLLOWING);
     if (AddUser_UsernameArray[0]) Sidepannel_SetUserLabel(AddUser_UsernameArray[0].display_name);
     else Sidepannel_SetUserLabel(STR_USER_ADD);
 
@@ -733,17 +731,17 @@ function Sidepannel_SetDefaultLabels() {
     Main_ShowElement('side_panel_new_8');
     Main_HideElement('side_panel_movel_new_9');
     Main_HideElement('side_panel_new_9');
-    Main_ShowElement('side_panel_movel_new_5');
-    Main_ShowElement('side_panel_new_5');
+    Main_HideElement('side_panel_movel_new_5');
+    Main_HideElement('side_panel_new_5');
 
     Main_HideElement('side_panel_movel_user_text_holder');
 
     Main_innerHTML('side_panel_movel_new_1', STR_SEARCH);
 
     Main_innerHTML('side_panel_movel_new_2', STR_USER_MENU);
-    Main_innerHTML('side_panel_movel_new_3', STR_FOR_YOU);
+    Main_HideElement('side_panel_movel_new_3');
+    Main_HideElement('side_panel_new_3');
     Main_innerHTML('side_panel_movel_new_4', STR_LIVE);
-    Main_innerHTML('side_panel_movel_new_5', STR_FEATURED);
     Main_innerHTML('side_panel_movel_new_6', STR_GAMES);
     Main_innerHTML('side_panel_movel_new_7', STR_VIDEOS);
     Main_innerHTML('side_panel_movel_new_8', STR_CLIPS);
@@ -756,10 +754,7 @@ function Sidepannel_SetDefaultLabels() {
     Sidepannel_SetIcons('side_panel_new_1', 'search');
     Main_innerHTML('side_panel_new_2', '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
         '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1c0 .55.45 1 1 1h14c.55 0 1-.45 1-1v-1c0-2.66-5.33-4-8-4z"/></svg>');
-    Main_innerHTML('side_panel_new_3', '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:sub">' +
-        '<path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>');
     Sidepannel_SetIcons('side_panel_new_4', 'play');
-    Sidepannel_SetIcons('side_panel_new_5', 'star', 'font-size: 115%; position: relative; top: 2%;');
     Sidepannel_SetIcons('side_panel_new_6', 'gamepad', 'font-size: 115%;');
     Sidepannel_SetIcons('side_panel_new_7', 'movie-play');
     Sidepannel_SetIcons('side_panel_new_8', 'movie');
@@ -787,22 +782,11 @@ function Sidepannel_SetIcons(div, icon, extra_style) {
     else Main_textContent(div, '');
 }
 
-var Sidepannel_Scroll_Offset = 0;
-
 function Sidepannel_Scroll(skipAnimation) {
-    var value = '0', //default
-        center = 6;
-
-    if (Sidepannel_PosFeed > center) {
-        //Start scrolling in the middle
-        if (Sidepannel_PosFeed < Sidepannel_GetSize() - center) {
-            value = Main_getElementById(UserLiveFeed_side_ids[3] + (Sidepannel_PosFeed - center)).offsetTop;
-        } else if (Sidepannel_GetSize() - center - center > 0) {
-            //if we are in the 7 left
-
-            value = Main_getElementById(UserLiveFeed_side_ids[3] + (Sidepannel_GetSize() - center * 2 - Sidepannel_Scroll_Offset)).offsetTop;
-        }
-    }
+    var row = Main_getElementById(UserLiveFeed_side_ids[3] + Sidepannel_PosFeed);
+    var viewport = Sidepannel_ScroolDoc.parentElement.clientHeight;
+    var last = Math.max(0, Sidepannel_ScroolDoc.scrollHeight - viewport);
+    var value = row ? Math.min(last, Math.max(0, row.offsetTop + (row.offsetHeight - viewport) / 2)) : 0;
 
     if (!skipAnimation && Sidepannel_ChangeFocusAnimationFinished && Screens_SettingDoAnimations && !Sidepannel_ChangeFocusAnimationFast) {
         Sidepannel_ChangeFocusAnimationFinished = false;
@@ -841,20 +825,43 @@ function Sidepannel_userLiveKeyEnter() {
     }
 }
 
+// Keep the timer latched until keyup so Android repeat events cannot start another refresh.
+var Sidepannel_RefreshTimer = null;
+
+function Sidepannel_ReleaseRefresh(event) {
+    if (event && event.type === 'keyup' && event.keyCode !== KEY_RIGHT) return;
+    if (Sidepannel_RefreshTimer === null) return;
+    Main_clearTimeout(Sidepannel_RefreshTimer);
+    Sidepannel_RefreshTimer = null;
+    Main_removeEventListener('keyup', Sidepannel_ReleaseRefresh);
+    window.removeEventListener('blur', Sidepannel_ReleaseRefresh);
+}
+
+function Sidepannel_HoldRefresh() {
+    if (Sidepannel_RefreshTimer !== null) return;
+    Main_addEventListener('keyup', Sidepannel_ReleaseRefresh);
+    window.addEventListener('blur', Sidepannel_ReleaseRefresh);
+    Sidepannel_RefreshTimer = Main_setTimeout(function () {
+        if (Sidepannel_isShowingUserLive() && !UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) UserLiveFeed_RefreshLive();
+    }, 500);
+}
+
 //followed controls
 function Sidepannel_handleKeyDown(event) {
     switch (event.keyCode) {
         case KEY_KEYBOARD_BACKSPACE:
         case KEY_RETURN:
-        case KEY_RIGHT:
+        case KEY_LEFT:
             Sidepannel_userLiveKeyRight();
+            break;
+        case KEY_RIGHT:
+            Sidepannel_HoldRefresh();
             break;
         case KEY_3:
             Sidepannel_Hide();
             Main_SwitchScreen();
             break;
         case KEY_2:
-        case KEY_LEFT:
             if (!UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) UserLiveFeed_RefreshLive();
             break;
         case KEY_PG_UP:
@@ -909,7 +916,7 @@ function Sidepannel_handleKeyDown(event) {
     }
 }
 
-function Sidepannel_MainKeyLeft() {
+function Sidepannel_OpenFollowing() {
     if (AddUser_UserHasToken()) {
         Main_removeEventListener('keydown', Sidepannel_handleKeyDownMain);
         Sidepannel_StartFeed();
@@ -922,11 +929,16 @@ function Sidepannel_ShowNoUserWarning() {
     Main_showWarningDialog(STR_NOKUSER_WARNING, 5000);
 }
 
-function Sidepannel_handleMainKey(Down) {
-    if (!Main_values.Sidepannel_IsUser && Sidepannel_Sidepannel_Pos === 9) {
-        //click down to settings on none user menu
-        Sidepannel_Sidepannel_Pos += Down ? 1 : -1;
-    }
+// Row 14 sits between the user menu and Live without renumbering screen IDs or the user menu.
+function Sidepannel_handleMainKey(down) {
+    var order = Main_values.Sidepannel_IsUser
+        ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        : [0, 1, 2, 14, 4, 6, 7, 8, 10, 11, 12, 13];
+    var next = order.indexOf(Sidepannel_Sidepannel_Pos) + (down ? 1 : -1);
+    if (next < 0 || next >= order.length) return;
+    Sidepannel_RemoveFocusMain();
+    Sidepannel_Sidepannel_Pos = order[next];
+    Sidepannel_AddFocusMain();
 }
 
 //menu controls
@@ -939,27 +951,15 @@ function Sidepannel_handleKeyDownMain(event) {
             Main_SwitchScreen();
             break;
         case KEY_3:
-        case KEY_LEFT:
-            Sidepannel_MainKeyLeft();
+            Sidepannel_OpenFollowing();
             break;
         case KEY_PG_UP:
         case KEY_UP:
-            if (Sidepannel_Sidepannel_Pos) {
-                Sidepannel_RemoveFocusMain();
-                Sidepannel_Sidepannel_Pos--;
-
-                Sidepannel_handleMainKey(false);
-                Sidepannel_AddFocusMain();
-            }
+            Sidepannel_handleMainKey(false);
             break;
         case KEY_PG_DOWN:
         case KEY_DOWN:
-            if (Sidepannel_Sidepannel_Pos < 13) {
-                Sidepannel_RemoveFocusMain();
-                Sidepannel_Sidepannel_Pos++;
-                Sidepannel_handleMainKey(true);
-                Sidepannel_AddFocusMain();
-            }
+            Sidepannel_handleMainKey(true);
             break;
         case KEY_1:
         case KEY_PLAY:

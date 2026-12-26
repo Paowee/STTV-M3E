@@ -782,10 +782,16 @@ function OSInterface_SetPreviewOthersAudio(volume) {
 //resumePosition = the postion to start the vod
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, isVod) {
+function OSInterface_PreviewStartedAt(stream) {
+    if (!stream || stream[8] || !stream[12]) return 0;
+    var startedAt = new Date(stream[12]).getTime();
+    return startedAt > 0 && startedAt <= Date.now() ? startedAt : 0;
+}
+
+function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, isVod, stream) {
     mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-    Android.StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, Boolean(isVod));
+    Android.StartFeedPlayer(uri, mainPlaylistString, position, resumePosition, Boolean(isVod), isVod ? 0 : OSInterface_PreviewStartedAt(stream));
 }
 
 //public void StartFeedPlayer(String uri, String mainPlaylistString, , int top, int right, int bottom, int left)
@@ -793,10 +799,10 @@ function OSInterface_StartFeedPlayer(uri, mainPlaylistString, position, resumePo
 //mainPlaylistString = the stringify version of the url playlist content
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_StartSidePanelPlayer(uri, mainPlaylistString) {
+function OSInterface_StartSidePanelPlayer(uri, mainPlaylistString, stream) {
     mainPlaylistString = Play_FixQualities(mainPlaylistString);
 
-    Android.StartSidePanelPlayer(uri, mainPlaylistString);
+    Android.StartSidePanelPlayer(uri, mainPlaylistString, OSInterface_PreviewStartedAt(stream));
 }
 
 //public void SetPlayerViewSidePanel(int bottom, int web_height)
@@ -826,7 +832,7 @@ function OSInterface_SetPlayerViewSidePanel(bottom, right, left, web_height) {
 //who_called 1 live 2 vod 3 clip
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called) {
+function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition, bottom, right, left, web_height, who_called, stream) {
     if (who_called === 1 || who_called === 2) {
         mainPlaylistString = Play_FixQualities(mainPlaylistString);
     }
@@ -840,7 +846,8 @@ function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition,
         left,
         parseInt(web_height),
         who_called,
-        Settings_Obj_default('preview_screen_sizes') === 1
+        Settings_Obj_default('preview_screen_sizes') === 1,
+        who_called === 1 ? OSInterface_PreviewStartedAt(stream) : 0
     );
 }
 
@@ -851,9 +858,10 @@ function OSInterface_StartScreensPlayer(uri, mainPlaylistString, ResumePosition,
 //who_called 1 live 2 vod 3 clip
 //Android specific: true
 //Start MultiStream at position
-function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called) {
+function OSInterface_ScreenPlayerRestore(bottom, right, left, web_height, who_called, stream) {
     if (Main_IsOn_OSInterface)
-        Android.ScreenPlayerRestore(bottom, right, left, parseInt(web_height), who_called, Settings_Obj_default('preview_screen_sizes') === 1);
+        Android.ScreenPlayerRestore(bottom, right, left, parseInt(web_height), who_called,
+            Settings_Obj_default('preview_screen_sizes') === 1, OSInterface_PreviewStartedAt(stream));
 }
 
 //public void ClearFeedPlayer()
@@ -874,8 +882,8 @@ function OSInterface_ClearSidePanelPlayer() {
 //public void SidePanelPlayerRestore()
 //Android specific: true
 //restores the main player as side panel player
-function OSInterface_SidePanelPlayerRestore() {
-    if (Main_IsOn_OSInterface) Android.SidePanelPlayerRestore();
+function OSInterface_SidePanelPlayerRestore(stream) {
+    if (Main_IsOn_OSInterface) Android.SidePanelPlayerRestore(OSInterface_PreviewStartedAt(stream));
 }
 
 //public void SetFeedPosition(int position)

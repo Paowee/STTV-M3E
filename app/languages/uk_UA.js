@@ -42,7 +42,7 @@ function uk_UALang() {
     STR_SEARCH_EMPTY = 'Ви нічого не ввели';
     STR_SWITCH = 'Перемкнути розділ';
     STR_SWITCH_VOD = 'Перемкнути на VOD або хайлайти';
-    STR_SWITCH_CLIP = 'Обрати період';
+    STR_SWITCH_CLIP = 'Період';
     STR_GO_TO = 'Перейти до розділу ';
     STR_FOR_YOU = 'Для вас';
     STR_USER = 'Користувач';
@@ -255,6 +255,8 @@ function uk_UALang() {
     STR_PLAY_ALL = 'Відтворити все';
     STR_AUTO_PLAY_NEXT = 'Автоматично відтворювати наступний кліп';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Назад на головну';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Назад або Ліворуч — відкрити бічну панель';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Утримуйте Праворуч для оновлення';
     STR_UP = 'Натисніть вгору';
     STR_HOLD_UP = 'Утримуйте вгору або клавішу 2';
     STR_LIVE_FEED = 'Зараз в ефірі';

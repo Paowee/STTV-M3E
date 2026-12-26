@@ -28,6 +28,7 @@ var AddUser_Username = null;
 function AddUser_init() {
     Main_values.Main_Go = Main_addUser;
     ScreensObj_SetTopLable(STR_USER_ADD);
+    Main_HideElement('controls_div');
     Main_HideWarningDialog();
     Main_showLoadDialog();
     Main_ShowElement('add_user_scroll');
@@ -42,6 +43,7 @@ function AddUser_exit() {
     AddUser_RemoveinputFocus(false);
     Main_removeEventListener('keydown', AddUser_handleKeyDown);
     Main_HideElement('add_user_scroll');
+    Main_ShowElement('controls_div');
     Main_HideLoadDialog();
     Main_clearTimeout(AddUser_getCodeCheckId);
 }

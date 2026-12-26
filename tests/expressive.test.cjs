@@ -267,8 +267,8 @@ test('system clock follows Android on refresh and preserves manual formats', () 
 test('Back from Live Feed restores the previous sidebar focus before returning to the screen', () => {
     const calls = [];
     const ctx = vm.createContext({
-        Sidepannel_Sidepannel_Pos: 10, Sidepannel_ThumbDoc: {}, Main_body: {},
-        Sidepannel_MovelDiv: {style: {}}, Sidepannel_FixDiv: {style: {}}, Sidepannel_FixdefaultMargin: 0,
+        Sidepannel_UpdateFollowingCount() {}, Sidepannel_Sidepannel_Pos: 14, Sidepannel_ThumbDoc: {}, Main_body: {style: {setProperty: (name, value) => assert.equal(value, '288px')}},
+        Sidepannel_MovelDiv: {style: {}, offsetWidth: 384}, Sidepannel_FixDiv: {style: {}, offsetWidth: 96}, Sidepannel_FixdefaultMargin: 0,
         Sidepannel_HideEle: (keep, full) => calls.push(['feed', keep, full]),
         Sidepannel_Hidecenefeed() {}, Main_AddClassWithEle() {},
         Main_removeEventListener: (type, fn) => calls.push(['remove', fn]),
@@ -281,13 +281,13 @@ test('Back from Live Feed restores the previous sidebar focus before returning t
     for (const name of ['Sidepannel_handleKeyDown', 'Sidepannel_handleKeyDownMain', 'Sidepannel_userLiveKeyRight', 'Sidepannel_StartMain']) {
         ctx[name] = load('Sidepannel.js', name, ctx);
     }
-    for (const keyCode of [ctx.KEY_RETURN, ctx.KEY_KEYBOARD_BACKSPACE, ctx.KEY_RIGHT]) {
+    for (const keyCode of [ctx.KEY_RETURN, ctx.KEY_KEYBOARD_BACKSPACE, ctx.KEY_LEFT]) {
         calls.length = 0;
         ctx.Sidepannel_IsMain = false;
         ctx.Sidepannel_handleKeyDown({keyCode});
         assert.equal(ctx.Sidepannel_IsMain, true);
         assert.deepEqual(calls, [['feed', false, true], ['remove', ctx.Sidepannel_handleKeyDown],
-            ['add', ctx.Sidepannel_handleKeyDownMain], ['focus', 10]]);
+            ['add', ctx.Sidepannel_handleKeyDownMain], ['focus', 14]]);
         ctx.Sidepannel_handleKeyDownMain({keyCode: ctx.KEY_RETURN});
         assert.deepEqual(calls.slice(4), ['hide', 'screen']);
     }
@@ -486,7 +486,7 @@ test('Live Feed preview refreshes the badge when the selected stream changes', (
         Main_LanguageBadge: code => code ? 'badge ' + code : '',
         Sidepannel_partnerIcon: noop, Main_ReplaceLargeFont: noop, twemoji: {parse: noop},
         STR_PLAYING: '', STR_FOR: '', STR_SPACE_HTML: '', Main_GetViewerStrings: noop,
-        Play_LoadLogo: noop, Sidepannel_UpdateSince: noop, Sidepannel_updateThumbInfo: noop
+        Play_LoadLogo: noop, Sidepannel_updateThumbInfo: noop
     });
     for (const code of ['[EN]', '[AR]', '']) {
         info[5] = code;
@@ -521,10 +521,10 @@ test('Live Feed fills missing profile language from the matching live stream onl
     assert.equal(badge.html, 'badge [EN]');
 });
 
-test('default home follows Twitch authorization', () => {
+test('Live is home with or without authorization', () => {
     for (const signedIn of [true, false]) {
         const home = load('Screens.js', 'Screens_DefaultHome', {AddUser_UserHasToken: () => signedIn, Main_ForYou: 27, Main_Live: 1});
-        assert.equal(home(), signedIn ? 27 : 1);
+        assert.equal(home(), 1);
     }
 });
 
@@ -556,7 +556,7 @@ test('For You never uses another account’s follows or an expired list', () => 
     assert.equal(rows('a'), null);
 });
 
-test('ordinary launches choose the account home while explicit screen choices still win', () => {
+test('ordinary launches choose Live while explicit screen choices still win', () => {
     for (const authorized of [false, true]) {
         let opened;
         const ctx = {
@@ -572,7 +572,7 @@ test('ordinary launches choose the account home while explicit screen choices st
         ctx.Screens_DefaultHome = load('Screens.js', 'Screens_DefaultHome', ctx);
         const init = load('Screens.js', 'Screens_first_init', ctx);
         init();
-        assert.equal(opened, authorized ? 27 : 1);
+        assert.equal(opened, 1);
         ctx.Settings_value.start_user_screen.defaultValue = 1;
         init();
         assert.equal(opened, 2);
@@ -615,20 +615,141 @@ test('player stream info refresh preserves an existing language badge', () => {
     assert.equal(Play_data.data[15], 'en');
 });
 
-test('Following tab refresh hint includes inline left arrow icon', () => {
+test('menu header clears old sections, including on a direct transition to Add User', () => {
+    const text = {}, hidden = new Set();
+    const ctx = {
+        STR_SPACE_HTML: '&nbsp;', STR_USER_ADD: 'Add User', Main_values: {}, Main_addUser: 17,
+        Main_textContent: (id, value) => { text[id] = value; },
+        Main_HideElement: id => hidden.add(id), Main_ShowElement: id => hidden.delete(id),
+        Main_HideWarningDialog() {}, Main_showLoadDialog() {}, AddUser_inputFocus() {},
+        AddUser_UsernameArray: [], Main_Users: 6, Main_Live: 1, AddUser_RemoveinputFocus() {},
+        Main_removeEventListener() {}, AddUser_handleKeyDown() {}, Main_HideLoadDialog() {},
+        Main_clearTimeout() {}, AddUser_getCodeCheckId: null
+    };
+    ctx.ScreensObj_SetTopLable = load('ScreensObj.js', 'ScreensObj_SetTopLable', ctx);
+    ctx.ScreensObj_SetTopLable('User', ' Following channels');
+    assert.deepEqual(text, {menu_title: 'User', menu_section: 'Following channels'});
+    ctx.ScreensObj_SetTopLable('Search&nbsp;Videos', '<example>');
+    assert.deepEqual(text, {menu_title: 'Search Videos', menu_section: '<example>'});
+    load('AddUser.js', 'AddUser_init', ctx)();
+    assert.deepEqual(text, {menu_title: 'Add User', menu_section: ''});
+    assert.ok(hidden.has('controls_div'));
+    load('AddUser.js', 'AddUser_exit', ctx)();
+    assert.ok(!hidden.has('controls_div'));
+});
+
+test('Settings hides the whole refresh group until exit and keeps Back available', () => {
+    const hidden = new Set(), hints = {};
+    const ctx = {
+        Main_addEventListener() {}, Main_removeEventListener() {}, Settings_handleKeyDown() {},
+        STR_SETTINGS: 'Settings', STR_GOBACK: 'Back', STR_THUMB_OPTIONS_TOP: 'Options',
+        Main_IconLoad: (id, icon, hint) => { hints[id] = hint; }, ScreensObj_SetTopLable() {},
+        Main_HideElement: id => hidden.add(id), Main_ShowElement: id => hidden.delete(id),
+        Settings_inputFocus() {}, Settings_ScrollTableReset() {}, Settings_RemoveInputFocus() {}
+    };
+    load('Settings.js', 'Settings_init', ctx)();
+    assert.ok(hidden.has('top_lable_etc'));
+    assert.equal(hints.label_thumb, 'Back');
+    load('Settings.js', 'Settings_exit', ctx)();
+    assert.ok(!hidden.has('top_lable_etc'));
+    assert.equal(hints.label_thumb, 'Options');
+});
+
+test('preview uptime uses a real live start and excludes reruns, missing dates, VODs and clips', () => {
+    const calls = [];
+    const ctx = {
+        Android: {StartScreensPlayer: (...args) => calls.push(args.at(-1))},
+        Play_FixQualities: value => value, Settings_Obj_default: () => 0
+    };
+    const start = ctx.OSInterface_PreviewStartedAt = load('OSInterface.js', 'OSInterface_PreviewStartedAt', ctx);
+    const launch = load('OSInterface.js', 'OSInterface_StartScreensPlayer', ctx);
+    assert.equal(start(null), 0);
+    assert.equal(start({12: 'invalid'}), 0);
+    assert.equal(start({12: Date.now() + 60000}), 0);
+    const stream = {12: '2025-05-06T00:00:00Z'};
+    for (const type of [1, 2, 3]) launch('', '', 0, 10, 10, 10, 720, type, stream);
+    assert.deepEqual(calls, [Date.parse(stream[12]), 0, 0]);
+    stream[8] = true;
+    assert.equal(start(stream), 0);
+});
+
+test('preview errors are scoped to the thumbnail and clear on focus change or timeout', () => {
+    let notice, timer;
+    const image = {parentElement: {appendChild: el => { notice = el; }}};
+    const ctx = {
+        STR_SPACE_HTML: '&nbsp;', STR_BR: '<br>',
+        document: {createElement: () => ({})}, Main_RemoveElement: () => { notice = null; },
+        Main_clearTimeout: () => { timer = null; }, Main_setTimeout: cb => { timer = cb; return 1; },
+        Play_PreviewNotice: null, Play_PreviewNoticeTimer: null,
+        ScreenObj: {1: {ids: ['', 'img_'], posY: 1, posX: 2}},
+        Main_getElementById: id => id === 'img_1_2' ? image : null, Main_RemoveClassWithEle() {}
+    };
+    for (const name of ['Play_ClearPreviewNotice', 'Play_ShowPreviewNotice', 'Play_CheckIfIsLiveCleanEnd']) {
+        ctx[name] = load('Play.js', name, ctx);
+    }
+    const warn = load('Screens.js', 'Screens_LoadPreviewWarn', ctx);
+    warn('The live stream has ended', 1, 4000);
+    assert.equal(notice.textContent, 'The live stream has ended');
+    assert.equal(notice.className, 'preview_notice');
+    timer();
+    assert.equal(notice, null);
+    warn('Preview&nbsp;ended<br>Try again', 1, 4000);
+    assert.equal(notice.textContent, 'Preview ended\nTry again');
+    ctx.Play_CheckIfIsLiveCleanEnd();
+    assert.equal(notice, null);
+    assert.equal(timer, null);
+});
+
+test('Following header has both instructions and the inset only shows refresh age', () => {
+    const html = fs.readFileSync(path.join(__dirname, '../app/index.html'), 'utf8');
+    const header = html.slice(html.indexOf('id="following_header"'), html.indexOf('id="scenefeed"'));
+    for (const id of ['following_title', 'side_panel_back_main_menu', 'side_panel_feed_refresh']) {
+        assert.ok(header.includes('id="' + id + '"'));
+        assert.equal(html.split('id="' + id + '"').length, 2);
+    }
     const target = {};
-    const setRefresh = load('Sidepannel.js', 'Sidepannel_SetLastRefreshUpDiv', {
-        Sidepannel_LastRefreshDiv: target,
+    load('Sidepannel.js', 'Sidepannel_SetLastRefreshUpDiv', {
         Sidepannel_PosCounter: {setAttribute(key, value) { target[key] = value; }},
-        Main_innerHTMLWithEle: (el, html) => { el.innerHTML = html; },
-        STR_SIDE_PANEL_REFRESH_HINT: 'Press %x to refresh the feed',
-        STR_SPACE_HTML: ' ',
-        STR_LAST_REFRESH: 'Last refreshed: ',
-        Play_timeDay: () => '7m'
-    });
-    setRefresh(420000);
-    assert.equal(target.innerHTML, 'Press <span class="side_panel_icons"><i class="icon icon-arrow-left"></i></span> to refresh the feed');
+        STR_LAST_REFRESH: 'Last refreshed: ', Play_timeDay: () => '7m'
+    })(420000);
     assert.equal(target['data-refresh'], 'Last refreshed: 7m');
+});
+
+test('Following refresh fires once per Right hold and cancels on release or focus loss', () => {
+    let callback, refreshes = 0;
+    const ctx = vm.createContext({
+        Sidepannel_RefreshTimer: null, UserLiveFeed_loadingData: [false], UserLiveFeedobj_UserLivePos: 0,
+        UserLiveFeed_RefreshLive: () => refreshes++, Sidepannel_isShowingUserLive: () => true,
+        Main_setTimeout(fn, ms) { assert.equal(ms, 500); callback = fn; return 1; },
+        Main_clearTimeout() { callback = null; }, Main_addEventListener() {}, Main_removeEventListener() {},
+        window: {addEventListener() {}, removeEventListener() {}}
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/general/TVKeyValue.js'), 'utf8'), ctx);
+    for (const name of ['Sidepannel_ReleaseRefresh', 'Sidepannel_HoldRefresh', 'Sidepannel_handleKeyDown']) {
+        ctx[name] = load('Sidepannel.js', name, ctx);
+    }
+    const press = () => ctx.Sidepannel_handleKeyDown({keyCode: ctx.KEY_RIGHT});
+    const release = () => ctx.Sidepannel_ReleaseRefresh({type: 'keyup', keyCode: ctx.KEY_RIGHT});
+    press();
+    release();
+    assert.equal(callback, null);
+    assert.equal(refreshes, 0);
+    press();
+    const first = callback;
+    press();
+    assert.equal(callback, first);
+    callback();
+    press();
+    assert.equal(callback, first);
+    assert.equal(refreshes, 1);
+    release();
+    press();
+    ctx.Sidepannel_ReleaseRefresh({type: 'blur'});
+    assert.equal(callback, null);
+    ctx.UserLiveFeed_loadingData[0] = true;
+    press();
+    callback();
+    assert.equal(refreshes, 1);
 });
 
 test('chat resize badge starts hidden and leaves no text after timeout', () => {
@@ -763,7 +884,7 @@ test('chat checks local and synced blocks, preferring sender IDs over names', ()
     assert.equal(ctx.ChatLive_IsBlocked(msg), false);
 });
 
-test('For You and User Menu drawer tabs warn instead of opening while logged out', () => {
+test('User Menu warns while signed out and Live remains available', () => {
     let hidden = 0, opened = null, warned = null;
     let hasToken = false;
     const ctx = {
@@ -783,13 +904,174 @@ test('For You and User Menu drawer tabs warn instead of opening while logged out
     assert.equal(hidden, 0);
     assert.equal(opened, null);
     assert.equal(warned, 'To access your user account controls, you need to be logged in.');
-    ctx.Sidepannel_Sidepannel_Pos = 3;
-    keyEnter();
-    assert.equal(hidden, 0);
-    assert.equal(opened, null);
-    assert.equal(warned, 'To access recommended streams, you need to be logged in.');
-    hasToken = true;
+    ctx.Sidepannel_Sidepannel_Pos = 4;
+    ctx.Main_Live = 1;
     keyEnter();
     assert.equal(hidden, 1);
-    assert.equal(opened, 27);
+    assert.equal(opened, 1);
+});
+
+test('Following is selected with OK, skips the blocked row and keeps user navigation intact', () => {
+    let opens = 0, warnings = 0, signedIn = false;
+    const ctx = vm.createContext({
+        Main_values: {Sidepannel_IsUser: false}, Sidepannel_Sidepannel_Pos: 2,
+        Sidepannel_RemoveFocusMain() {}, Sidepannel_AddFocusMain() {},
+        AddUser_UserHasToken: () => signedIn, Sidepannel_ShowNoUserWarning: () => warnings++,
+        Sidepannel_StartFeed: () => opens++, Main_removeEventListener() {}, Sidepannel_handleKeyDownMain: null
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/general/TVKeyValue.js'), 'utf8'), ctx);
+    for (const name of ['Sidepannel_handleKeyDownMain', 'Sidepannel_handleMainKey', 'Sidepannel_KeyEnter', 'Sidepannel_OpenFollowing']) {
+        ctx[name] = load('Sidepannel.js', name, ctx);
+    }
+    const press = keyCode => ctx.Sidepannel_handleKeyDownMain({keyCode});
+    press(ctx.KEY_LEFT);
+    assert.equal(warnings, 0);
+    press(ctx.KEY_DOWN);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 14);
+    press(ctx.KEY_ENTER);
+    assert.equal(warnings, 1);
+    assert.equal(opens, 0);
+    signedIn = true;
+    press(ctx.KEY_ENTER);
+    assert.equal(opens, 1);
+    press(ctx.KEY_DOWN);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 4);
+    press(ctx.KEY_UP);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 14);
+    press(ctx.KEY_UP);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 2);
+    ctx.Sidepannel_Sidepannel_Pos = 4;
+    press(ctx.KEY_DOWN);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 6);
+    press(ctx.KEY_UP);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 4);
+    ctx.Sidepannel_Sidepannel_Pos = 8;
+    press(ctx.KEY_DOWN);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 10);
+    ctx.Main_values.Sidepannel_IsUser = true;
+    press(ctx.KEY_UP);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 9);
+    ctx.Sidepannel_Sidepannel_Pos = 3;
+    press(ctx.KEY_DOWN);
+    assert.equal(ctx.Sidepannel_Sidepannel_Pos, 4);
+});
+
+test('Following count uses only a completed feed for the current account', () => {
+    let label;
+    const ctx = {
+        UserLiveFeedobj_UserLivePos: 0, UserLiveFeedobj_LiveFeedOldUserName: 'a',
+        AddUser_UsernameArray: [{name: 'a'}], AddUser_UserHasToken: () => true,
+        UserLiveFeed_lastRefresh: [1], UserLiveFeed_loadingData: [false], UserLiveFeed_status: [true],
+        Sidepannel_GetSize: () => 12, Main_textContent: (id, value) => { label = value; }
+    };
+    const update = load('Sidepannel.js', 'Sidepannel_UpdateFollowingCount', ctx);
+    update();
+    assert.equal(label, '12');
+    ctx.AddUser_UsernameArray[0].name = 'b';
+    update();
+    assert.equal(label, '');
+    ctx.AddUser_UsernameArray = [];
+    ctx.AddUser_UserHasToken = () => false;
+    update();
+    assert.equal(label, '');
+});
+
+test('collapsed sidebar keeps the fixed rail and current destination visible', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../app/styles/sttv-m3e.css'), 'utf8');
+    const collapsed = css.split('}').filter(rule => rule.includes('body:not(.drawer_open)'));
+    assert.ok(collapsed.some(rule => rule.includes('#side_panel_movel') && rule.includes('translateX(-')));
+    for (const rule of collapsed.filter(rule => rule.includes('#side_panel_fix'))) {
+        assert.doesNotMatch(rule, /translateX\(-|visibility:\s*hidden|display:\s*none|opacity:\s*0\b/);
+    }
+    assert.match(css, /\.side_panel_new_icons_start\s*\{[^}]*background:\s*var\(--selected\)/);
+});
+
+test('live browsing cards show viewer counts once and leave history markup intact', () => {
+    const ctx = {
+        Main_Live: 1, Main_Featured: 3, Main_UserLive: 7, Main_ForYou: 27,
+        Main_randomImg: '', Main_VideoSize: '640x360', STR_LIVE: 'Live', STR_RERUN: 'Rerun',
+        STR_PLAYING: 'Playing ', STR_FOR: 'for ', STR_SINCE: 'Since ', STR_SPACE_HTML: ' ',
+        Main_GetViewerStrings: () => 'viewers', Main_LanguageBadge: () => '',
+        Main_ReplaceLargeFont: s => s, twemoji: {parse: s => s}, ScreenObj: {}
+    };
+    for (const fn of ['Screens_BrowseLive', 'Screens_BrowseAvatar', 'Screens_createCellLive']) {
+        ctx[fn] = load('Screens.js', fn, ctx);
+    }
+    const ids = Array.from({length: 13}, (_, i) => 'row' + i + '_');
+    const data = ['preview', 'Sky', 'Title', 'Game', '1,456', 'EN', 'sky', 'id', false, '', false, '0m', 0, 1456];
+    for (const key of [1, 3, 7, 21]) {
+        ctx.ScreenObj[key] = {DataObj: {}, thumbclass: 'holder', img_404: 'fallback'};
+        const html = ctx.Screens_createCellLive('0', ids, data, key);
+        assert.equal(html.split('1,456').length, 2);
+        assert.equal(html.split('id="row10_0"').length, 2);
+        assert.equal(html.includes('browse_viewers'), key !== 21);
+        assert.equal(html.includes('browse_avatar'), key !== 21);
+        assert.equal(html.includes('Playing Game'), key === 21);
+    }
+    assert.doesNotMatch(ctx.Screens_BrowseAvatar('X', 'https://bad/" onload="evil'), /<img/);
+});
+
+test('Live puts Front Page first, filters mature entries and deduplicates across both APIs and pages', () => {
+    const screen = {seenChannels: Object.create(null)};
+    const merge = load('ScreensObj.js', 'ScreensObj_MergeLive', {ScreensObj_CheckIsMature: row => !row.isMature});
+    const featured = id => ({stream: {id: 'stream-' + id, broadcaster: {id}}});
+    screen.frontRows = [featured('b'), featured('a'), featured('b'), null, {stream: null}];
+    const adult = featured('c');
+    adult.stream.isMature = true;
+    const first = merge(screen, [{user_id: 'a'}, {user_id: 'd'}, adult, featured('b')]);
+    assert.deepEqual(Array.from(first, row => row.user_id || row.stream.broadcaster.id), ['b', 'a', 'd']);
+    assert.deepEqual(Array.from(merge(screen, [featured('d'), featured('e')]), row => row.stream.broadcaster.id), ['e']);
+});
+
+test('Live waits briefly for Front Page and ignores late responses after refresh', () => {
+    let timeout;
+    const results = [];
+    const ctx = vm.createContext({
+        ScreenObj: {1: {}}, Main_Live: 1, Main_clearTimeout() {},
+        Main_setTimeout: fn => { timeout = fn; },
+        Screens_HttpResultStatus: result => results.push([result.status, ctx.ScreenObj[1].frontRows.length])
+    });
+    for (const name of ['Screens_FrontPageResult', 'Screens_LiveResult', 'Screens_FinishLive']) {
+        ctx[name] = load('Screens.js', name, ctx);
+    }
+    const front = {status: 200, responseText: JSON.stringify({data: {featuredStreams: [{}]}})};
+    ctx.Screens_LivePending = {generation: 1, rows: null};
+    ctx.Screens_LiveResult({status: 200}, 1, 1);
+    assert.equal(results.length, 0);
+    ctx.Screens_FrontPageResult(front, 1, 1);
+    timeout();
+    ctx.Screens_LivePending = {generation: 2, rows: null};
+    ctx.Screens_FrontPageResult(front, 1, 1);
+    ctx.Screens_LiveResult({status: 200}, 1, 2);
+    timeout();
+    ctx.Screens_FrontPageResult(front, 1, 2);
+    ctx.Screens_LivePending = {generation: 3, rows: null};
+    ctx.Screens_FrontPageResult({status: 500}, 1, 3);
+    ctx.Screens_LiveResult({status: 200}, 1, 3);
+    assert.deepEqual(results, [[200, 1], [200, 0], [200, 0]]);
+});
+
+test('signed-in Live ranks Helix rows with follows and history after Front Page, without leaking to guests', () => {
+    const ctx = {
+        AddUser_UserHasToken: () => true, AddUser_UsernameArray: [{id: 'me'}],
+        Main_values_History_data: {me: {live: [{date: Date.now(), data: {14: 'favorite'}}]}},
+        Main_HistoryLive: 21, ScreenObj: {21: {histPosX: [0, 0]}}, Main_ContentLang: 'en',
+        AddUser_IsUserSet: () => true, Screens_getChannelIsBlocked: id => id === 'blocked',
+        Screens_getGameIsBlocked: () => false, ScreensObj_CheckIsMature: row => !row.is_mature
+    };
+    for (const name of ['ScreensObj_RankForYou', 'ScreensObj_PersonalizeLive', 'ScreensObj_MergeLive']) {
+        ctx[name] = load('ScreensObj.js', name, ctx);
+    }
+    const row = id => ({id: 'live-' + id, user_id: id, language: 'en'});
+    const edge = id => ({stream: {id: 'live-' + id, broadcaster: {id, language: 'en'}}});
+    const rows = ['popular', 'favorite', 'front', 'friend', 'blocked'].map(row);
+    const screen = {account: 'me', frontRows: [edge('front')], seenChannels: Object.create(null)};
+    const ranked = ctx.ScreensObj_PersonalizeLive(screen, rows, [edge('friend')]);
+    const combined = ctx.ScreensObj_MergeLive(screen, ranked);
+    assert.deepEqual(Array.from(combined, cell => cell.user_id || cell.stream.broadcaster.id), ['front', 'friend', 'favorite', 'popular']);
+    assert.equal(combined[2], rows[1]);
+    ctx.AddUser_UsernameArray = [{id: 'someone-else'}];
+    assert.equal(ctx.ScreensObj_PersonalizeLive(screen, rows, [edge('friend')]), rows);
+    ctx.AddUser_UserHasToken = () => false;
+    assert.equal(ctx.ScreensObj_PersonalizeLive(screen, rows, [edge('friend')]), rows);
 });

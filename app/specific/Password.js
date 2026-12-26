@@ -29,6 +29,7 @@ function Password_init() {
     Settings_setMature(!Settings_enable_matureBackup);
 
     Main_HideWarningDialog();
+    ScreensObj_SetTopLable(STR_SETTINGS, STR_ENABLE_MATURE);
     Main_HideElement('label_refresh');
     Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
 

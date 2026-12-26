@@ -1,5 +1,13 @@
 # STTV implementation changelog
 
+## STTV Expressive 3.0.400
+
+- Live now starts with Front Page picks, removes duplicate streams and personalizes recommendations for signed-in viewers.
+- Open Following directly from the sidebar. Hold Right to refresh, or press Back or Left to return to the sidebar.
+- The sidebar keeps its icons visible when collapsed. Both layouts center the choices and move the page with the drawer.
+- Smaller headers put instructions beside the title. Settings, account cards and offline channel messages have more room.
+- Live previews show uptime in the upper right during playback. Ended-stream notices stay inside the thumbnail, long titles wrap and loading rings are translucent.
+
 ## STTV Expressive 3.0.385
 
 - Live notifications now fit their content, stay inside the screen edges, and use a translucent card with a left-aligned heading.

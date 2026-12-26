@@ -42,7 +42,7 @@ function ru_RULang() {
     STR_SEARCH_EMPTY = 'Введенный вами текст пуст.';
     STR_SWITCH = 'Сменить раздел';
     STR_SWITCH_VOD = 'Сменить: Стримы/Хайлайты';
-    STR_SWITCH_CLIP = 'Сменить: Период (24ч, 7д, 30д, все)';
+    STR_SWITCH_CLIP = 'Период';
     STR_GO_TO = 'Перейти в раздел';
     STR_FOR_YOU = 'Для вас';
     STR_USER = 'Аккаунт';
@@ -261,6 +261,8 @@ function ru_RULang() {
     STR_PLAY_ALL = 'Воспроизвести все';
     STR_AUTO_PLAY_NEXT = 'Автовоспроизведение следующего клипа';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Назад в главное меню';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Назад или Влево — открыть боковую панель';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Удерживайте Вправо для обновления';
     STR_UP = 'Нажмите вверх';
     STR_HOLD_UP = 'Ужерживайте вверх';
     STR_LIVE_FEED = 'Акт. каналы';

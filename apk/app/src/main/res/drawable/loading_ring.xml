@@ -7,11 +7,11 @@
         <vector android:width="48dp" android:height="48dp"
             android:viewportWidth="48" android:viewportHeight="48">
             <group android:name="orbit" android:pivotX="24" android:pivotY="24">
-                <path android:name="track" android:strokeColor="#564E64"
+                <path android:name="track" android:strokeColor="#564E64" android:strokeAlpha="0.32"
                     android:strokeWidth="4" android:strokeLineCap="round"
                     android:trimPathStart="0.86" android:trimPathEnd="0.94"
                     android:pathData="M24 4 A20 20 0 1 1 24 44 A20 20 0 1 1 24 4" />
-                <path android:name="indicator" android:strokeColor="@color/expressive_accent"
+                <path android:name="indicator" android:strokeColor="@color/expressive_accent" android:strokeAlpha="0.72"
                     android:strokeWidth="4" android:strokeLineCap="round" android:trimPathEnd="0.80"
                     android:pathData="M24 4 A20 20 0 1 1 24 44 A20 20 0 1 1 24 4" />
             </group>

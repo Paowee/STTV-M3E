@@ -256,13 +256,11 @@ function UserLiveFeed_Prepare() {
     Sidepannel_ScroolDoc = Main_getElementById('side_panel_holder');
     Sidepannel_SidepannelDoc = Main_getElementById('side_panel');
     Sidepannel_SidepannelInnerDoc = Main_getElementById('side_panel_inner');
-    Sidepannel_SidepannelRow_0 = Main_getElementById('side_panel_cell0_1');
     Sidepannel_SidepannelLoadingDialog = Main_getElementById('dialog_loading_side_feed');
 
     UserLiveFeed_FeedHolderDocId = Main_getElementById('user_feed');
     Sidepannel_UpdateThumbDoc = Main_getElementById('feed_thumb_img');
     Sidepannel_ThumbDoc = Main_getElementById('side_panel_feed_thumb');
-    Sidepannel_LastRefreshDiv = Main_getElementById('side_panel_feed_refresh');
     Sidepannel_PosCounter = Main_getElementById('sidepannel_counter');
 
     Sidepannel_UpdateThumbDivName = Main_getElementById('feed_thumb_name');
@@ -270,7 +268,6 @@ function UserLiveFeed_Prepare() {
     Sidepannel_UpdateThumbDivTitle = Main_getElementById('feed_thumb_title');
     Sidepannel_UpdateThumbDivGame = Main_getElementById('feed_thumb_game');
     Sidepannel_UpdateThumbDivViews = Main_getElementById('feed_thumb_views');
-    Sidepannel_UpdateThumbDivSince = Main_getElementById('feed_thumb_since');
     Sidepannel_UpdateThumbDivThumb = Main_getElementById('feed_thumb_icon');
 
     Sidepannel_SetLastRefreshUpDiv(0);
@@ -308,6 +305,7 @@ function UserLiveFeed_loadDataSuccessFinish(pos) {
 
     if (pos === UserLiveFeedobj_UserLivePos) {
         Main_HideElementWithEle(Sidepannel_SidepannelLoadingDialog);
+        if (Sidepannel_isShowingMenus()) Sidepannel_UpdateFollowingCount();
 
         if (Sidepannel_isShowingUserLive()) {
             Sidepannel_AddFocusLiveFeed(true);
@@ -528,7 +526,6 @@ function UserLiveFeed_FeedAddFocus(skipAnimation, pos) {
                 }
             }
         } else if (!isGame && !isBanner) {
-            UserLiveFeed_UpdateSince(pos);
             UserLiveFeed_refreshThumb(pos);
             UserLiveFeed_updateThumbInfo(pos);
         }
@@ -758,7 +755,8 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
                     Play_PreviewResponseText,
                     UserLiveFeed_CheckIfIsLiveGetPos(UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX]),
                     UserLiveFeed_PreviewOffset * 1000,
-                    isVod
+                    isVod,
+                    StreamInfo
                 );
 
                 if (UserLiveFeed_PreviewOffset) {
@@ -770,9 +768,14 @@ function UserLiveFeed_CheckIfIsLiveResult(StreamData, x, y) {
                 error = Play_CheckIfIsLiveGetError(StreamDataObj, isVod, StreamInfo[6]);
             }
 
-            Play_showWarningMiddleDialog(error, 0);
+            UserLiveFeed_PreviewWarn(error, 0);
         }
     }
+}
+
+function UserLiveFeed_PreviewWarn(text, timeout) {
+    var id = UserLiveFeed_ids[1] + UserLiveFeed_FeedPosX + '_' + UserLiveFeed_FeedPosY[UserLiveFeed_FeedPosX];
+    Play_ShowPreviewNotice(Main_getElementById(id), text, timeout);
 }
 
 function UserLiveFeed_FeedRemoveFocus(pos) {
@@ -963,28 +966,6 @@ function UserLiveFeed_Showloading(show) {
     }
 }
 
-var UserLiveFeed_UpdateSinceId;
-function UserLiveFeed_UpdateSince(pos) {
-    if (UserLiveFeed_CheckIsLive(pos)) {
-        return;
-    }
-
-    if (UserLiveFeed_ObjNotNull(pos)) {
-        var id = pos + '_' + UserLiveFeed_FeedPosY[pos];
-        var data = UserLiveFeed_GetObj(pos);
-
-        Main_innerHTML(UserLiveFeed_ids[5] + id, STR_SINCE + Play_streamLiveAtWitDate(new Date().getTime(), data[12]));
-    }
-
-    UserLiveFeed_UpdateSinceId = Main_setTimeout(
-        function () {
-            UserLiveFeed_UpdateSince(pos);
-        },
-        1000,
-        UserLiveFeed_UpdateSinceId
-    );
-}
-
 function UserLiveFeed_refreshThumb(pos) {
     if (UserLiveFeed_CheckIsLive(pos)) {
         return;
@@ -1040,7 +1021,7 @@ function UserLiveFeed_ThumbInfoUpdate(obj, checkResult, check_1) {
     var data = UserLiveFeed_GetObj(pos);
 
     if (data[13] !== tempData[13]) {
-        Main_innerHTML(UserLiveFeed_ids[6] + id, STR_SPACE_HTML + STR_FOR + tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
+        Main_innerHTML(UserLiveFeed_ids[6] + id, tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
     }
     if (data[2] !== tempData[2]) {
         Main_innerHTML(UserLiveFeed_ids[7] + id, Main_ReplaceLargeFont(twemoji.parse(tempData[2])));

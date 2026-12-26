@@ -4,6 +4,7 @@
    Both local faces are registered with the shared icon and fallback fonts. */
 :root {
     --canvas: #100e16;
+    --clock-space: 18vw;
     --rail: #1b1824;
     --surface: #252130;
     --raised: #342e42;
@@ -42,26 +43,107 @@ button, input, textarea, select { font-family: inherit; }
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
-.topbar { background: var(--canvas); }
-.top_lable {
-    color: var(--ink);
-    letter-spacing: -.015em;
-    font-size: 124%;
-    line-height: 1.13;
+/* One app bar for every destination, including direct entries from the drawer. */
+.menu_header {
+    position: absolute; top: 0; left: 4.75%; right: 0; height: 7vh;
+    box-sizing: border-box; padding: 0 var(--clock-space) 0 .5vw; align-items: center;
+    background: var(--canvas); white-space: nowrap;
 }
-.top_lable:not(:empty)::after {
-    content: '';
-    display: block;
-    width: 3.5vh;
-    height: .38vh;
-    border-radius: var(--pill);
-    margin: 0 auto;
-    background: var(--primary);
+#topbar:not(.hide), .following_open #following_header { display: flex; }
+.menu_header .top_lable {
+    flex: 0 0 auto; max-width: 46%; overflow: hidden; text-overflow: ellipsis;
+    text-align: left; color: var(--ink); letter-spacing: -.015em; font-size: 3vh; line-height: 1.2;
 }
+#menu_section { font-size: 2.15vh; color: var(--muted); vertical-align: .12em; }
+.menu_hints:not(.hide) {
+    display: flex; align-items: center; min-width: 0; font-size: 1.95vh; line-height: 1.3; color: var(--muted);
+}
+.menu_header .opacity_zero, .menu_header .menu_hints.opacity_zero { display: none; }
+.menu_header .top_lable:not(:empty):not(.opacity_zero) ~ .menu_hints::before,
+#menu_section:not(:empty)::before, #side_panel_feed_refresh::before {
+    content: '·'; flex: none; color: var(--primary); font-weight: bold; margin: 0 1.35vh;
+}
+.menu_hints > div, .menu_hints > span { overflow: hidden; text-overflow: ellipsis; }
+.menu_hints .icon_top_label { height: auto; color: inherit; font-size: inherit; font-weight: 500; }
+.menu_hints .icon_top_label > div { transform: none !important; display: inline !important; vertical-align: baseline !important; }
+#top_lable_etc { flex: none; max-width: 65%; }
+#top_lable_etc:not(.hide) + #label_thumb { margin-left: 1.6vh; }
+#clock_holder { top: 0; height: 7vh; line-height: 7vh; white-space: nowrap; }
+#label_clock { font-size: 2.1vh; height: auto; }
 .top_clock, .controls_text, .controls_div, .counter_class { color: var(--muted); text-shadow: none; }
 .controls_div .strokedeline { text-shadow: none; }
 .controls_text { font-size: 1.85vh; }
 #dialog_counter_text { background: var(--raised); border-radius: var(--pill); padding: .08em .58em; }
+
+/* Keep the scroller and its focus outline clear of the fixed header. */
+#screens_holder > .screen_holder, #screens_holder > .screen_holder_games,
+#screens_holder > .screen_holder_channel, #screens_holder > .screen_holder_user,
+#screens_holder > .screen_holder_switch, #settings_holder { top: 7.6%; height: 92.4%; }
+.browse_tabs #dialog_counter { display: none; }
+.browse_actions {
+    display: flex; align-items: center; height: 6.3vh; padding-left: .5%;
+}
+.browse_actions .stream_cell_period {
+    transform: none; width: auto; max-width: 48%; padding: 0; margin-right: 1.4vh;
+}
+.browse_actions .stream_thumbnail_channel_vod {
+    width: auto; height: auto; padding: 0 1.9vh; margin: 0; border: 0;
+}
+.browse_actions .stream_channel_follow_game {
+    display: flex; align-items: center; justify-content: center; transform: none;
+    font-size: 1.95vh; line-height: 1.2; min-height: 4.15vh; font-weight: 560;
+}
+.browse_actions .stream_channel_follow_icon { color: inherit; }
+.browse_scrolled #screens_holder { clip-path: inset(13.4vh 0 0); }
+.browse_tabs .stream_thumbnail_live { padding-bottom: 75.5%; }
+/* Sorting controls above Videos and Clips share the first viewport with two rows. */
+.browse_tabs .screen_holder_switch .animate_height_transition { height: 45.3%; }
+.browse_tabs .screen_holder_switch .stream_thumbnail_live { padding-bottom: 71.5%; }
+.browse_tabs .screen_holder_switch .stream_thumbnail_live_img { padding-bottom: 52.25%; }
+.browse_tabs .screen_holder_switch .stream_img { object-fit: cover; }
+.browse_tabs .stream_thumbnail_game { padding-bottom: 151%; }
+.browse_tabs .stream_thumbnail_game .stream_thumbnail_live_game { padding-bottom: 128%; }
+.browse_tabs .stream_thumbnail_game .stream_img { object-fit: cover; }
+.browse_tabs .stream_thumbnail_live_text_holder:not(.browse_caption) { font-size: 84%; height: 24%; }
+.browse_tabs .stream_thumbnail_live_text_holder:not(.browse_caption) .stream_info_live_title {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 1.18em;
+}
+.browse_live, .browse_viewers {
+    position: absolute; display: flex; align-items: center; font-size: 1.85vh;
+    font-weight: bold; color: white; line-height: 1.3; padding: .32vh .95vh;
+}
+.browse_live {
+    top: 1.2vh; left: 1.2vh; background: #da2344; border-radius: .9vh; text-transform: uppercase;
+}
+.browse_viewers { bottom: 1.15vh; right: 1.15vh; background: rgba(12,9,18,.88); border-radius: var(--pill); }
+.browse_viewers svg { width: 2.15vh; height: 2.15vh; margin-right: .6vh; color: var(--accent); }
+.stream_thumbnail_live .browse_caption {
+    box-sizing: border-box; height: 25.5%; margin: 0; display: flex; align-items: center; padding: 0 2.9%;
+}
+.browse_avatar {
+    flex: none; width: 6.6vh; height: 6.6vh; position: relative; overflow: hidden;
+    background: var(--primary); color: var(--on-primary); text-align: center; line-height: 6.6vh;
+    font-weight: bold; font-size: 3.1vh; margin-right: 1.45vh;
+}
+.preview_notice {
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center; padding: 0 5%;
+    color: var(--ink); background: rgba(16,14,22,.82); text-align: center; font-size: 2.1vh;
+    line-height: 1.25; overflow-wrap: anywhere; white-space: pre-line; overflow: hidden; pointer-events: none;
+}
+.stream_thumbnail_player_feed .preview_notice { font-size: 1.65vh; }
+#scenefeed .preview_notice { font-size: 2.7vh; }
+.browse_avatar img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.browse_caption .stream_text_holder { position: static; transform: none; min-width: 0; flex: 1; }
+.browse_caption .stream_text_holder > div:first-child { line-height: 1 !important; }
+.browse_caption .stream_info_live_name { font-size: 2.5vh; line-height: 1.2; vertical-align: middle; }
+.browse_caption .live_icon, .browse_caption .stream_text_holder > div:last-child { display: none; }
+.browse_tabs #screens_holder .browse_caption .stream_text_holder .stream_info_live_title {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    white-space: normal; overflow: hidden; height: auto; max-height: 4.5vh;
+    line-height: 2.2vh; font-size: 1.8vh; overflow-wrap: anywhere; margin: .15vh 0;
+}
+.browse_caption .stream_info_live { font-size: 1.85vh; color: var(--muted); opacity: 1; line-height: 2.4vh; }
 
 /* Fixed rail and expanded drawer use the same selected destination. */
 .side_panel, .side_panel_fix, .side_panel_background_color, #side_panel_new_row_1 { background: var(--rail) !important; }
@@ -79,7 +161,16 @@ button, input, textarea, select { font-family: inherit; }
 .side_panel_movel_top_text { left: 8%; width: 84%; font-size: 62%; line-height: 1.25; }
 .side_panel_movel_top_text .side_panel_icons { display: inline-block; vertical-align: middle; }
 /* In the open drawer the moving layer paints the entire row behind the fixed icons. */
-.drawer_open #controls_div { visibility: hidden; }
+/* Move the content with the label panel. Keep the clock and compact rail anchored. */
+#screens_holder, #topbar { transition: transform 300ms cubic-bezier(.4,0,.2,1); }
+#topbar { transition-property: transform, padding-right; }
+.drawer_open { --menu-shift: calc(var(--drawer-shift) + 2vw); }
+.drawer_open #screens_holder, .drawer_open #topbar { transform: translateX(var(--menu-shift)); }
+.drawer_open #topbar { padding-right: calc(var(--clock-space) + var(--menu-shift)); }
+.no-motion #screens_holder, .no-motion #topbar { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+    #screens_holder, #topbar { transition: none; }
+}
 .drawer_open .side_panel_fix { background: transparent !important; }
 .side_panel_new_icons_start { background: var(--selected); color: var(--primary); }
 .drawer_open .side_panel_fix .side_panel_new_icons { background: transparent; }
@@ -120,6 +211,68 @@ button, input, textarea, select { font-family: inherit; }
     position: relative;
     left: .95vh;
 }
+/* Only the labels retract. Following keeps the same icon rail. */
+body:not(.drawer_open) #side_panel_movel { transform: translateX(-105%) !important; }
+body:not(.drawer_open) #side_panel_fix .side_panel_new_icons { padding-left: 0; }
+body:not(.drawer_open) #side_panel_fix #side_panel_new_0 {
+    width: 80%;
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#side_panel_movel { min-width: 20%; max-width: 32%; border-radius: 0 var(--large) var(--large) 0; }
+#side_panel_top_text, #side_panel_top_text_empty { display: none !important; }
+#side_panel_new_holder .side_panel_fix_top,
+#side_panel_new_holder .side_panel_fix_top_2,
+#side_panel_new_holder .side_panel_fix_center,
+#side_panel_new_holder .side_panel_fix_bottom {
+    position: absolute;
+    width: 100%;
+    transform: none;
+}
+#side_panel_new_holder .side_panel_fix_top { top: 4vh; height: auto; }
+#side_panel_new_holder .side_panel_fix_top_2 { top: 16vh; height: auto; }
+/* Center the visible rows as a group, for both the main menu and the longer user menu. */
+#side_panel_new_holder .side_panel_fix_center {
+    display: flex; flex-direction: column; top: 50%; height: auto;
+    padding-bottom: .65vh; transform: translateY(-50%);
+}
+#side_panel_fix .side_panel_new_icons:not(.hide) { display: flex; align-items: center; justify-content: center; }
+#side_panel_fix .side_panel_new_icons_pad { line-height: 1; }
+#side_panel_movel_user_text_holder { top: 0; }
+#side_panel_new_holder .side_panel_fix_bottom { top: 77vh; }
+#side_panel_new_holder .side_panel_fix_top > div:not([id]),
+#side_panel_new_holder .side_panel_fix_top_2 > div:not([id]) { display: none; }
+#side_panel_movel .side_panel_new_icons_text_holder,
+#side_panel_fix .side_panel_new_icons {
+    height: 5.25vh;
+    line-height: calc(5.25vh - .1em);
+    margin-top: .65vh;
+    font-size: 2.85vh;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#side_panel_movel .side_panel_new_icons_text_holder { padding-left: 7.6vh; padding-right: 1.35vh; }
+#side_panel_fix .side_panel_new_icons { padding-left: 0; }
+#side_panel_movel #side_panel_movel_new_0, #side_panel_fix #side_panel_new_0 {
+    height: 8vh;
+    line-height: 1.1;
+    font-size: 3.3vh;
+    font-weight: 560;
+}
+#side_panel_movel #side_panel_movel_new_0 { padding-left: 9vh; }
+.drawer_open #icon_side_panel_imgholder_0 { left: 0; }
+#side_panel_fix #side_panel_new_0 { width: 85%; padding-left: .65vh; }
+#side_panel_fix .side_panel_new_img { width: 6.2vh; height: 6.2vh; object-fit: cover; }
+.drawer_account_hint { font-weight: 440; font-size: 57%; }
+#side_panel_movel_new_14:not(.hide) { display: flex; align-items: center; }
+#drawer_following_label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+#drawer_following_count { font-size: 80%; font-weight: 560; margin-left: .6vh; padding-right: .6vh; }
+#side_panel_movel .side_panel_movel_bottom_holder { padding-top: 0; height: 19vh; }
+#side_panel_movel .side_panel_new_text_options { font-size: 2.35vh; line-height: 4.25vh; padding-left: 7.6vh; }
+#side_panel_movel .side_panel_movel_user_text { font-size: 2vh; padding-top: 0; left: 8.4vh; }
 .side_panel_div, .side_panel_feed_thumb { border-radius: var(--corner); }
 .side_panel_feed_thumb, .side_panel_feed_top { background: var(--surface); }
 .side_panel_new_game, .side_panel_feed_thumb_text { color: var(--muted); }
@@ -128,51 +281,34 @@ button, input, textarea, select { font-family: inherit; }
     box-shadow: var(--ring);
 }
 
-/* The feed starts 1.9% of the screen off the left edge. Keep the collapsed
-   heart in its original slot and inset the header and list together. */
-#side_panel_feed_holder { --feed-inset: calc(1.9vw + 1.1vh); }
-#side_panel_cell0_1, #side_panel_new_row_1 {
-    margin-left: var(--feed-inset);
-    margin-right: 1.1vh;
+/* Following occupies the same inset as the browsing grid, with a persistent icon rail. */
+#following_header { display: none; z-index: 3; }
+.following_open #screens_holder, .following_open #topbar, .following_open #dialog_counter { visibility: hidden; }
+.following_open #side_panel_fix .side_panel_new_icons_start { background: transparent; color: var(--muted); }
+.following_open #side_panel_fix #side_panel_new_14 { background: var(--selected); color: var(--primary); }
+#scenefeed {
+    top: 8vh; left: 5.1vw; width: 93.6vw; height: 90.4vh;
+    transform: none; border-radius: var(--large); background: var(--rail);
+    box-shadow: inset 0 0 0 .13vh var(--rim);
 }
-#side_panel_new_row_1 { position: absolute; left: 0; right: 0; overflow: hidden; }
-#side_panel_cell0_0 { left: 6%; }
-.side_panel_inner:not(.side_panel_inner_hide) #side_panel_cell0_0 { visibility: hidden; }
-#side_panel_thumbdiv0_0 {
-    padding: .7vh 0;
-    min-height: 9.2vh;
-    height: auto;
-    box-sizing: border-box;
-    border: 0;
-    background: transparent;
+body:not(.following_open) #scenefeed { visibility: hidden; pointer-events: none; }
+#scenefeed #side_panel { left: 0; width: 26%; background: transparent !important; }
+#side_panel_inner, #side_panel_feed_holder { height: 100%; }
+#side_panel_new_row_1 { position: absolute; top: 1.3vh; bottom: 1.3vh; left: 1.3vh; right: 1.2vh; overflow: hidden; }
+#scenefeed #side_panel_feed_thumb { left: 26%; width: 73.2%; top: 1.3vh; bottom: 1.3vh; height: auto; }
+#scenefeed .stream_thumbnail_side { width: 100%; padding-bottom: 56.25%; border: 0; }
+#scenefeed .side_panel_feed_thumb_text_holder { height: 18.5vh; padding: .3vh 1%; font-size: 2.35vh; line-height: 1.22; }
+#feed_thumb_title {
+    font-size: 2.15vh; line-height: 1.22; max-height: 3.66em; white-space: normal;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere;
 }
-#side_panel_thumbdiv0_0 .side_panel_feed_top {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    width: 100%;
-    min-height: 3.65vh;
-    height: auto;
-    padding: .45vh .9vh;
-    box-sizing: border-box;
-    font-size: 60%;
-    line-height: 1.2;
-    background: var(--raised);
-    color: var(--ink);
-    border-radius: var(--corner) var(--corner) .5vh .5vh;
-}
-#side_panel_thumbdiv0_0 #side_panel_feed_2 {
-    margin-top: .5vh;
-    background: var(--surface);
-    color: var(--muted);
-    border-radius: .5vh .5vh var(--corner) var(--corner);
-}
-.side_panel_feed_top .side_panel_icons { display: inline-block; vertical-align: middle; color: var(--primary); margin: 0 .35vh; }
-.side_panel_feed_top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#side_panel_thumbdiv0_0 .side_panel_feed_top span { white-space: normal; overflow: visible; text-overflow: clip; }
-/* Twelve visible rows with the two hints, thirteen when hints are hidden. */
+#channel_content_thumbdiv0_0 .stream_info_live_title { max-height: 2.5em; line-height: 1.25; }
+
+#scenefeed #sidepannel_counter { top: auto; bottom: .6vh; left: auto; right: .9vh; font-size: 1.55vh; }
+#scenefeed #dialog_loading_side_feed { top: 50%; z-index: 1; }
+#side_panel_new_row_1 .side_panel_feed_top { width: 94%; box-sizing: border-box; }
 #side_panel_holder .side_panel_feed {
-    height: 7.55vh;
+    height: 7.3vh;
     box-sizing: border-box;
     padding: .23vh 0;
 }
@@ -254,8 +390,18 @@ button, input, textarea, select { font-family: inherit; }
 }
 .stream_thumbnail_focused { animation: arrive var(--spring); }
 @keyframes arrive { from { transform: scale(.983); } to { transform: scale(1); } }
-/* Leave clearance between the app bar and channel / sorting controls. */
-.screen_holder_switch { top: 3.85%; height: 96.15%; }
+/* The three channel actions sit above their respective cards. */
+.channel_actions { padding: 0; justify-content: space-around; }
+.channel_actions .stream_cell_period { width: 29%; margin: 0; }
+#channel_content_row0 { display: flex; align-items: flex-start; }
+#channel_content_thumbdiv0_0 { height: auto; padding-bottom: 0; }
+#channel_content_thumbdiv0_0 .stream_thumbnail_live_text_holder {
+    position: static; height: auto; margin: 0; padding: 1.2vh 1.7vh 1.5vh;
+}
+#channel_content_thumbdiv0_0 .stream_text_holder { display: block; position: static; transform: none; }
+.channel_offline { font-size: 2.8vh; line-height: 1.25; }
+#channel_content_thumbdiv0_0 .channel_offline .stream_info_live_title { font-size: 2.05vh; line-height: 1.25; margin-top: .35vh; max-height: none; }
+
 .stream_switch_focused i { color: inherit !important; }
 .stream_thumbnail_channel_vod { border-radius: var(--pill); background-color: var(--raised); overflow: visible; }
 .stream_switch_focused { background: var(--primary); color: var(--on-primary); box-shadow: var(--ring); }
@@ -587,7 +733,7 @@ button, input, textarea, select { font-family: inherit; }
 .color_options { background: var(--rail) !important; }
 
 /* Avatar rounding follows the existing preference. Box art and video stay rectangular. */
-.rounded-avatars img.side_panel_channel_img, .rounded-avatars img.stream_img_channels,
+.rounded-avatars .browse_avatar, .rounded-avatars img.side_panel_channel_img, .rounded-avatars img.stream_img_channels,
 .rounded-avatars img.stream_info_icon, .rounded-avatars img.thumb_info_icon,
 .rounded-avatars img.panel_pp_img, .rounded-avatars img.multi_info_img,
 .rounded-avatars img.multi_info_img_big, .rounded-avatars img.side_panel_new_img,
@@ -822,6 +968,7 @@ button, input, textarea, select { font-family: inherit; }
     width: 2.6em;
     height: 2.6em;
     vertical-align: middle;
+    background: transparent;
     fill: none;
     stroke-width: 4;
     stroke-linecap: round;
@@ -830,11 +977,13 @@ button, input, textarea, select { font-family: inherit; }
 }
 #dialog_loading .loading, #dialog_loading_play .loading { position: relative; top: -1.3em; }
 .loading use {
+    stroke-opacity: .72;
     stroke: var(--primary);
     stroke-dashoffset: 20;
     animation: ring-sweep 6s cubic-bezier(.2,0,0,1) infinite;
 }
 .loading > path {
+    stroke-opacity: .32;
     stroke: var(--rim);
     stroke-dashoffset: -86;
     animation: ring-track 6s cubic-bezier(.2,0,0,1) infinite;

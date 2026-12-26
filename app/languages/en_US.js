@@ -43,7 +43,7 @@ function en_USLang() {
     STR_SEARCH_EMPTY = 'Enter a search term.';
     STR_SWITCH = 'Switch screens';
     STR_SWITCH_VOD = 'Switch between VODs and highlights';
-    STR_SWITCH_CLIP = 'Choose a time range (24 hours, 7 days, 30 days, or all time)';
+    STR_SWITCH_CLIP = 'Time range';
     STR_GO_TO = 'Go to screen';
     STR_FOR_YOU = 'For You';
     STR_FOR_YOU_NO_USER = 'To access recommended streams, you need to be logged in.';
@@ -93,7 +93,7 @@ function en_USLang() {
     STR_RERUN = 'Rerun';
     STR_LIVE_CHANNELS = 'Live channels';
     STR_LIVE_GAMES = 'Games live';
-    STR_USER_CHANNEL = 'Followed Channels';
+    STR_USER_CHANNEL = 'Following channels';
     STR_USER_MY_CHANNEL = 'My Channel';
     STR_USER_ADD = 'Add User';
     STR_USER_REMOVE = 'Remove User';
@@ -265,8 +265,8 @@ function en_USLang() {
     STR_PLAY_ALL = 'Play All';
     STR_AUTO_PLAY_NEXT = 'Autoplay the next clip';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Back to main menu';
-    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Press %x or Back to go back to main menu';
-    STR_SIDE_PANEL_REFRESH_HINT = 'Press %x to refresh the feed';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Back or Left to open sidebar';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Hold Right to refresh';
     STR_UP = 'Press up';
     STR_HOLD_UP = 'Hold Up or press 2';
     STR_LIVE_FEED = 'Live Feed';

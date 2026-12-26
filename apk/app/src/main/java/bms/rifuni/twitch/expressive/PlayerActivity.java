@@ -69,6 +69,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
+import android.widget.Chronometer;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -292,6 +293,8 @@ public class PlayerActivity extends Activity {
 
         boolean IsPlaying;
         boolean isScreenPreview;
+        long previewStartedAt;
+        Chronometer previewUptime;
 
         DefaultTrackSelector trackSelector;
         int trackSelectorParametersPosition;
@@ -522,6 +525,54 @@ public class PlayerActivity extends Activity {
         });
     }
 
+    // The WebView is behind the video. Attach the clock to the preview so it also
+    // follows enlarged previews, and use elapsed time between player state changes.
+    private void updatePreviewUptime(int position) {
+        PlayerObj slot = PlayerObj[position];
+        long elapsed = System.currentTimeMillis() - slot.previewStartedAt;
+        boolean visible = slot.previewStartedAt > 0 && elapsed >= 0 && slot.Type == 1 &&
+            (slot.isScreenPreview || position == 4) && slot.player != null &&
+            slot.player.isPlaying() && slot.player.isCurrentMediaItemLive();
+        if (!visible) {
+            if (slot.previewUptime != null) {
+                slot.previewUptime.stop();
+                slot.previewUptime.setVisibility(View.GONE);
+            }
+            return;
+        }
+
+        if (slot.previewUptime == null) {
+            FrameLayout overlay = slot.playerView.getOverlayFrameLayout();
+            if (overlay == null) return;
+            Chronometer clock = new Chronometer(this);
+            int inset = Math.round(ScreenSize.y * 0.012f);
+            clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, ScreenSize.y * 0.0185f);
+            clock.setTextColor(Color.WHITE);
+            clock.setPadding(inset, inset / 3, inset, inset / 3);
+            android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+            pill.setColor(0xE00C0912);
+            pill.setCornerRadius(inset * 2f);
+            clock.setBackground(pill);
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);
+            params.setMargins(0, inset, inset, 0);
+            overlay.addView(clock, params);
+            slot.previewUptime = clock;
+        }
+        slot.previewUptime.setBase(SystemClock.elapsedRealtime() - elapsed);
+        slot.previewUptime.setVisibility(View.VISIBLE);
+        slot.previewUptime.start();
+    }
+
+    private void clearPreviewUptime(int position) {
+        PlayerObj slot = PlayerObj[position];
+        slot.previewStartedAt = 0;
+        if (slot.previewUptime == null) return;
+        slot.previewUptime.stop();
+        ((FrameLayout) slot.previewUptime.getParent()).removeView(slot.previewUptime);
+        slot.previewUptime = null;
+    }
+
     public void setPlayerSurface(boolean surface_view) {
         IsUsingSurfaceView = surface_view;
 
@@ -533,6 +584,7 @@ public class PlayerActivity extends Activity {
         }
 
         for (int i = 0; i < PlayerAccountPlus; i++) {
+            clearPreviewUptime(i);
             PlayerObj[i].playerView = findViewById(idGone[i]);
             PlayerObj[i].playerView.setVisibility(View.GONE);
             PlayerObj[i].playerView = findViewById(idVisible[i]);
@@ -546,7 +598,7 @@ public class PlayerActivity extends Activity {
         for (int i = 0; i < PlayerAccountPlus; i++) {
             loadingView[i] = PlayerObj[i].playerView.findViewById(androidx.media3.ui.R.id.exo_buffering);
             loadingView[i].setIndeterminateDrawable(getDrawable(R.drawable.loading_ring));
-            loadingView[i].setBackgroundResource(R.drawable.shadow);
+            loadingView[i].setBackgroundResource(0);
             loadingView[i].setLayoutParams(DefaultLoadingLayout);
         }
     }
@@ -717,6 +769,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void Set_PlayerObj(boolean isScreenPreview, int Type, long ResumePosition, int trackSelectorParametersPosition, int position) {
+        clearPreviewUptime(position);
         PlayerObj[position].isScreenPreview = isScreenPreview;
         PlayerObj[position].trackSelectorParametersPosition = trackSelectorParametersPosition;
         PlayerObj[position].Type = Type;
@@ -818,6 +871,7 @@ public class PlayerActivity extends Activity {
 
     //Main release function
     private void releasePlayer(int position) {
+        clearPreviewUptime(position);
         if (BuildConfig.DEBUG) {
             Log.i(TAG, "releasePlayer start position " + position);
         }
@@ -3025,6 +3079,7 @@ public class PlayerActivity extends Activity {
 
         void mFixViewPosition(int position, int Type) {
             hideLoading(5);
+            clearPreviewUptime(position);
             PlayerObj[position].isScreenPreview = false;
             PlayerObj[position].Type = Type;
             PlayerObj[0].playerView.setLayoutParams(PlayerViewDefaultSize);
@@ -3281,7 +3336,7 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void StartFeedPlayer(String uri, String mainPlaylistString, int position, long resumePosition, boolean isVod) {
+        public void StartFeedPlayer(String uri, String mainPlaylistString, int position, long resumePosition, boolean isVod, long startedAt) {
             runOnUiThread(() -> {
                 //Reset the Z position of the PP player so it show above the other on android 7 and older
                 //Call this always before starting the player
@@ -3315,6 +3370,7 @@ public class PlayerActivity extends Activity {
 
                 PlayerObj[4].playerView.setLayoutParams(PlayerViewExtraLayout[PreviewSize][position]);
 
+                PlayerObj[4].previewStartedAt = startedAt;
                 SetupPlayer(4);
             });
         }
@@ -3340,7 +3396,7 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void StartSidePanelPlayer(String uri, String mainPlaylistString) {
+        public void StartSidePanelPlayer(String uri, String mainPlaylistString, long startedAt) {
             runOnUiThread(() -> {
                 PlayerObj[0].mediaSources = Tools.buildMediaSource(
                     Uri.parse(uri),
@@ -3356,6 +3412,7 @@ public class PlayerActivity extends Activity {
                 PlayerObj[0].playerView.setLayoutParams(PlayerViewSidePanel);
 
                 Set_PlayerObj(true, 1, 0, 0, 0);
+                PlayerObj[0].previewStartedAt = startedAt;
 
                 SetupPlayer(0);
             });
@@ -3371,7 +3428,8 @@ public class PlayerActivity extends Activity {
             float left,
             int web_height,
             int Type,
-            boolean bigger
+            boolean bigger,
+            long startedAt
         ) {
             runOnUiThread(() -> {
                 PlayerObj[0].mediaSources = Tools.buildMediaSource(
@@ -3390,15 +3448,18 @@ public class PlayerActivity extends Activity {
                 PlayerObj[0].playerView.setLayoutParams(PlayerViewScreensLayout);
 
                 Set_PlayerObj(true, Type, ResumePosition, 0, 0);
+                PlayerObj[0].previewStartedAt = startedAt;
 
                 SetupPlayer(0);
             });
         }
 
         @JavascriptInterface
-        public void SidePanelPlayerRestore() {
+        public void SidePanelPlayerRestore(long startedAt) {
             runOnUiThread(() -> {
                 PlayerObj[0].isScreenPreview = true;
+                PlayerObj[0].previewStartedAt = startedAt;
+                updatePreviewUptime(0);
                 VideoWebHolder.bringChildToFront(VideoHolder);
                 //Add a delay to make sure the VideoWebHolder already bringChildToFront before change size also WebView may need a small delay to hide the player UI and show the screen
                 MainThreadHandler.postDelayed(() -> PlayerObj[0].playerView.setLayoutParams(PlayerViewSidePanel), 100);
@@ -3406,10 +3467,12 @@ public class PlayerActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void ScreenPlayerRestore(float bottom, float right, float left, int web_height, int Type, boolean bigger) {
+        public void ScreenPlayerRestore(float bottom, float right, float left, int web_height, int Type, boolean bigger, long startedAt) {
             runOnUiThread(() -> {
                 if (PlayerObj[0].player != null) {
                     PlayerObj[0].isScreenPreview = true;
+                    PlayerObj[0].previewStartedAt = startedAt;
+                    updatePreviewUptime(0);
                     VideoWebHolder.bringChildToFront(VideoHolder);
 
                     PlayerViewScreensLayout = Tools.BasePreviewLayout(bottom, right, left, web_height, ScreenSize, bigger);
@@ -3885,6 +3948,7 @@ public class PlayerActivity extends Activity {
         @Override
         public void onIsPlayingChanged(boolean isPlaying) {
             PlayerObj[position].IsPlaying = isPlaying;
+            updatePreviewUptime(position);
         }
 
         @Override

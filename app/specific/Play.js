@@ -397,14 +397,41 @@ function Play_CheckIfIsLiveClean(fail_type, errorCode) {
         } else {
             OSInterface_ClearSidePanelPlayer();
 
-            Screens_LoadPreviewWarn(reason + Play_GetErrorCode(errorCode), Main_values.Main_Go, fail_type ? 5000 : 2000);
+            if (Main_values.Main_Go === Main_ChannelContent) {
+                ChannelContent_LoadPreviewWarn(reason + Play_GetErrorCode(errorCode), fail_type ? 5000 : 2000);
+            } else if (ScreenObj[Main_values.Main_Go].ids) {
+                Screens_LoadPreviewWarn(reason + Play_GetErrorCode(errorCode), Main_values.Main_Go, fail_type ? 5000 : 2000);
+            }
         }
+    } else if (UserLiveFeed_isPreviewShowing()) {
+        Play_CheckIfIsLiveCleanEnd();
+        UserLiveFeed_PreviewWarn(reason + Play_GetErrorCode(errorCode), fail_type ? 5000 : 2000);
     } else {
         Play_CheckIfIsLiveStartFail(reason + Play_GetErrorCode(errorCode), fail_type ? 5000 : 2000);
     }
 }
 
+// A peek belongs to its image, even when the underlying player has already stopped.
+var Play_PreviewNotice, Play_PreviewNoticeTimer;
+function Play_ClearPreviewNotice() {
+    if (!Play_PreviewNotice) return;
+    Main_clearTimeout(Play_PreviewNoticeTimer);
+    Main_RemoveElement(Play_PreviewNotice);
+    Play_PreviewNotice = null;
+}
+
+function Play_ShowPreviewNotice(image, text, timeout) {
+    Play_ClearPreviewNotice();
+    if (!image || !image.parentElement) return;
+    Play_PreviewNotice = document.createElement('span');
+    Play_PreviewNotice.className = 'preview_notice';
+    Play_PreviewNotice.textContent = text.split(STR_SPACE_HTML).join(' ').split(STR_BR).join('\n');
+    image.parentElement.appendChild(Play_PreviewNotice);
+    if (timeout) Play_PreviewNoticeTimer = Main_setTimeout(Play_ClearPreviewNotice, timeout);
+}
+
 function Play_CheckIfIsLiveCleanEnd() {
+    Play_ClearPreviewNotice();
     Play_PreviewURL = '';
     Play_PreviewId = null;
     Play_PreviewResponseText = '';

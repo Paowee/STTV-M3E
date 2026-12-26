@@ -62,7 +62,7 @@ function ChannelContent_init() {
     if (Main_isScene1DocVisible()) Main_addEventListener('keydown', ChannelContent_handleKeyDown);
     AddCode_PlayRequest = false;
 
-    Main_innerHTML('top_lable', Main_values.Main_selectedChannelDisplayname);
+    ScreensObj_SetTopLable(Main_values.Main_selectedChannelDisplayname);
 
     if (Main_values.Main_BeforeChannel === Main_UserChannels || Main_values.My_channel) {
         Sidepannel_Sidepannel_Pos = Main_values.My_channel ? 7 : 6;
@@ -315,16 +315,8 @@ function ChannelContent_createCell(valuesArray) {
             '<div id="channel_content_cell0_5" class="stream_info_live">' +
             (valuesArray[3] !== '' ? STR_PLAYING + valuesArray[3] : '') +
             '</div>' +
-            '<div class="stream_info_live"><span id="' +
-            Main_ChannelContent +
-            ChannelContent_Ids[1] +
-            '" >' +
-            STR_SINCE +
-            valuesArray[11] +
-            '</span>' +
-            STR_SPACE_HTML +
-            STR_FOR +
-            valuesArray[4] +
+            '<div class="stream_info_live">' +
+            valuesArray[4] + STR_SPACE_HTML + Main_GetViewerStrings(valuesArray[13]) +
             '</div></div></div>'
     );
 }
@@ -344,9 +336,9 @@ function ChannelContent_createCellOffline(allowMature) {
             (ChannelContent_offline_image ? ChannelContent_offline_image + Main_randomImg : IMG_404_VIDEO) +
             '" onerror="this.onerror=null;this.src=\'' +
             IMG_404_VIDEO +
-            '\';"></div><div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder" style="font-size: 140%;"><div style="line-height: 1.6ch;"><div class="stream_info_live_name" style="width:99%; display: inline-block;">' +
+            '\';"></div><div class="stream_thumbnail_live_text_holder"><div class="stream_text_holder channel_offline"><div class="stream_info_live_name">' +
             Main_values.Main_selectedChannelDisplayname +
-            '</div><div class="stream_info_live" style="width:0%; float: right; text-align: right; display: inline-block;"></div></div>' +
+            '</div>' +
             (ChannelContent_allowMature ? offlineString : STR_MATURE_DISABLED) +
             '</div></div>'
     );
@@ -381,7 +373,6 @@ function ChannelContent_addFocus() {
     if (ChannelContent_cursorY) {
         Main_AddClass('channel_content_thumbdiv0_0', Main_classThumb);
         ChannelContent_LoadPreview();
-        ChannelContent_UpdateSince();
     } else ChannelContent_addFocusFollow();
 }
 
@@ -641,12 +632,13 @@ function ChannelContent_LoadPreviewRestore() {
     var img = Main_getElementById(Main_ChannelContent + ChannelContent_Ids[0]);
     var Rect = img.parentElement.getBoundingClientRect();
 
-    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4);
+    OSInterface_ScreenPlayerRestore(Rect.bottom, Rect.right, Rect.left, window.innerHeight, 4, ChannelContent_DataObj);
 
     if (Main_IsOn_OSInterface) Main_AddClassWithEle(img, 'opacity_zero');
 }
 
 function ChannelContent_CheckIfIsLiveSTop(PreventcleanQuailities) {
+    Play_ClearPreviewNotice();
     Main_clearTimeout(ChannelContent_LoadPreviewStartId);
 
     if (Main_IsOn_OSInterface && Play_PreviewId && !PreventcleanQuailities) {
@@ -709,7 +701,8 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
                     Rect.right,
                     Rect.left,
                     window.innerHeight,
-                    1
+                    1,
+                    StreamInfo
                 );
 
                 Main_AddClassWithEle(img, 'opacity_zero');
@@ -726,7 +719,7 @@ function ChannelContent_LoadPreviewResult(StreamData, x) {
 function ChannelContent_LoadPreviewWarn(ErrorText, time) {
     Play_CheckIfIsLiveCleanEnd();
     Main_RemoveClass(Main_ChannelContent + ChannelContent_Ids[0], 'opacity_zero');
-    Main_showWarningDialog(ErrorText, time, false, 'error');
+    Play_ShowPreviewNotice(Main_getElementById(Main_ChannelContent + ChannelContent_Ids[0]), ErrorText, time);
 }
 
 function ChannelContent_RestoreThumb(play_data) {
@@ -745,25 +738,5 @@ function ChannelContent_Isfocused() {
         Main_values.Main_Go === Main_ChannelContent &&
         ChannelContent_cursorY &&
         Main_isScene1DocVisible()
-    );
-}
-
-var ChannelContent_UpdateSinceId;
-function ChannelContent_UpdateSince(key) {
-    if (Main_isStopped || !ChannelContent_Isfocused() || !ChannelContent_DataObj) {
-        return;
-    }
-
-    Main_textContent(
-        Main_ChannelContent + ChannelContent_Ids[1],
-        STR_SINCE + Play_streamLiveAtWitDate(new Date().getTime(), ChannelContent_DataObj[12])
-    );
-
-    ChannelContent_UpdateSinceId = Main_setTimeout(
-        function () {
-            ChannelContent_UpdateSince(key);
-        },
-        1000,
-        ChannelContent_UpdateSinceId
     );
 }

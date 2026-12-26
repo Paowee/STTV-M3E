@@ -39,7 +39,7 @@ function pt_BRLang() {
     STR_SEARCH_EMPTY = 'O texto que você digitou está vazio.';
     STR_SWITCH = 'Alterar de tela';
     STR_SWITCH_VOD = 'Trocar: Vídeos ou Destaques';
-    STR_SWITCH_CLIP = 'Trocar: Período (24h, 7d, 30d, todos)';
+    STR_SWITCH_CLIP = 'Período';
     STR_GO_TO = 'Vá para a tela';
     STR_FOR_YOU = 'Para você';
     STR_USER = 'Usuário';
@@ -255,6 +255,8 @@ function pt_BRLang() {
     STR_PLAY_ALL = 'Reproduzir tudo';
     STR_AUTO_PLAY_NEXT = 'Reproduzir automaticamente o próximo clipe';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Voltar ao menu principal';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Voltar ou Esquerda para abrir o menu lateral';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Segure Direita para atualizar';
     STR_UP = 'Pressione para cima';
     STR_HOLD_UP = 'Segure pra cima';
     STR_LIVE_FEED = 'Live Feed';

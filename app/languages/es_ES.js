@@ -40,7 +40,7 @@ function es_ESLang() {
     STR_SEARCH_EMPTY = 'El texto que ingresaste está vacío.';
     STR_SWITCH = 'Cambiar de pantalla';
     STR_SWITCH_VOD = 'Cambiar: Vods o Highlights';
-    STR_SWITCH_CLIP = 'Cambiar: Periodo (24 h, 7 días, 30 días, todos)';
+    STR_SWITCH_CLIP = 'Período';
     STR_GO_TO = 'Ir a la pantalla';
     STR_FOR_YOU = 'Para ti';
     STR_USER = 'Usuario';
@@ -204,6 +204,8 @@ function es_ESLang() {
     STR_PLAY_ALL = 'Reproducir Todo';
     STR_AUTO_PLAY_NEXT = 'Reproducción automática del siguiente clip';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Volver al Menú principal';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Atrás o Izquierda para abrir la barra lateral';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Mantén Derecha para actualizar';
 
     STR_HOLD_UP = 'Mantenga pulsado arriba';
 

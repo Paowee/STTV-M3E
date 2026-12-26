@@ -43,7 +43,7 @@ function fr_FRLang() {
     STR_SEARCH_EMPTY = 'Vous avez saisi une recherche vide';
     STR_SWITCH = "Changer d'écran";
     STR_SWITCH_VOD = 'Changer : VOD ou temps forts';
-    STR_SWITCH_CLIP = 'Changer : Période (24 h, 7 j, 30 j, tout)';
+    STR_SWITCH_CLIP = 'Période';
     STR_GO_TO = "Aller à l'écran";
     STR_FOR_YOU = 'Pour vous';
     STR_USER = 'Utilisateur';
@@ -260,6 +260,8 @@ function fr_FRLang() {
     STR_PLAY_ALL = 'Tout lire';
     STR_AUTO_PLAY_NEXT = 'Lecture automatique du clip suivant';
     STR_SIDE_PANEL_BACK_MAIN_MENU = 'Retour au menu principal';
+    STR_SIDE_PANEL_BACK_MAIN_MENU_HINT = 'Retour ou Gauche pour ouvrir le menu latéral';
+    STR_SIDE_PANEL_REFRESH_HINT = 'Maintenez Droite pour actualiser';
     STR_UP = 'Appuyez sur Haut';
     STR_HOLD_UP = 'Maintenez Haut ou la touche 2';
     STR_LIVE_FEED = 'Flux live';

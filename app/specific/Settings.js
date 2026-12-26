@@ -908,7 +908,7 @@ function Settings_init() {
     ScreensObj_SetTopLable(STR_SETTINGS);
     Main_ShowElement('settings_holder');
     Main_IconLoad('label_thumb', 'icon-return', STR_GOBACK);
-    Main_HideElement('label_refresh');
+    Main_HideElement('top_lable_etc');
     Settings_cursorY = 0;
     Settings_inputFocus(Settings_cursorY);
 }
@@ -917,7 +917,7 @@ function Settings_exit() {
     Settings_ScrollTableReset();
     Main_removeEventListener('keydown', Settings_handleKeyDown);
     Main_IconLoad('label_thumb', 'icon-options', STR_THUMB_OPTIONS_TOP);
-    Main_ShowElement('label_refresh');
+    Main_ShowElement('top_lable_etc');
     Settings_RemoveInputFocus();
     Main_HideElement('settings_holder');
 }
@@ -1252,6 +1252,7 @@ function Settings_UpdateString() {
     Play_MultiSetPanelInfo();
     Settings_inputFocus(Settings_cursorY);
     ScreensObj_SetTopLable(STR_SETTINGS);
+    Main_cleanTopLabel();
     Main_updateClock();
     Main_checkVersion(true);
     AddUser_UpdateSidePanelAfterShow();
@@ -1880,12 +1881,14 @@ function Settings_HidePlayerClock() {
 }
 
 function Settings_HideScreenTitle() {
-    Settings_HideElem('top_lable', Settings_Obj_default('hide_main_screen_title') === 1);
+    var hide = Settings_Obj_default('hide_main_screen_title') === 1;
+    Settings_HideElem('top_lable', hide);
+    Settings_HideElem('following_title', hide);
 }
 
 function Settings_HideEtcHelp() {
     var hide = Settings_Obj_default('hide_etc_help_text') === 1;
-    var eleArray = ['top_lable_etc', 'label_thumb', 'icon_feed_refresh', 'feed_last_refresh', 'feed_end', 'icon_feed_back', 'side_panel_top_text'];
+    var eleArray = ['controls_div', 'icon_feed_refresh', 'feed_last_refresh', 'feed_end', 'icon_feed_back', 'side_panel_top_text'];
     var i = 0,
         len = eleArray.length;
 
@@ -1895,8 +1898,6 @@ function Settings_HideEtcHelp() {
 
     if (hide) Main_AddClass('side_panel_row_0', 'hide');
     else Main_RemoveClass('side_panel_row_0', 'hide');
-
-    Sidepannel_Scroll_Offset = hide ? 1 : 0;
 }
 
 function Settings_ShowCounter() {

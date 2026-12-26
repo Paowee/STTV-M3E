@@ -391,6 +391,7 @@ function UserLiveFeedobj_loadLive() {
     if (
         UserLiveFeed_obj[pos].neverLoaded &&
         ScreenObj[key].data &&
+        !ScreenObj[key].data.some(function (cell) { return cell && cell.stream; }) &&
         UserLiveFeed_obj[pos].CheckContentLang &&
         !Main_A_equals_B(UserLiveFeed_obj[pos].ContentLang, Main_ContentLang)
     ) {
@@ -1084,17 +1085,9 @@ function UserLiveFeedobj_CreatFeed(pos, y, id, data, Extra_when, Extra_vodimg, f
         UserLiveFeed_ids[4] +
         id +
         '" class="stream_info_live"><span id="' +
-        UserLiveFeed_ids[5] +
-        id +
-        '" >' +
-        STR_SINCE +
-        data[11] +
-        '</span><span id="' +
         UserLiveFeed_ids[6] +
         id +
         '" >' +
-        STR_SPACE_HTML +
-        STR_FOR +
         data[4] +
         STR_SPACE_HTML +
         Main_GetViewerStrings(data[13]) +

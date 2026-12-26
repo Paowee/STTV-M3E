@@ -1307,7 +1307,7 @@ function ScreensObj_InitAGameVod() {
             HeadersArray: Main_base_array_header,
             object: 'data',
             key_pgDown: Main_Vod,
-            key_pgUp: Main_Featured,
+            key_pgUp: Main_Live,
             ids: Screens_ScreenIds('AGameVod', key),
             ScreenName: 'AGameVod',
             table: 'stream_table_a_game_vod',
@@ -1542,65 +1542,57 @@ function ScreensObj_RankForYou(discovery, following, history, language, now) {
     return result;
 }
 
-function ScreensObj_InitForYou() {
-    var key = Main_ForYou;
-    ScreenObj[key] = Screens_assign(Base_obj, Base_Live_obj, {
-        screen: key,
-        ScreenName: 'ForYou',
-        ids: Screens_ScreenIds('ForYou', key),
-        table: 'stream_table_for_you',
-        key_pgUp: Main_Clip,
-        key_pgDown: Main_Live,
-        CheckContentLang: 1,
-        isQuery: true,
-        skipSetMax: true,
-        object: 'edges',
-        ItemsLimitMax: 30,
-        ItemsLimit: 15,
-        label_init: function () {
-            var account = AddUser_UserHasToken() ? AddUser_UsernameArray[0].id : '';
-            if (this.account !== account) this.status = false;
-            this.account = account;
-            Sidepannel_SetDefaultLabels();
-            Main_values.Sidepannel_IsUser = false;
-            Sidepannel_SetTopOpacity(this.screen);
-            ScreensObj_SetTopLable(STR_FOR_YOU);
-        },
-        set_url: function () {
-            this.post = liveQuery.replace('%l', Main_ContentLang ? ',languages:' + Languages_Selected : '')
-                .replace('%c', this.cursor ? ', after: \\"' + this.cursor + '\\"' : '');
-            if (this.account && !this.cursor && !ScreensObj_FollowedRows(this.account)) Main_updateUserFeed();
-        },
-        concatenate: function (response) {
-            var screen = this;
-            var feed = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos];
-            var first = !this.data;
-            var timer;
-            function finish() {
-                Main_clearTimeout(timer);
-                feed.onRecommendations = null;
-                screen.rankPage(response, first && ScreensObj_FollowedRows(screen.account));
-            }
-            // Never stall the grid on a slow or failed follows request.
-            if (first && this.account && !ScreensObj_FollowedRows(this.account) && UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
-                feed.onRecommendations = finish;
-                timer = Main_setTimeout(finish, 800);
-            } else finish();
-        },
-        rankPage: function (response, follows) {
-            var page = (response.data && response.data.streams) || {};
-            var edges = page.edges || [];
-            var saved = this.account && Main_values_History_data[this.account];
-            var history = saved && !ScreenObj[Main_HistoryLive].histPosX[1] ? saved.live : [];
-            var next = edges.length && edges[edges.length - 1].cursor;
-            this.dataEnded = !next || next === this.cursor || !page.pageInfo || !page.pageInfo.hasNextPage;
-            this.cursor = next || null;
-            this.concatenateAfter({
-                edges: ScreensObj_RankForYou(edges, follows || [], history || [], Main_ContentLang, Date.now())
-            });
-        }
+// Keep Helix records intact for playback. Only the ranker needs a common discovery shape.
+function ScreensObj_PersonalizeLive(screen, rows, follows) {
+    var account = screen.account;
+    if (!account || !AddUser_UserHasToken() || AddUser_UsernameArray[0].id !== account) return rows;
+    var saved = Main_values_History_data[account];
+    var history = saved && !ScreenObj[Main_HistoryLive].histPosX[1] ? saved.live : [];
+    var discovery = rows.map(function (row) {
+        if (row.stream) return {node: row.stream};
+        return {node: {
+            id: row.id, broadcaster: {id: row.user_id, language: row.language},
+            game: {id: row.game_id}, isMature: row.is_mature, original: row
+        }};
     });
-    ScreenObj[key].Set_Scroll();
+    return ScreensObj_RankForYou(discovery, follows || [], history || [], Main_ContentLang, Date.now())
+        .map(function (edge) { return edge.stream.original || edge; });
+}
+
+function ScreensObj_AppendLive(screen, response) {
+    var first = !screen.data;
+    var generation = Screens_LiveGeneration;
+    var feed = UserLiveFeed_obj[UserLiveFeedobj_UserLivePos];
+    var timer, finished = false;
+    function finish() {
+        if (finished) return;
+        finished = true;
+        Main_clearTimeout(timer);
+        if (feed.onRecommendations === finish) feed.onRecommendations = null;
+        if (generation !== Screens_LiveGeneration) return;
+        var follows = first && screen.account && ScreensObj_FollowedRows(screen.account);
+        var ranked = ScreensObj_PersonalizeLive(screen, response[screen.object] || [], follows);
+        response[screen.object] = ScreensObj_MergeLive(screen, ranked);
+        screen.concatenateAfter(response);
+    }
+    if (first && screen.account && !ScreensObj_FollowedRows(screen.account) && UserLiveFeed_loadingData[UserLiveFeedobj_UserLivePos]) {
+        feed.onRecommendations = finish;
+        timer = Main_setTimeout(finish, 800);
+    } else finish();
+}
+
+function ScreensObj_MergeLive(screen, rows) {
+    var merged = [];
+    var first = screen.frontRows || [];
+    screen.frontRows = [];
+    first.concat(rows || []).forEach(function (cell) {
+        var stream = cell && cell.stream;
+        var channel = stream ? stream.broadcaster && stream.broadcaster.id : cell && cell.user_id;
+        if (!channel || screen.seenChannels[channel] || !ScreensObj_CheckIsMature(stream || cell)) return;
+        screen.seenChannels[channel] = true;
+        merged.push(cell);
+    });
+    return merged;
 }
 
 function ScreensObj_InitLive() {
@@ -1614,8 +1606,8 @@ function ScreensObj_InitLive() {
             table: 'stream_table_live',
             screen: key,
             ScreenName: 'Live',
-            key_pgDown: Main_Featured,
-            key_pgUp: Main_ForYou,
+            key_pgDown: Main_games,
+            key_pgUp: Main_Clip,
             CheckContentLang: 1,
             ContentLang: '',
             base_post: liveQuery,
@@ -1630,6 +1622,7 @@ function ScreensObj_InitLive() {
                     var useUserToken = AddUser_UserHasToken();
                     this.isQuery = !useUserToken;
                     this.useHelix = useUserToken;
+                    if (this.account && !ScreensObj_FollowedRows(this.account)) Main_updateUserFeed();
                 }
 
                 if (this.isQuery) {
@@ -1658,6 +1651,9 @@ function ScreensObj_InitLive() {
                 Main_values.Sidepannel_IsUser = false;
                 Sidepannel_SetTopOpacity(this.screen);
 
+                var account = AddUser_UserHasToken() ? AddUser_UsernameArray[0].id : '';
+                if (this.account !== account) this.status = false;
+                this.account = account;
                 ScreensObj_SetTopLable(STR_LIVE);
             }
         },
@@ -1667,9 +1663,13 @@ function ScreensObj_InitLive() {
     ScreenObj[key] = Screens_assign(ScreenObj[key], Base_Live_obj);
     ScreenObj[key].Set_Scroll();
 
+    ScreenObj[key].addCell = function (cell) {
+        if (cell.stream) this.addCellQuery(cell);
+        else this.addCellTemp(cell);
+    };
     ScreenObj[key].concatenate = function (responseObj) {
         if (!this.isQuery) {
-            this.concatenateAfter(responseObj);
+            ScreensObj_AppendLive(this, responseObj);
             return;
         }
 
@@ -1696,7 +1696,7 @@ function ScreensObj_InitLive() {
             this.cursor = null;
         }
 
-        this.concatenateAfter(responseObj);
+        ScreensObj_AppendLive(this, responseObj);
     };
 }
 
@@ -1819,7 +1819,7 @@ function ScreensObj_InitAGame() {
             CheckContentLang: 1,
             ContentLang: '',
             key_pgDown: Main_Vod,
-            key_pgUp: Main_Featured,
+            key_pgUp: Main_Live,
             hasBackupData: true,
             base_url: Main_helix_api + 'streams?game_id=',
             set_url: function () {
@@ -1955,7 +1955,7 @@ function ScreensObj_InitClip() {
             isQuery: true,
             table: 'stream_table_clip',
             screen: key,
-            key_pgDown: Main_ForYou,
+            key_pgDown: Main_Live,
             key_pgUp: Main_Vod,
             CheckContentLang: 1,
             ContentLang: '',
@@ -2094,7 +2094,7 @@ function ScreensObj_InitAGameClip() {
             table: 'stream_table_a_game_clip',
             screen: key,
             key_pgDown: Main_Vod,
-            key_pgUp: Main_Featured,
+            key_pgUp: Main_Live,
             CheckContentLang: 1,
             ContentLang: '',
             hasBackupData: true,
@@ -2145,7 +2145,7 @@ function ScreensObj_InitGame() {
             table: 'stream_table_games',
             screen: key,
             key_pgDown: Main_Vod,
-            key_pgUp: Main_Featured,
+            key_pgUp: Main_Live,
             object: 'edges',
             isQuery: true,
             base_post: gamesQuery,
@@ -2932,6 +2932,10 @@ function ScreensObj_Blocked() {
 function ScreensObj_addSwitches(StringsArray, key, padding) {
     ScreenObj[key].TopRowCreated = true;
     ScreenObj[key].row = document.createElement('div');
+    if (ScreenObj[key].SwitchesIcons && (key === Main_Clip || key === Main_Vod || key === Main_UserVod ||
+        key === Main_ChannelClip || key === Main_ChannelVod || key === Main_AGameClip || key === Main_AGameVod)) {
+        ScreenObj[key].row.className = 'browse_actions';
+    }
 
     if (padding) {
         ScreenObj[key].row.style.paddingBottom = padding;
@@ -3088,11 +3092,10 @@ function ScreensObj_CheckUser(key) {
     ScreenObj[key].OldUserName = AddUser_UsernameArray[0].name;
 }
 
-function ScreensObj_SetTopLable(text, small_text) {
-    Main_innerHTML(
-        'top_lable',
-        text + STR_SPACE_HTML + (small_text ? '<div style="font-size: 65%;display: inline-block;">' + small_text + '</div>' : '')
-    );
+function ScreensObj_SetTopLable(text, section) {
+    // Channel names and search queries are text, even when they contain markup.
+    Main_textContent('menu_title', (text || '').split(STR_SPACE_HTML).join(' ').trim());
+    Main_textContent('menu_section', (section || '').split(STR_SPACE_HTML).join(' ').trim());
 }
 
 function ScreensObj_LiveQueryCellArray(cell) {
@@ -3479,13 +3482,13 @@ function ScreensObj_ThumbInfoUpdate(obj, checkResult, check_1, check_2, check_3)
     var data = Screens_GetObjId(id, key);
 
     if (data[13] !== tempData[13]) {
-        Main_innerHTML(ScreenObj[key].ids[10] + id, STR_SPACE_HTML + STR_FOR + tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
+        Main_innerHTML(ScreenObj[key].ids[10] + id, Screens_BrowseLive(key) ? tempData[4] : tempData[4] + STR_SPACE_HTML + Main_GetViewerStrings(tempData[13]));
     }
     if (data[2] !== tempData[2]) {
         Main_innerHTML(ScreenObj[key].ids[11] + id, Main_ReplaceLargeFont(twemoji.parse(tempData[2])));
     }
     if (data[3] !== tempData[3]) {
-        Main_innerHTML(ScreenObj[key].ids[12] + id, tempData[3] !== '' ? STR_PLAYING + tempData[3] : '');
+        Main_innerHTML(ScreenObj[key].ids[12] + id, tempData[3] !== '' ? (Screens_BrowseLive(key) ? '' : STR_PLAYING) + tempData[3] : '');
     }
     if (data[14] === tempData[14]) {
         ScreenObj[key].DataObj[id] = tempData;

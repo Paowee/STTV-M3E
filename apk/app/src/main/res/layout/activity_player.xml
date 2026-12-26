@@ -162,7 +162,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:background="@drawable/shadow"
+        android:background="@android:color/transparent"
         android:indeterminate="true"
         android:indeterminateDrawable="@drawable/loading_ring" />
 
@@ -170,7 +170,7 @@
         android:id="@+id/loading2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/shadow"
+        android:background="@android:color/transparent"
         android:indeterminate="true"
         android:indeterminateDrawable="@drawable/loading_ring"
         android:visibility="gone" />
